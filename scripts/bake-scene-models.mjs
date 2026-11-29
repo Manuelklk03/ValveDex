@@ -224,6 +224,8 @@ jobs.portal = [
     mod: "portal2",
     model: "npcs/personality_sphere/personality_sphere",
     skin: 1,
+    selfillum: "0.35,0.75,1",
+    skip: "glass",
     anim: [
       "dormant=sphere_idle_neutral:6:loop",
       "idle=sphere_idle_front:6:loop",
@@ -276,6 +278,8 @@ for (const job of jobs[universe]) {
             ATTACH: `${job.attachBone ?? "ValveBiped.weapon_bone"}|${job.attach}`,
           }),
           GLB_TEXTURE_MAX: String(job.texture ?? 512),
+          ...(job.selfillum && { SELFILLUM_TINT: job.selfillum }),
+          ...(job.skip && { SKIP_MATERIAL: job.skip }),
         },
         encoding: "utf8",
         stdio: ["ignore", "pipe", "pipe"],
