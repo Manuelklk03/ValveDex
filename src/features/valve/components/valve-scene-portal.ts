@@ -259,8 +259,6 @@ const wheatley: Actor = {
     yaw: FRONT,
     keep: true,
   },
-  // Iris azul de Wheatley, justo delante de su lente
-  glow: { at: [0, 0.17, 0.15], radius: 0.05, color: "#4ab8ff" },
   fn: (u): Pose => {
     const bob = wheatleyY + Math.sin(u * 1.8) * 0.02;
     const toChell = face(wheatleyAt, chellStop);

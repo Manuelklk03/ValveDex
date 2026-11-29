@@ -38,8 +38,6 @@ export type Pose = {
 };
 export type Actor = {
   model: Model;
-  // Luz que se pega al modelo (el iris de Wheatley): un disco brillante en un punto del actor, en sus coordenadas locales
-  glow?: { at: [number, number, number]; radius: number; color: string };
   fn: (u: number) => Pose;
   fire?: {
     every: number;
@@ -480,17 +478,6 @@ export function SceneAction({
               }}
             >
               <Mini model={a.model} />
-              {a.glow && (
-                <mesh position={a.glow.at} raycast={() => null} renderOrder={5}>
-                  <circleGeometry args={[a.glow.radius, 24]} />
-                  <meshBasicMaterial
-                    color={a.glow.color}
-                    toneMapped={false}
-                    transparent
-                    opacity={0.95}
-                  />
-                </mesh>
-              )}
             </group>
           ))}
         </group>
