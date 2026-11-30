@@ -133,8 +133,19 @@ export function createAnimator(vpk, modelPath, folders = []) {
     const base = i32(mdl, 192);
     for (let s = 0; s < count; s++) {
       const o = base + s * 212;
-      if (cstr(mdl, o + i32(mdl, o + 4)).toLowerCase() === wanted)
-        return { ctx, seq: o };
+      if (cstr(mdl, o + i32(mdl, o + 4)).toLowerCase() === wanted) {
+        // Algunos modelos incluidos (TF2: *_user_animations) repiten nombres de secuencia sin animación utilizable: se saltan
+        const index = mdl.readInt16LE(o + i32(mdl, o + 60));
+        const desc = i32(mdl, 184) + index * 100;
+        if (
+          index >= 0 &&
+          index < i32(mdl, 180) &&
+          desc + 100 <= mdl.length &&
+          i32(mdl, desc + 16) > 0 &&
+          i32(mdl, desc + 16) < 5000
+        )
+          return { ctx, seq: o };
+      }
     }
     if (depth > 3) return null;
     const includes = i32(mdl, 336);

@@ -1,5 +1,18 @@
 import type { Model } from "./valve-sagas-action";
 import type { Actor, Pose, Scene } from "./valve-scenes";
+import {
+  at,
+  face,
+  fadeAt,
+  fighter as build,
+  where,
+  type Aim,
+  type Death,
+  type Fighter as Skirmisher,
+  type Gun,
+  type Roster,
+  type XZ,
+} from "./valve-skirmish";
 
 // Team Fortress Classic: escaramuzas entre RED y BLU con los modelos y las animaciones originales del juego (GoldSrc).
 // Cada clase lleva su arma y dispara con su propia secuencia; el color de equipo es el remapeo de paleta del juego. Las
@@ -15,9 +28,7 @@ const SIZE = 0.62;
 const STRIDE = (170.7 / UNITS) * SIZE;
 // Duración en segundos de cada muerte (caer hacia atrás, doblarse, salir despedido)
 const DEATH = { die: 1.9, gut: 1.5, spin: 0.8 } as const;
-type Death = keyof typeof DEATH;
 
-type Team = "red" | "blu";
 type Cls = "soldier" | "demo" | "hvyweapon" | "sniper" | "scout" | "engineer";
 const WEAPON: Record<Cls, string> = {
   soldier: "rpg",
@@ -28,10 +39,7 @@ const WEAPON: Record<Cls, string> = {
   engineer: "spanner",
 };
 // Cadencia de cada arma (segundos por disparo) y su proyectil
-const GUN: Record<
-  Cls,
-  { rate: number; color: string; speed: number; size?: number; height: number }
-> = {
+const GUN: Record<Cls, Gun> = {
   soldier: { rate: 1, color: "#ffb04a", speed: 1.9, size: 2.6, height: 0.26 },
   demo: { rate: 1.2, color: "#8cff6a", speed: 1.5, size: 2.2, height: 0.28 },
   hvyweapon: { rate: 0.16, color: "#ffe08a", speed: 3.6, height: 0.26 },
@@ -41,138 +49,24 @@ const GUN: Record<
   engineer: { rate: 0.6, color: "#ffffff", speed: 1, height: 0.2 },
 };
 
-const model = (cls: Cls, team: Team): Model => ({
-  url: `${DIR}/tfc-${cls}-${team}.glb`,
-  size: SIZE,
-  units: UNITS,
-  yaw: FRONT,
-  weapon: `${DIR}/tfc-w-${WEAPON[cls]}.glb`,
-});
+const roster: Roster<Cls> = {
+  model: (cls, team): Model => ({
+    url: `${DIR}/tfc-${cls}-${team}.glb`,
+    size: SIZE,
+    units: UNITS,
+    yaw: FRONT,
+    weapon: `${DIR}/tfc-w-${WEAPON[cls]}.glb`,
+  }),
+  gun: (cls) => GUN[cls],
+  stride: () => STRIDE,
+  death: (_, how) => DEATH[how],
+};
+type Fighter = Skirmisher<Cls>;
+const fighter = (c: Fighter, duration: number) => build(c, duration, roster);
 
-type XZ = [number, number];
 // El titular de la interfaz tapa el borde izquierdo de la mesa: las escenas se escriben en un campo de ±1 y se comprimen
 // hacia el centro-derecha para que RED no quede detrás del texto
 const P = (x: number, z: number): XZ => [x * 0.78 + 0.14, z];
-const clamp = (v: number) => Math.min(1, Math.max(0, v));
-const seg = (u: number, a: number, b: number) => clamp((u - a) / (b - a));
-const mix = (a: XZ, b: XZ, t: number): XZ => [
-  a[0] + (b[0] - a[0]) * t,
-  a[1] + (b[1] - a[1]) * t,
-];
-const dist = (a: XZ, b: XZ) => Math.hypot(b[0] - a[0], b[1] - a[1]);
-const face = (from: XZ, to: XZ) => Math.atan2(to[0] - from[0], to[1] - from[1]);
-
-type Aim = XZ | ((u: number) => XZ);
-const at = (aim: Aim, u: number): XZ =>
-  typeof aim === "function" ? aim(u) : aim;
-
-type Fighter = {
-  cls: Cls;
-  team: Team;
-  // Corre de un punto a otro entre dos instantes y allí se queda
-  from: XZ;
-  to: XZ;
-  move: [number, number];
-  // Hacia dónde mira cuando no dispara
-  look: XZ;
-  // Ventanas de disparo con su blanco (fijo o que se mueve con el tiempo)
-  shots: { from: number; to: number; at: Aim }[];
-  // Cuerpo a cuerpo (la llave del ingeniero): golpea hacia el blanco sin lanzar proyectiles
-  melee?: boolean;
-  // Cuándo muere, cómo y, si lo despide una explosión, desde dónde
-  dies?: { at: number; how: Death; push?: XZ };
-};
-
-// Muere con la animación del juego, fundida desde su postura anterior; si lo despide una explosión, además sale empujado
-function deathPose(
-  here: XZ,
-  yaw: number,
-  f: NonNullable<Fighter["dies"]>,
-  u: number,
-  scale: number,
-): Pose {
-  const t = u - f.at;
-  let [x, z] = here;
-  if (f.push) {
-    const len = dist(f.push, here) || 1;
-    const shove = 0.3 * Math.sin(seg(t, 0, DEATH[f.how]) * (Math.PI / 2));
-    x += ((here[0] - f.push[0]) / len) * shove;
-    z += ((here[1] - f.push[1]) / len) * shove;
-  }
-  return {
-    x,
-    z,
-    yaw,
-    clip: f.how,
-    phase: seg(t, 0, DEATH[f.how]),
-    blend: { clip: "aim", phase: 0, weight: 1 - seg(t, 0, 0.12) },
-    scale,
-  };
-}
-
-// Al final de la escena todo se encoge poco a poco para que el cambio no sea un salto
-const fadeAt = (u: number, duration: number) => {
-  const f = 1 - seg(u, duration - 1.6, duration - 0.2);
-  return f < 1 ? Math.max(0.001, f) : 1;
-};
-
-function fighter(c: Fighter, duration: number): Actor {
-  const gun = GUN[c.cls];
-  const leg = dist(c.from, c.to);
-  const fade = (u: number) => fadeAt(u, duration);
-  return {
-    model: model(c.cls, c.team),
-    fire: {
-      every: gun.rate,
-      color: gun.color,
-      speed: gun.speed,
-      height: gun.height,
-      ...(gun.size && { size: gun.size }),
-    },
-    fn: (u): Pose => {
-      const k = seg(u, c.move[0], c.move[1]);
-      const here = mix(c.from, c.to, k);
-      const scale = fade(u);
-      const heading = face(c.from, c.to);
-      if (c.dies && u >= c.dies.at)
-        return deathPose(here, face(here, c.look), c.dies, u, scale);
-      if (u > c.move[0] && u < c.move[1])
-        return {
-          x: here[0],
-          z: here[1],
-          yaw: heading,
-          clip: "run",
-          phase: (leg * k) / STRIDE,
-          scale,
-        };
-      const shot = c.shots.find((s) => u >= s.from && u < s.to);
-      if (shot) {
-        const target = at(shot.at, u);
-        return {
-          x: here[0],
-          z: here[1],
-          yaw: face(here, target),
-          clip: "shoot",
-          phase: (u - shot.from) / gun.rate,
-          aim: c.melee ? null : target,
-          scale,
-        };
-      }
-      return {
-        x: here[0],
-        z: here[1],
-        yaw: face(here, c.look),
-        clip: "aim",
-        phase: 0,
-        scale,
-      };
-    },
-  };
-}
-
-// Dónde está un combatiente en un instante (para que los demás le apunten mientras corre)
-const where = (c: Fighter) => (u: number) =>
-  mix(c.from, c.to, seg(u, c.move[0], c.move[1]));
 
 const D = 15;
 
