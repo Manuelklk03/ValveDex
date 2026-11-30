@@ -8,6 +8,7 @@ import { Mini, type Model } from "./valve-sagas-action";
 import { csScenes } from "./valve-scene-cs";
 import { l4dScenes } from "./valve-scene-l4d";
 import { portalScenes } from "./valve-scene-portal";
+import { tf2Scenes } from "./valve-scene-tf2";
 import { tfcScenes } from "./valve-scene-tfc";
 
 // Motor de escenas guionizadas de la mesa-mapa. Una escena es un reparto de modelos 3D y, para cada uno, una función pura que
@@ -77,7 +78,7 @@ export const SCENES: Record<string, Scene[]> = {
   "left-4-dead": l4dScenes,
   "counter-strike": csScenes,
   portal: portalScenes,
-  "team-fortress": tfcScenes,
+  "team-fortress": [...tfcScenes, ...tf2Scenes],
 };
 
 const BULLETS = 20;
