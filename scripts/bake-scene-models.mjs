@@ -308,6 +308,47 @@ jobs.tfc = [
   },
 ];
 
+// Team Fortress 2 (Source): los mercenarios con su arma principal. La piel 0 es RED y la 1, BLU. La carrera es la mezcla 7
+// de run_PRIMARY (hacia delante, la de zancada más larga); disparar es la capa de ataque sobre la pose de reposo.
+// [clase, modelo, arma, equipo]
+jobs.tf2 = [
+  ...[
+    ["soldier", "soldier", "rocketlauncher", 0],
+    ["heavy", "heavy", "minigun", 0],
+    ["sniper", "sniper", "sniperrifle", 0],
+    ["scout", "scout", "scattergun", 1],
+    ["demo", "demo", "grenadelauncher", 1],
+    ["medic", "medic", "syringegun", 1],
+  ].map(([name, model, weapon, skin]) => ({
+    out: `tf2-${name}-${skin ? "blu" : "red"}`,
+    game: "Team Fortress 2",
+    mod: "tf",
+    model: `player/${model}`,
+    skin,
+    attachBone: "weapon_bone",
+    attach: `models/weapons/w_models/w_${weapon}.mdl`,
+    anim:
+      "aim=stand_PRIMARY:1," +
+      "shoot=AttackStand_PRIMARY+stand_PRIMARY:5:loop," +
+      "run=run_PRIMARY@7:6:loop," +
+      "die=primary_death_headshot:8,gut=primary_death_backstab:8",
+  })),
+  ...[
+    "rocketlauncher",
+    "minigun",
+    "sniperrifle",
+    "scattergun",
+    "grenadelauncher",
+    "syringegun",
+  ].map((weapon) => ({
+    out: `tf2-w-${weapon}`,
+    game: "Team Fortress 2",
+    mod: "tf",
+    model: `weapons/w_models/w_${weapon}`,
+    texture: 256,
+  })),
+];
+
 if (!jobs[universe])
   throw new Error(`Universo sin trabajos: ${universe} (${Object.keys(jobs)})`);
 const dir = `public/models/scenes/${universe}`;
