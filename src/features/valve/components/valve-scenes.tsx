@@ -58,6 +58,8 @@ export type Scene = {
   duration: number;
   // Mapa del escenario sobre el que ocurre
   stage: number;
+  // Juego de la escena: si la zona tiene un mapa de ese juego, la escena ocurre sobre él en vez de usar `stage`
+  game?: string;
   actors: Actor[];
   // Rótulo sobre el centro del nivel (CT WINS…) entre dos instantes de la escena
   banner?: { text: string; color: string; from: number; to: number };

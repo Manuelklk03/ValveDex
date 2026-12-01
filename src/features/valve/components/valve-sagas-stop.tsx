@@ -33,7 +33,8 @@ export type SagaWorldData = {
   emblem: string;
   games: SagaGame[];
   // Capturas de mapas del universo, que giran en carrusel sobre su territorio
-  maps?: { name: string; src: string }[];
+  // game: el juego de esa captura, para que una escena pida el mapa de su época
+  maps?: { name: string; src: string; game?: string }[];
 };
 
 // Hacia dónde mira la cámara cuando se acerca a un territorio: lo escribe la parada y lo lee la cámara de la escena. Las
@@ -1528,6 +1529,12 @@ function Territory({
   // un hueco sin personajes
   const [pair, setPair] = useState({ index: 0, next: 0 });
   const sceneIndex = pair.index;
+  // Cada escena puede pedir el mapa de su juego (HL2 sobre un mapa de HL2); si no lo hay, vale su número de mapa
+  const current = scenes?.[sceneIndex % scenes.length];
+  const gameMap = current?.game
+    ? (saga.maps ?? []).findIndex((m) => m.game === current.game)
+    : -1;
+  const stage = gameMap >= 0 ? gameMap : current?.stage;
   useEffect(() => {
     if (!scenes || reduced) return;
     const id = window.setTimeout(() => {
@@ -1659,7 +1666,7 @@ function Territory({
           accent={saga.accent}
           hover={hover}
           reduced={reduced}
-          stage={scenes?.[sceneIndex % scenes.length].stage}
+          stage={stage}
         />
         <mesh
           rotation={[-Math.PI / 2, 0, 0]}

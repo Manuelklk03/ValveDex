@@ -126,6 +126,7 @@ function holds(): Scene {
   mp5a.shots.push({ from: 4.6, to: 9.4, at: agrunt.to });
   return {
     name: "Half-Life: Black Mesa resiste",
+    game: "half-life",
     duration: D,
     stage: 0,
     actors: [mp5a, shotgun, mp5b, islaveA, agrunt, islaveB].map((c) =>
@@ -181,6 +182,7 @@ function falls(): Scene {
   islaveB.shots = [{ from: 3.2, to: D, at: mp5b.to }];
   return {
     name: "Half-Life: Xen se impone",
+    game: "half-life",
     duration: D,
     stage: 1,
     actors: [mp5a, shotgun, mp5b, agrunt, islaveA, islaveB].map((c) =>

@@ -119,6 +119,7 @@ function holds(): Scene {
   policeB.shots = [{ from: 3, to: 6.8, at: alyx.to }];
   return {
     name: "Half-Life 2: la Resistencia aguanta",
+    game: "half-life-2",
     duration: D,
     stage: 0,
     actors: [barney, rebel, alyx, policeA, soldier, policeB].map((c) =>
@@ -174,6 +175,7 @@ function falls(): Scene {
   policeB.shots = [{ from: 3.2, to: D, at: rebelB.to }];
   return {
     name: "Half-Life 2: el Combine se impone",
+    game: "half-life-2",
     duration: D,
     stage: 1,
     actors: [barney, rebelA, rebelB, soldier, policeA, policeB].map((c) =>
