@@ -70,6 +70,11 @@ export async function writeGlb(output, groups, generator, extras) {
       material.pbrMetallicRoughness.baseColorTexture = {
         index: images.length - 1,
       };
+      // Un material con luz propia ($selfillum) se enciende con su propia textura, teñida
+      if (g.emissive) {
+        material.emissiveTexture = { index: images.length - 1 };
+        material.emissiveFactor = g.emissive;
+      }
     } else {
       material.pbrMetallicRoughness.baseColorFactor = [0.6, 0.6, 0.6, 1];
     }

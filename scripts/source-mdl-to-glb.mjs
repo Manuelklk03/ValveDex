@@ -637,6 +637,12 @@ for (const [texIndex, g] of groups) {
   const name = textureName(texIndex);
   // El difuminado de las aspas lo anima el juego (proxy HeliBlade) y en reposo no se ve
   if (/blur/i.test(name)) continue;
+  // SKIP_MATERIAL: expresión regular de materiales que no se dibujan (el cristal oscuro que tapa el ojo de Wheatley)
+  if (
+    process.env.SKIP_MATERIAL &&
+    new RegExp(process.env.SKIP_MATERIAL, "i").test(name)
+  )
+    continue;
   const out = {
     pos: g.pos,
     nrm: g.nrm,
@@ -692,6 +698,13 @@ for (const [texIndex, g] of groups) {
     if (out.alphaMode === "OPAQUE")
       for (let a = 3; a < out.rgba.length; a += 4) out.rgba[a] = 255;
     out.doubleSided = material["$nocull"] === "1" || alphaTest;
+    // Luz propia del material (los ojos de Wheatley): la textura brilla con el tinte de SELFILLUM_TINT («r,g,b» de 0 a 1)
+    if (material["$selfillum"] === "1") {
+      out.doubleSided = true;
+      out.emissive = (process.env.SELFILLUM_TINT ?? "1,1,1")
+        .split(",")
+        .map(Number);
+    }
   } else {
     missing.push(name);
   }

@@ -181,6 +181,77 @@ jobs.cs = [
   },
 ];
 
+// Portal y Portal 2: Chell con la pistola de portales, la torreta de Portal y Wheatley. El hueso del arma se llama
+// «weapon_bone» (sin el prefijo ValveBiped)
+const chellClips = (idle, run, fire) =>
+  [`aim=${idle}:1`, `run=${run}@5:8:loop`, `shoot=${fire}+${idle}:6:loop`].join(
+    ",",
+  );
+jobs.portal = [
+  {
+    out: "portal-chell1",
+    game: "Portal",
+    mod: "portal",
+    model: "player/chell",
+    attach: "models/weapons/w_portalgun.mdl",
+    attachBone: "weapon_bone",
+    anim: chellClips("idle_PORTALGUN", "Run_PORTALGUN", "stand_fire_PORTALGUN"),
+  },
+  {
+    out: "portal-chell2",
+    game: "Portal 2",
+    mod: "portal2",
+    model: "player/chell/player",
+    attach: "models/weapons/w_portalgun.mdl",
+    attachBone: "weapon_bone",
+    anim: chellClips(
+      "portalgun_standing_idle",
+      "portalgun_run",
+      "portalgun_standing_fire",
+    ),
+  },
+  {
+    out: "portal-turret1",
+    game: "Portal",
+    mod: "portal",
+    model: "props/turret_01",
+    anim: "idle=idle:4:loop,deploy=deploy+idle:6,alert=idlealert+idle:4:loop,fire=fire+idle:3:loop,retract=retract+idle:5",
+    texture: 256,
+  },
+  {
+    out: "portal-wheatley",
+    game: "Portal 2",
+    mod: "portal2",
+    model: "npcs/personality_sphere/personality_sphere",
+    skin: 1,
+    selfillum: "0.35,0.75,1",
+    skip: "glass",
+    anim: [
+      "dormant=sphere_idle_neutral:6:loop",
+      "idle=sphere_idle_front:6:loop",
+      "nod=sphere_nod_fast:6:loop",
+      "nodslow=sphere_nod_slow:6:loop",
+      "eyepop=sphere_eye_pop:5",
+      "roll=sphere_eye_roll:6",
+      "sceptical=sphere_idle_sceptical:6:loop",
+    ].join(","),
+  },
+  {
+    out: "portal-w-gun1",
+    game: "Portal",
+    mod: "portal",
+    model: "weapons/w_portalgun",
+    texture: 256,
+  },
+  {
+    out: "portal-w-gun2",
+    game: "Portal 2",
+    mod: "portal2",
+    model: "weapons/w_portalgun",
+    texture: 256,
+  },
+];
+
 if (!jobs[universe])
   throw new Error(`Universo sin trabajos: ${universe} (${Object.keys(jobs)})`);
 const dir = `public/models/scenes/${universe}`;
@@ -197,14 +268,18 @@ for (const job of jobs[universe]) {
         `models/${job.model}.mdl`,
         `${dir}/${job.out}.glb`,
         "",
-        "0",
+        String(job.skin ?? 0),
       ],
       {
         env: {
           ...process.env,
           ...(job.anim && { ANIM: job.anim }),
-          ...(job.attach && { ATTACH: `ValveBiped.weapon_bone|${job.attach}` }),
+          ...(job.attach && {
+            ATTACH: `${job.attachBone ?? "ValveBiped.weapon_bone"}|${job.attach}`,
+          }),
           GLB_TEXTURE_MAX: String(job.texture ?? 512),
+          ...(job.selfillum && { SELFILLUM_TINT: job.selfillum }),
+          ...(job.skip && { SKIP_MATERIAL: job.skip }),
         },
         encoding: "utf8",
         stdio: ["ignore", "pipe", "pipe"],

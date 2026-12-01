@@ -76,7 +76,8 @@ function extractValue(b, at, frame) {
   }
   const valid = b[p];
   if (valid > k) return b.readInt16LE(p + 2 + k * 2);
-  return valid > 1 ? b.readInt16LE(p + valid * 2) : 0;
+  // Pasados los valores guardados se mantiene el último (también cuando solo hay uno)
+  return valid > 0 ? b.readInt16LE(p + valid * 2) : 0;
 }
 
 function readBones(mdl) {

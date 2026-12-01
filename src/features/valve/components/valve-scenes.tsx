@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { Mini, type Model } from "./valve-sagas-action";
 import { csScenes } from "./valve-scene-cs";
 import { l4dScenes } from "./valve-scene-l4d";
+import { portalScenes } from "./valve-scene-portal";
 
 // Motor de escenas guionizadas de la mesa-mapa. Una escena es un reparto de modelos 3D y, para cada uno, una función pura que
 // dice dónde está y qué hace en el segundo `u` de la escena (correr, apuntar, caer muerto…). El motor coloca cada modelo,
@@ -38,7 +39,15 @@ export type Pose = {
 export type Actor = {
   model: Model;
   fn: (u: number) => Pose;
-  fire?: { every: number; color: string; speed: number; height: number };
+  fire?: {
+    every: number;
+    color: string;
+    speed: number;
+    height: number;
+    // Color distinto según el instante (portal naranja y portal azul) y tamaño del proyectil
+    colorAt?: (u: number) => string;
+    size?: number;
+  };
 };
 export type Scene = {
   name: string;
@@ -50,11 +59,23 @@ export type Scene = {
   banner?: { text: string; color: string; from: number; to: number };
   // Explosión en un punto del nivel (la C4): bola de fuego que se abre y se apaga
   blast?: { at: [number, number]; time: number };
+  // Portales de Portal: discos verticales que se abren y se cierran entre dos instantes
+  // Globos de diálogo sobre un punto: aparecen entre dos instantes con tres puntos que se encienden por turnos
+  bubbles?: { at: [number, number, number]; from: number; to: number }[];
+  portals?: {
+    at: [number, number];
+    // Hacia dónde mira el disco (0 = +z)
+    yaw: number;
+    color: string;
+    from: number;
+    to: number;
+  }[];
 };
 
 export const SCENES: Record<string, Scene[]> = {
   "left-4-dead": l4dScenes,
   "counter-strike": csScenes,
+  portal: portalScenes,
 };
 
 const BULLETS = 20;
@@ -158,6 +179,49 @@ function makeBanner(text: string, color: string) {
   return texture;
 }
 
+// Portal al estilo del juego: óvalo alto con borde brillante, resplandor exterior e interior oscuro teñido del color
+function makePortalTexture(color: string) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 460;
+  const g = canvas.getContext("2d");
+  if (g) {
+    const rx = 84;
+    const ry = 176;
+    g.translate(128, 230);
+    // Resplandor
+    g.shadowColor = color;
+    g.shadowBlur = 46;
+    g.strokeStyle = color;
+    g.lineWidth = 16;
+    g.beginPath();
+    g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+    g.stroke();
+    g.shadowBlur = 0;
+    // Interior: el color se oscurece hacia el centro y deja ver un velo
+    g.save();
+    g.scale(rx, ry);
+    const fill = g.createRadialGradient(0, 0, 0.1, 0, 0, 1);
+    fill.addColorStop(0, "rgba(10,12,20,0.88)");
+    fill.addColorStop(0.7, "rgba(10,12,20,0.7)");
+    fill.addColorStop(1, color);
+    g.fillStyle = fill;
+    g.beginPath();
+    g.arc(0, 0, 1, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+    // Borde interior claro
+    g.strokeStyle = "rgba(255,255,255,0.75)";
+    g.lineWidth = 3;
+    g.beginPath();
+    g.ellipse(0, 0, rx - 7, ry - 7, 0, 0, Math.PI * 2);
+    g.stroke();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
 function resetSim(sim: {
   next: number[];
   cycle: number[];
@@ -189,12 +253,23 @@ export function SceneAction({
   const bannerMat = useRef<THREE.MeshBasicMaterial>(null);
   const blastMesh = useRef<THREE.Mesh>(null);
   const blastRing = useRef<THREE.Mesh>(null);
+  const portalMeshes = useRef<(THREE.Group | null)[]>([]);
+  const bubbleGroups = useRef<(THREE.Group | null)[]>([]);
+  const bubbleDots = useRef<(THREE.Mesh | null)[][]>([]);
   const bannerTexture = useMemo(
     () =>
       scene.banner ? makeBanner(scene.banner.text, scene.banner.color) : null,
     [scene.banner],
   );
   useEffect(() => () => bannerTexture?.dispose(), [bannerTexture]);
+  const portalTextures = useMemo(
+    () => scene.portals?.map((portal) => makePortalTexture(portal.color)) ?? [],
+    [scene.portals],
+  );
+  useEffect(
+    () => () => portalTextures.forEach((texture) => texture.dispose()),
+    [portalTextures],
+  );
   const bullets = useRef<(THREE.Mesh | null)[]>([]);
   const flashes = useRef<(THREE.Mesh | null)[]>([]);
   const sim = useMemo(
@@ -206,6 +281,7 @@ export function SceneAction({
         t0: -1,
         dur: 1,
         color: "#fff",
+        size: 1,
         from: new THREE.Vector3(),
         to: new THREE.Vector3(),
       })),
@@ -274,6 +350,8 @@ export function SceneAction({
       if (rig) playClip(rig, p.clip, p.phase ?? 0, p.blend, p.hideHeld);
       g.visible = s > 0.02;
 
+      // Al dejar de disparar se reinicia el ciclo: la siguiente ráfaga vuelve a empezar en 0 y también debe soltar su tiro
+      if (p.clip !== "shoot") sim.cycle[i] = -1;
       if (reduced || !a.fire || !p.aim || !g.visible) return;
       if (p.clip === "shoot" && p.phase !== undefined) {
         // El tiro sale justo cuando empieza un ciclo de la animación de disparar (su fotograma de más retroceso)
@@ -294,7 +372,8 @@ export function SceneAction({
       );
       slot.to.set(p.aim[0], a.fire.height * 0.8, p.aim[1]);
       slot.dur = Math.max(0.06, slot.from.distanceTo(slot.to) / a.fire.speed);
-      slot.color = a.fire.color;
+      slot.color = a.fire.colorAt ? a.fire.colorAt(u) : a.fire.color;
+      slot.size = a.fire.size ?? 1;
       slot.t0 = t;
       sim.kick[i] = t;
       flash(slot.from, 0.025, a.fire.color);
@@ -316,6 +395,7 @@ export function SceneAction({
       }
       m.visible = true;
       m.position.lerpVectors(b.from, b.to, p);
+      m.scale.setScalar(b.size);
       (m.material as THREE.MeshBasicMaterial).color.set(b.color);
     });
 
@@ -342,6 +422,31 @@ export function SceneAction({
         Math.min(1, Math.max(0, (u - from) / 0.5)) *
         (1 - Math.min(1, Math.max(0, (u - (to - 0.8)) / 0.8)));
     }
+    // Globos de diálogo: crecen al empezar a hablar y los tres puntos se encienden por turnos
+    scene.bubbles?.forEach((bubble, k) => {
+      const g = bubbleGroups.current[k];
+      if (!g) return;
+      const grow = Math.min(1, Math.max(0, (u - bubble.from) / 0.25));
+      const shrink = Math.min(1, Math.max(0, (bubble.to - u) / 0.25));
+      const sc = Math.min(grow, shrink);
+      g.visible = sc > 0.01;
+      g.scale.setScalar(Math.max(sc, 0.001));
+      bubbleDots.current[k]?.forEach((d, i) => {
+        if (!d) return;
+        const on = 0.35 + 0.65 * Math.max(0, Math.sin(u * 7 - i * 1.1));
+        (d.material as THREE.MeshBasicMaterial).opacity = on;
+      });
+    });
+    // Portales: se abren con un rebote y se cierran al final
+    scene.portals?.forEach((portal, k) => {
+      const g = portalMeshes.current[k];
+      if (!g) return;
+      const open = Math.min(1, Math.max(0, (u - portal.from) / 0.4));
+      const close = 1 - Math.min(1, Math.max(0, (u - (portal.to - 0.4)) / 0.4));
+      const k2 = open * close;
+      g.visible = k2 > 0.01;
+      g.scale.set(k2 * (1 + Math.sin(t * 6 + k) * 0.03), k2, 1);
+    });
     // Explosión
     if (blastMesh.current && blastRing.current && scene.blast) {
       const t = u - scene.blast.time;
@@ -392,6 +497,83 @@ export function SceneAction({
           </mesh>
         </Billboard>
       )}
+      {scene.bubbles?.map((bubble, k) => (
+        <Billboard key={`bb${k}`} position={bubble.at}>
+          <group
+            ref={(g) => {
+              bubbleGroups.current[k] = g;
+            }}
+            visible={false}
+          >
+            <mesh raycast={() => null} renderOrder={21}>
+              <planeGeometry args={[0.46, 0.26]} />
+              <meshBasicMaterial
+                color="#f4f7ff"
+                transparent
+                opacity={0.95}
+                depthTest={false}
+                toneMapped={false}
+              />
+            </mesh>
+            <mesh
+              raycast={() => null}
+              renderOrder={21}
+              position={[-0.08, -0.16, 0]}
+              rotation={[0, 0, Math.PI / 4]}
+            >
+              <planeGeometry args={[0.07, 0.07]} />
+              <meshBasicMaterial
+                color="#f4f7ff"
+                transparent
+                opacity={0.95}
+                depthTest={false}
+                toneMapped={false}
+              />
+            </mesh>
+            {[-0.11, 0, 0.11].map((x, i) => (
+              <mesh
+                key={i}
+                raycast={() => null}
+                renderOrder={22}
+                position={[x, 0, 0.001]}
+                ref={(m) => {
+                  (bubbleDots.current[k] ??= [])[i] = m;
+                }}
+              >
+                <circleGeometry args={[0.032, 14]} />
+                <meshBasicMaterial
+                  color="#1d2330"
+                  transparent
+                  depthTest={false}
+                  toneMapped={false}
+                />
+              </mesh>
+            ))}
+          </group>
+        </Billboard>
+      ))}
+      {scene.portals?.map((portal, k) => (
+        <group
+          key={`p${k}`}
+          ref={(g) => {
+            portalMeshes.current[k] = g;
+          }}
+          position={[portal.at[0], 0.42, portal.at[1]]}
+          rotation={[0, portal.yaw, 0]}
+          visible={false}
+        >
+          <mesh raycast={() => null}>
+            <planeGeometry args={[0.46, 0.82]} />
+            <meshBasicMaterial
+              map={portalTextures[k]}
+              transparent
+              depthWrite={false}
+              toneMapped={false}
+              side={THREE.DoubleSide}
+            />
+          </mesh>
+        </group>
+      ))}
       {scene.blast && (
         <group position={[scene.blast.at[0], 0.12, scene.blast.at[1]]}>
           <mesh ref={blastMesh} visible={false} raycast={() => null}>
