@@ -252,6 +252,103 @@ jobs.portal = [
   },
 ];
 
+// Team Fortress Classic (GoldSrc): cada clase lleva su arma de p_*.mdl y las secuencias de ese arma. Los equipos son un
+// remapeo de color de la paleta (TEAM). Una clase corre con la secuencia de marcha sobre el torso apuntando (torso+marcha).
+const TFC = `${STEAM}/Half-Life/tfc/models`;
+// clase: [arma, secuencia que usa ese arma]
+const TFC_CLASSES = {
+  soldier: ["p_rpg", "rpg"],
+  demo: ["p_glauncher", "rpg"],
+  hvyweapon: ["p_mini", "AC"],
+  sniper: ["p_sniper", "sniper"],
+  scout: ["p_shotgun", "shotgun"],
+  medic: ["p_snailgun", "mp5"],
+  engineer: ["p_spanner", "crowbar"],
+};
+const tfcClips = (seq, shots = 4) =>
+  `aim=ref_aim_${seq}@0.5:1,` +
+  `shoot=ref_shoot_${seq}@0.5:${shots}:loop,` +
+  `run=ref_aim_${seq}@0.5+run2:8:loop,` +
+  "die=die_backwards:10,gut=gutshot:8,spin=die_spin:7";
+jobs.tfc = [
+  ...[
+    ["soldier", "blu"],
+    ["demo", "red"],
+    ["demo", "blu"],
+    ["hvyweapon", "red"],
+    ["hvyweapon", "blu"],
+    ["sniper", "red"],
+    ["scout", "red"],
+    ["scout", "blu"],
+    ["engineer", "red"],
+  ].map(([cls, team]) => ({
+    out: `tfc-${cls}-${team}`,
+    goldsrc: `${TFC}/player/${cls}/${cls}.mdl`,
+    team,
+    anim: tfcClips(TFC_CLASSES[cls][1]),
+    attach: `Bip01 R Hand|${TFC}/${TFC_CLASSES[cls][0]}.mdl`,
+  })),
+  ...[
+    "p_rpg",
+    "p_glauncher",
+    "p_mini",
+    "p_sniper",
+    "p_shotgun",
+    "p_spanner",
+  ].map((w) => ({
+    out: `tfc-w-${w.slice(2)}`,
+    goldsrcStatic: `${TFC}/${w}.mdl`,
+  })),
+  // La torreta centinela de nivel 3: gira buscando, dispara y se queda quieta apagada
+  {
+    out: "tfc-sentry3-red",
+    goldsrc: `${TFC}/sentry3.mdl`,
+    team: "red",
+    anim: "aim=idle_off:1,spin=spin:4:loop,shoot=fire:6:loop",
+  },
+];
+
+// Team Fortress 2 (Source): los mercenarios con su arma principal. La piel 0 es RED y la 1, BLU. La carrera es la mezcla 7
+// de run_PRIMARY (hacia delante, la de zancada más larga); disparar es la capa de ataque sobre la pose de reposo.
+// [clase, modelo, arma, equipo]
+jobs.tf2 = [
+  ...[
+    ["soldier", "soldier", "rocketlauncher", 0],
+    ["heavy", "heavy", "minigun", 0],
+    ["sniper", "sniper", "sniperrifle", 0],
+    ["scout", "scout", "scattergun", 1],
+    ["demo", "demo", "grenadelauncher", 1],
+    ["medic", "medic", "syringegun", 1],
+  ].map(([name, model, weapon, skin]) => ({
+    out: `tf2-${name}-${skin ? "blu" : "red"}`,
+    game: "Team Fortress 2",
+    mod: "tf",
+    model: `player/${model}`,
+    skin,
+    attachBone: "weapon_bone",
+    attach: `models/weapons/w_models/w_${weapon}.mdl`,
+    anim:
+      "aim=stand_PRIMARY:1," +
+      "shoot=AttackStand_PRIMARY+stand_PRIMARY:5:loop," +
+      "run=run_PRIMARY@7:6:loop," +
+      "die=primary_death_headshot:8,gut=primary_death_backstab:8",
+  })),
+  ...[
+    "rocketlauncher",
+    "minigun",
+    "sniperrifle",
+    "scattergun",
+    "grenadelauncher",
+    "syringegun",
+  ].map((weapon) => ({
+    out: `tf2-w-${weapon}`,
+    game: "Team Fortress 2",
+    mod: "tf",
+    model: `weapons/w_models/w_${weapon}`,
+    texture: 256,
+  })),
+];
+
 if (!jobs[universe])
   throw new Error(`Universo sin trabajos: ${universe} (${Object.keys(jobs)})`);
 const dir = `public/models/scenes/${universe}`;
@@ -259,6 +356,35 @@ mkdirSync(dir, { recursive: true });
 for (const job of jobs[universe]) {
   if (filter && !job.out.includes(filter)) continue;
   try {
+    // Los modelos de GoldSrc usan sus propios convertidores
+    if (job.goldsrc || job.goldsrcStatic) {
+      const out = execFileSync(
+        "node",
+        job.goldsrc
+          ? [
+              "scripts/goldsrc-anim-to-glb.mjs",
+              job.goldsrc,
+              `${dir}/${job.out}.glb`,
+            ]
+          : [
+              "scripts/mdl-to-glb.mjs",
+              job.goldsrcStatic,
+              `${dir}/${job.out}.glb`,
+            ],
+        {
+          env: {
+            ...process.env,
+            ...(job.team && { TEAM: job.team }),
+            ...(job.anim && { ANIM: job.anim }),
+            ...(job.attach && { ATTACH: job.attach }),
+          },
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "pipe"],
+        },
+      );
+      console.log(out.trim().split("\n").pop());
+      continue;
+    }
     const out = execFileSync(
       "node",
       [

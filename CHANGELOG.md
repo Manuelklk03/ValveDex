@@ -13,6 +13,7 @@ Seguimos la organización de [Keep a Changelog](https://keepachangelog.com/en/1.
 - Decodificador de animaciones de modelos de Source (`scripts/lib/mdl-anim.mjs`) y script de horneado (`scripts/bake-scene-models.mjs`): los clips (correr, caer, apuntar, disparar y recargar) se guardan como objetivos de morfado y el arma sigue a la mano.
 - Counter-Strike tiene escenas en la mesa-mapa: rondas en Dust con CT y T de Counter-Strike: Source, bomba plantada que se desactiva o explota con el rótulo del bando ganador, y muertes como muñecos. Las escenas de cada universo salen ahora en orden aleatorio.
 - Portal tiene dos escenas: la cámara de pruebas, con portales naranja y azul, una torreta y Chell huyendo por ellos, y las ruinas de Aperture, donde Chell se encuentra con Wheatley. El motor de escenas dibuja portales, globos de diálogo y proyectiles de color.
+- Team Fortress tiene seis escenas: cuatro de Team Fortress Classic con los modelos originales de GoldSrc (defensa de 2Fort, asalto en Dustbowl y dos de la torreta del ingeniero) y dos de Team Fortress 2. Nuevo convertidor de modelos animados de GoldSrc (`scripts/goldsrc-anim-to-glb.mjs`) y módulo común de combatientes (`valve-skirmish.ts`).
 
 ## [0.6.0] — 2026-11-23
 
