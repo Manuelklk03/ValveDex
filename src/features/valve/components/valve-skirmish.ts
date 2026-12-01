@@ -45,6 +45,9 @@ export type Roster<C extends string> = {
   stride: (cls: C) => number;
   // Segundos que dura cada muerte
   death: (cls: C, how: Death) => number;
+  // Los NPC de Source no mueren con animación: su «deathpose» es una pose de un fotograma y el motor los derriba como un
+  // muñeco (de espaldas con «die», hacia delante con «gut»)
+  ragdoll?: boolean;
 };
 
 export type Fighter<C extends string> = {
@@ -72,6 +75,7 @@ function deathPose(
   seconds: number,
   u: number,
   scale: number,
+  ragdoll: boolean,
 ): Pose {
   const t = u - f.at;
   let [x, z] = here;
@@ -80,6 +84,21 @@ function deathPose(
     const shove = 0.3 * Math.sin(seg(t, 0, seconds) * (Math.PI / 2));
     x += ((here[0] - f.push[0]) / len) * shove;
     z += ((here[1] - f.push[1]) / len) * shove;
+  }
+  if (ragdoll) {
+    const topple = Math.sin(seg(t, 0, 0.55) * (Math.PI / 2));
+    return {
+      x,
+      z,
+      yaw,
+      clip: f.how,
+      phase: seg(t, 0, 0.9),
+      blend: { clip: "aim", phase: 0, weight: 1 - seg(t, 0, 0.2) },
+      ...(f.how === "gut"
+        ? { fall: topple }
+        : { pitch: -topple * (Math.PI / 2) }),
+      scale,
+    };
   }
   return {
     x,
@@ -121,6 +140,7 @@ export function fighter<C extends string>(
           roster.death(c.cls, c.dies.how),
           u,
           scale,
+          !!roster.ragdoll,
         );
       if (u > c.move[0] && u < c.move[1])
         return {

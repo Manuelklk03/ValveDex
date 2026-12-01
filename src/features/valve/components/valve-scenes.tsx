@@ -7,6 +7,8 @@ import * as THREE from "three";
 import { Mini, type Model } from "./valve-sagas-action";
 import { csScenes } from "./valve-scene-cs";
 import { l4dScenes } from "./valve-scene-l4d";
+import { hlScenes } from "./valve-scene-hl";
+import { hl2Scenes } from "./valve-scene-hl2";
 import { portalScenes } from "./valve-scene-portal";
 import { tf2Scenes } from "./valve-scene-tf2";
 import { tfcScenes } from "./valve-scene-tfc";
@@ -56,6 +58,8 @@ export type Scene = {
   duration: number;
   // Mapa del escenario sobre el que ocurre
   stage: number;
+  // Juego de la escena: si la zona tiene un mapa de ese juego, la escena ocurre sobre él en vez de usar `stage`
+  game?: string;
   actors: Actor[];
   // Rótulo sobre el centro del nivel (CT WINS…) entre dos instantes de la escena
   banner?: { text: string; color: string; from: number; to: number };
@@ -77,6 +81,7 @@ export type Scene = {
 export const SCENES: Record<string, Scene[]> = {
   "left-4-dead": l4dScenes,
   "counter-strike": csScenes,
+  "half-life": [...hlScenes, ...hl2Scenes],
   portal: portalScenes,
   "team-fortress": [...tfcScenes, ...tf2Scenes],
 };

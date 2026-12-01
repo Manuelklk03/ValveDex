@@ -31,16 +31,18 @@ const PORTRAIT_FILES = [
 
 // La portada es el propio mundo de Valve (ver docs/world-journey-plan.md): una sola escena que se recorre con el scroll
 // y, al llegar al final, la página termina; no hay contenido debajo
-// Hasta siete capturas de mapas del universo, repartidas entre sus juegos oficiales
+// Una captura de mapa (la del medio de sus capítulos) por cada juego oficial del universo, hasta siete: una escena pide
+// el mapa de su juego
 function pickMaps(universeId: string) {
-  const shots = getOfficialGamesByUniverse(universeId).flatMap((game) =>
-    getChapterShots(game.id),
-  );
-  const count = Math.min(7, shots.length);
-  return Array.from({ length: count }, (_, i) => {
-    const shot = shots[Math.floor((i * shots.length) / count)];
-    return { name: shot.entry.name, src: shot.image.src };
-  });
+  return getOfficialGamesByUniverse(universeId)
+    .flatMap((game) => {
+      const shots = getChapterShots(game.id);
+      const shot = shots[Math.floor(shots.length / 2)];
+      return shot
+        ? [{ name: shot.entry.name, src: shot.image.src, game: game.id }]
+        : [];
+    })
+    .slice(0, 7);
 }
 
 export default function HomePage() {
