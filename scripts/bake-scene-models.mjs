@@ -349,6 +349,104 @@ jobs.tf2 = [
   })),
 ];
 
+// Half-Life 1 (GoldSrc): los soldados de la HECU contra los alienígenas de Xen. Los NPC traen el arma en el propio cuerpo
+// (partes: cuerpo, cabeza, arma) y sus secuencias de combate están en los grupos hgrunt01.mdl, etc.
+const HL1 = `${STEAM}/Half-Life/valve/models`;
+const hecuClips = (shoot) =>
+  `aim=combatidle:1,shoot=${shoot}@0.5:4:loop,run=run:8:loop,` +
+  "die=diebackwards:10,gut=diegutshot:8,spin=dieforward:8";
+jobs.hl = [
+  {
+    out: "hl-hgrunt-mp5",
+    goldsrc: `${HL1}/hgrunt.mdl`,
+    bodies: "0,0,0",
+    anim: hecuClips("standing_mp5"),
+  },
+  {
+    out: "hl-hgrunt-shotgun",
+    goldsrc: `${HL1}/hgrunt.mdl`,
+    bodies: "0,2,1",
+    anim: hecuClips("standing_shotgun"),
+  },
+  {
+    out: "hl-islave",
+    goldsrc: `${HL1}/islave.mdl`,
+    anim:
+      "aim=idle1:1,shoot=zapattack1:6:loop,run=run1:8:loop," +
+      "die=diebackward:10,gut=dieheadshot:8,spin=dieforward:8",
+  },
+  {
+    out: "hl-agrunt",
+    goldsrc: `${HL1}/agrunt.mdl`,
+    anim:
+      "aim=idle1:1,shoot=hornetattack@0.5:4:loop,run=run:8:loop," +
+      "die=diebackward:10,gut=diegut:8,spin=dieforward:8",
+  },
+];
+
+// Half-Life 2 (Source): la Resistencia contra los Combine. Los NPC de HL2 no mueren con animación sino como muñecos: sus
+// «deathpose» son poses de un fotograma y el motor las derriba. Las armas se agarran por la mano derecha.
+const hl2Actor = (out, model, weapon, aim, shoot, run) => ({
+  out,
+  game: "Half-Life 2",
+  mod: "hl2",
+  model,
+  attachBone: "ValveBiped.Bip01_R_Hand",
+  attach: `models/weapons/w_${weapon}.mdl`,
+  anim:
+    `aim=${aim}:1,shoot=${shoot}:4:loop,run=${run}:6:loop,` +
+    "die=deathpose_back:1,gut=deathpose_front:1",
+});
+jobs.hl2 = [
+  hl2Actor(
+    "hl2-soldier",
+    "combine_soldier",
+    "smg1",
+    "CombatIdle1_SMG1",
+    "shootSMG1s",
+    "RunALL",
+  ),
+  hl2Actor(
+    "hl2-police",
+    "police",
+    "smg1",
+    "smg1angryidle1",
+    "shoot_smg1",
+    "run_aiming_smg1_all",
+  ),
+  hl2Actor(
+    "hl2-barney",
+    "barney",
+    "smg1",
+    "Idle_Angry_SMG1",
+    "shoot_smg1",
+    "run_all",
+  ),
+  hl2Actor(
+    "hl2-alyx",
+    "alyx",
+    "smg1",
+    "Idle_Angry_SMG1",
+    "shoot_smg1",
+    "run_all",
+  ),
+  hl2Actor(
+    "hl2-rebel",
+    "humans/group03/male_07",
+    "shotgun",
+    "Idle_Angry_Shotgun",
+    "shoot_shotgun",
+    "run_all",
+  ),
+  ...["smg1", "shotgun"].map((weapon) => ({
+    out: `hl2-w-${weapon}`,
+    game: "Half-Life 2",
+    mod: "hl2",
+    model: `weapons/w_${weapon}`,
+    texture: 256,
+  })),
+];
+
 if (!jobs[universe])
   throw new Error(`Universo sin trabajos: ${universe} (${Object.keys(jobs)})`);
 const dir = `public/models/scenes/${universe}`;
@@ -365,11 +463,16 @@ for (const job of jobs[universe]) {
               "scripts/goldsrc-anim-to-glb.mjs",
               job.goldsrc,
               `${dir}/${job.out}.glb`,
+              job.bodies ?? "",
+              String(job.skin ?? 0),
             ]
           : [
               "scripts/mdl-to-glb.mjs",
               job.goldsrcStatic,
               `${dir}/${job.out}.glb`,
+              job.sequence ?? "-",
+              job.bodies ?? "",
+              String(job.skin ?? 0),
             ],
         {
           env: {
@@ -377,6 +480,7 @@ for (const job of jobs[universe]) {
             ...(job.team && { TEAM: job.team }),
             ...(job.anim && { ANIM: job.anim }),
             ...(job.attach && { ATTACH: job.attach }),
+            GLB_TEXTURE_MAX: String(job.texture ?? 512),
           },
           encoding: "utf8",
           stdio: ["ignore", "pipe", "pipe"],
