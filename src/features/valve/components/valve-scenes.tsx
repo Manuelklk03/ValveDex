@@ -1,10 +1,11 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useGLTF } from "@react-three/drei";
+import { Billboard, useGLTF } from "@react-three/drei";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Mini, type Model } from "./valve-sagas-action";
+import { csScenes } from "./valve-scene-cs";
 import { l4dScenes } from "./valve-scene-l4d";
 
 // Motor de escenas guionizadas de la mesa-mapa. Una escena es un reparto de modelos 3D y, para cada uno, una función pura que
@@ -31,6 +32,8 @@ export type Pose = {
   phase?: number;
   // Al cambiar de clip (correr a caer) se funde con el anterior en vez de saltar de pose
   blend?: { clip: string; phase: number; weight: number };
+  // Esconde el arma de la mano (la C4 una vez plantada)
+  hideHeld?: boolean;
 };
 export type Actor = {
   model: Model;
@@ -43,10 +46,15 @@ export type Scene = {
   // Mapa del escenario sobre el que ocurre
   stage: number;
   actors: Actor[];
+  // Rótulo sobre el centro del nivel (CT WINS…) entre dos instantes de la escena
+  banner?: { text: string; color: string; from: number; to: number };
+  // Explosión en un punto del nivel (la C4): bola de fuego que se abre y se apaga
+  blast?: { at: [number, number]; time: number };
 };
 
 export const SCENES: Record<string, Scene[]> = {
   "left-4-dead": l4dScenes,
+  "counter-strike": csScenes,
 };
 
 const BULLETS = 20;
@@ -110,6 +118,7 @@ function playClip(
   name: string | undefined,
   phase: number,
   blend?: Pose["blend"],
+  hideHeld?: boolean,
 ) {
   for (const mesh of rig.meshes) mesh.morphTargetInfluences!.fill(0);
   const mixed = blend ? Math.min(1, Math.max(0, blend.weight)) : 0;
@@ -121,9 +130,32 @@ function playClip(
   if (rig.held && main && from && to) {
     const e = rig.held.matrix.elements;
     for (let k = 0; k < 16; k++) e[k] = from[k] + (to[k] - from[k]) * main.f;
-    rig.held.visible = true;
+    rig.held.visible = !hideHeld;
     rig.held.matrixWorldNeedsUpdate = true;
   }
+}
+
+// Rótulo grande con el color del bando que gana
+function makeBanner(text: string, color: string) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024;
+  canvas.height = 256;
+  const g = canvas.getContext("2d");
+  if (g) {
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.font = "900 150px Archivo, system-ui, sans-serif";
+    g.lineWidth = 16;
+    g.strokeStyle = "rgba(0,0,0,0.85)";
+    g.strokeText(text, 512, 134);
+    g.shadowColor = color;
+    g.shadowBlur = 36;
+    g.fillStyle = color;
+    g.fillText(text, 512, 134);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
 }
 
 function resetSim(sim: {
@@ -141,16 +173,28 @@ function resetSim(sim: {
 export function SceneAction({
   scenes,
   index,
+  next,
   reduced,
 }: {
   scenes: Scene[];
   index: number;
+  // Escena que viene después: se precargan sus modelos
+  next: number;
   reduced: boolean;
 }) {
   const scene = scenes[index % scenes.length];
   const refs = useRef<(THREE.Group | null)[]>([]);
   // Mallas con objetivos de morfado de cada actor y sus clips (se leen una vez cargado el modelo)
   const rigs = useRef<(Rig | null)[]>([]);
+  const bannerMat = useRef<THREE.MeshBasicMaterial>(null);
+  const blastMesh = useRef<THREE.Mesh>(null);
+  const blastRing = useRef<THREE.Mesh>(null);
+  const bannerTexture = useMemo(
+    () =>
+      scene.banner ? makeBanner(scene.banner.text, scene.banner.color) : null,
+    [scene.banner],
+  );
+  useEffect(() => () => bannerTexture?.dispose(), [bannerTexture]);
   const bullets = useRef<(THREE.Mesh | null)[]>([]);
   const flashes = useRef<(THREE.Mesh | null)[]>([]);
   const sim = useMemo(
@@ -177,14 +221,14 @@ export function SceneAction({
 
   const clock = useRef({ scene: -1, t0: 0, flash: 0 });
 
-  // El siguiente reparto se carga con antelación para que el cambio de escena no parpadee
+  // El siguiente reparto se carga con antelación para que el cambio de escena no deje un hueco sin personajes
   useEffect(() => {
-    const next = scenes[(index + 1) % scenes.length];
-    for (const a of next.actors) {
+    const upcoming = scenes[next % scenes.length];
+    for (const a of upcoming.actors) {
       useGLTF.preload(a.model.url);
       if (a.model.weapon) useGLTF.preload(a.model.weapon);
     }
-  }, [scenes, index]);
+  }, [scenes, next]);
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
@@ -227,7 +271,7 @@ export function SceneAction({
         rigs.current[i] = findRig(g);
       }
       const rig = rigs.current[i];
-      if (rig) playClip(rig, p.clip, p.phase ?? 0, p.blend);
+      if (rig) playClip(rig, p.clip, p.phase ?? 0, p.blend, p.hideHeld);
       g.visible = s > 0.02;
 
       if (reduced || !a.fire || !p.aim || !g.visible) return;
@@ -290,6 +334,30 @@ export function SceneAction({
       mat.opacity = 1 - p;
       mat.color.set(fl.color);
     });
+
+    // Rótulo de victoria
+    if (bannerMat.current && scene.banner) {
+      const { from, to } = scene.banner;
+      bannerMat.current.opacity =
+        Math.min(1, Math.max(0, (u - from) / 0.5)) *
+        (1 - Math.min(1, Math.max(0, (u - (to - 0.8)) / 0.8)));
+    }
+    // Explosión
+    if (blastMesh.current && blastRing.current && scene.blast) {
+      const t = u - scene.blast.time;
+      const on = t >= 0 && t < 1.6;
+      blastMesh.current.visible = on;
+      blastRing.current.visible = on;
+      if (on) {
+        const k = 1 - Math.pow(1 - Math.min(1, t / 0.9), 3);
+        blastMesh.current.scale.setScalar(0.1 + k * 0.7);
+        (blastMesh.current.material as THREE.MeshBasicMaterial).opacity =
+          0.9 * (1 - Math.min(1, t / 1.6));
+        blastRing.current.scale.setScalar(0.15 + k * 1.3);
+        (blastRing.current.material as THREE.MeshBasicMaterial).opacity =
+          0.8 * (1 - Math.min(1, t / 1.2));
+      }
+    }
   });
 
   return (
@@ -309,6 +377,51 @@ export function SceneAction({
           ))}
         </group>
       </Suspense>
+      {scene.banner && bannerTexture && (
+        <Billboard position={[0, 1.05, 0]}>
+          <mesh raycast={() => null} renderOrder={20}>
+            <planeGeometry args={[1.7, 0.43]} />
+            <meshBasicMaterial
+              ref={bannerMat}
+              map={bannerTexture}
+              transparent
+              opacity={0}
+              depthTest={false}
+              toneMapped={false}
+            />
+          </mesh>
+        </Billboard>
+      )}
+      {scene.blast && (
+        <group position={[scene.blast.at[0], 0.12, scene.blast.at[1]]}>
+          <mesh ref={blastMesh} visible={false} raycast={() => null}>
+            <sphereGeometry args={[1, 20, 14]} />
+            <meshBasicMaterial
+              color="#ffb04a"
+              transparent
+              opacity={0.9}
+              depthWrite={false}
+              toneMapped={false}
+            />
+          </mesh>
+          <mesh
+            ref={blastRing}
+            visible={false}
+            rotation={[-Math.PI / 2, 0, 0]}
+            raycast={() => null}
+          >
+            <ringGeometry args={[0.85, 1, 40]} />
+            <meshBasicMaterial
+              color="#fff0c0"
+              transparent
+              opacity={0.8}
+              depthWrite={false}
+              toneMapped={false}
+              side={THREE.DoubleSide}
+            />
+          </mesh>
+        </group>
+      )}
       {Array.from({ length: BULLETS }, (_, k) => (
         <mesh
           key={`b${k}`}
