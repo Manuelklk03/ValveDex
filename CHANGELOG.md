@@ -16,6 +16,11 @@ Seguimos la organización de [Keep a Changelog](https://keepachangelog.com/en/1.
 - Team Fortress tiene seis escenas: cuatro de Team Fortress Classic con los modelos originales de GoldSrc (defensa de 2Fort, asalto en Dustbowl y dos de la torreta del ingeniero) y dos de Team Fortress 2. Nuevo convertidor de modelos animados de GoldSrc (`scripts/goldsrc-anim-to-glb.mjs`) y módulo común de combatientes (`valve-skirmish.ts`).
 - Half-Life tiene cuatro escenas: la HECU contra vortigaunts y alien grunts (Half-Life) y la Resistencia contra el Combine (Half-Life 2), con modelos y animaciones originales. Los NPC de Source caen como muñecos.
 
+### Cambiado
+
+- La mesa de universos ya no monta escenas ni descarga modelos 3D hasta que se selecciona una zona: con el mapa quieto se piden 1 modelo y 0 MB en vez de 82 modelos y 95 MB, y la memoria de JavaScript baja de unos 300 MB a unos 90 MB. Cada zona carga solo sus modelos al entrar, y la escena empieza a contar cuando sus modelos ya están cargados.
+- Los modelos de las escenas se comprimen con meshopt (`scripts/lib/meshopt-glb.mjs`, nueva dependencia de desarrollo `meshoptimizer`): de 105 a 57 MB. El horneador los comprime al terminar y `scripts/compress-scene-models.mjs` comprime los ya horneados.
+
 ## [0.6.0] — 2026-11-23
 
 ### Añadido

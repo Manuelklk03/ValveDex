@@ -1527,34 +1527,57 @@ function Territory({
   const scenes = SCENES[saga.id];
   // La escena en curso y la siguiente, elegida ya al empezar la actual para precargar sus modelos y que al cambiar no haya
   // un hueco sin personajes
-  const [pair, setPair] = useState({ index: 0, next: 0 });
-  const sceneIndex = pair.index;
+  const [pair, setPair] = useState<{ index: number; next: number } | null>(
+    null,
+  );
+  // Qué escena tiene ya sus modelos cargados: su temporizador no corre hasta entonces
+  const [ready, setReady] = useState(-1);
+  // Con movimiento reducido se muestra siempre la primera escena; sin él, la que se eligió al azar al seleccionar la zona
+  const live =
+    selected && scenes ? (reduced ? { index: 0, next: 0 } : pair) : null;
+  const sceneIndex = live?.index ?? 0;
   // Cada escena puede pedir el mapa de su juego (HL2 sobre un mapa de HL2); si no lo hay, vale su número de mapa
-  const current = scenes?.[sceneIndex % scenes.length];
+  // Sin seleccionar no hay escena en curso: el mapa se queda siempre con el de la primera
+  const current = scenes?.[(selected ? sceneIndex : 0) % scenes.length];
   const gameMap = current?.game
     ? (saga.maps ?? []).findIndex((m) => m.game === current.game)
     : -1;
   const stage = gameMap >= 0 ? gameMap : current?.stage;
+  // Las escenas solo corren (y sus modelos solo se descargan) en la zona seleccionada: con el mapa quieto no se anima nada
   useEffect(() => {
-    if (!scenes || reduced) return;
+    if (!scenes || reduced || !selected) return;
     const id = window.setTimeout(() => {
       const first = Math.floor(Math.random() * scenes.length);
       setPair({ index: first, next: otherScene(first, scenes.length) });
     }, 0);
-    return () => window.clearTimeout(id);
-  }, [scenes, reduced]);
+    return () => {
+      window.clearTimeout(id);
+      // Al salir de la zona se olvida la escena: la próxima vez se elige otra y se espera a que sus modelos carguen
+      setPair(null);
+      setReady(-1);
+    };
+  }, [scenes, reduced, selected]);
+  const liveIndex = live?.index;
+  const liveNext = live?.next;
   useEffect(() => {
-    if (!scenes || reduced) return;
+    if (
+      !scenes ||
+      reduced ||
+      liveIndex === undefined ||
+      liveNext === undefined ||
+      ready !== liveIndex
+    )
+      return;
     const id = window.setTimeout(
       () =>
         setPair({
-          index: pair.next,
-          next: otherScene(pair.next, scenes.length),
+          index: liveNext,
+          next: otherScene(liveNext, scenes.length),
         }),
-      scenes[pair.index % scenes.length].duration * 1000,
+      scenes[liveIndex % scenes.length].duration * 1000,
     );
     return () => window.clearTimeout(id);
-  }, [scenes, pair, reduced]);
+  }, [scenes, liveIndex, liveNext, ready, reduced]);
   const frame = useRef(0);
   const ground = useMemo(
     () => makeGround(saga.id, saga.accent),
@@ -1690,12 +1713,15 @@ function Territory({
           scale={scenes ? R * 0.92 : (R / 1.45) * 1.45}
         >
           {scenes ? (
-            <SceneAction
-              scenes={scenes}
-              index={sceneIndex}
-              next={pair.next}
-              reduced={reduced}
-            />
+            live && (
+              <SceneAction
+                scenes={scenes}
+                index={live.index}
+                next={live.next}
+                reduced={reduced}
+                onReady={setReady}
+              />
+            )
           ) : (
             <Action id={saga.id} reduced={reduced} />
           )}
