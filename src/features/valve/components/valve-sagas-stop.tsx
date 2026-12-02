@@ -1535,16 +1535,17 @@ function Territory({
     ? (saga.maps ?? []).findIndex((m) => m.game === current.game)
     : -1;
   const stage = gameMap >= 0 ? gameMap : current?.stage;
+  // Las escenas solo corren (y sus modelos solo se descargan) en la zona seleccionada: con el mapa quieto no se anima nada
   useEffect(() => {
-    if (!scenes || reduced) return;
+    if (!scenes || reduced || !selected) return;
     const id = window.setTimeout(() => {
       const first = Math.floor(Math.random() * scenes.length);
       setPair({ index: first, next: otherScene(first, scenes.length) });
     }, 0);
     return () => window.clearTimeout(id);
-  }, [scenes, reduced]);
+  }, [scenes, reduced, selected]);
   useEffect(() => {
-    if (!scenes || reduced) return;
+    if (!scenes || reduced || !selected) return;
     const id = window.setTimeout(
       () =>
         setPair({
@@ -1554,7 +1555,7 @@ function Territory({
       scenes[pair.index % scenes.length].duration * 1000,
     );
     return () => window.clearTimeout(id);
-  }, [scenes, pair, reduced]);
+  }, [scenes, pair, reduced, selected]);
   const frame = useRef(0);
   const ground = useMemo(
     () => makeGround(saga.id, saga.accent),
@@ -1690,12 +1691,14 @@ function Territory({
           scale={scenes ? R * 0.92 : (R / 1.45) * 1.45}
         >
           {scenes ? (
-            <SceneAction
-              scenes={scenes}
-              index={sceneIndex}
-              next={pair.next}
-              reduced={reduced}
-            />
+            selected && (
+              <SceneAction
+                scenes={scenes}
+                index={sceneIndex}
+                next={pair.next}
+                reduced={reduced}
+              />
+            )
           ) : (
             <Action id={saga.id} reduced={reduced} />
           )}
