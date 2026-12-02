@@ -15,6 +15,7 @@ import {
   type MutableRefObject,
   type ReactNode,
 } from "react";
+import { PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
 import { Stars, makeGlowTexture } from "@/components/ui/space-parts";
 import { ValveCorridor } from "./valve-corridor";
@@ -119,9 +120,12 @@ function Rig({
   entering,
   reduced,
   onNear,
+  onMap,
 }: Pick<SceneProps, "target" | "entering" | "reduced"> & {
   onNear: (stop: number) => void;
+  onMap: (visible: boolean) => void;
 }) {
+  const mapOn = useRef(false);
   const size = useThree((state) => state.size);
   const portrait = size.width / size.height < 1;
   const current = useRef(0);
@@ -218,6 +222,13 @@ function Rig({
       fog.far = 80 + mapK * 500;
     }
 
+    // El mapa (el objeto más pesado) solo se dibuja cuando la cámara ya sube hacia él
+    const seeMap = c > 4.02;
+    if (seeMap !== mapOn.current) {
+      mapOn.current = seeMap;
+      onMap(seeMap);
+    }
+
     // Qué paradas se dibujan lo decide la posición real de la cámara, no el destino del scroll
     const here = Math.round(current.current);
     if (here !== near.current) {
@@ -253,6 +264,7 @@ function Scene({
   const portrait = size.width / size.height < 1;
   const glow = useMemo(() => makeGlowTexture(), []);
   const [near, setNear] = useState(0);
+  const [mapOn, setMapOn] = useState(false);
 
   useEffect(() => () => glow.dispose(), [glow]);
 
@@ -272,6 +284,7 @@ function Scene({
         entering={entering}
         reduced={reduced}
         onNear={setNear}
+        onMap={setMapOn}
       />
       <ValveCorridor reduced={reduced} />
 
@@ -329,7 +342,7 @@ function Scene({
         </group>
       )}
       {show(5) && (
-        <group position={at(5)}>
+        <group position={at(5)} visible={mapOn}>
           <Hit stop={5} onSelect={onSelect}>
             <SagasStop
               sagas={sagas}
@@ -349,12 +362,20 @@ function Scene({
 
 // Escena 3D de la portada: la estación de Valve, con sus salas en línea y las sagas al fondo
 export default function ValveStationScene(props: SceneProps) {
+  // Resolución adaptativa: si los fotogramas bajan de lo razonable, se renderiza a 1×; si se recuperan, se vuelve a 1,5×
+  const [dpr, setDpr] = useState(1.5);
+  // En pantallas de alta densidad el antialias cuesta mucho y se nota poco; se decide una sola vez al crear el contexto
+  const [antialias] = useState(() => window.devicePixelRatio < 1.5);
   return (
     <Canvas
       camera={{ fov: 48, near: 0.1, far: 200, position: [0, 0.3, 7] }}
-      dpr={[1, 1.75]}
-      gl={{ antialias: true }}
+      dpr={dpr}
+      gl={{ antialias, powerPreference: "high-performance" }}
     >
+      <PerformanceMonitor
+        onDecline={() => setDpr(1)}
+        onIncline={() => setDpr(1.5)}
+      />
       <Suspense fallback={null}>
         <Scene {...props} />
       </Suspense>
