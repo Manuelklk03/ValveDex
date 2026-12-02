@@ -2,7 +2,7 @@
 
 import { useFrame } from "@react-three/fiber";
 import { Billboard, useGLTF } from "@react-three/drei";
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Mini, type Model } from "./valve-sagas-action";
 import { csScenes } from "./valve-scene-cs";
@@ -242,17 +242,26 @@ function resetSim(sim: {
   for (const b of sim.b) b.t0 = -1;
 }
 
+// Se monta cuando los modelos de la escena ya cargaron: va dentro del mismo Suspense que ellos
+function Loaded({ onLoaded }: { onLoaded: () => void }) {
+  useEffect(() => onLoaded(), [onLoaded]);
+  return null;
+}
+
 export function SceneAction({
   scenes,
   index,
   next,
   reduced,
+  onReady,
 }: {
   scenes: Scene[];
   index: number;
   // Escena que viene después: se precargan sus modelos
   next: number;
   reduced: boolean;
+  // Avisa de que los modelos de esta escena ya están cargados (su reloj empieza entonces)
+  onReady?: (index: number) => void;
 }) {
   const scene = scenes[index % scenes.length];
   const refs = useRef<(THREE.Group | null)[]>([]);
@@ -304,6 +313,12 @@ export function SceneAction({
   );
 
   const clock = useRef({ scene: -1, t0: 0, flash: 0 });
+  // Escena cuyos modelos están ya montados
+  const loaded = useRef(-1);
+  const markLoaded = useCallback(() => {
+    loaded.current = index;
+    onReady?.(index);
+  }, [index, onReady]);
 
   // El siguiente reparto se carga con antelación para que el cambio de escena no deje un hueco sin personajes
   useEffect(() => {
@@ -318,10 +333,13 @@ export function SceneAction({
     const t = state.clock.elapsedTime;
     if (clock.current.scene !== index) {
       clock.current.scene = index;
-      clock.current.t0 = t;
+      clock.current.t0 = -1;
       resetSim(sim);
       rigs.current.length = 0;
     }
+    // La escena empieza a contar cuando sus modelos están cargados, no cuando se pide
+    if (loaded.current !== index) return;
+    if (clock.current.t0 < 0) clock.current.t0 = t;
     // Con movimiento reducido la escena se queda congelada en un instante vistoso
     const u = reduced ? 4 : t - clock.current.t0;
     const flash = (pos: THREE.Vector3, size: number, color: string) => {
@@ -488,6 +506,7 @@ export function SceneAction({
               <Mini model={a.model} />
             </group>
           ))}
+          <Loaded onLoaded={markLoaded} />
         </group>
       </Suspense>
       {scene.banner && bannerTexture && (
