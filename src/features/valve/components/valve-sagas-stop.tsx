@@ -977,7 +977,8 @@ function MapStage({
         position={[0, 0.064, 0]}
         raycast={() => null}
       >
-        <planeGeometry args={[R * 1.97, R * 1.97, 96, 96]} />
+        {/* 48 × 48 segmentos bastan para un relieve de 0,13 de alto: con 96 eran 18 mil triángulos por territorio */}
+        <planeGeometry args={[R * 1.97, R * 1.97, 48, 48]} />
         <meshStandardMaterial
           ref={mat}
           map={cur.color}
@@ -1072,10 +1073,13 @@ function landAt(
   for (const zone of zones) {
     const dx = Math.max(Math.abs(x - zone.x) - zone.w / 2, 0);
     const dz = Math.max(Math.abs(z - zone.z) - zone.d / 2, 0);
+    const dist = Math.hypot(dx, dz);
+    // El ruido mueve la costa como mucho 2,3 hacia dentro: más lejos que 4,7 no hay tierra de esta zona (y se ahorra el ruido)
+    if (dist > 4.7) continue;
     const warp =
       (fbm(x * 1.6 + zone.x * 3.1, z * 1.6 + zone.z * 1.7) - 0.5) * 3.4 +
       (valueNoise(x * 1.4 + zone.z, z * 1.4 + zone.x) - 0.5) * 1.2;
-    best = Math.max(best, 1 - smooth(0.4, 2.4, Math.hypot(dx, dz) + warp));
+    best = Math.max(best, 1 - smooth(0.4, 2.4, dist + warp));
   }
   const edge = Math.min(
     smooth(0, 2, halfW - Math.abs(x)),
@@ -1091,8 +1095,10 @@ function heightAt(
   zones: Zone[],
   halfW: number,
   halfD: number,
+  // Si quien llama ya calculó la tierra de este punto, se reutiliza
+  known?: number,
 ) {
-  const land = landAt(x, z, zones, halfW, halfD);
+  const land = known ?? landAt(x, z, zones, halfW, halfD);
   const shore = SEA_FLOOR - SEA_FLOOR * smooth(0.1, 0.55, land);
   let mask = 1;
   let peak = 7;
@@ -1114,6 +1120,26 @@ const SAND = new THREE.Color("#b3a57c");
 const DEEP = new THREE.Color("#0b1c2e");
 const SHALLOW = new THREE.Color("#1d5367");
 
+// Los mismos colores como [r, g, b] lineales: el pintado del mapa hace millones de mezclas y con objetos Color era lento
+const toRgb = (color: THREE.Color) => [color.r, color.g, color.b];
+const LOW_RGB = toRgb(LOW);
+const MID_RGB = toRgb(MID);
+const HIGH_RGB = toRgb(HIGH);
+const PEAK_RGB = toRgb(PEAK);
+const SAND_RGB = toRgb(SAND);
+const DEEP_RGB = toRgb(DEEP);
+const SHALLOW_RGB = toRgb(SHALLOW);
+const SEA_RGB = DEEP_RGB;
+// o = a + (b - a) * k, componente a componente
+const mix = (o: number[], a: number[], b: number[], k: number) => {
+  o[0] = a[0] + (b[0] - a[0]) * k;
+  o[1] = a[1] + (b[1] - a[1]) * k;
+  o[2] = a[2] + (b[2] - a[2]) * k;
+};
+// De lineal a sRGB (lo que espera una textura de color)
+const srgb = (v: number) =>
+  v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+
 // El mapa: una pieza de terreno en relieve sobre la mesa, con llanos para cada zona y caminos que las unen
 function MapTerrain({
   width,
@@ -1126,56 +1152,118 @@ function MapTerrain({
   zones: Zone[];
   roads: [Zone, Zone][];
 }) {
+  // La malla solo lleva la altura (pocos triángulos); el color de la costa, el mar y los biomas va en una textura pequeña
   const geometry = useMemo(() => {
-    const segW = Math.round(width * 6);
-    const segD = Math.round(depth * 6);
-    const geo = new THREE.PlaneGeometry(width, depth, segW, segD);
+    const geo = new THREE.PlaneGeometry(
+      width,
+      depth,
+      Math.round(width * 3.4),
+      Math.round(depth * 3.4),
+    );
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position;
-    const colors = new Float32Array(pos.count * 3);
-    const tint = new THREE.Color();
-    const biome = new THREE.Color();
-    const seabed = new THREE.Color();
     for (let i = 0; i < pos.count; i += 1) {
-      const x = pos.getX(i);
-      const z = pos.getZ(i);
-      const h = heightAt(x, z, zones, width / 2, depth / 2);
-      pos.setY(i, h);
-      const land = landAt(x, z, zones, width / 2, depth / 2);
-      const t = h / 4;
-      if (t < 0.25) tint.copy(LOW).lerp(MID, Math.max(0, t) / 0.25);
-      else if (t < 0.6) tint.copy(MID).lerp(HIGH, (t - 0.25) / 0.35);
-      else tint.copy(HIGH).lerp(PEAK, Math.min(1, (t - 0.6) / 0.4));
-      // El suelo cercano a una zona toma el color de su universo y se funde con el resto del mapa
-      let near: Zone | null = null;
-      let nearDist = 99;
-      for (const zone of zones) {
-        if (!zone.tint) continue;
-        const dx = Math.max(Math.abs(x - zone.x) - zone.w / 2, 0);
-        const dz = Math.max(Math.abs(z - zone.z) - zone.d / 2, 0);
-        const dist = Math.hypot(dx, dz);
-        if (dist < nearDist) {
-          nearDist = dist;
-          near = zone;
-        }
-      }
-      if (near?.tint)
-        tint.lerp(biome.set(near.tint), 0.85 * (1 - smooth(1.5, 9, nearDist)));
-      tint.multiplyScalar(0.85 + valueNoise(x * 1.7, z * 1.7) * 0.3);
-      // Playa en la costa y fondo marino bajo el agua
-      tint.lerp(SAND, 0.8 * (1 - smooth(0.45, 0.7, land)));
-      const wet = 1 - smooth(SEA_LEVEL - 0.02, SEA_LEVEL + 0.04, h);
-      tint.lerp(
-        seabed.copy(DEEP).lerp(SHALLOW, smooth(SEA_FLOOR, SEA_LEVEL, h)),
-        wet,
+      pos.setY(
+        i,
+        heightAt(pos.getX(i), pos.getZ(i), zones, width / 2, depth / 2),
       );
-      colors.set([tint.r, tint.g, tint.b], i * 3);
     }
-    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
     geo.computeVertexNormals();
     return geo;
   }, [width, depth, zones]);
   useEffect(() => () => geometry.dispose(), [geometry]);
+
+  // Textura de color: una vez por mapa, a unos 7 píxeles por unidad. Se pinta por trozos entre fotogramas para no bloquear
+  // la página; hasta entonces es todo mar
+  const rowRef = useRef(0);
+  const [colorMap, paintColorMap] = useMemo(() => {
+    const TW = Math.round(width * 7);
+    const TH = Math.round(depth * 7);
+    const data = new Uint8Array(TW * TH * 4);
+    const sea = SEA_RGB.map((v) => Math.round(srgb(v) * 255));
+    for (let i = 0; i < TW * TH; i += 1)
+      data.set([sea[0], sea[1], sea[2], 255], i * 4);
+    const texture = new THREE.DataTexture(data, TW, TH, THREE.RGBAFormat);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.magFilter = THREE.LinearFilter;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.generateMipmaps = true;
+    texture.anisotropy = 4;
+    texture.needsUpdate = true;
+    const biomes = zones.map((zone) =>
+      zone.tint ? toRgb(new THREE.Color(zone.tint)) : null,
+    );
+    const c = [0, 0, 0];
+    // Pinta filas hasta agotar el presupuesto de tiempo; devuelve true al terminar
+    const paint = (budgetMs: number) => {
+      const until = performance.now() + budgetMs;
+      while (rowRef.current < TH && performance.now() < until) {
+        const row = rowRef.current;
+        // v = 0 es el borde de z positiva en la malla girada
+        const z = depth / 2 - ((row + 0.5) / TH) * depth;
+        for (let col = 0; col < TW; col += 1) {
+          const x = -width / 2 + ((col + 0.5) / TW) * width;
+          const land = landAt(x, z, zones, width / 2, depth / 2);
+          const h = heightAt(x, z, zones, width / 2, depth / 2, land);
+          const t = h / 4;
+          if (t < 0.25) mix(c, LOW_RGB, MID_RGB, Math.max(0, t) / 0.25);
+          else if (t < 0.6) mix(c, MID_RGB, HIGH_RGB, (t - 0.25) / 0.35);
+          else mix(c, HIGH_RGB, PEAK_RGB, Math.min(1, (t - 0.6) / 0.4));
+          // El suelo cercano a una zona toma el color de su universo y se funde con el resto del mapa
+          let near = -1;
+          let nearDist = 99;
+          for (let k = 0; k < zones.length; k += 1) {
+            const zone = zones[k];
+            if (!biomes[k]) continue;
+            const dx = Math.max(Math.abs(x - zone.x) - zone.w / 2, 0);
+            const dz = Math.max(Math.abs(z - zone.z) - zone.d / 2, 0);
+            const dist = Math.hypot(dx, dz);
+            if (dist < nearDist) {
+              nearDist = dist;
+              near = k;
+            }
+          }
+          const biome = near >= 0 ? biomes[near] : null;
+          if (biome) mix(c, c, biome, 0.85 * (1 - smooth(1.5, 9, nearDist)));
+          const grain = 0.85 + valueNoise(x * 1.7, z * 1.7) * 0.3;
+          c[0] *= grain;
+          c[1] *= grain;
+          c[2] *= grain;
+          // Playa en la costa y mar donde no hay tierra
+          mix(c, c, SAND_RGB, 0.8 * (1 - smooth(0.45, 0.7, land)));
+          const wet = 1 - smooth(SEA_LEVEL - 0.02, SEA_LEVEL + 0.04, h);
+          if (wet > 0) {
+            const depthK = smooth(SEA_FLOOR, SEA_LEVEL, h);
+            const sb = [
+              DEEP_RGB[0] + (SHALLOW_RGB[0] - DEEP_RGB[0]) * depthK,
+              DEEP_RGB[1] + (SHALLOW_RGB[1] - DEEP_RGB[1]) * depthK,
+              DEEP_RGB[2] + (SHALLOW_RGB[2] - DEEP_RGB[2]) * depthK,
+            ];
+            mix(c, c, sb, wet);
+          }
+          const o = (row * TW + col) * 4;
+          data[o] = Math.round(srgb(c[0]) * 255);
+          data[o + 1] = Math.round(srgb(c[1]) * 255);
+          data[o + 2] = Math.round(srgb(c[2]) * 255);
+        }
+        rowRef.current = row + 1;
+      }
+      texture.needsUpdate = true;
+      return rowRef.current >= TH;
+    };
+    return [texture, paint] as const;
+  }, [width, depth, zones]);
+  useEffect(() => {
+    let timer = 0;
+    rowRef.current = 0;
+    // Trozos de 8 ms con respiro entre ellos: no dependen de los fotogramas, que pueden ir lentos
+    const step = () => {
+      if (!paintColorMap(8)) timer = window.setTimeout(step, 0);
+    };
+    timer = window.setTimeout(step, 0);
+    return () => window.clearTimeout(timer);
+  }, [paintColorMap]);
+  useEffect(() => () => colorMap.dispose(), [colorMap]);
 
   // Caminos: una curva suave de zona a zona, pegada al terreno
   const paths = useMemo(
@@ -1202,22 +1290,13 @@ function MapTerrain({
   return (
     <group>
       <mesh geometry={geometry} raycast={() => null}>
-        <meshStandardMaterial vertexColors roughness={0.95} metalness={0.05} />
-      </mesh>
-      {/* El mar: una lámina translúcida por encima del fondo marino, que solo asoma donde no hay tierra */}
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, SEA_LEVEL, 0]}
-        raycast={() => null}
-      >
-        <planeGeometry args={[width, depth]} />
         <meshStandardMaterial
-          color="#2a6a86"
-          transparent
-          opacity={0.5}
-          roughness={0.25}
-          metalness={0.2}
-          depthWrite={false}
+          map={colorMap}
+          emissive="#ffffff"
+          emissiveMap={colorMap}
+          emissiveIntensity={0.45}
+          roughness={0.95}
+          metalness={0.05}
         />
       </mesh>
       {paths.map((points, i) => (
@@ -2026,29 +2105,6 @@ export function SagasStop({
       <group position={[tx, 0, tz]}>
         <MapTerrain width={mw} depth={md} zones={zones} roads={roads} />
       </group>
-      {/* Luces cenitales sobre el mapa */}
-      {(portrait
-        ? [
-            [0, -7],
-            [0, 2],
-            [0, 10],
-          ]
-        : [
-            [-14, -3],
-            [0, 0],
-            [14, -3],
-            [-10, 8],
-            [11, 8],
-          ]
-      ).map(([lx, lz]) => (
-        <pointLight
-          key={`${lx}${lz}`}
-          position={[lx, 9, lz]}
-          intensity={portrait ? 70 : 90}
-          distance={portrait ? 22 : 20}
-          color="#dfe8ff"
-        />
-      ))}
       {FUTURE_PLOTS[portrait ? "portrait" : "desktop"].map((spot) => (
         <FuturePlot
           key={`${spot.x}${spot.z}`}
