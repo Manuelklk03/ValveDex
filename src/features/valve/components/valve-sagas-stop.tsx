@@ -1652,6 +1652,13 @@ function Territory({
     () => makeName(saga.name, saga.accent),
     [saga.name, saga.accent],
   );
+  const loadingMap = useMemo(
+    () => makeName("Cargando…", saga.accent),
+    [saga.accent],
+  );
+  // Escena elegida cuyos modelos aún se están descargando: se avisa para que la zona no parezca vacía
+  // (solo hasta la primera escena: los cambios siguientes ya llegan precargados)
+  const loading = selected && !!scenes && ready < 0;
   const count = saga.games.length;
   const tokenRadius = Math.min(R * 0.17, 0.27);
 
@@ -1659,9 +1666,10 @@ function Territory({
     () => () => {
       ground.dispose();
       nameMap.dispose();
+      loadingMap.dispose();
       document.body.style.cursor = "";
     },
-    [ground, nameMap],
+    [ground, nameMap, loadingMap],
   );
 
   useFrame((state, delta) => {
@@ -1791,6 +1799,19 @@ function Territory({
             <Action id={saga.id} reduced={reduced} />
           )}
         </group>
+        {loading && (
+          <Billboard position={[0, R * 0.5, 0]}>
+            <mesh raycast={() => null}>
+              <planeGeometry args={[R * 1.5, R * 0.17]} />
+              <meshBasicMaterial
+                map={loadingMap}
+                transparent
+                depthWrite={false}
+                toneMapped={false}
+              />
+            </mesh>
+          </Billboard>
+        )}
         {/* Haz holográfico del emblema y luz de color sobre el territorio */}
         <mesh position={[0, 0.062 + R * 0.45, 0]} raycast={() => null}>
           <cylinderGeometry args={[0.02, R * 0.3, R * 0.9, 24, 1, true]} />
