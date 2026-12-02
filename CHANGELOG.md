@@ -20,6 +20,7 @@ Seguimos la organización de [Keep a Changelog](https://keepachangelog.com/en/1.
 
 - La mesa de universos ya no monta escenas ni descarga modelos 3D hasta que se selecciona una zona: con el mapa quieto se piden 1 modelo y 0 MB en vez de 82 modelos y 95 MB, y la memoria de JavaScript baja de unos 300 MB a unos 90 MB. Cada zona carga solo sus modelos al entrar, y la escena empieza a contar cuando sus modelos ya están cargados.
 - Los modelos de las escenas se comprimen con meshopt (`scripts/lib/meshopt-glb.mjs`, nueva dependencia de desarrollo `meshoptimizer`): de 105 a 57 MB. El horneador los comprime al terminar y `scripts/compress-scene-models.mjs` comprime los ya horneados.
+- El mapa de universos es un atlas: cada universo es un continente con costa irregular, playa y mar, y los universos futuros son islas pequeñas. Con un universo elegido, las flechas izquierda y derecha saltan al vecino, Escape vuelve al mapa entero y la URL recuerda el universo (`?universo=`). Mientras bajan los modelos de una escena, la zona muestra «Cargando…».
 
 ## [0.6.0] — 2026-11-23
 
