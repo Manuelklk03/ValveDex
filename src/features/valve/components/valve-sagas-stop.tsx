@@ -1530,7 +1530,8 @@ function Territory({
   const [pair, setPair] = useState({ index: 0, next: 0 });
   const sceneIndex = pair.index;
   // Cada escena puede pedir el mapa de su juego (HL2 sobre un mapa de HL2); si no lo hay, vale su número de mapa
-  const current = scenes?.[sceneIndex % scenes.length];
+  // Sin seleccionar no hay escena en curso: el mapa se queda siempre con el de la primera
+  const current = scenes?.[(selected ? sceneIndex : 0) % scenes.length];
   const gameMap = current?.game
     ? (saga.maps ?? []).findIndex((m) => m.game === current.game)
     : -1;
