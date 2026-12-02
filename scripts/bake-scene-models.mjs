@@ -2,7 +2,8 @@
 // Cada modelo sale con sus clips como objetivos de morfado (ver scripts/source-mdl-to-glb.mjs, variable ANIM).
 // Uso: node scripts/bake-scene-models.mjs <universo> [filtro]    (por ahora: l4d)
 import { execFileSync } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { compressGlb } from "./lib/meshopt-glb.mjs";
 
 const STEAM = "H:/SteamLibrary/steamapps/common";
 const [universe, filter] = process.argv.slice(2);
@@ -447,6 +448,12 @@ jobs.hl2 = [
   })),
 ];
 
+// Cada modelo horneado se comprime con meshopt (casi la mitad de peso); NO_MESHOPT=1 lo deja sin comprimir
+async function shrink(file) {
+  if (process.env.NO_MESHOPT) return;
+  writeFileSync(file, await compressGlb(readFileSync(file)));
+}
+
 if (!jobs[universe])
   throw new Error(`Universo sin trabajos: ${universe} (${Object.keys(jobs)})`);
 const dir = `public/models/scenes/${universe}`;
@@ -486,6 +493,7 @@ for (const job of jobs[universe]) {
           stdio: ["ignore", "pipe", "pipe"],
         },
       );
+      await shrink(`${dir}/${job.out}.glb`);
       console.log(out.trim().split("\n").pop());
       continue;
     }
@@ -515,6 +523,7 @@ for (const job of jobs[universe]) {
         stdio: ["ignore", "pipe", "pipe"],
       },
     );
+    await shrink(`${dir}/${job.out}.glb`);
     console.log(out.trim().split("\n").pop());
   } catch (error) {
     console.log(
