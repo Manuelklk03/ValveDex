@@ -1989,7 +1989,8 @@ export function SagasStop({
   onFocus: (slug: string | null) => void;
   onOpen: (slug: string) => void;
 }) {
-  const layout = mapLayout(portrait);
+  // Memoizado: si cambiara en cada render, las zonas también y el terreno se regeneraría al elegir un universo
+  const layout = useMemo(() => mapLayout(portrait), [portrait]);
   const tableMap = useMemo(() => makeTable(), []);
   const futureLabel = useMemo(() => makeName("Próximamente", "#8a93a6"), []);
   useEffect(() => () => tableMap.dispose(), [tableMap]);
