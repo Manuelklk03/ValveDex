@@ -1895,7 +1895,7 @@ export function SagasStop({
   useEffect(() => () => tableMap.dispose(), [tableMap]);
   useEffect(() => () => futureLabel.dispose(), [futureLabel]);
   // La mesa es enorme y la cámara la ve entera de lejos; su centro depende de la disposición
-  const [mw, md] = portrait ? [11, 25] : [48, 27];
+  const [mw, md] = portrait ? [13, 25] : [48, 27];
   const tx = 0;
   const tz = portrait ? 2 : 0;
   const [tw, td] = portrait ? [14, 29] : [56, 33];
@@ -1910,30 +1910,31 @@ export function SagasStop({
       ].map(({ id, spot }) => {
         const [w, d] = zoneSize(spot.r);
         // Los universos futuros son islas pequeñas y grises
+        // El terreno está en un grupo desplazado (tx, tz): sus zonas van en coordenadas locales de ese grupo
         if (id === "")
           return {
-            x: spot.x,
-            z: spot.z,
+            x: spot.x - tx,
+            z: spot.z - tz,
             w: w * 0.35,
             d: d * 0.35,
             tint: "#4a5160",
             ghost: true,
           };
-        return { x: spot.x, z: spot.z, w, d, tint: BIOME[id] };
+        return { x: spot.x - tx, z: spot.z - tz, w, d, tint: BIOME[id] };
       }),
-    [layout, portrait],
+    [layout, portrait, tx, tz],
   );
   const roads = useMemo<[Zone, Zone][]>(() => {
     const spot = (id: string) => {
       const sp = layout.spots[id];
       const [w, d] = zoneSize(sp.r);
-      return { x: sp.x, z: sp.z, w, d };
+      return { x: sp.x - tx, z: sp.z - tz, w, d };
     };
     const hl = spot("half-life");
     return ["portal", "team-fortress", "counter-strike", "left-4-dead"].map(
       (id) => [hl, spot(id)],
     );
-  }, [layout]);
+  }, [layout, tx, tz]);
   const fallbackSpots = Object.values(layout.spots);
   // Un toque o clic en un territorio lleva allí la cámara; si ya está elegido, entra al universo
   const tap = (slug: string) => {
