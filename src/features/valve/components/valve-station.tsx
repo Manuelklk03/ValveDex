@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   useCallback,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -69,6 +70,15 @@ const roomEntry: Record<ValveRoom["id"], DossierTransition> = {
   people: "gate",
 };
 
+// Orden de los universos en el mapa: las flechas saltan entre vecinos según este orden
+const UNIVERSE_ORDER = [
+  "half-life",
+  "portal",
+  "team-fortress",
+  "left-4-dead",
+  "counter-strike",
+];
+
 // Color de cada parada: la pared, las cuatro salas (Historia, Personal, Hardware y Steam) y las sagas
 const accents = [
   "#e5513c",
@@ -106,6 +116,81 @@ export function ValveStation({
   const room = active >= 1 && active <= rooms.length ? rooms[active - 1] : null;
   const names = ["Valve", ...rooms.map((item) => item.title), "Universos"];
   const [intro, setIntro] = useState(false);
+
+  // Universos ordenados para navegar con flechas (los que no estén en la lista van al final)
+  const slugs = useMemo(() => {
+    const all = universes.map((universe) => universe.slug);
+    return [
+      ...UNIVERSE_ORDER.filter((slug) => all.includes(slug)),
+      ...all.filter((slug) => !UNIVERSE_ORDER.includes(slug)),
+    ];
+  }, [universes]);
+  const lastStop = stopCount - 1;
+  // Universo pedido por la URL (?universo=): se aplica al llegar a la parada del mapa
+  const pendingSlug = useRef<string | null>(null);
+  const stepFocus = useCallback(
+    (direction: 1 | -1) =>
+      setFocus((current) => {
+        if (!current) return current;
+        const at = slugs.indexOf(current);
+        return slugs[(at + direction + slugs.length) % slugs.length];
+      }),
+    [slugs],
+  );
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("universo");
+    if (slug && slugs.includes(slug)) {
+      pendingSlug.current = slug;
+      goTo(lastStop);
+    }
+    // Solo al montar: leer la URL y viajar hasta el mapa
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Al llegar al mapa se aplica el universo de la URL; al salir de la parada se vuelve al mapa entero
+  useEffect(() => {
+    if (active === lastStop) {
+      if (pendingSlug.current) {
+        setFocus(pendingSlug.current);
+        pendingSlug.current = null;
+      }
+    } else if (!pendingSlug.current) {
+      setFocus(null);
+    }
+  }, [active, lastStop]);
+
+  // La URL recuerda el universo elegido, para poder enlazarlo sin recargar la página
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (focus) url.searchParams.set("universo", focus);
+    else if (!pendingSlug.current) url.searchParams.delete("universo");
+    else return;
+    window.history.replaceState(window.history.state, "", url);
+  }, [focus]);
+
+  // Con un universo elegido, las flechas saltan al vecino y Escape vuelve al mapa entero. Va en captura para que las
+  // flechas no muevan además la parada
+  useEffect(() => {
+    if (!focus || active !== lastStop) return;
+    function onKey(event: KeyboardEvent) {
+      const el = event.target as HTMLElement | null;
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (
+        el?.closest("input, textarea, select, dialog, [role='combobox']") ||
+        !(!el || el === document.body || section.current?.contains(el))
+      )
+        return;
+      if (event.key === "Escape") setFocus(null);
+      else if (event.key === "ArrowRight") stepFocus(1);
+      else if (event.key === "ArrowLeft") stepFocus(-1);
+      else return;
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [focus, active, lastStop, section, stepFocus]);
   const historyLines = useMemo(
     () => history.map(({ year, text }) => ({ year, text })),
     [history],
@@ -396,13 +481,31 @@ export function ValveStation({
                     </button>
                   ))}
                   {focus && (
-                    <button
-                      type="button"
-                      className={styles["station__sagas-reset"]}
-                      onClick={() => setFocus(null)}
-                    >
-                      Ver el mapa entero
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        className={styles["station__sagas-reset"]}
+                        aria-label="Universo anterior"
+                        onClick={() => stepFocus(-1)}
+                      >
+                        ←
+                      </button>
+                      <button
+                        type="button"
+                        className={styles["station__sagas-reset"]}
+                        aria-label="Universo siguiente"
+                        onClick={() => stepFocus(1)}
+                      >
+                        →
+                      </button>
+                      <button
+                        type="button"
+                        className={styles["station__sagas-reset"]}
+                        onClick={() => setFocus(null)}
+                      >
+                        Ver el mapa entero (Esc)
+                      </button>
+                    </>
                   )}
                 </div>
                 <p className={styles["station__sr"]} role="status">
