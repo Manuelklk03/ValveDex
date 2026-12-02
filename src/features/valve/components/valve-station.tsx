@@ -456,7 +456,7 @@ export function ValveStation({
                 <p className={styles["station__kicker"]}>
                   Fuera de la estación
                 </p>
-                <h2 className={styles["station__title"]}>Los universos</h2>
+                <h2 className={styles["station__title"]}>Universos de Valve</h2>
                 <p className={styles["station__summary"]}>
                   Half-Life, Portal, Team Fortress, Left 4 Dead y
                   Counter-Strike: cada saga es un mundo con sus juegos,
