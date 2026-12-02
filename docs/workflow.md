@@ -24,6 +24,7 @@
 
 - Nunca en `main`. Una rama por funcionalidad (`feature/`, `fix/`, `docs/`…); **una rama = una funcionalidad completa**.
 - **Estructura de las PRs (decisión de Manuel, 2026-11-05):** las PRs deben ser completas y agrupar al menos **3 commits** lógicos y atómicos (por ejemplo: (1) datos/lógica o tipos, (2) interfaz/estilos, (3) pruebas y documentación). Se evitan las PRs diminutas de un único commit para tareas globales.
+- **Descripción de la PR y mensaje de squash (decisión de Manuel, 2026-12-02):** completos, no de tres líneas. La descripción lleva _Contexto_ (qué problema y por qué ahora), _Qué cambia_ (por áreas, con archivos y decisiones, incluida cualquier dependencia nueva), _Resultados_ (tablas antes y después cuando haya mediciones), _Cómo se comprobó_ (comandos y pruebas reales, y lo que no se pudo), _Cómo probarlo_ y _Límites y siguiente_. El mensaje de squash al fusionar lleva un título claro y una lista de cambios con su porqué. Los cuerpos de commit explican el porqué, no solo el qué.
 - **Pasos intermedios:** solo commit y push. **PR y merge, al terminar la funcionalidad** entera.
 - **Primer push de una rama nueva:** `git push -u origin <rama>`. Los siguientes, `git push`. Manuel insiste en no confundirlos.
 - **Mensaje de commit:** lo redacta el asistente y, salvo que Manuel pida lo contrario, lo escribe Manuel en Vim (`i` una vez, pegar, `Esc`, `:wq`). Formato: título Conventional Commits en español, línea en blanco y lista con `- ` (las continuaciones, sangradas con dos espacios).
