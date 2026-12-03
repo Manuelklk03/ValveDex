@@ -23,6 +23,8 @@ Seguimos la organización de [Keep a Changelog](https://keepachangelog.com/en/1.
 - El mapa de universos es un atlas: cada universo es un continente con costa irregular, playa y mar, y los universos futuros son islas pequeñas. Con un universo elegido, las flechas izquierda y derecha saltan al vecino, Escape vuelve al mapa entero y la URL recuerda el universo (`?universo=`). Mientras bajan los modelos de una escena, la zona muestra «Cargando…».
 - La parada del mapa se titula «Universos de Valve».
 - El scroll de la portada pesa mucho menos: el mapa solo se dibuja cuando la cámara llega a él (la parada de Steam pasa de 202 mil a 6 mil triángulos por fotograma), el terreno y las maquetas en relieve tienen menos triángulos, la textura del mapa se pinta en trozos sin bloquear la página y la resolución baja sola si los fotogramas caen.
+- La pared de la portada tiene chapas con juntas, soldaduras, remaches con chorreones de óxido y rayones; las tuberías, fibra de metal, soldaduras y óxido; y las roturas son chapa desgarrada con la boca hueca, brillo de calor y hollín en la pared. La válvula principal tiene cinco radios y pintura roja desgastada.
+- Las transiciones entre las secciones 3D no se detienen a recompilar: un grupo fijo de luces sustituye a las luces de cada parada y las paradas se montan con tiempo, ocultas y con sus shaders compilados en segundo plano (enlaces de shaders durante un recorrido: de 61 a 15). El vapor es una sola malla instanciada en lugar de ~50 sprites.
 
 ## [0.6.0] — 2026-11-23
 
