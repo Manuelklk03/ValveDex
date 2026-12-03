@@ -8,6 +8,7 @@ Seguimos la organización de [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ### Añadido
 
+- Counter-Strike 1.6, Condition Zero y Deleted Scenes tienen sus propias escenas en la mesa: dos rondas por juego (los CT frenan la entrada y los T se imponen) con los modelos y animaciones originales de GoldSrc, cada una sobre el mapa de su juego. Condition Zero usa sus modelos más detallados; Deleted Scenes reutiliza los de 1.6.
 - Half-Life tiene cuatro escenas más de la época de los episodios: Alyx y Dog resisten a tres soldados del Combine en la Ciudadela, Dog arrasa a cuatro lanzándoles escombros, y en White Forest las hormigas león frenan a dos Hunters (y los Hunters acaban con tres hormigas león). Tres modelos nuevos horneados con sus animaciones: Dog, Hunter y hormiga león.
 - La mesa del mapa de universos es una carta náutica con marco de latón, escala de coordenadas, rosa de los vientos y rótulo; las rutas entre continentes salen de la costa con un puerto en cada extremo, y los escenarios de cada universo se funden con su continente en lugar de verse como una placa rectangular.
 
