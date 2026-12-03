@@ -45,6 +45,14 @@ export type Pose = {
 export type Actor = {
   model: Model;
   fn: (u: number) => Pose;
+  // Ojo propio sobre el modelo (el de Wheatley es un sprite del juego, no viene en el .mdl): centro (y, z) en el marco del
+  // actor, radio y adónde mira la pupila en cada instante (-1 a 1 en cada eje, relativo al cuerpo)
+  eye?: {
+    y: number;
+    z: number;
+    r: number;
+    look: (u: number) => [number, number];
+  };
   fire?: {
     every: number;
     color: string;
@@ -273,6 +281,9 @@ export function SceneAction({
   const blastMesh = useRef<THREE.Mesh>(null);
   const blastRing = useRef<THREE.Mesh>(null);
   const portalMeshes = useRef<(THREE.Group | null)[]>([]);
+  const eyes = useRef<{ iris: THREE.Mesh | null; pupil: THREE.Mesh | null }[]>(
+    [],
+  );
   const bubbleGroups = useRef<(THREE.Group | null)[]>([]);
   const bubbleDots = useRef<(THREE.Mesh | null)[][]>([]);
   const bannerTexture = useMemo(
@@ -377,6 +388,14 @@ export function SceneAction({
       const rig = rigs.current[i];
       if (rig) playClip(rig, p.clip, p.phase ?? 0, p.blend, p.hideHeld);
       g.visible = s > 0.02;
+      const eye = eyes.current[i];
+      if (a.eye && eye?.iris && eye.pupil) {
+        const [lx, ly] = a.eye.look(u);
+        // Un NaN en x deja el ojo apagado (dormido)
+        if (eye.iris.parent) eye.iris.parent.visible = !Number.isNaN(lx);
+        eye.iris.position.set(lx * a.eye.r * 0.3, ly * a.eye.r * 0.3, 0.002);
+        eye.pupil.position.set(lx * a.eye.r * 0.45, ly * a.eye.r * 0.45, 0.004);
+      }
 
       // Al dejar de disparar se reinicia el ciclo: la siguiente ráfaga vuelve a empezar en 0 y también debe soltar su tiro
       if (p.clip !== "shoot") sim.cycle[i] = -1;
@@ -506,6 +525,34 @@ export function SceneAction({
               }}
             >
               <Mini model={a.model} />
+              {a.eye && (
+                <group position={[0, a.eye.y, a.eye.z]}>
+                  <mesh raycast={() => null}>
+                    <circleGeometry args={[a.eye.r, 32]} />
+                    <meshBasicMaterial color="#f4f8ff" toneMapped={false} />
+                  </mesh>
+                  <mesh
+                    raycast={() => null}
+                    ref={(m) => {
+                      (eyes.current[i] ??= { iris: null, pupil: null }).iris =
+                        m;
+                    }}
+                  >
+                    <circleGeometry args={[a.eye.r * 0.62, 32]} />
+                    <meshBasicMaterial color="#4fc3ff" toneMapped={false} />
+                  </mesh>
+                  <mesh
+                    raycast={() => null}
+                    ref={(m) => {
+                      (eyes.current[i] ??= { iris: null, pupil: null }).pupil =
+                        m;
+                    }}
+                  >
+                    <circleGeometry args={[a.eye.r * 0.3, 24]} />
+                    <meshBasicMaterial color="#04101c" toneMapped={false} />
+                  </mesh>
+                </group>
+              )}
             </group>
           ))}
           <Loaded onLoaded={markLoaded} />
