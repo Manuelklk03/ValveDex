@@ -446,6 +446,30 @@ jobs.hl2 = [
     model: `weapons/w_${weapon}`,
     texture: 256,
   })),
+  // Episodios: Dog (los clips están en dog_animations.mdl), el Hunter y las hormigas león. Ninguno muere con animación:
+  // «ragdoll» es la pose de referencia y el motor los derriba. Sin arma: atacan cuerpo a cuerpo o con el cañón del Hunter
+  {
+    out: "hl2-dog",
+    game: "Half-Life 2",
+    mod: "episodic",
+    model: "dog",
+    anim: "aim=idle01:1,shoot=throw:6:loop,run=run_all:6:loop,die=ragdoll:1,gut=ragdoll:1",
+  },
+  {
+    out: "hl2-hunter",
+    game: "Half-Life 2",
+    mod: "ep2",
+    model: "hunter",
+    anim: "aim=idle1:1,shoot=shoot_minigun:4:loop,run=charge_loop:6:loop,die=ragdoll:1,gut=ragdoll:1",
+  },
+  {
+    out: "hl2-antlion",
+    game: "Half-Life 2",
+    mod: "hl2",
+    model: "antlion",
+    texture: 384,
+    anim: "aim=Idle:1,shoot=attack1:6:loop,run=run_all@auto:6:loop,die=ragdoll:1,gut=ragdoll:1",
+  },
 ];
 
 // Cada modelo horneado se comprime con meshopt (casi la mitad de peso); NO_MESHOPT=1 lo deja sin comprimir
