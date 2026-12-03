@@ -1003,6 +1003,37 @@ const BIOME: Record<string, string> = {
   "counter-strike": "#8a7650",
 };
 
+// Factor de brillo del suelo en (x, z) según el universo del terreno (por su tinte): ~1 es neutro, menos oscurece
+function biomeDetail(tint: string | undefined, x: number, z: number) {
+  switch (tint) {
+    // Half-Life: roca oscura de Black Mesa con grietas
+    case BIOME["half-life"]: {
+      const crack = Math.abs(valueNoise(x * 4.5, z * 4.5) - 0.5);
+      return (
+        (0.84 + valueNoise(x * 9, z * 9) * 0.3) * (crack < 0.035 ? 0.55 : 1)
+      );
+    }
+    // Portal: losas de Aperture con juntas finas y paneles de distinto brillo
+    case BIOME.portal: {
+      const cx = Math.floor(x * 2);
+      const cz = Math.floor(z * 2);
+      const joint = x * 2 - cx < 0.06 || z * 2 - cz < 0.06 ? 0.8 : 1;
+      return joint * (0.94 + ((cx * 73 + cz * 151) % 7) * 0.012);
+    }
+    // Team Fortress: estratos rojizos de cañón
+    case BIOME["team-fortress"]:
+      return 0.88 + 0.14 * Math.sin(z * 7 + fbm(x * 0.8, z * 0.8) * 7);
+    // Left 4 Dead: arbolado oscuro a manchas
+    case BIOME["left-4-dead"]:
+      return valueNoise(x * 7, z * 7) > 0.62 ? 0.62 : 1.08;
+    // Counter-Strike: rizado de dunas
+    case BIOME["counter-strike"]:
+      return 0.94 + 0.08 * Math.sin((x * 0.7 + z * 1.1) * 8 + fbm(x, z) * 8);
+    default:
+      return 1;
+  }
+}
+
 // Máscara de borde suave para el suelo y la maqueta de cada zona: opaca en el centro y transparente en el borde, para que
 // la escena se funda con la tierra del continente en vez de verse como una placa rectangular
 let featherBase: THREE.DataTexture | null = null;
@@ -1201,6 +1232,21 @@ function MapTerrain({
           }
           const biome = near >= 0 ? biomes[near] : null;
           if (biome) mix(c, c, biome, 0.85 * (1 - smooth(1.5, 9, nearDist)));
+          // Detalle propio de cada universo (grietas, paneles, estratos, arbolado, dunas), más fuerte cerca de su zona
+          if (near >= 0 && biome) {
+            const k = biomeDetail(zones[near].tint, x, z) - 1;
+            const f = 1 + k * (1 - smooth(2, 10, nearDist));
+            c[0] *= f;
+            c[1] *= f;
+            c[2] *= f;
+          }
+          // Curvas de nivel de carta topográfica sobre la tierra firme
+          const contour = Math.abs(((h * 6) % 1) - 0.5);
+          if (land > 0.8 && h > 0.15 && contour > 0.46) {
+            c[0] *= 0.8;
+            c[1] *= 0.8;
+            c[2] *= 0.8;
+          }
           const grain = 0.85 + valueNoise(x * 1.7, z * 1.7) * 0.3;
           c[0] *= grain;
           c[1] *= grain;
