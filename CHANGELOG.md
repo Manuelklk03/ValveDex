@@ -8,6 +8,7 @@ Seguimos la organización de [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ### Añadido
 
+- Half-Life tiene cuatro escenas más de la época de los episodios: Alyx y Dog resisten a tres soldados del Combine en la Ciudadela, Dog arrasa a cuatro lanzándoles escombros, y en White Forest las hormigas león frenan a dos Hunters (y los Hunters acaban con tres hormigas león). Tres modelos nuevos horneados con sus animaciones: Dog, Hunter y hormiga león.
 - La mesa del mapa de universos es una carta náutica con marco de latón, escala de coordenadas, rosa de los vientos y rótulo; las rutas entre continentes salen de la costa con un puerto en cada extremo, y los escenarios de cada universo se funden con su continente en lugar de verse como una placa rectangular.
 
 - La parada de Universos es una mesa rectangular alejada del pasillo, con un mapa 3D en relieve, una zona separada por universo (terreno, decorado y escena propios), caminos entre ellas y parcelas libres para universos futuros. Un selector lleva la cámara en zoom a cada zona y su botón entra al universo.
