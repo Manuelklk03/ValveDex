@@ -30,7 +30,7 @@ export default function UniversesPage() {
           Entra en una desde la lista o míralas todas en el mapa.
         </p>
         <Link
-          href="/?universo=half-life"
+          href="/?universo=mapa"
           className={styles["universes-page__map-link"]}
         >
           Ver el mapa de universos

@@ -140,7 +140,10 @@ export function ValveStation({
 
   useEffect(() => {
     const slug = new URLSearchParams(window.location.search).get("universo");
-    if (slug && slugs.includes(slug)) {
+    if (slug === "mapa") {
+      // Solo el mapa entero, sin elegir ningún universo
+      goTo(lastStop);
+    } else if (slug && slugs.includes(slug)) {
       pendingSlug.current = slug;
       goTo(lastStop);
     }
