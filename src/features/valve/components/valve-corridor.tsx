@@ -129,11 +129,7 @@ export function ValveCorridor({ reduced }: CorridorProps) {
         raycast={() => null}
       >
         <planeGeometry args={[LENGTH, 19]} />
-        <meshStandardMaterial
-          map={sideMap.map}
-          roughness={0.9}
-          metalness={0.2}
-        />
+        <meshLambertMaterial map={sideMap.map} />
       </mesh>
       {/* Pared opuesta, que arranca antes: el pasillo se abre a una sala al principio */}
       <mesh
@@ -142,11 +138,7 @@ export function ValveCorridor({ reduced }: CorridorProps) {
         raycast={() => null}
       >
         <planeGeometry args={[LENGTH + 14, 19]} />
-        <meshStandardMaterial
-          map={farMap.map}
-          roughness={0.95}
-          metalness={0.12}
-        />
+        <meshLambertMaterial map={farMap.map} />
       </mesh>
       {/* Suelo y techo */}
       <mesh
@@ -238,7 +230,7 @@ export function ValveCorridor({ reduced }: CorridorProps) {
         <group key={z}>
           <ScorchMark
             position={[CORNER_X - 0.03, PIPE_HEIGHTS[0] + 0.05, z]}
-            width={3.4}
+            width={2.8}
             rotationY={-Math.PI / 2}
           />
           <PipeLeak

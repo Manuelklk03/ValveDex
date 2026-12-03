@@ -32,7 +32,7 @@ export function StopLight({ ref, ...props }: ThreeElements["pointLight"]) {
   return <pointLight ref={attach} visible={false} {...props} />;
 }
 
-const POOL_SIZE = 4;
+const POOL_SIZE = 3;
 
 // Grupo fijo de luces que imita a las luces de parada más cercanas a la cámara (las de más alcance pesan más). Cada
 // fuente conserva su hueco mientras siga entre las más cercanas, para que la luz no salte de sitio; la que se aleja se apaga

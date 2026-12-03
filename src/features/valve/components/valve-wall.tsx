@@ -253,11 +253,7 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
         raycast={() => null}
       >
         <planeGeometry args={[40 - CORNER_X, 19]} />
-        <meshStandardMaterial
-          map={wallMaps.map}
-          roughness={0.9}
-          metalness={0.2}
-        />
+        <meshLambertMaterial map={wallMaps.map} />
       </mesh>
       {/* Poste de la esquina */}
       <mesh position={[CORNER_X, 0, WALL_Z - 0.04]} raycast={() => null}>
@@ -312,14 +308,14 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
         seed={17}
       />
       {/* Hollín y óxido en la pared, por encima de cada rotura */}
-      <ScorchMark position={[BREAK_X, PIPE_Y[0], WALL_Z - 0.04]} width={4} />
+      <ScorchMark position={[BREAK_X, PIPE_Y[0], WALL_Z - 0.04]} width={3.2} />
       <ScorchMark
         position={[LEAK_LOW_X, PIPE_Y[1] + 0.13, WALL_Z - 0.04]}
-        width={2.8}
+        width={2.2}
       />
       <ScorchMark
         position={[LEAK_RISER_X - 0.1, LEAK_RISER_Y, WALL_Z - 0.04]}
-        width={2.6}
+        width={2.1}
       />
       {[-0.1, 0.12, 0.28].map((dz, i) => (
         <mesh
