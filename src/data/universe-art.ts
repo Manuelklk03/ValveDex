@@ -155,11 +155,39 @@ export type UniverseArt = {
 // sus colores, y si no, como silueta clara porque el logotipo es negro)
 export const officialLogos: Record<
   string,
-  { src: string; aspect: number; original: boolean }
+  {
+    src: string;
+    aspect: number;
+    original: boolean;
+    // Ancho respecto al tamaño base del mapa (los logotipos muy apaisados necesitan más)
+    scale?: number;
+    // Placa de color detrás, para los logotipos que no se leen sobre el terreno
+    plate?: string;
+  }
 > = {
+  // Los de cada saga son neutrales: el nombre de la saga, no el de un juego concreto (el de Team Fortress es el de TF2 sin el «2»)
+  "half-life": {
+    src: "/images/decor/logo-half-life.webp",
+    aspect: 48 / 632,
+    original: true,
+    scale: 1.7,
+    plate: "#0d1016",
+  },
+  portal: {
+    src: "/images/decor/logo-portal.webp",
+    aspect: 209 / 640,
+    original: true,
+    scale: 0.75,
+    plate: "#f2f5f8",
+  },
   "team-fortress": {
-    src: "/images/decor/logo-team-fortress-2.webp",
-    aspect: 258 / 1200,
+    src: "/images/decor/logo-team-fortress.webp",
+    aspect: 300 / 1200,
+    original: true,
+  },
+  "left-4-dead": {
+    src: "/images/decor/logo-left-4-dead.webp",
+    aspect: 194 / 640,
     original: true,
   },
   "counter-strike": {

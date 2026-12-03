@@ -34,7 +34,13 @@ export type SagaWorldData = {
   accent: string;
   emblem: string;
   // Logotipo oficial de la saga, si lo hay: el mapa lo usa en lugar del emblema
-  logo?: { src: string; aspect: number; original: boolean };
+  logo?: {
+    src: string;
+    aspect: number;
+    original: boolean;
+    scale?: number;
+    plate?: string;
+  };
   games: SagaGame[];
   // Capturas de mapas del universo, que giran en carrusel sobre su territorio
   // game: el juego de esa captura, para que una escena pida el mapa de su época
@@ -1186,8 +1192,8 @@ function MapTerrain({
   // la página; hasta entonces es todo mar
   const rowRef = useRef(0);
   const [colorMap, paintColorMap] = useMemo(() => {
-    const TW = Math.round(width * 12);
-    const TH = Math.round(depth * 12);
+    const TW = Math.round(width * 18);
+    const TH = Math.round(depth * 18);
     const data = new Uint8Array(TW * TH * 4);
     const sea = SEA_RGB.map((v) => Math.round(srgb(v) * 255));
     for (let i = 0; i < TW * TH; i += 1)
@@ -1934,16 +1940,40 @@ function Territory({
           color={saga.accent}
         />
         {/* Emblema de la saga flotando sobre el centro */}
-        <Billboard position={[0, saga.logo ? R * 1 : R * 0.55, -R * 1.05]}>
+        <Billboard position={[0, saga.logo ? R * 0.8 : R * 0.55, -R * 1.05]}>
           {saga.logo ? (
-            <Emblem
-              src={saga.logo.src}
-              color="#ffffff"
-              size={R * 1.5}
-              aspect={saga.logo.aspect}
-              original={saga.logo.original}
-              depthTest
-            />
+            <>
+              {saga.logo.plate && (
+                <mesh
+                  raycast={() => null}
+                  renderOrder={4}
+                  position={[0, 0, -0.03]}
+                >
+                  <planeGeometry
+                    args={[
+                      R * 1.5 * (saga.logo.scale ?? 1) * 1.05,
+                      R * 1.5 * (saga.logo.scale ?? 1) * saga.logo.aspect +
+                        R * 0.06,
+                    ]}
+                  />
+                  <meshBasicMaterial
+                    color={saga.logo.plate}
+                    transparent
+                    opacity={0.88}
+                    depthTest
+                    toneMapped={false}
+                  />
+                </mesh>
+              )}
+              <Emblem
+                src={saga.logo.src}
+                color="#ffffff"
+                size={R * 1.5 * (saga.logo.scale ?? 1)}
+                aspect={saga.logo.aspect}
+                original={saga.logo.original}
+                depthTest
+              />
+            </>
           ) : (
             <Emblem
               src={saga.emblem}

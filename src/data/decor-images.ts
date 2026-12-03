@@ -5,19 +5,43 @@ export const decorImages: { image: MediaAsset; usedIn: string }[] = [
   {
     usedIn: "Mapa de universos de la portada · logotipo de Team Fortress",
     image: {
-      src: "/images/decor/logo-team-fortress-2.webp",
-      alt: "Logotipo de Team Fortress 2",
+      src: "/images/decor/logo-team-fortress.webp",
+      alt: "Logotipo de Team Fortress",
       width: 1200,
-      height: 258,
+      height: 300,
       source: {
         title: "Logotipo de Team Fortress 2 en la tienda de Steam",
         url: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/440/logo.png",
         kind: "official",
       },
-      credit: "Valve, logotipo original distribuido en Steam",
+      credit:
+        "Valve, logotipo original distribuido en Steam, recortado sin el «2» para valer para toda la saga",
       license: "Material © Valve",
     },
   },
+  ...(
+    [
+      ["half-life", "Half-Life", 70, 632, 48],
+      ["portal", "Portal", 400, 640, 209],
+      ["left-4-dead", "Left 4 Dead", 500, 640, 194],
+    ] as const
+  ).map(([id, name, app, width, height]) => ({
+    usedIn: `Mapa de universos de la portada · logotipo de ${name}`,
+    image: {
+      src: `/images/decor/logo-${id}.webp`,
+      alt: `Logotipo de ${name}`,
+      width,
+      height,
+      source: {
+        title: `Logotipo de ${name} en la tienda de Steam`,
+        url: `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${app}/logo.png`,
+        kind: "official" as const,
+      },
+      credit:
+        "Valve, logotipo original distribuido en Steam, recortado a su contenido",
+      license: "Material © Valve",
+    },
+  })),
   {
     usedIn: "Mapa de universos de la portada · logotipo de Counter-Strike",
     image: {
