@@ -309,6 +309,41 @@ jobs.tfc = [
   },
 ];
 
+// Counter-Strike 1.6, Condition Zero y Deleted Scenes (GoldSrc): cada modelo de jugador lleva sus animaciones y el arma de
+// p_*.mdl en la mano. Las secuencias dependen del tipo de arma (carbine, rifle, mp5, ak47 o shotgun). La carrera usa el
+// torso apuntando (mezcla 0.5 = recto) sobre las piernas de «run». Las armas se hornean una vez, de cstrike, para los tres.
+// Deleted Scenes usa los mismos modelos que Counter-Strike 1.6 (salen idénticos de su carpeta czeror)
+// [carpeta de datos, prefijo, modelo, arma, secuencias]
+const CSG = `${STEAM}/Half-Life`;
+const csgClips = (seq, shots) =>
+  `aim=ref_aim_${seq}@0.5:1,` +
+  `shoot=ref_shoot_${seq}@0.5:${shots}:loop,` +
+  `run=ref_aim_${seq}@0.5+run:8:loop,` +
+  "die=death1:10,gut=gutshot:8,spin=head:8";
+const CS_GOLDSRC = [
+  ["cstrike", "cs16", "urban", "m4a1", "carbine", 5],
+  ["cstrike", "cs16", "gign", "mp5", "mp5", 5],
+  ["cstrike", "cs16", "terror", "ak47", "ak47", 6],
+  ["cstrike", "cs16", "leet", "m3", "shotgun", 6],
+  ["czero", "cz", "sas", "sg552", "rifle", 6],
+  ["czero", "cz", "gsg9", "m4a1", "carbine", 5],
+  ["czero", "cz", "guerilla", "ak47", "ak47", 6],
+  ["czero", "cz", "arctic", "galil", "rifle", 6],
+];
+jobs.cs.push(
+  ...CS_GOLDSRC.map(([folder, prefix, model, weapon, seq, shots]) => ({
+    out: `${prefix}-${model}`,
+    goldsrc: `${CSG}/${folder}/models/player/${model}/${model}.mdl`,
+    anim: csgClips(seq, shots),
+    attach: `Bip01 R Hand|${CSG}/cstrike/models/p_${weapon}.mdl`,
+    texture: 384,
+  })),
+  ...["m4a1", "mp5", "ak47", "m3", "sg552", "galil", "aug"].map((w) => ({
+    out: `csg-w-${w}`,
+    goldsrcStatic: `${CSG}/cstrike/models/p_${w}.mdl`,
+  })),
+);
+
 // Team Fortress 2 (Source): los mercenarios con su arma principal. La piel 0 es RED y la 1, BLU. La carrera es la mezcla 7
 // de run_PRIMARY (hacia delante, la de zancada más larga); disparar es la capa de ataque sobre la pose de reposo.
 // [clase, modelo, arma, equipo]
