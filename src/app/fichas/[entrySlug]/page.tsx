@@ -122,6 +122,7 @@ export default async function EntryPage({
 
     return (
       <Breadcrumb
+        mapHref={first && `/?universo=${first.universe.slug}`}
         items={[
           { label: "Universos", href: "/universos" },
           ...(first && firstGamePath
