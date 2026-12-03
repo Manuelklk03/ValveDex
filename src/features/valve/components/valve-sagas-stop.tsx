@@ -1973,7 +1973,8 @@ export function SagasStop({
   const [mw, md] = portrait ? [13, 25] : [52, 30];
   const tx = 0;
   const tz = portrait ? 2 : 0;
-  const [tw, td] = portrait ? [14, 29] : [60, 36];
+  // En vertical la mesa es más ancha que el mapa (13): hacen falta unas 1,8 unidades de margen para la escala de coordenadas
+  const [tw, td] = portrait ? [16.6, 29] : [60, 36];
   const zones = useMemo<Zone[]>(
     () =>
       [
