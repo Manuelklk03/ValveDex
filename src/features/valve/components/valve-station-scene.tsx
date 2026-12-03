@@ -15,10 +15,12 @@ import {
   type MutableRefObject,
   type ReactNode,
 } from "react";
+import { PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
 import { Stars, makeGlowTexture } from "@/components/ui/space-parts";
 import { ValveCorridor } from "./valve-corridor";
 import { HardwareStop } from "./valve-hardware-stop";
+import { LightPool } from "./valve-light-pool";
 import { PeopleStop, type StationPerson } from "./valve-people-stop";
 import { HistoryScroll, type HistoryLine } from "./valve-history-scroll";
 import {
@@ -119,9 +121,12 @@ function Rig({
   entering,
   reduced,
   onNear,
+  onMap,
 }: Pick<SceneProps, "target" | "entering" | "reduced"> & {
   onNear: (stop: number) => void;
+  onMap: (visible: boolean) => void;
 }) {
+  const mapOn = useRef(false);
   const size = useThree((state) => state.size);
   const portrait = size.width / size.height < 1;
   const current = useRef(0);
@@ -218,6 +223,13 @@ function Rig({
       fog.far = 80 + mapK * 500;
     }
 
+    // El mapa (el objeto más pesado) solo se dibuja cuando la cámara ya sube hacia él
+    const seeMap = c > 4.02;
+    if (seeMap !== mapOn.current) {
+      mapOn.current = seeMap;
+      onMap(seeMap);
+    }
+
     // Qué paradas se dibujan lo decide la posición real de la cámara, no el destino del scroll
     const here = Math.round(current.current);
     if (here !== near.current) {
@@ -227,6 +239,80 @@ function Rig({
   });
 
   return null;
+}
+
+// Una parada se monta con tiempo y oculta, se compilan sus shaders sin bloquear y solo entonces se enseña: así el scroll
+// no se encuentra con un tirón al llegar a ella. `mount` es la zona donde ya existe y `reveal` donde se ve; `delay`
+// reparte los montajes para que no coincidan (si ya hay que verla, se monta sin esperar)
+function Staged({
+  position,
+  mount,
+  reveal,
+  delay,
+  children,
+}: {
+  position: THREE.Vector3;
+  mount: boolean;
+  reveal: boolean;
+  delay: number;
+  children: ReactNode;
+}) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    // Solo la primera vez se espera: al volver a una parada ya conocida se monta en cuanto está a dos paradas
+    if (!mount) return;
+    const id = window.setTimeout(() => setArmed(true), delay);
+    return () => window.clearTimeout(id);
+  }, [mount, delay]);
+  if (!mount || !(armed || reveal)) return null;
+  return (
+    <StagedBody position={position} reveal={reveal}>
+      {children}
+    </StagedBody>
+  );
+}
+
+function StagedBody({
+  position,
+  reveal,
+  children,
+}: {
+  position: THREE.Vector3;
+  reveal: boolean;
+  children: ReactNode;
+}) {
+  const gl = useThree((state) => state.gl);
+  const scene = useThree((state) => state.scene);
+  const camera = useThree((state) => state.camera);
+  const group = useRef<THREE.Group>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const target = group.current;
+    if (!target) return;
+    let alive = true;
+    const done = () => {
+      if (alive) setReady(true);
+    };
+    // Si la compilación tarda demasiado se enseña igualmente
+    const timeout = window.setTimeout(done, 2500);
+    gl.compileAsync(target, camera, scene).then(done, done);
+    return () => {
+      alive = false;
+      window.clearTimeout(timeout);
+    };
+  }, [gl, scene, camera]);
+  // Si ya hay que verla y la compilación aún no ha terminado, se enseña igualmente a los 300 ms: mejor un pequeño tirón que
+  // una parada vacía
+  useEffect(() => {
+    if (!reveal || ready) return;
+    const id = window.setTimeout(() => setReady(true), 300);
+    return () => window.clearTimeout(id);
+  }, [reveal, ready]);
+  return (
+    <group ref={group} position={position} visible={ready && reveal}>
+      {children}
+    </group>
+  );
 }
 
 function Scene({
@@ -253,6 +339,7 @@ function Scene({
   const portrait = size.width / size.height < 1;
   const glow = useMemo(() => makeGlowTexture(), []);
   const [near, setNear] = useState(0);
+  const [mapOn, setMapOn] = useState(false);
 
   useEffect(() => () => glow.dispose(), [glow]);
 
@@ -267,11 +354,13 @@ function Scene({
       <directionalLight position={[-5, 4, 6]} intensity={2.2} />
       <directionalLight position={[6, -2, 3]} intensity={0.7} color="#8fa8ff" />
       <Stars count={4200} />
+      <LightPool />
       <Rig
         target={target}
         entering={entering}
         reduced={reduced}
         onNear={setNear}
+        onMap={setMapOn}
       />
       <ValveCorridor reduced={reduced} />
 
@@ -283,78 +372,101 @@ function Scene({
           onStart={onStart}
         />
       )}
-      {near >= 1 && near <= 2 && (
-        <group position={at(1)}>
-          <Hit stop={1} onSelect={onSelect}>
-            <HistoryScroll
-              lines={historyLines}
-              active={near === 1}
-              reduced={reduced}
-              onLine={onHistoryLine}
-              lambdaSrc={sagas.find((saga) => saga.id === "half-life")?.emblem}
-            />
-          </Hit>
-        </group>
-      )}
-      {near >= 2 && near <= 3 && (
-        <group position={at(2)}>
-          <Hit stop={2} onSelect={onSelect}>
-            <PeopleStop
-              people={people}
-              portraitSrc={portraitSrc}
-              onPerson={onPerson}
-              reduced={reduced}
-            />
-          </Hit>
-        </group>
-      )}
-      {show(3) && (
-        <group position={at(3)}>
-          <Hit stop={3} onSelect={onSelect}>
-            <HardwareStop reduced={reduced} />
-          </Hit>
-        </group>
-      )}
-      {show(4) && (
-        <group position={at(4)}>
-          <Hit stop={4} onSelect={onSelect}>
-            <SteamStop
-              reduced={reduced}
-              era={steamEra}
-              lastPick={steamPicked}
-              onAuto={onSteamAuto}
-              onPick={onSteamPick}
-            />
-          </Hit>
-        </group>
-      )}
-      {show(5) && (
-        <group position={at(5)}>
-          <Hit stop={5} onSelect={onSelect}>
-            <SagasStop
-              sagas={sagas}
-              glow={glow}
-              portrait={portrait}
-              reduced={reduced}
-              focus={focus}
-              onFocus={onFocus}
-              onOpen={onSaga}
-            />
-          </Hit>
-        </group>
-      )}
+      <Staged
+        position={at(1)}
+        mount={Math.abs(1 - near) <= 2}
+        reveal={near >= 1 && near <= 2}
+        delay={1200}
+      >
+        <Hit stop={1} onSelect={onSelect}>
+          <HistoryScroll
+            lines={historyLines}
+            active={near === 1}
+            reduced={reduced}
+            onLine={onHistoryLine}
+            lambdaSrc={sagas.find((saga) => saga.id === "half-life")?.emblem}
+          />
+        </Hit>
+      </Staged>
+      <Staged
+        position={at(2)}
+        mount={Math.abs(2 - near) <= 2}
+        reveal={near >= 2 && near <= 3}
+        delay={2400}
+      >
+        <Hit stop={2} onSelect={onSelect}>
+          <PeopleStop
+            people={people}
+            portraitSrc={portraitSrc}
+            onPerson={onPerson}
+            reduced={reduced}
+          />
+        </Hit>
+      </Staged>
+      <Staged
+        position={at(3)}
+        mount={Math.abs(3 - near) <= 2}
+        reveal={show(3)}
+        delay={600}
+      >
+        <Hit stop={3} onSelect={onSelect}>
+          <HardwareStop reduced={reduced} />
+        </Hit>
+      </Staged>
+      <Staged
+        position={at(4)}
+        mount={Math.abs(4 - near) <= 2}
+        reveal={show(4)}
+        delay={600}
+      >
+        <Hit stop={4} onSelect={onSelect}>
+          <SteamStop
+            reduced={reduced}
+            era={steamEra}
+            lastPick={steamPicked}
+            onAuto={onSteamAuto}
+            onPick={onSteamPick}
+          />
+        </Hit>
+      </Staged>
+      <Staged
+        position={at(5)}
+        mount={Math.abs(5 - near) <= 2}
+        reveal={show(5) && mapOn}
+        delay={1000}
+      >
+        <Hit stop={5} onSelect={onSelect}>
+          <SagasStop
+            sagas={sagas}
+            glow={glow}
+            portrait={portrait}
+            reduced={reduced}
+            focus={focus}
+            onFocus={onFocus}
+            onOpen={onSaga}
+          />
+        </Hit>
+      </Staged>
     </>
   );
 }
 
 // Escena 3D de la portada: la estación de Valve, con sus salas en línea y las sagas al fondo
 export default function ValveStationScene(props: SceneProps) {
+  // Resolución adaptativa: si los fotogramas bajan de lo razonable, se renderiza a 1×; si se recuperan, se vuelve a 1,5×
+  const [dpr, setDpr] = useState(1.5);
+  // En pantallas de alta densidad el antialias cuesta mucho y se nota poco; se decide una sola vez al crear el contexto
+  const [antialias] = useState(() => window.devicePixelRatio < 1.5);
   return (
     <Canvas
       camera={{ fov: 48, near: 0.1, far: 200, position: [0, 0.3, 7] }}
-      dpr={[1, 1.75]}
-      gl={{ antialias: true }}
+      dpr={dpr}
+      gl={{ antialias, powerPreference: "high-performance" }}
     >
+      <PerformanceMonitor
+        onDecline={() => setDpr(1)}
+        onIncline={() => setDpr(1.5)}
+      />
       <Suspense fallback={null}>
         <Scene {...props} />
       </Suspense>

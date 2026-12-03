@@ -12,6 +12,7 @@ import {
   VrHeadset,
 } from "./valve-devices";
 import { Sparkles, ValveBadge } from "./valve-props";
+import { StopLight } from "./valve-light-pool";
 
 // Parada 3 · Hardware: el logo de Valve en el centro, con billetes que le caen encima, y a su alrededor los dispositivos que
 // ha fabricado la empresa flotando en 3D. Cada uno se mece, gira despacio y, con el cursor encima, se acerca y se enciende
@@ -222,14 +223,14 @@ export function HardwareStop({ reduced }: { reduced: boolean }) {
         <SteamController />
       </Floating>
       <Sparkles />
-      <pointLight
+      <StopLight
         ref={light}
         position={[0, 0.2, 2.6]}
         intensity={6}
         distance={8}
         color="#9fe8b0"
       />
-      <pointLight
+      <StopLight
         position={[-2, 2, 2.2]}
         intensity={4}
         distance={7}

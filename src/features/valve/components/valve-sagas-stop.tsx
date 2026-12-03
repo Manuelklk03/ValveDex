@@ -14,6 +14,7 @@ import { Emblem } from "@/components/ui/space-parts";
 import { Action } from "./valve-sagas-action";
 import { SCENES, SceneAction } from "./valve-scenes";
 import { Sparkles } from "./valve-props";
+import { StopLight } from "./valve-light-pool";
 
 // Parada 5 · Universos: una mesa-mapa vista desde arriba. Cada saga es un territorio con el suelo y el decorado de su
 // temática; sus juegos son hitos con su icono de línea sobre un pedestal. Al acercar el cursor, el territorio se levanta, sus
@@ -977,7 +978,8 @@ function MapStage({
         position={[0, 0.064, 0]}
         raycast={() => null}
       >
-        <planeGeometry args={[R * 1.97, R * 1.97, 96, 96]} />
+        {/* 48 × 48 segmentos bastan para un relieve de 0,13 de alto: con 96 eran 18 mil triángulos por territorio */}
+        <planeGeometry args={[R * 1.97, R * 1.97, 48, 48]} />
         <meshStandardMaterial
           ref={mat}
           map={cur.color}
@@ -1036,7 +1038,15 @@ const smooth = (a: number, b: number, v: number) => {
   return t * t * (3 - 2 * t);
 };
 
-type Zone = { x: number; z: number; w: number; d: number; tint?: string };
+// ghost: isla de un universo que todavía no existe (más pequeña, sin bioma y sin montañas altas)
+type Zone = {
+  x: number;
+  z: number;
+  w: number;
+  d: number;
+  tint?: string;
+  ghost?: boolean;
+};
 
 // Color del terreno alrededor de cada universo
 const BIOME: Record<string, string> = {
@@ -1047,32 +1057,89 @@ const BIOME: Record<string, string> = {
   "counter-strike": "#8a7650",
 };
 
-// Altura del terreno: colinas y montañas entre los lugares, llano bajo cada zona y en el borde del mapa
-function heightAt(
+// Nivel del mar y fondo marino: la tierra firme parte de 0 (el suelo de las zonas) y el agua queda un poco por debajo
+const SEA_FLOOR = -0.3;
+const SEA_LEVEL = -0.1;
+
+// Cuánta tierra hay en un punto (0 mar, 1 continente): cada zona es el núcleo de un continente cuya costa se deforma con
+// ruido para que no sea un rectángulo; el borde del mapa siempre es mar
+function landAt(
   x: number,
   z: number,
   zones: Zone[],
   halfW: number,
   halfD: number,
 ) {
-  const base = Math.max(0, fbm(x, z) - 0.38) * 7;
+  let best = 0;
+  for (const zone of zones) {
+    const dx = Math.max(Math.abs(x - zone.x) - zone.w / 2, 0);
+    const dz = Math.max(Math.abs(z - zone.z) - zone.d / 2, 0);
+    const dist = Math.hypot(dx, dz);
+    // El ruido mueve la costa como mucho 2,3 hacia dentro: más lejos que 4,7 no hay tierra de esta zona (y se ahorra el ruido)
+    if (dist > 4.7) continue;
+    const warp =
+      (fbm(x * 1.6 + zone.x * 3.1, z * 1.6 + zone.z * 1.7) - 0.5) * 3.4 +
+      (valueNoise(x * 1.4 + zone.z, z * 1.4 + zone.x) - 0.5) * 1.2;
+    best = Math.max(best, 1 - smooth(0.4, 2.4, dist + warp));
+  }
+  const edge = Math.min(
+    smooth(0, 2, halfW - Math.abs(x)),
+    smooth(0, 2, halfD - Math.abs(z)),
+  );
+  return best * edge;
+}
+
+// Altura del terreno: fondo marino, costa, colinas y montañas entre los lugares y llano bajo cada zona
+function heightAt(
+  x: number,
+  z: number,
+  zones: Zone[],
+  halfW: number,
+  halfD: number,
+  // Si quien llama ya calculó la tierra de este punto, se reutiliza
+  known?: number,
+) {
+  const land = known ?? landAt(x, z, zones, halfW, halfD);
+  const shore = SEA_FLOOR - SEA_FLOOR * smooth(0.1, 0.55, land);
   let mask = 1;
+  let peak = 7;
   for (const zone of zones) {
     const dx = Math.max(Math.abs(x - zone.x) - zone.w / 2, 0);
     const dz = Math.max(Math.abs(z - zone.z) - zone.d / 2, 0);
     mask = Math.min(mask, smooth(0.5, 5, Math.hypot(dx, dz)));
+    if (zone.ghost && Math.hypot(dx, dz) < 4) peak = 2.5;
   }
-  const edge = Math.min(
-    smooth(0, 2.5, halfW - Math.abs(x)),
-    smooth(0, 2.5, halfD - Math.abs(z)),
-  );
-  return base * mask * edge;
+  const hills = Math.max(0, fbm(x, z) - 0.38) * peak;
+  return shore + hills * mask * smooth(0.5, 1, land);
 }
 
 const LOW = new THREE.Color("#233a2c");
 const MID = new THREE.Color("#42593a");
 const HIGH = new THREE.Color("#6f6a5a");
 const PEAK = new THREE.Color("#b0b0a6");
+const SAND = new THREE.Color("#b3a57c");
+const DEEP = new THREE.Color("#0b1c2e");
+const SHALLOW = new THREE.Color("#1d5367");
+
+// Los mismos colores como [r, g, b] lineales: el pintado del mapa hace millones de mezclas y con objetos Color era lento
+const toRgb = (color: THREE.Color) => [color.r, color.g, color.b];
+const LOW_RGB = toRgb(LOW);
+const MID_RGB = toRgb(MID);
+const HIGH_RGB = toRgb(HIGH);
+const PEAK_RGB = toRgb(PEAK);
+const SAND_RGB = toRgb(SAND);
+const DEEP_RGB = toRgb(DEEP);
+const SHALLOW_RGB = toRgb(SHALLOW);
+const SEA_RGB = DEEP_RGB;
+// o = a + (b - a) * k, componente a componente
+const mix = (o: number[], a: number[], b: number[], k: number) => {
+  o[0] = a[0] + (b[0] - a[0]) * k;
+  o[1] = a[1] + (b[1] - a[1]) * k;
+  o[2] = a[2] + (b[2] - a[2]) * k;
+};
+// De lineal a sRGB (lo que espera una textura de color)
+const srgb = (v: number) =>
+  v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
 
 // El mapa: una pieza de terreno en relieve sobre la mesa, con llanos para cada zona y caminos que las unen
 function MapTerrain({
@@ -1086,47 +1153,118 @@ function MapTerrain({
   zones: Zone[];
   roads: [Zone, Zone][];
 }) {
+  // La malla solo lleva la altura (pocos triángulos); el color de la costa, el mar y los biomas va en una textura pequeña
   const geometry = useMemo(() => {
-    const segW = Math.round(width * 3.4);
-    const segD = Math.round(depth * 3.4);
-    const geo = new THREE.PlaneGeometry(width, depth, segW, segD);
+    const geo = new THREE.PlaneGeometry(
+      width,
+      depth,
+      Math.round(width * 3.4),
+      Math.round(depth * 3.4),
+    );
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position;
-    const colors = new Float32Array(pos.count * 3);
-    const tint = new THREE.Color();
-    const biome = new THREE.Color();
     for (let i = 0; i < pos.count; i += 1) {
-      const x = pos.getX(i);
-      const z = pos.getZ(i);
-      const h = heightAt(x, z, zones, width / 2, depth / 2);
-      pos.setY(i, h);
-      const t = h / 4;
-      if (t < 0.25) tint.copy(LOW).lerp(MID, t / 0.25);
-      else if (t < 0.6) tint.copy(MID).lerp(HIGH, (t - 0.25) / 0.35);
-      else tint.copy(HIGH).lerp(PEAK, Math.min(1, (t - 0.6) / 0.4));
-      // El suelo cercano a una zona toma el color de su universo y se funde con el resto del mapa
-      let near: Zone | null = null;
-      let nearDist = 99;
-      for (const zone of zones) {
-        if (!zone.tint) continue;
-        const dx = Math.max(Math.abs(x - zone.x) - zone.w / 2, 0);
-        const dz = Math.max(Math.abs(z - zone.z) - zone.d / 2, 0);
-        const dist = Math.hypot(dx, dz);
-        if (dist < nearDist) {
-          nearDist = dist;
-          near = zone;
-        }
-      }
-      if (near?.tint)
-        tint.lerp(biome.set(near.tint), 0.85 * (1 - smooth(1.5, 9, nearDist)));
-      tint.multiplyScalar(0.85 + valueNoise(x * 1.7, z * 1.7) * 0.3);
-      colors.set([tint.r, tint.g, tint.b], i * 3);
+      pos.setY(
+        i,
+        heightAt(pos.getX(i), pos.getZ(i), zones, width / 2, depth / 2),
+      );
     }
-    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
     geo.computeVertexNormals();
     return geo;
   }, [width, depth, zones]);
   useEffect(() => () => geometry.dispose(), [geometry]);
+
+  // Textura de color: una vez por mapa, a unos 7 píxeles por unidad. Se pinta por trozos entre fotogramas para no bloquear
+  // la página; hasta entonces es todo mar
+  const rowRef = useRef(0);
+  const [colorMap, paintColorMap] = useMemo(() => {
+    const TW = Math.round(width * 7);
+    const TH = Math.round(depth * 7);
+    const data = new Uint8Array(TW * TH * 4);
+    const sea = SEA_RGB.map((v) => Math.round(srgb(v) * 255));
+    for (let i = 0; i < TW * TH; i += 1)
+      data.set([sea[0], sea[1], sea[2], 255], i * 4);
+    const texture = new THREE.DataTexture(data, TW, TH, THREE.RGBAFormat);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.magFilter = THREE.LinearFilter;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.generateMipmaps = true;
+    texture.anisotropy = 4;
+    texture.needsUpdate = true;
+    const biomes = zones.map((zone) =>
+      zone.tint ? toRgb(new THREE.Color(zone.tint)) : null,
+    );
+    const c = [0, 0, 0];
+    // Pinta filas hasta agotar el presupuesto de tiempo; devuelve true al terminar
+    const paint = (budgetMs: number) => {
+      const until = performance.now() + budgetMs;
+      while (rowRef.current < TH && performance.now() < until) {
+        const row = rowRef.current;
+        // v = 0 es el borde de z positiva en la malla girada
+        const z = depth / 2 - ((row + 0.5) / TH) * depth;
+        for (let col = 0; col < TW; col += 1) {
+          const x = -width / 2 + ((col + 0.5) / TW) * width;
+          const land = landAt(x, z, zones, width / 2, depth / 2);
+          const h = heightAt(x, z, zones, width / 2, depth / 2, land);
+          const t = h / 4;
+          if (t < 0.25) mix(c, LOW_RGB, MID_RGB, Math.max(0, t) / 0.25);
+          else if (t < 0.6) mix(c, MID_RGB, HIGH_RGB, (t - 0.25) / 0.35);
+          else mix(c, HIGH_RGB, PEAK_RGB, Math.min(1, (t - 0.6) / 0.4));
+          // El suelo cercano a una zona toma el color de su universo y se funde con el resto del mapa
+          let near = -1;
+          let nearDist = 99;
+          for (let k = 0; k < zones.length; k += 1) {
+            const zone = zones[k];
+            if (!biomes[k]) continue;
+            const dx = Math.max(Math.abs(x - zone.x) - zone.w / 2, 0);
+            const dz = Math.max(Math.abs(z - zone.z) - zone.d / 2, 0);
+            const dist = Math.hypot(dx, dz);
+            if (dist < nearDist) {
+              nearDist = dist;
+              near = k;
+            }
+          }
+          const biome = near >= 0 ? biomes[near] : null;
+          if (biome) mix(c, c, biome, 0.85 * (1 - smooth(1.5, 9, nearDist)));
+          const grain = 0.85 + valueNoise(x * 1.7, z * 1.7) * 0.3;
+          c[0] *= grain;
+          c[1] *= grain;
+          c[2] *= grain;
+          // Playa en la costa y mar donde no hay tierra
+          mix(c, c, SAND_RGB, 0.8 * (1 - smooth(0.45, 0.7, land)));
+          const wet = 1 - smooth(SEA_LEVEL - 0.02, SEA_LEVEL + 0.04, h);
+          if (wet > 0) {
+            const depthK = smooth(SEA_FLOOR, SEA_LEVEL, h);
+            const sb = [
+              DEEP_RGB[0] + (SHALLOW_RGB[0] - DEEP_RGB[0]) * depthK,
+              DEEP_RGB[1] + (SHALLOW_RGB[1] - DEEP_RGB[1]) * depthK,
+              DEEP_RGB[2] + (SHALLOW_RGB[2] - DEEP_RGB[2]) * depthK,
+            ];
+            mix(c, c, sb, wet);
+          }
+          const o = (row * TW + col) * 4;
+          data[o] = Math.round(srgb(c[0]) * 255);
+          data[o + 1] = Math.round(srgb(c[1]) * 255);
+          data[o + 2] = Math.round(srgb(c[2]) * 255);
+        }
+        rowRef.current = row + 1;
+      }
+      texture.needsUpdate = true;
+      return rowRef.current >= TH;
+    };
+    return [texture, paint] as const;
+  }, [width, depth, zones]);
+  useEffect(() => {
+    let timer = 0;
+    rowRef.current = 0;
+    // Trozos de 8 ms con respiro entre ellos: no dependen de los fotogramas, que pueden ir lentos
+    const step = () => {
+      if (!paintColorMap(8)) timer = window.setTimeout(step, 0);
+    };
+    timer = window.setTimeout(step, 0);
+    return () => window.clearTimeout(timer);
+  }, [paintColorMap]);
+  useEffect(() => () => colorMap.dispose(), [colorMap]);
 
   // Caminos: una curva suave de zona a zona, pegada al terreno
   const paths = useMemo(
@@ -1153,7 +1291,14 @@ function MapTerrain({
   return (
     <group>
       <mesh geometry={geometry} raycast={() => null}>
-        <meshStandardMaterial vertexColors roughness={0.95} metalness={0.05} />
+        <meshStandardMaterial
+          map={colorMap}
+          emissive="#ffffff"
+          emissiveMap={colorMap}
+          emissiveIntensity={0.45}
+          roughness={0.95}
+          metalness={0.05}
+        />
       </mesh>
       {paths.map((points, i) => (
         <Line
@@ -1587,6 +1732,13 @@ function Territory({
     () => makeName(saga.name, saga.accent),
     [saga.name, saga.accent],
   );
+  const loadingMap = useMemo(
+    () => makeName("Cargando…", saga.accent),
+    [saga.accent],
+  );
+  // Escena elegida cuyos modelos aún se están descargando: se avisa para que la zona no parezca vacía
+  // (solo hasta la primera escena: los cambios siguientes ya llegan precargados)
+  const loading = selected && !!scenes && ready < 0;
   const count = saga.games.length;
   const tokenRadius = Math.min(R * 0.17, 0.27);
 
@@ -1594,9 +1746,10 @@ function Territory({
     () => () => {
       ground.dispose();
       nameMap.dispose();
+      loadingMap.dispose();
       document.body.style.cursor = "";
     },
-    [ground, nameMap],
+    [ground, nameMap, loadingMap],
   );
 
   useFrame((state, delta) => {
@@ -1726,6 +1879,19 @@ function Territory({
             <Action id={saga.id} reduced={reduced} />
           )}
         </group>
+        {loading && (
+          <Billboard position={[0, R * 0.5, 0]}>
+            <mesh raycast={() => null}>
+              <planeGeometry args={[R * 1.5, R * 0.17]} />
+              <meshBasicMaterial
+                map={loadingMap}
+                transparent
+                depthWrite={false}
+                toneMapped={false}
+              />
+            </mesh>
+          </Billboard>
+        )}
         {/* Haz holográfico del emblema y luz de color sobre el territorio */}
         <mesh position={[0, 0.062 + R * 0.45, 0]} raycast={() => null}>
           <cylinderGeometry args={[0.02, R * 0.3, R * 0.9, 24, 1, true]} />
@@ -1738,7 +1904,7 @@ function Territory({
             toneMapped={false}
           />
         </mesh>
-        <pointLight
+        <StopLight
           position={[0, 1.3, 0.3]}
           intensity={1.6}
           distance={4}
@@ -1787,22 +1953,10 @@ function Territory({
 
 // Parcela vacía del mapa: sitio reservado para un universo que todavía no existe
 function FuturePlot({ spot, label }: { spot: Spot; label: THREE.Texture }) {
-  const [W, D] = zoneSize(spot.r);
+  const [W] = zoneSize(spot.r);
   return (
     <group position={[spot.x, 0, spot.z]}>
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, 0.015, 0]}
-        raycast={() => null}
-      >
-        <planeGeometry args={[W, D]} />
-        <meshBasicMaterial color="#0d1018" transparent opacity={0.65} />
-      </mesh>
-      <lineSegments position={[0, 0.03, 0]} raycast={() => null}>
-        <edgesGeometry args={[new THREE.BoxGeometry(W, 0.001, D)]} />
-        <lineBasicMaterial color="#59606f" transparent opacity={0.6} />
-      </lineSegments>
-      <Billboard position={[0, 0.2, 0]}>
+      <Billboard position={[0, 0.9, 0]}>
         <mesh raycast={() => null}>
           <planeGeometry args={[W * 0.5, 0.5]} />
           <meshBasicMaterial
@@ -1836,13 +1990,14 @@ export function SagasStop({
   onFocus: (slug: string | null) => void;
   onOpen: (slug: string) => void;
 }) {
-  const layout = mapLayout(portrait);
+  // Memoizado: si cambiara en cada render, las zonas también y el terreno se regeneraría al elegir un universo
+  const layout = useMemo(() => mapLayout(portrait), [portrait]);
   const tableMap = useMemo(() => makeTable(), []);
   const futureLabel = useMemo(() => makeName("Próximamente", "#8a93a6"), []);
   useEffect(() => () => tableMap.dispose(), [tableMap]);
   useEffect(() => () => futureLabel.dispose(), [futureLabel]);
   // La mesa es enorme y la cámara la ve entera de lejos; su centro depende de la disposición
-  const [mw, md] = portrait ? [11, 25] : [48, 27];
+  const [mw, md] = portrait ? [13, 25] : [48, 27];
   const tx = 0;
   const tz = portrait ? 2 : 0;
   const [tw, td] = portrait ? [14, 29] : [56, 33];
@@ -1856,21 +2011,32 @@ export function SagasStop({
         })),
       ].map(({ id, spot }) => {
         const [w, d] = zoneSize(spot.r);
-        return { x: spot.x, z: spot.z, w, d, tint: BIOME[id] };
+        // Los universos futuros son islas pequeñas y grises
+        // El terreno está en un grupo desplazado (tx, tz): sus zonas van en coordenadas locales de ese grupo
+        if (id === "")
+          return {
+            x: spot.x - tx,
+            z: spot.z - tz,
+            w: w * 0.35,
+            d: d * 0.35,
+            tint: "#4a5160",
+            ghost: true,
+          };
+        return { x: spot.x - tx, z: spot.z - tz, w, d, tint: BIOME[id] };
       }),
-    [layout, portrait],
+    [layout, portrait, tx, tz],
   );
   const roads = useMemo<[Zone, Zone][]>(() => {
     const spot = (id: string) => {
       const sp = layout.spots[id];
       const [w, d] = zoneSize(sp.r);
-      return { x: sp.x, z: sp.z, w, d };
+      return { x: sp.x - tx, z: sp.z - tz, w, d };
     };
     const hl = spot("half-life");
     return ["portal", "team-fortress", "counter-strike", "left-4-dead"].map(
       (id) => [hl, spot(id)],
     );
-  }, [layout]);
+  }, [layout, tx, tz]);
   const fallbackSpots = Object.values(layout.spots);
   // Un toque o clic en un territorio lleva allí la cámara; si ya está elegido, entra al universo
   const tap = (slug: string) => {
@@ -1909,11 +2075,11 @@ export function SagasStop({
         reduced={reduced}
       />
       {/* La mesa-mapa: un tablero rectangular grabado, con grosor y bordes de metal */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[tx, -0.04, tz]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[tx, -0.34, tz]}>
         <planeGeometry args={[tw, td]} />
         <meshStandardMaterial map={tableMap} roughness={0.55} metalness={0.5} />
       </mesh>
-      <mesh position={[tx, -0.36, tz]}>
+      <mesh position={[tx, -0.66, tz]}>
         <boxGeometry args={[tw + 0.5, 0.6, td + 0.5]} />
         <meshStandardMaterial color="#12141b" metalness={0.8} roughness={0.4} />
       </mesh>
@@ -1941,29 +2107,6 @@ export function SagasStop({
       <group position={[tx, 0, tz]}>
         <MapTerrain width={mw} depth={md} zones={zones} roads={roads} />
       </group>
-      {/* Luces cenitales sobre el mapa */}
-      {(portrait
-        ? [
-            [0, -7],
-            [0, 2],
-            [0, 10],
-          ]
-        : [
-            [-14, -3],
-            [0, 0],
-            [14, -3],
-            [-10, 8],
-            [11, 8],
-          ]
-      ).map(([lx, lz]) => (
-        <pointLight
-          key={`${lx}${lz}`}
-          position={[lx, 9, lz]}
-          intensity={portrait ? 70 : 90}
-          distance={portrait ? 22 : 20}
-          color="#dfe8ff"
-        />
-      ))}
       {FUTURE_PLOTS[portrait ? "portrait" : "desktop"].map((spot) => (
         <FuturePlot
           key={`${spot.x}${spot.z}`}
