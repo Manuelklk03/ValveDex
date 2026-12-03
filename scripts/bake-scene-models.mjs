@@ -468,7 +468,7 @@ jobs.hl2 = [
     mod: "hl2",
     model: "antlion",
     texture: 384,
-    anim: "aim=Idle:1,shoot=attack1:6:loop,run=run_all@auto:6:loop,die=ragdoll:1,gut=ragdoll:1",
+    anim: "aim=Idle:1,shoot=attack1:6:loop,run=run_all@4:6:loop,die=ragdoll:1,gut=ragdoll:1",
   },
 ];
 
