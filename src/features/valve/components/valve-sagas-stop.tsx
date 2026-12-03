@@ -33,6 +33,8 @@ export type SagaWorldData = {
   name: string;
   accent: string;
   emblem: string;
+  // Logotipo oficial de la saga, si lo hay: el mapa lo usa en lugar del emblema
+  logo?: { src: string; aspect: number; original: boolean };
   games: SagaGame[];
   // Capturas de mapas del universo, que giran en carrusel sobre su territorio
   // game: el juego de esa captura, para que una escena pida el mapa de su época
@@ -1932,8 +1934,24 @@ function Territory({
           color={saga.accent}
         />
         {/* Emblema de la saga flotando sobre el centro */}
-        <Billboard position={[0, R * 0.55, -R * 1.05]}>
-          <Emblem src={saga.emblem} color="#ffffff" size={R * 0.7} depthTest />
+        <Billboard position={[0, saga.logo ? R * 1 : R * 0.55, -R * 1.05]}>
+          {saga.logo ? (
+            <Emblem
+              src={saga.logo.src}
+              color="#ffffff"
+              size={R * 1.5}
+              aspect={saga.logo.aspect}
+              original={saga.logo.original}
+              depthTest
+            />
+          ) : (
+            <Emblem
+              src={saga.emblem}
+              color="#ffffff"
+              size={R * 0.7}
+              depthTest
+            />
+          )}
         </Billboard>
         {saga.games.map((game, i) => {
           const ang = (i / count) * Math.PI * 2 - Math.PI / 2;

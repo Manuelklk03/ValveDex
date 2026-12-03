@@ -151,6 +151,24 @@ export type UniverseArt = {
   modelTilt?: number;
 };
 
+// Logotipos oficiales que el mapa de universos usa en lugar del emblema dibujado (alto entre ancho; `original`: se pinta con
+// sus colores, y si no, como silueta clara porque el logotipo es negro)
+export const officialLogos: Record<
+  string,
+  { src: string; aspect: number; original: boolean }
+> = {
+  "team-fortress": {
+    src: "/images/decor/logo-team-fortress-2.webp",
+    aspect: 258 / 1200,
+    original: true,
+  },
+  "counter-strike": {
+    src: "/images/decor/logo-counter-strike.webp",
+    aspect: 74 / 640,
+    original: false,
+  },
+};
+
 export const universeArt: Record<string, UniverseArt> = {
   "half-life": {
     accent: universePalettes["half-life"].accent,

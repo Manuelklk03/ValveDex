@@ -3,7 +3,7 @@ import path from "node:path";
 import { getGameYear } from "@/domain/game";
 import { dossierArt } from "@/data/dossier-art";
 import { getChapterShots } from "@/features/games/get-game-overview";
-import { lineIcons, universeArt } from "@/data/universe-art";
+import { lineIcons, officialLogos, universeArt } from "@/data/universe-art";
 import { getEntries } from "@/features/catalog/get-entries";
 import { getGameSections } from "@/features/games/get-game-sections";
 import { getUniverseEntry } from "@/features/universes/universe-entries";
@@ -101,6 +101,7 @@ export default function HomePage() {
                   name: universe.name,
                   accent: universeArt[universe.id].accent,
                   emblem: emblem.src,
+                  logo: officialLogos[universe.id],
                   games: getOfficialGamesByUniverse(universe.id).map(
                     (game) => ({
                       name: game.name,

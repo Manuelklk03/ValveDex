@@ -3,6 +3,38 @@ import type { MediaAsset } from "@/domain/media-asset";
 // Imágenes decorativas de la interfaz: no pertenecen a ninguna ficha, pero se acreditan en /creditos
 export const decorImages: { image: MediaAsset; usedIn: string }[] = [
   {
+    usedIn: "Mapa de universos de la portada · logotipo de Team Fortress",
+    image: {
+      src: "/images/decor/logo-team-fortress-2.webp",
+      alt: "Logotipo de Team Fortress 2",
+      width: 1200,
+      height: 258,
+      source: {
+        title: "Logotipo de Team Fortress 2 en la tienda de Steam",
+        url: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/440/logo.png",
+        kind: "official",
+      },
+      credit: "Valve, logotipo original distribuido en Steam",
+      license: "Material © Valve",
+    },
+  },
+  {
+    usedIn: "Mapa de universos de la portada · logotipo de Counter-Strike",
+    image: {
+      src: "/images/decor/logo-counter-strike.webp",
+      alt: "Logotipo de Counter-Strike",
+      width: 640,
+      height: 74,
+      source: {
+        title: "Logotipo de Counter-Strike en la tienda de Steam",
+        url: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/10/logo.png",
+        kind: "official",
+      },
+      credit: "Valve, logotipo original distribuido en Steam",
+      license: "Material © Valve",
+    },
+  },
+  {
     usedIn:
       "Universo Half-Life · etapa Source 2 y dossiers de Episode One y Alyx",
     image: {
