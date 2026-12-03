@@ -10,6 +10,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 - Los continentes del mapa de universos tienen detalle propio (grietas en Half-Life, losas en Portal, estratos en Team Fortress, arbolado en Left 4 Dead y dunas en Counter-Strike) y curvas de nivel de carta topogrÃ¡fica.
 - Wheatley tiene ojo (el modelo del juego no lo trae): se apaga mientras duerme y, al notar a Chell, la pupila la sigue mientras le habla; el ojo queda de frente a Chell (antes se veía de lado).
+- Las migas del hub, los apartados y las fichas suman «← Volver al mapa» (`Breadcrumb` con `mapHref`), que lleva la cámara a la zona de esa saga.
+- Dossieres de Half-Life en escritorio: las siete puertas son más altas, la que se señala se abre a lo ancho (con la descripción y las primeras fichas sobre su foto) y las demás se apartan; la foto se oscurece solo donde va el rótulo.
 - El botón «Ver el mapa de universos» de `/universos` abre el mapa entero (`/?universo=mapa`) y no centra Half-Life.
 - Counter-Strike 1.6, Condition Zero y Deleted Scenes tienen sus propias escenas en la mesa: dos rondas por juego (los CT frenan la entrada y los T se imponen) con los modelos y animaciones originales de GoldSrc, cada una sobre el mapa de su juego. Condition Zero usa sus modelos mÃ¡s detallados; Deleted Scenes reutiliza los de 1.6.
 - Half-Life tiene cuatro escenas mÃ¡s de la Ã©poca de los episodios: Alyx y Dog resisten a tres soldados del Combine en la Ciudadela, Dog arrasa a cuatro lanzÃ¡ndoles escombros, y en White Forest las hormigas leÃ³n frenan a dos Hunters (y los Hunters acaban con tres hormigas leÃ³n). Tres modelos nuevos horneados con sus animaciones: Dog, Hunter y hormiga leÃ³n.
