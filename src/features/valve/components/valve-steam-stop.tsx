@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 import { hash } from "./valve-parts";
 import { Sparkles, STEAM_PATH } from "./valve-props";
+import { StopLight } from "./valve-light-pool";
 
 // Parada 4 · Steam: tres épocas, tres iconos. Se turnan al frente solos (o al pulsarlos) y con cada cambio el panel del fondo,
 // las luces y la tipografía del texto toman los colores de esa época. Los colores salen de la tabla de épocas de globals.css
@@ -580,14 +581,14 @@ export function SteamStop({
         />
       ))}
       <Sparkles />
-      <pointLight
+      <StopLight
         ref={light}
         position={[0, 0.5, 3]}
         intensity={16}
         distance={10}
         color={STEAM_ERA_STYLES[0].accent}
       />
-      <pointLight
+      <StopLight
         position={[-3, 2, 3]}
         intensity={6}
         distance={9}

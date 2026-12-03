@@ -7,12 +7,17 @@ import {
   Bolts,
   PipeValve,
   PipeLeak,
+  ScorchMark,
   Steam,
-  makeWallTexture,
+  TornEnd,
+  makeValvePaint,
+  makeWallMaps,
   ringBolts,
+  usePipeMaps,
   type Bolt,
   type Vent,
 } from "./valve-parts";
+import { StopLight } from "./valve-light-pool";
 
 type WallProps = {
   target: MutableRefObject<number>;
@@ -91,8 +96,15 @@ function makeGaugeFace() {
 // saliendo de él, la válvula roja de Valve. A la izquierda la pared gira en una esquina y las tuberías la siguen: por ahí
 // avanza el mundo
 export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
-  const wallMap = useMemo(() => makeWallTexture(3, 2), []);
+  const wallMaps = useMemo(() => makeWallMaps(3, 2), []);
   const faceMap = useMemo(() => makeGaugeFace(), []);
+  const paint = useMemo(() => makeValvePaint(), []);
+  const rimPaint = useMemo(() => {
+    const copy = paint.clone();
+    copy.repeat.set(6, 1);
+    copy.needsUpdate = true;
+    return copy;
+  }, [paint]);
   const needle = useRef<THREE.Group>(null);
   const wheel = useRef<THREE.Group>(null);
   const gx = portrait ? 0 : 2;
@@ -103,14 +115,34 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
   const mScale = portrait ? 0.4 : 0.5;
   const pipeX0 = CORNER_X - 0.25;
   const pipeLen = 40 - pipeX0;
+  // Texturas de tubería con la repetición de cada tramo
+  const lowMaps = usePipeMaps(pipeLen);
+  const leftMaps = usePipeMaps(BREAK_X - 0.3 - pipeX0);
+  const rightMaps = usePipeMaps(40 - (BREAK_X + 0.3));
+  const riserMaps = usePipeMaps(19);
 
   useEffect(() => {
     return () => {
-      wallMap.dispose();
+      wallMaps.map.dispose();
       faceMap.dispose();
       document.body.style.cursor = "";
     };
-  }, [wallMap, faceMap]);
+  }, [wallMaps, faceMap]);
+  useEffect(
+    () => () => {
+      paint.dispose();
+      rimPaint.dispose();
+    },
+    [paint, rimPaint],
+  );
+  useEffect(
+    () => () => {
+      for (const maps of [lowMaps, leftMaps, rightMaps, riserMaps]) {
+        maps.map.dispose();
+      }
+    },
+    [lowMaps, leftMaps, rightMaps, riserMaps],
+  );
 
   const bolts = useMemo<Bolt[]>(
     () =>
@@ -135,7 +167,7 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
       {
         p: [BREAK_X, PIPE_Y[0], PIPE_Z + 0.3],
         d: [0.35, 0.25, 0.9],
-        count: 12,
+        count: 14,
         size: 1.1,
         speed: 1.3,
         jet: true,
@@ -193,8 +225,22 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
   });
 
   const spokes = [0, 1, 2, 3, 4];
-  const pipeMaterial = (
-    <meshStandardMaterial color="#5c4a3d" metalness={0.75} roughness={0.42} />
+  // Tubería oxidada (marrón) y tubería azul grisácea, con su textura y relieve
+  const rustyPipe = (maps: { map: THREE.Texture }) => (
+    <meshStandardMaterial
+      color="#7a6350"
+      map={maps.map}
+      metalness={0.7}
+      roughness={0.5}
+    />
+  );
+  const bluePipe = (
+    <meshStandardMaterial
+      color="#566871"
+      map={riserMaps.map}
+      metalness={0.65}
+      roughness={0.5}
+    />
   );
   const upperLeft = BREAK_X - 0.3 - pipeX0;
   const upperRight = 40 - (BREAK_X + 0.3);
@@ -207,7 +253,11 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
         raycast={() => null}
       >
         <planeGeometry args={[40 - CORNER_X, 19]} />
-        <meshStandardMaterial map={wallMap} roughness={0.92} metalness={0.15} />
+        <meshStandardMaterial
+          map={wallMaps.map}
+          roughness={0.9}
+          metalness={0.2}
+        />
       </mesh>
       {/* Poste de la esquina */}
       <mesh position={[CORNER_X, 0, WALL_Z - 0.04]} raycast={() => null}>
@@ -222,7 +272,7 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
         raycast={() => null}
       >
         <cylinderGeometry args={[0.26, 0.26, pipeLen, 24]} />
-        {pipeMaterial}
+        {rustyPipe(lowMaps)}
       </mesh>
       <mesh
         position={[pipeX0 + pipeLen / 2, 1.2, PIPE_Z - 0.05]}
@@ -230,11 +280,7 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
         raycast={() => null}
       >
         <cylinderGeometry args={[0.1, 0.1, pipeLen, 16]} />
-        <meshStandardMaterial
-          color="#3d4a52"
-          metalness={0.7}
-          roughness={0.45}
-        />
+        {bluePipe}
       </mesh>
 
       {/* Tubería alta, partida por la rotura: dos tramos y un hueco oscuro con bordes irregulares */}
@@ -244,7 +290,7 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
         raycast={() => null}
       >
         <cylinderGeometry args={[0.26, 0.26, upperLeft, 24]} />
-        {pipeMaterial}
+        {rustyPipe(leftMaps)}
       </mesh>
       <mesh
         position={[BREAK_X + 0.3 + upperRight / 2, PIPE_Y[0], PIPE_Z]}
@@ -252,12 +298,29 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
         raycast={() => null}
       >
         <cylinderGeometry args={[0.26, 0.26, upperRight, 24]} />
-        {pipeMaterial}
+        {rustyPipe(rightMaps)}
       </mesh>
-      <mesh position={[BREAK_X, PIPE_Y[0], PIPE_Z]} raycast={() => null}>
-        <boxGeometry args={[0.55, 0.4, 0.4]} />
+      <mesh position={[BREAK_X, PIPE_Y[0], PIPE_Z - 0.05]} raycast={() => null}>
+        <boxGeometry args={[0.5, 0.36, 0.3]} />
         <meshStandardMaterial color="#080808" roughness={1} />
       </mesh>
+      {/* Los dos extremos del tubo, con la chapa desgarrada abierta hacia fuera */}
+      <TornEnd position={[BREAK_X - 0.3, PIPE_Y[0], PIPE_Z]} dir={1} seed={3} />
+      <TornEnd
+        position={[BREAK_X + 0.3, PIPE_Y[0], PIPE_Z]}
+        dir={-1}
+        seed={17}
+      />
+      {/* Hollín y óxido en la pared, por encima de cada rotura */}
+      <ScorchMark position={[BREAK_X, PIPE_Y[0], WALL_Z - 0.04]} width={4} />
+      <ScorchMark
+        position={[LEAK_LOW_X, PIPE_Y[1] + 0.13, WALL_Z - 0.04]}
+        width={2.8}
+      />
+      <ScorchMark
+        position={[LEAK_RISER_X - 0.1, LEAK_RISER_Y, WALL_Z - 0.04]}
+        width={2.6}
+      />
       {[-0.1, 0.12, 0.28].map((dz, i) => (
         <mesh
           key={dz}
@@ -282,11 +345,7 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
       {[7.4, 14.2].map((x) => (
         <mesh key={x} position={[x, 0, WALL_Z + 0.2]} raycast={() => null}>
           <cylinderGeometry args={[0.2, 0.2, 19, 20]} />
-          <meshStandardMaterial
-            color="#3d4a52"
-            metalness={0.7}
-            roughness={0.45}
-          />
+          {bluePipe}
         </mesh>
       ))}
 
@@ -331,11 +390,7 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
       {/* Tubería de la válvula: sube detrás del volante, con su cuerpo, y de ella sale un ramal al manómetro */}
       <mesh position={[gx, 0, WALL_Z + 0.2]} raycast={() => null}>
         <cylinderGeometry args={[0.22, 0.22, 19, 20]} />
-        <meshStandardMaterial
-          color="#3d4a52"
-          metalness={0.7}
-          roughness={0.45}
-        />
+        {bluePipe}
       </mesh>
       <mesh
         position={[gx, gy, WALL_Z + 0.35]}
@@ -444,33 +499,65 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
             document.body.style.cursor = "";
           }}
         >
+          {/* Aro, con la pintura desgastada */}
           <mesh>
-            <torusGeometry args={[1.45, 0.16, 24, 96]} />
+            <torusGeometry args={[1.45, 0.17, 28, 110]} />
             <meshStandardMaterial
-              color="#b3261a"
-              metalness={0.78}
-              roughness={0.34}
-              emissive="#4a0d08"
-              emissiveIntensity={0.6}
+              color="#ffffff"
+              map={rimPaint}
+              metalness={0.55}
+              roughness={0.42}
+              emissive="#3a0905"
+              emissiveIntensity={0.5}
             />
           </mesh>
+          {/* Buje central: cuerpo, tapa abombada y tuerca hexagonal */}
           <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.32, 0.32, 0.3, 32]} />
+            <cylinderGeometry args={[0.36, 0.4, 0.3, 32]} />
             <meshStandardMaterial
-              color="#3b3b40"
+              color="#34343a"
+              metalness={0.9}
+              roughness={0.32}
+            />
+          </mesh>
+          <mesh position={[0, 0, 0.2]} scale={[1, 1, 0.55]}>
+            <sphereGeometry args={[0.3, 24, 16]} />
+            <meshStandardMaterial
+              color="#5d5d63"
+              metalness={0.9}
+              roughness={0.28}
+            />
+          </mesh>
+          <mesh position={[0, 0, 0.34]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.13, 0.13, 0.14, 6]} />
+            <meshStandardMaterial
+              color="#8d8a82"
               metalness={0.9}
               roughness={0.3}
             />
           </mesh>
+          {/* Cinco radios que van del buje al aro, con su refuerzo en la unión */}
           {spokes.map((i) => (
-            <mesh key={i} rotation={[0, 0, (i / 5) * Math.PI]}>
-              <boxGeometry args={[0.13, 2.9, 0.13]} />
-              <meshStandardMaterial
-                color="#8d1f15"
-                metalness={0.8}
-                roughness={0.4}
-              />
-            </mesh>
+            <group key={i} rotation={[0, 0, (i / 5) * Math.PI * 2]}>
+              <mesh position={[0, 0.82, 0]}>
+                <cylinderGeometry args={[0.07, 0.115, 1.3, 14]} />
+                <meshStandardMaterial
+                  color="#ffffff"
+                  map={paint}
+                  metalness={0.55}
+                  roughness={0.45}
+                />
+              </mesh>
+              <mesh position={[0, 1.42, 0]}>
+                <sphereGeometry args={[0.15, 16, 12]} />
+                <meshStandardMaterial
+                  color="#ffffff"
+                  map={paint}
+                  metalness={0.55}
+                  roughness={0.42}
+                />
+              </mesh>
+            </group>
           ))}
         </group>
       </group>
@@ -484,19 +571,19 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
           emissiveIntensity={2.2}
         />
       </mesh>
-      <pointLight
+      <StopLight
         position={[-3, 4.2, WALL_Z + 2]}
         intensity={55}
         distance={16}
         color="#ffd9a0"
       />
-      <pointLight
+      <StopLight
         position={[gx, gy, WALL_Z + 3.4]}
         intensity={40}
         distance={12}
         color="#ff5a3c"
       />
-      <pointLight
+      <StopLight
         position={[BREAK_X, PIPE_Y[0], WALL_Z + 1.4]}
         intensity={8}
         distance={6}

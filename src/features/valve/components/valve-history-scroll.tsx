@@ -15,6 +15,7 @@ import {
   SteamBadge,
   ValveBadge,
 } from "./valve-props";
+import { StopLight } from "./valve-light-pool";
 
 // Un párrafo de la historia: el año y su texto
 export type HistoryLine = { year: string; text: string };
@@ -296,7 +297,7 @@ export function HistoryScroll({
           <group rotation={[0, -0.75, 0]}>
             <VrHeadset />
           </group>
-          <pointLight
+          <StopLight
             position={[-0.5, 0.8, 1.5]}
             intensity={5}
             distance={4}
@@ -311,7 +312,7 @@ export function HistoryScroll({
         </group>
       </group>
       <Sparkles />
-      <pointLight
+      <StopLight
         position={[0, 0.5, 2.4]}
         intensity={8}
         distance={7}

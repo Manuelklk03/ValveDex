@@ -7,13 +7,16 @@ import {
   Bolts,
   PipeLeak,
   PipeValve,
+  ScorchMark,
   Steam,
-  makeWallTexture,
+  makeWallMaps,
   ringBolts,
+  usePipeMaps,
   type Bolt,
   type Vent,
 } from "./valve-parts";
 import { CORNER_X, WALL_Z } from "./valve-wall";
+import { StopLight } from "./valve-light-pool";
 
 // Pasillo por el que avanza el mundo: empieza en la esquina de la pared, entre el lado del bloque (x = CORNER_X) y una
 // pared opuesta, con el suelo, el techo, tuberías atornilladas a lo largo, lámparas y vapor
@@ -35,8 +38,9 @@ type CorridorProps = {
 };
 
 export function ValveCorridor({ reduced }: CorridorProps) {
-  const sideMap = useMemo(() => makeWallTexture(LENGTH / 13, 2), []);
-  const farMap = useMemo(() => makeWallTexture(LENGTH / 13, 2), []);
+  const sideMap = useMemo(() => makeWallMaps(LENGTH / 13, 2), []);
+  const farMap = useMemo(() => makeWallMaps(LENGTH / 13, 2), []);
+  const pipeMaps = usePipeMaps(LENGTH);
   const travelingLight = useRef<THREE.PointLight>(null);
   const flangeZ = useMemo(
     () =>
@@ -49,10 +53,16 @@ export function ValveCorridor({ reduced }: CorridorProps) {
 
   useEffect(() => {
     return () => {
-      sideMap.dispose();
-      farMap.dispose();
+      sideMap.map.dispose();
+      farMap.map.dispose();
     };
   }, [sideMap, farMap]);
+  useEffect(
+    () => () => {
+      pipeMaps.map.dispose();
+    },
+    [pipeMaps],
+  );
 
   const bolts = useMemo<Bolt[]>(
     () =>
@@ -119,7 +129,11 @@ export function ValveCorridor({ reduced }: CorridorProps) {
         raycast={() => null}
       >
         <planeGeometry args={[LENGTH, 19]} />
-        <meshStandardMaterial map={sideMap} roughness={0.92} metalness={0.15} />
+        <meshStandardMaterial
+          map={sideMap.map}
+          roughness={0.9}
+          metalness={0.2}
+        />
       </mesh>
       {/* Pared opuesta, que arranca antes: el pasillo se abre a una sala al principio */}
       <mesh
@@ -128,7 +142,11 @@ export function ValveCorridor({ reduced }: CorridorProps) {
         raycast={() => null}
       >
         <planeGeometry args={[LENGTH + 14, 19]} />
-        <meshStandardMaterial map={farMap} roughness={0.95} metalness={0.1} />
+        <meshStandardMaterial
+          map={farMap.map}
+          roughness={0.95}
+          metalness={0.12}
+        />
       </mesh>
       {/* Suelo y techo */}
       <mesh
@@ -181,9 +199,10 @@ export function ValveCorridor({ reduced }: CorridorProps) {
           >
             <cylinderGeometry args={[0.26, 0.26, LENGTH, 24]} />
             <meshStandardMaterial
-              color="#5c4a3d"
-              metalness={0.75}
-              roughness={0.42}
+              color="#7a6350"
+              map={pipeMaps.map}
+              metalness={0.7}
+              roughness={0.5}
             />
           </mesh>
           {flangeZ.map((z) => (
@@ -216,12 +235,18 @@ export function ValveCorridor({ reduced }: CorridorProps) {
 
       <Steam vents={vents} reduced={reduced} />
       {LEAK_Z.map((z) => (
-        <PipeLeak
-          key={z}
-          position={[PIPE_X - 0.25, PIPE_HEIGHTS[0] + 0.05, z]}
-          normal={[-1, 0.1, 0]}
-          size={1.1}
-        />
+        <group key={z}>
+          <ScorchMark
+            position={[CORNER_X - 0.03, PIPE_HEIGHTS[0] + 0.05, z]}
+            width={3.4}
+            rotationY={-Math.PI / 2}
+          />
+          <PipeLeak
+            position={[PIPE_X - 0.25, PIPE_HEIGHTS[0] + 0.05, z]}
+            normal={[-1, 0.1, 0]}
+            size={1.1}
+          />
+        </group>
       ))}
 
       {/* Lámparas del techo */}
@@ -239,7 +264,7 @@ export function ValveCorridor({ reduced }: CorridorProps) {
           />
         </mesh>
       ))}
-      <pointLight
+      <StopLight
         ref={travelingLight}
         position={[-14, 3.2, 0]}
         intensity={95}

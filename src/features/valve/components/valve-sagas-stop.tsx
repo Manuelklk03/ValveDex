@@ -14,6 +14,7 @@ import { Emblem } from "@/components/ui/space-parts";
 import { Action } from "./valve-sagas-action";
 import { SCENES, SceneAction } from "./valve-scenes";
 import { Sparkles } from "./valve-props";
+import { StopLight } from "./valve-light-pool";
 
 // Parada 5 · Universos: una mesa-mapa vista desde arriba. Cada saga es un territorio con el suelo y el decorado de su
 // temática; sus juegos son hitos con su icono de línea sobre un pedestal. Al acercar el cursor, el territorio se levanta, sus
@@ -1903,7 +1904,7 @@ function Territory({
             toneMapped={false}
           />
         </mesh>
-        <pointLight
+        <StopLight
           position={[0, 1.3, 0.3]}
           intensity={1.6}
           distance={4}

@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { STEAM_PATH } from "./valve-props";
 import { Clipping, MapCard, Pinned, Polaroid, StickyNote } from "./valve-board";
 import { Steam, hash, type Vent } from "./valve-parts";
+import { StopLight } from "./valve-light-pool";
 
 // Una persona de Valve para los paneles: nombre, cargo y, si hay foto libre, su ruta
 export type StationPerson = {
@@ -652,7 +653,7 @@ function Crown() {
           emissiveIntensity={1}
         />
       </mesh>
-      <pointLight
+      <StopLight
         position={[0, 0.3, 0.9]}
         intensity={4}
         distance={4}
@@ -804,8 +805,8 @@ function ImagePortrait({ src, reduced }: { src: string; reduced: boolean }) {
           />
         </mesh>
       </group>
-      <pointLight ref={light} intensity={10} distance={7} color="#ffd98a" />
-      <pointLight
+      <StopLight ref={light} intensity={10} distance={7} color="#ffd98a" />
+      <StopLight
         position={[-2.4, 1.6, 0.8]}
         intensity={4}
         distance={6}
@@ -932,7 +933,7 @@ export function PeopleStop({
   const withPhoto = shown;
   return (
     <group ref={root}>
-      <pointLight
+      <StopLight
         ref={spot}
         position={[0, 0, 1.6]}
         intensity={9}
