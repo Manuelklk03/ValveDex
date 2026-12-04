@@ -154,19 +154,24 @@ export function GameDossier({
       >
         {statuses.map(({ section, entryNames, isAvailable, label }, index) => {
           const preview = previews[section.id];
+          // Sin foto propia (lore, curiosidades…), la puerta enseña la escena del juego en vez de quedar vacía
+          const doorSrc =
+            preview?.thumbnail?.src ??
+            (corridor && isAvailable ? art?.backdrop : undefined);
+          const doorIsCapture = preview ? preview.isCapture : true;
           return (
             <li
               key={section.id}
               className={`${styles["game-dossier__sector"]} ${styles[`game-dossier__sector--${section.id}`]} ${isAvailable ? "" : styles["game-dossier__sector--empty"]}`}
               data-expandable={isAvailable || undefined}
             >
-              {preview?.thumbnail && (
+              {doorSrc && (
                 <span
-                  className={`${styles["game-dossier__door"]} ${preview.isCapture ? styles["game-dossier__door--capture"] : ""}`}
+                  className={`${styles["game-dossier__door"]} ${doorIsCapture ? styles["game-dossier__door--capture"] : ""}`}
                   aria-hidden="true"
                 >
                   <Image
-                    src={preview.thumbnail.src}
+                    src={doorSrc}
                     alt=""
                     fill
                     sizes="(min-width: 64rem) 14vw, 45vw"
