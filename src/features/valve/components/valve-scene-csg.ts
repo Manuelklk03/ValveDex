@@ -25,8 +25,8 @@ const STRIDE = (154 / UNITS) * SIZE;
 // Duración en segundos de cada muerte (death1, gutshot y head)
 const DEATH = { die: 1.2, gut: 1.8, spin: 1.9 } as const;
 
-type Cls = "ct1" | "ct2" | "t1" | "t2";
-type Kit = Record<Cls, { model: string; weapon: string; gun: Gun }>;
+export type Cls = "ct1" | "ct2" | "t1" | "t2";
+export type Kit = Record<Cls, { model: string; weapon: string; gun: Gun }>;
 
 const RIFLE: Gun = { rate: 0.13, color: "#ffe2a0", speed: 3.6, height: 0.3 };
 const SMG: Gun = { rate: 0.1, color: "#ffe2a0", speed: 3.6, height: 0.3 };
@@ -99,8 +99,11 @@ const rush = (
   dies?: Fighter["dies"],
 ): Fighter => ({ cls, team, from, to, move, look, shots: [], dies });
 
-function makeScenes(kitId: string, game: string, label: string): Scene[] {
-  const roster = rosterOf(KITS[kitId]);
+export function makeScenes(
+  roster: Roster<Cls>,
+  game: string,
+  label: string,
+): Scene[] {
   const scene = (name: string, actors: Fighter[]): Scene => ({
     name: `${label}: ${name}`,
     game,
@@ -183,10 +186,14 @@ function makeScenes(kitId: string, game: string, label: string): Scene[] {
 }
 
 export const csgScenes: Scene[] = [
-  ...makeScenes("cs16", "counter-strike", "Counter-Strike 1.6"),
-  ...makeScenes("cz", "counter-strike-condition-zero", "Condition Zero"),
+  ...makeScenes(rosterOf(KITS.cs16), "counter-strike", "Counter-Strike 1.6"),
   ...makeScenes(
-    "ds",
+    rosterOf(KITS.cz),
+    "counter-strike-condition-zero",
+    "Condition Zero",
+  ),
+  ...makeScenes(
+    rosterOf(KITS.ds),
     "counter-strike-condition-zero-deleted-scenes",
     "Deleted Scenes",
   ),
