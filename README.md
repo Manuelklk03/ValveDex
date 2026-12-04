@@ -1,4 +1,13 @@
 <h1 align="center">λ ValveDex</h1>
+<p align="center"><strong>Un atlas interactivo para explorar los universos de Valve</strong></p>
+
+[![CI](https://github.com/Manuelklk03/ValveDex/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Manuelklk03/ValveDex/actions/workflows/ci.yml)
+![Licencia Sin especificar](https://img.shields.io/badge/Licencia-Sin%20especificar-666666?style=flat-square)
+![Next.js 16.4.6](https://img.shields.io/badge/Next.js-16.4.6-222222?style=flat-square&logo=nextdotjs)
+![React 19.3.0](https://img.shields.io/badge/React-19.3.0-149ECA?style=flat-square&logo=react)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript)
+![Three.js 0.187](https://img.shields.io/badge/Three.js-0.187-252525?style=flat-square&logo=threedotjs)
+![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker)
 
 <p align="center">
   <a href="https://github.com/Manuelklk03/ValveDex/actions/workflows/ci.yml">
