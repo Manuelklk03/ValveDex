@@ -393,6 +393,15 @@ jobs.cs2 = [
     out: `cs2-${model.replace(/_/g, "-")}`,
     cs2: `agents/models/${folder}/${model}.vmdl_c`,
     texture: 512,
+    // Clips de fusil (apuntar, correr, disparar) y tres muertes; el arma cuelga del hueso «wpn»
+    anim: [
+      "aim=idle_rifle.vnmclip_c:1",
+      "run=run_n_rifle.vnmclip_c:8:loop",
+      "shoot=shoot_rifle.vnmclip+non_additive.vnmclip_c:4:loop",
+      "die=animation/anims/world/shared/death_chest_a.vnmclip_c:10",
+      "gut=animation/anims/world/shared/death_gut_a.vnmclip_c:8",
+      "spin=animation/anims/world/shared/death_rshoulder.vnmclip_c:10",
+    ].join(","),
   })),
   ...[
     ["ak47", "rif_ak47"],
@@ -592,6 +601,7 @@ for (const job of jobs[universe]) {
         {
           env: {
             ...process.env,
+            ...(job.anim && { ANIM: job.anim, ATTACH_BONE: "wpn" }),
             GLB_TEXTURE_MAX: String(job.texture ?? 512),
           },
           encoding: "utf8",
