@@ -2089,6 +2089,24 @@
   }
 }
 
+/* --- Sin marco de carpeta (escritorio): el dossier es una franja a todo el ancho de la etapa, sin esquinas ni sombra de
+   tarjeta, con el contenido alineado a la misma columna de siempre --- */
+@media (min-width: 64rem) {
+  .game-dossier--corridor {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    /* El relleno lateral crece con el ancho: las bandas de color a sangre (Blue Shift) lo usan como margen negativo */
+    --dossier-padding: max(3rem, calc((100vw - 72rem) / 2 + 3rem));
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Sin carpeta no hay pestaña */
+  .game-dossier--corridor .game-dossier__tab {
+    display: none;
+  }
+}
+
 /* --- Puertas vivas (escritorio): la puerta que se señala se abre a lo ancho, enseña su foto entera y cuenta qué hay dentro.
    Sustituye a las siete tarjetas iguales con velo oscuro: la foto es el protagonista y el resto de puertas se aparta --- */
 @media (min-width: 64rem) {
