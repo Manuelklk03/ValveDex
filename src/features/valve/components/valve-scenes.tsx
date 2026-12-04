@@ -8,6 +8,7 @@ import { Mini, type Model } from "./valve-sagas-action";
 import { csScenes } from "./valve-scene-cs";
 import { csgScenes } from "./valve-scene-csg";
 import { cs2Scenes } from "./valve-scene-cs2";
+import { csgoScenes } from "./valve-scene-csgo";
 import { l4dScenes } from "./valve-scene-l4d";
 import { hlScenes } from "./valve-scene-hl";
 import { hl2Scenes } from "./valve-scene-hl2";
@@ -91,7 +92,7 @@ export type Scene = {
 
 export const SCENES: Record<string, Scene[]> = {
   "left-4-dead": l4dScenes,
-  "counter-strike": [...csScenes, ...csgScenes, ...cs2Scenes],
+  "counter-strike": [...csScenes, ...csgScenes, ...csgoScenes, ...cs2Scenes],
   "half-life": [...hlScenes, ...hl2Scenes, ...epScenes],
   portal: portalScenes,
   "team-fortress": [...tfcScenes, ...tf2Scenes],
