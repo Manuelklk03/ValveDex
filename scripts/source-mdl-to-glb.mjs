@@ -20,6 +20,14 @@ const skin = Number(skinArg ?? 0);
 if ([...bodies, skin].some((n) => !Number.isInteger(n) || n < 0))
   throw new Error("Cuerpos y piel deben ser enteros desde 0");
 
+// ROLL_X=<grados> gira el modelo sobre X al escribirlo: los agentes de CS:GO vienen tumbados en su pose de referencia
+const ROLL = (Number(process.env.ROLL_X) || 0) * (Math.PI / 180);
+const rollX = (x, y, z) => [
+  x,
+  y * Math.cos(ROLL) - z * Math.sin(ROLL),
+  y * Math.sin(ROLL) + z * Math.cos(ROLL),
+];
+
 const MOUNTS = {
   hl2: ["hl2"],
   episodic: ["episodic", "hl2"],
@@ -368,8 +376,8 @@ for (let p = 0; p < bodyPartCount; p++) {
       if (!g.remap.has(global)) {
         const v = vertexAt(global);
         // Z hacia arriba (Source) a Y hacia arriba (glTF), como el conversor de GoldSrc
-        g.pos.push(v.pos[0], v.pos[2], -v.pos[1]);
-        g.nrm.push(v.nrm[0], v.nrm[2], -v.nrm[1]);
+        g.pos.push(...rollX(v.pos[0], v.pos[2], -v.pos[1]));
+        g.nrm.push(...rollX(v.nrm[0], v.nrm[2], -v.nrm[1]));
         if (eye) {
           const from = sub(v.pos, eye.center);
           g.uv.push(
