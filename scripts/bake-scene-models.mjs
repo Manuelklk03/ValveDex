@@ -353,8 +353,17 @@ const csgoPlayer = (side, model) => ({
   model: `player/custom_player/legacy/${model}`,
   texture: 384,
   side,
-  // Vienen tumbados: 90° sobre X los pone de pie, mirando a +z (yaw 0 en la escena)
-  roll: 90,
+  // En la pose de referencia vienen tumbados: las animaciones (animset_ct y animset_t, incluidas en el modelo) los ponen de pie.
+  // Su muerte es una pose final (el juego usa muñecos de trapo), así que cada caída cruza del apuntar a esa pose
+  anim: [
+    "aim=rifle_aim_idle:1",
+    "run=rifle_aim_run+~move@1:8:loop",
+    "shoot=rifle_fire+rifle_aim_idle:4:loop",
+    "die=rifle_aim_idle>death_pose_head:10",
+    "gut=rifle_aim_idle>death_pose_head_crouch:8",
+    "spin=rifle_aim_idle>death_pose_head:10",
+  ].join(","),
+  attach: "models/weapons/w_rif_ak47.mdl",
 });
 jobs.csgo = [
   ...["ctm_sas", "ctm_gign", "ctm_gsg9", "ctm_fbi"].map((m) =>
