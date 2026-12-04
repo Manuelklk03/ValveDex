@@ -5,6 +5,29 @@
   max-width: calc(100vw - 2rem);
   font-family: var(--font-plex-mono), monospace;
   font-size: 0.8125rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.25rem;
+}
+
+/* Salida rápida al mapa 3D: mismo aspecto que un paso enlazado, con la flecha por delante */
+.breadcrumb__map {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--foreground);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 160ms ease-out;
+}
+
+.breadcrumb__map:hover {
+  text-decoration-color: currentColor;
 }
 
 .breadcrumb__list {

@@ -309,6 +309,123 @@ jobs.tfc = [
   },
 ];
 
+// Counter-Strike 1.6, Condition Zero y Deleted Scenes (GoldSrc): cada modelo de jugador lleva sus animaciones y el arma de
+// p_*.mdl en la mano. Las secuencias dependen del tipo de arma (carbine, rifle, mp5, ak47 o shotgun). La carrera usa el
+// torso apuntando (mezcla 0.5 = recto) sobre las piernas de «run». Las armas se hornean una vez, de cstrike, para los tres.
+// Deleted Scenes usa los mismos modelos que Counter-Strike 1.6 (salen idénticos de su carpeta czeror)
+// [carpeta de datos, prefijo, modelo, arma, secuencias]
+const CSG = `${STEAM}/Half-Life`;
+const csgClips = (seq, shots) =>
+  `aim=ref_aim_${seq}@0.5:1,` +
+  `shoot=ref_shoot_${seq}@0.5:${shots}:loop,` +
+  `run=ref_aim_${seq}@0.5+run:8:loop,` +
+  "die=death1:10,gut=gutshot:8,spin=head:8";
+const CS_GOLDSRC = [
+  ["cstrike", "cs16", "urban", "m4a1", "carbine", 5],
+  ["cstrike", "cs16", "gign", "mp5", "mp5", 5],
+  ["cstrike", "cs16", "terror", "ak47", "ak47", 6],
+  ["cstrike", "cs16", "leet", "m3", "shotgun", 6],
+  ["czero", "cz", "sas", "sg552", "rifle", 6],
+  ["czero", "cz", "gsg9", "m4a1", "carbine", 5],
+  ["czero", "cz", "guerilla", "ak47", "ak47", 6],
+  ["czero", "cz", "arctic", "galil", "rifle", 6],
+];
+jobs.cs.push(
+  ...CS_GOLDSRC.map(([folder, prefix, model, weapon, seq, shots]) => ({
+    out: `${prefix}-${model}`,
+    goldsrc: `${CSG}/${folder}/models/player/${model}/${model}.mdl`,
+    anim: csgClips(seq, shots),
+    attach: `Bip01 R Hand|${CSG}/cstrike/models/p_${weapon}.mdl`,
+    texture: 384,
+  })),
+  ...["m4a1", "mp5", "ak47", "m3", "sg552", "galil", "aug"].map((w) => ({
+    out: `csg-w-${w}`,
+    goldsrcStatic: `${CSG}/cstrike/models/p_${w}.mdl`,
+  })),
+);
+
+// Counter-Strike: Global Offensive (Source, carpeta «csgo legacy»): agentes y armas en pose de referencia. Sus animaciones
+// viven en animset_ct/animset_t (includemodel con otro esqueleto) y el animador aún no las lee, así que no llevan clips
+const csgoPlayer = (side, model) => ({
+  out: `csgo-${model.replace(/_/g, "-")}`,
+  game: "csgo legacy",
+  mod: "csgo",
+  model: `player/custom_player/legacy/${model}`,
+  texture: 384,
+  side,
+  // En la pose de referencia vienen tumbados: las animaciones (animset_ct y animset_t, incluidas en el modelo) los ponen de pie.
+  // Su muerte es una pose final (el juego usa muñecos de trapo), así que cada caída cruza del apuntar a esa pose
+  anim: [
+    "aim=rifle_aim_idle:1",
+    "run=rifle_aim_run+~move@1:8:loop",
+    "shoot=rifle_fire+rifle_aim_idle:4:loop",
+    "die=rifle_aim_idle>death_pose_head:10",
+    "gut=rifle_aim_idle>death_pose_head_crouch:8",
+    "spin=rifle_aim_idle>death_pose_head:10",
+  ].join(","),
+  attach: "models/weapons/w_rif_ak47.mdl",
+});
+jobs.csgo = [
+  ...["ctm_sas", "ctm_gign", "ctm_gsg9", "ctm_fbi"].map((m) =>
+    csgoPlayer("ct", m),
+  ),
+  ...[
+    "tm_leet_varianta",
+    "tm_phoenix",
+    "tm_balkan_variantj",
+    "tm_professional",
+  ].map((m) => csgoPlayer("t", m)),
+  ...[
+    "w_rif_ak47",
+    "w_rif_m4a1",
+    "w_snip_awp",
+    "w_pist_deagle",
+    "w_pist_glock18",
+  ].map((w) => ({
+    out: `csgo-${w.replace(/_/g, "-")}`,
+    game: "csgo legacy",
+    mod: "csgo",
+    model: `weapons/${w}`,
+    texture: 256,
+  })),
+];
+
+// Counter-Strike 2 (Source 2): agentes y armas en pose de referencia, con scripts/cs2-vmdl-to-glb.mjs (@gmvjs/source2).
+// Los agentes salen de pie y mirando a +z; las armas, con el cañón hacia +x
+jobs.cs2 = [
+  ...[
+    ["ctm_sas", "ctm_sas"],
+    ["ctm_fbi", "ctm_fbi"],
+    ["tm_leet", "tm_leet_varianta"],
+    ["tm_phoenix", "tm_phoenix"],
+  ].map(([folder, model]) => ({
+    out: `cs2-${model.replace(/_/g, "-")}`,
+    cs2: `agents/models/${folder}/${model}.vmdl_c`,
+    texture: 512,
+    // Clips de fusil (apuntar, correr, disparar) y tres muertes; el arma cuelga del hueso «wpn»
+    anim: [
+      "aim=idle_rifle.vnmclip_c:1",
+      "run=run_n_rifle.vnmclip_c:8:loop",
+      "shoot=shoot_rifle.vnmclip+non_additive.vnmclip_c:4:loop",
+      "die=animation/anims/world/shared/death_chest_a.vnmclip_c:10",
+      "gut=animation/anims/world/shared/death_gut_a.vnmclip_c:8",
+      "spin=animation/anims/world/shared/death_rshoulder.vnmclip_c:10",
+    ].join(","),
+  })),
+  ...[
+    ["ak47", "rif_ak47"],
+    ["m4a4", "rif_m4a4"],
+    ["m4a1_silencer", "rif_m4a1_silencer"],
+    ["awp", "snip_awp"],
+    ["deagle", "pist_deagle"],
+    ["glock18", "pist_glock18"],
+  ].map(([folder, name]) => ({
+    out: `cs2-w-${name.replace(/_/g, "-")}`,
+    cs2: `weapons/models/${folder}/weapon_${name}.vmdl_c`,
+    texture: 512,
+  })),
+];
+
 // Team Fortress 2 (Source): los mercenarios con su arma principal. La piel 0 es RED y la 1, BLU. La carrera es la mezcla 7
 // de run_PRIMARY (hacia delante, la de zancada más larga); disparar es la capa de ataque sobre la pose de reposo.
 // [clase, modelo, arma, equipo]
@@ -446,6 +563,30 @@ jobs.hl2 = [
     model: `weapons/w_${weapon}`,
     texture: 256,
   })),
+  // Episodios: Dog (los clips están en dog_animations.mdl), el Hunter y las hormigas león. Ninguno muere con animación:
+  // «ragdoll» es la pose de referencia y el motor los derriba. Sin arma: atacan cuerpo a cuerpo o con el cañón del Hunter
+  {
+    out: "hl2-dog",
+    game: "Half-Life 2",
+    mod: "episodic",
+    model: "dog",
+    anim: "aim=idle01:1,shoot=throw:6:loop,run=run_all:6:loop,die=ragdoll:1,gut=ragdoll:1",
+  },
+  {
+    out: "hl2-hunter",
+    game: "Half-Life 2",
+    mod: "ep2",
+    model: "hunter",
+    anim: "aim=idle1:1,shoot=shoot_minigun:4:loop,run=charge_loop:6:loop,die=ragdoll:1,gut=ragdoll:1",
+  },
+  {
+    out: "hl2-antlion",
+    game: "Half-Life 2",
+    mod: "hl2",
+    model: "antlion",
+    texture: 384,
+    anim: "aim=Idle:1,shoot=attack1:6:loop,run=run_all@4:6:loop,die=ragdoll:1,gut=ragdoll:1",
+  },
 ];
 
 // Cada modelo horneado se comprime con meshopt (casi la mitad de peso); NO_MESHOPT=1 lo deja sin comprimir
@@ -461,6 +602,25 @@ mkdirSync(dir, { recursive: true });
 for (const job of jobs[universe]) {
   if (filter && !job.out.includes(filter)) continue;
   try {
+    // Source 2 (Counter-Strike 2) tiene el suyo
+    if (job.cs2) {
+      const out = execFileSync(
+        "node",
+        ["scripts/cs2-vmdl-to-glb.mjs", job.cs2, `${dir}/${job.out}.glb`],
+        {
+          env: {
+            ...process.env,
+            ...(job.anim && { ANIM: job.anim, ATTACH_BONE: "wpn" }),
+            GLB_TEXTURE_MAX: String(job.texture ?? 512),
+          },
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "pipe"],
+        },
+      );
+      await shrink(`${dir}/${job.out}.glb`);
+      console.log(out.trim().split("\n").pop());
+      continue;
+    }
     // Los modelos de GoldSrc usan sus propios convertidores
     if (job.goldsrc || job.goldsrcStatic) {
       const out = execFileSync(
@@ -516,6 +676,7 @@ for (const job of jobs[universe]) {
             ATTACH: `${job.attachBone ?? "ValveBiped.weapon_bone"}|${job.attach}`,
           }),
           GLB_TEXTURE_MAX: String(job.texture ?? 512),
+          ...(job.roll && { ROLL_X: String(job.roll) }),
           ...(job.selfillum && { SELFILLUM_TINT: job.selfillum }),
           ...(job.skip && { SKIP_MATERIAL: job.skip }),
         },

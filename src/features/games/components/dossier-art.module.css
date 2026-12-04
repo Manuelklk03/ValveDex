@@ -248,6 +248,14 @@
   }
 }
 
+/* El dossier es una franja a todo el ancho: el protagonista queda en la columna de contenido, no pegado al borde */
+@media (min-width: 64rem) {
+  .dossier-art--corridor .dossier-art__icons,
+  .dossier-art--corridor .dossier-art__model {
+    right: max(3rem, calc((100vw - 72rem) / 2 + 3rem));
+  }
+}
+
 /* El puntero mueve cada capa a distinta velocidad: la escena al revés, el modelo el que más */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .dossier-art--corridor .dossier-art__backdrop {

@@ -20,6 +20,14 @@ const skin = Number(skinArg ?? 0);
 if ([...bodies, skin].some((n) => !Number.isInteger(n) || n < 0))
   throw new Error("Cuerpos y piel deben ser enteros desde 0");
 
+// ROLL_X=<grados> gira el modelo sobre X al escribirlo: los agentes de CS:GO vienen tumbados en su pose de referencia
+const ROLL = (Number(process.env.ROLL_X) || 0) * (Math.PI / 180);
+const rollX = (x, y, z) => [
+  x,
+  y * Math.cos(ROLL) - z * Math.sin(ROLL),
+  y * Math.sin(ROLL) + z * Math.cos(ROLL),
+];
+
 const MOUNTS = {
   hl2: ["hl2"],
   episodic: ["episodic", "hl2"],
@@ -30,6 +38,8 @@ const MOUNTS = {
   portal: ["portal", "hl2"],
   portal2: ["portal2_dlc2", "portal2_dlc1", "portal2"],
   cstrike: ["cstrike", "hl2"],
+  // Counter-Strike: Global Offensive (carpeta «csgo legacy»: la instalación actual es Source 2 y no trae estos modelos)
+  csgo: ["csgo"],
 };
 if (!MOUNTS[mod])
   throw new Error(`Mod desconocido: ${mod} (${Object.keys(MOUNTS)})`);
@@ -366,8 +376,8 @@ for (let p = 0; p < bodyPartCount; p++) {
       if (!g.remap.has(global)) {
         const v = vertexAt(global);
         // Z hacia arriba (Source) a Y hacia arriba (glTF), como el conversor de GoldSrc
-        g.pos.push(v.pos[0], v.pos[2], -v.pos[1]);
-        g.nrm.push(v.nrm[0], v.nrm[2], -v.nrm[1]);
+        g.pos.push(...rollX(v.pos[0], v.pos[2], -v.pos[1]));
+        g.nrm.push(...rollX(v.nrm[0], v.nrm[2], -v.nrm[1]));
         if (eye) {
           const from = sub(v.pos, eye.center);
           g.uv.push(
@@ -534,7 +544,31 @@ if (process.env.ANIM) {
         delta: animator.isDelta(ref),
       };
     };
-    const [top, ...baseList] = seqPart.split("+").map(resolve);
+    // «Desde>Hasta»: un clip que cruza de la primera pose de una secuencia a la primera de otra (la caída de los modelos
+    // de CS:GO, cuya muerte es solo una pose final porque el juego usa muñecos de trapo). Dura un segundo.
+    const pair = seqPart.includes(">")
+      ? seqPart.split(">").map((name) => {
+          const ref = animator.find(name);
+          if (!ref) throw new Error(`secuencia no encontrada: ${name}`);
+          return animator.sample(animator.describe(ref), 0);
+        })
+      : null;
+    const mixPoses = (a, b, t) =>
+      animator.bones.map((bone, i) => {
+        const pa = a[i] ?? { pos: bone.pos, quat: bone.quat };
+        const pb = b[i] ?? { pos: bone.pos, quat: bone.quat };
+        const sign =
+          pa.quat.reduce((s, v, k) => s + v * pb.quat[k], 0) < 0 ? -1 : 1;
+        const quat = pa.quat.map((v, k) => v + (sign * pb.quat[k] - v) * t);
+        const len = Math.hypot(...quat) || 1;
+        return {
+          pos: pa.pos.map((v, k) => v + (pb.pos[k] - v) * t),
+          quat: quat.map((v) => v / len),
+        };
+      });
+    const [top, ...baseList] = pair
+      ? [{ info: { frames: 30, fps: 30 }, delta: false }]
+      : seqPart.split("+").map(resolve);
     const info = top.info;
     const count = Number(countPart) || 1;
     const loop = mode === "loop";
@@ -544,9 +578,24 @@ if (process.env.ANIM) {
         : count === 1
           ? 0
           : Math.round((k * (info.frames - 1)) / (count - 1));
-      let poses = animator.sample(info, frame);
+      let poses = pair
+        ? mixPoses(
+            pair[0],
+            pair[1],
+            // Arranca despacio y acelera al caer
+            (count === 1 ? 0 : k / (count - 1)) ** 1.6,
+          )
+        : animator.sample(info, frame);
       if (baseList.length > 0) {
-        const phase = info.frames > 1 ? frame / (info.frames - 1) : 0;
+        // Una capa de una sola pose (CS:GO: la postura de correr con el arma) deja que la base avance por su cuenta
+        const phase =
+          info.frames > 1
+            ? frame / (info.frames - 1)
+            : loop
+              ? k / count
+              : count === 1
+                ? 0
+                : k / (count - 1);
         const baseFrame = (layer) =>
           layer.sync ? Math.round(phase * (layer.info.frames - 1)) : 0;
         const last = baseList[baseList.length - 1];
@@ -589,7 +638,14 @@ if (process.env.ANIM) {
       start,
       count,
       loop,
-      seconds: Number((info.frames / info.fps).toFixed(2)),
+      seconds: Number(
+        (
+          Math.max(
+            info.frames,
+            ...baseList.filter((l) => l.sync).map((l) => l.info.frames),
+          ) / info.fps
+        ).toFixed(2),
+      ),
     };
     start += count;
   }

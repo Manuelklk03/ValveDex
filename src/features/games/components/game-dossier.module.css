@@ -2089,6 +2089,106 @@
   }
 }
 
+/* --- Sin marco de carpeta (escritorio): el dossier es una franja a todo el ancho de la etapa, sin esquinas ni sombra de
+   tarjeta, con el contenido alineado a la misma columna de siempre --- */
+@media (min-width: 64rem) {
+  .game-dossier--corridor {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    /* El relleno lateral crece con el ancho: las bandas de color a sangre (Blue Shift) lo usan como margen negativo */
+    --dossier-padding: max(3rem, calc((100vw - 72rem) / 2 + 3rem));
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Sin carpeta no hay pestaña */
+  .game-dossier--corridor .game-dossier__tab {
+    display: none;
+  }
+}
+
+/* --- Puertas vivas (escritorio): la puerta que se señala se abre a lo ancho, enseña su foto entera y cuenta qué hay dentro.
+   Sustituye a las siete tarjetas iguales con velo oscuro: la foto es el protagonista y el resto de puertas se aparta --- */
+@media (min-width: 64rem) {
+  .game-dossier--corridor .game-dossier__sectors {
+    display: flex;
+    gap: 0.5rem;
+    align-items: stretch;
+  }
+
+  .game-dossier--corridor .game-dossier__sector:nth-child(n) {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 18rem;
+  }
+
+  /* Menos negro sobre la foto: oscurece solo donde va el rótulo */
+  .game-dossier--corridor .game-dossier__door::after {
+    background:
+      radial-gradient(
+        ellipse at 50% 15%,
+        color-mix(in srgb, var(--sector-color) 22%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(
+        to top,
+        rgb(10 8 6 / 0.9) 0,
+        rgb(10 8 6 / 0.35) 38%,
+        rgb(10 8 6 / 0) 70%
+      );
+  }
+
+  .game-dossier--corridor .game-dossier__door-image {
+    padding: 0.5rem 0.25rem 3rem;
+  }
+
+  /* La puerta abierta no usa el velo opaco: la lista de fichas va arriba, sobre la foto, y el rótulo abajo */
+  .game-dossier--corridor .game-dossier__sector-panel {
+    inset: 0 0 auto;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1rem 0.875rem 3rem;
+    background: linear-gradient(
+      to bottom,
+      rgb(10 8 6 / 0.92) 0,
+      rgb(10 8 6 / 0.7) 65%,
+      transparent 100%
+    );
+  }
+
+  /* En una puerta ancha sí cabe la descripción del apartado */
+  .game-dossier--corridor .game-dossier__sector-description {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    text-align: center;
+  }
+}
+
+@media (min-width: 64rem) and (hover: hover) {
+  .game-dossier--corridor
+    .game-dossier__sector:not(.game-dossier__sector--empty):is(
+      :hover,
+      :focus-within
+    ) {
+    flex-grow: 3.4;
+    transform: none;
+  }
+}
+
+@media (min-width: 64rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .game-dossier--corridor .game-dossier__sector {
+    transition:
+      flex-grow 420ms var(--ease-out, ease-out),
+      box-shadow 420ms var(--ease-out, ease-out);
+  }
+}
+
 /* --- Cabecera del hub: el mismo mundo del dossier, a todo el ancho y sin puertas --- */
 .game-dossier--hero {
   /* Los colores de la página (migas, fuentes) se leen sobre el papel del juego, claro u oscuro */

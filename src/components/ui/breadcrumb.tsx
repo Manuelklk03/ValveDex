@@ -8,10 +8,12 @@ export type BreadcrumbItem = {
 
 type BreadcrumbProps = {
   items: BreadcrumbItem[];
+  // Si se da, añade «Volver al mapa» al final de la ruta (la cámara llega a la zona de esa saga)
+  mapHref?: string;
 };
 
 // Ruta de navegación: siempre en el mismo sitio; el último elemento es la página actual
-export function Breadcrumb({ items }: BreadcrumbProps) {
+export function Breadcrumb({ items, mapHref }: BreadcrumbProps) {
   return (
     <nav aria-label="Ruta de navegación" className={styles["breadcrumb"]}>
       <ol className={styles["breadcrumb__list"]}>
@@ -38,6 +40,12 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
           );
         })}
       </ol>
+      {mapHref && (
+        <Link href={mapHref} className={styles["breadcrumb__map"]}>
+          <span aria-hidden="true">← </span>
+          Volver al mapa
+        </Link>
+      )}
     </nav>
   );
 }

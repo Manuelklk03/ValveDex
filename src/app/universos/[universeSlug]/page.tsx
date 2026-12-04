@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
@@ -109,6 +110,13 @@ export default async function UniversePage({
           />
         }
       >
+        <Link
+          href={`/?universo=${universe.slug}`}
+          className={styles["universe-page__map-link"]}
+        >
+          <span aria-hidden="true">← </span>
+          Volver al mapa
+        </Link>
         {stages.length > 0 && (
           <nav
             className={styles["universe-page__nav"]}
