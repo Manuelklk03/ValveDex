@@ -30,6 +30,8 @@ const MOUNTS = {
   portal: ["portal", "hl2"],
   portal2: ["portal2_dlc2", "portal2_dlc1", "portal2"],
   cstrike: ["cstrike", "hl2"],
+  // Counter-Strike: Global Offensive (carpeta «csgo legacy»: la instalación actual es Source 2 y no trae estos modelos)
+  csgo: ["csgo"],
 };
 if (!MOUNTS[mod])
   throw new Error(`Mod desconocido: ${mod} (${Object.keys(MOUNTS)})`);

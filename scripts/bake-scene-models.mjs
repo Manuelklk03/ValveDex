@@ -344,6 +344,41 @@ jobs.cs.push(
   })),
 );
 
+// Counter-Strike: Global Offensive (Source, carpeta «csgo legacy»): agentes y armas en pose de referencia. Sus animaciones
+// viven en animset_ct/animset_t (includemodel con otro esqueleto) y el animador aún no las lee, así que no llevan clips
+const csgoPlayer = (side, model) => ({
+  out: `csgo-${model.replace(/_/g, "-")}`,
+  game: "csgo legacy",
+  mod: "csgo",
+  model: `player/custom_player/legacy/${model}`,
+  texture: 384,
+  side,
+});
+jobs.csgo = [
+  ...["ctm_sas", "ctm_gign", "ctm_gsg9", "ctm_fbi"].map((m) =>
+    csgoPlayer("ct", m),
+  ),
+  ...[
+    "tm_leet_varianta",
+    "tm_phoenix",
+    "tm_balkan_variantj",
+    "tm_professional",
+  ].map((m) => csgoPlayer("t", m)),
+  ...[
+    "w_rif_ak47",
+    "w_rif_m4a1",
+    "w_snip_awp",
+    "w_pist_deagle",
+    "w_pist_glock18",
+  ].map((w) => ({
+    out: `csgo-${w.replace(/_/g, "-")}`,
+    game: "csgo legacy",
+    mod: "csgo",
+    model: `weapons/${w}`,
+    texture: 256,
+  })),
+];
+
 // Team Fortress 2 (Source): los mercenarios con su arma principal. La piel 0 es RED y la 1, BLU. La carrera es la mezcla 7
 // de run_PRIMARY (hacia delante, la de zancada más larga); disparar es la capa de ataque sobre la pose de reposo.
 // [clase, modelo, arma, equipo]
