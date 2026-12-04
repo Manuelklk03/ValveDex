@@ -40,6 +40,9 @@ export function GameDossier({
   // Half-Life es un pasillo de Black Mesa: cada apartado es una puerta con la foto real de sus fichas
   const corridor = universeSlug === "half-life";
   const previews = corridor ? getSectionPreviews(game.id, statuses) : {};
+  // Escena de reserva para las puertas sin foto: la captura del dossier. Decay no tiene captura propia (el juego no
+  // está instalado) y repetir la cara de otra ficha en todas las puertas se veía peor que el color liso
+  const sceneSrc = art?.backdrop;
   // Portal tiene su gesto: dos portales que siguen el cursor por el dossier
   const portals = universeSlug === "portal";
   // Team Fortress: entrada por las puertas de reaparición y, en TF2, el selector de clase
@@ -157,7 +160,7 @@ export function GameDossier({
           // Sin foto propia (lore, curiosidades…), la puerta enseña la escena del juego en vez de quedar vacía
           const doorSrc =
             preview?.thumbnail?.src ??
-            (corridor && isAvailable ? art?.backdrop : undefined);
+            (corridor && isAvailable ? sceneSrc : undefined);
           const doorIsCapture = preview ? preview.isCapture : true;
           return (
             <li
