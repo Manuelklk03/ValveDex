@@ -353,6 +353,8 @@ const csgoPlayer = (side, model) => ({
   model: `player/custom_player/legacy/${model}`,
   texture: 384,
   side,
+  // Vienen tumbados: 90° sobre X los pone de pie, mirando a +z (yaw 0 en la escena)
+  roll: 90,
 });
 jobs.csgo = [
   ...["ctm_sas", "ctm_gign", "ctm_gsg9", "ctm_fbi"].map((m) =>
@@ -376,6 +378,33 @@ jobs.csgo = [
     mod: "csgo",
     model: `weapons/${w}`,
     texture: 256,
+  })),
+];
+
+// Counter-Strike 2 (Source 2): agentes y armas en pose de referencia, con scripts/cs2-vmdl-to-glb.mjs (@gmvjs/source2).
+// Los agentes salen de pie y mirando a +z; las armas, con el cañón hacia +x
+jobs.cs2 = [
+  ...[
+    ["ctm_sas", "ctm_sas"],
+    ["ctm_fbi", "ctm_fbi"],
+    ["tm_leet", "tm_leet_varianta"],
+    ["tm_phoenix", "tm_phoenix"],
+  ].map(([folder, model]) => ({
+    out: `cs2-${model.replace(/_/g, "-")}`,
+    cs2: `agents/models/${folder}/${model}.vmdl_c`,
+    texture: 512,
+  })),
+  ...[
+    ["ak47", "rif_ak47"],
+    ["m4a4", "rif_m4a4"],
+    ["m4a1_silencer", "rif_m4a1_silencer"],
+    ["awp", "snip_awp"],
+    ["deagle", "pist_deagle"],
+    ["glock18", "pist_glock18"],
+  ].map(([folder, name]) => ({
+    out: `cs2-w-${name.replace(/_/g, "-")}`,
+    cs2: `weapons/models/${folder}/weapon_${name}.vmdl_c`,
+    texture: 512,
   })),
 ];
 
@@ -555,6 +584,24 @@ mkdirSync(dir, { recursive: true });
 for (const job of jobs[universe]) {
   if (filter && !job.out.includes(filter)) continue;
   try {
+    // Source 2 (Counter-Strike 2) tiene el suyo
+    if (job.cs2) {
+      const out = execFileSync(
+        "node",
+        ["scripts/cs2-vmdl-to-glb.mjs", job.cs2, `${dir}/${job.out}.glb`],
+        {
+          env: {
+            ...process.env,
+            GLB_TEXTURE_MAX: String(job.texture ?? 512),
+          },
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "pipe"],
+        },
+      );
+      await shrink(`${dir}/${job.out}.glb`);
+      console.log(out.trim().split("\n").pop());
+      continue;
+    }
     // Los modelos de GoldSrc usan sus propios convertidores
     if (job.goldsrc || job.goldsrcStatic) {
       const out = execFileSync(
@@ -610,6 +657,7 @@ for (const job of jobs[universe]) {
             ATTACH: `${job.attachBone ?? "ValveBiped.weapon_bone"}|${job.attach}`,
           }),
           GLB_TEXTURE_MAX: String(job.texture ?? 512),
+          ...(job.roll && { ROLL_X: String(job.roll) }),
           ...(job.selfillum && { SELFILLUM_TINT: job.selfillum }),
           ...(job.skip && { SKIP_MATERIAL: job.skip }),
         },
