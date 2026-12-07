@@ -154,6 +154,103 @@ const plans: Record<DossierTransition, Plan> = {
       ms: 620,
     },
   },
+  // Counter-Strike 1.6: el telón de arena de Dust entra desde la derecha
+  dust: {
+    layer: "curtain",
+    close: {
+      keyframes: [
+        { ...full, clipPath: "inset(0 0 0 100%)" },
+        { ...full, clipPath: "inset(0)" },
+      ],
+      ms: 440,
+    },
+    open: {
+      keyframes: [
+        { ...full, clipPath: "inset(0)" },
+        { ...full, clipPath: "inset(0 100% 0 0)" },
+      ],
+      ms: 560,
+    },
+  },
+  // Condition Zero: la lona de camuflaje de la campaña cae desde arriba
+  camo: {
+    layer: "curtain",
+    close: {
+      keyframes: [
+        { ...full, clipPath: "inset(0 0 100% 0)" },
+        { ...full, clipPath: "inset(0)" },
+      ],
+      ms: 500,
+    },
+    open: {
+      keyframes: [
+        { ...full, clipPath: "inset(0)" },
+        { ...full, clipPath: "inset(100% 0 0 0)" },
+      ],
+      ms: 600,
+    },
+  },
+  // Deleted Scenes: el monitor del archivo se enciende como una línea y se abre
+  archive: {
+    layer: "curtain",
+    close: {
+      keyframes: [
+        { ...full, clipPath: "inset(48% 0 48% 0)" },
+        { ...full, clipPath: "inset(0)" },
+      ],
+      ms: 420,
+    },
+    open: {
+      keyframes: [
+        { ...full, clipPath: "inset(0)" },
+        { ...full, clipPath: "inset(0 0 100% 0)" },
+      ],
+      ms: 520,
+    },
+  },
+  // Counter-Strike: Source: una placa de acero cruza en diagonal
+  steel: {
+    layer: "curtain",
+    close: {
+      keyframes: [
+        { ...full, clipPath: "polygon(100% 0, 100% 0, 100% 100%, 100% 100%)" },
+        { ...full, clipPath: "polygon(-30% 0, 130% 0, 100% 100%, -30% 100%)" },
+      ],
+      ms: 440,
+    },
+    open: {
+      keyframes: [
+        { ...full, clipPath: "polygon(-30% 0, 130% 0, 100% 100%, -30% 100%)" },
+        { ...full, clipPath: "polygon(-30% 0, -30% 0, -30% 100%, -30% 100%)" },
+      ],
+      ms: 560,
+    },
+  },
+  // Global Offensive: dos hojas, CT azul y T naranja, que se cierran y se abren
+  versus: {
+    layer: "doors",
+    axis: "x",
+    close: { keyframes: [], ms: 400 },
+    open: { keyframes: [], ms: 560 },
+  },
+  // Counter-Strike 2: la mirilla se cierra sobre el centro
+  scope: {
+    layer: "curtain",
+    close: {
+      keyframes: [
+        { opacity: 1, clipPath: "circle(0% at 50% 50%)" },
+        { opacity: 1, clipPath: "circle(75% at 50% 50%)" },
+      ],
+      ms: 480,
+    },
+    open: {
+      keyframes: [
+        { opacity: 1, clipPath: "circle(75% at 50% 50%)" },
+        { opacity: 1, clipPath: "circle(0% at 50% 50%)" },
+      ],
+      ms: 560,
+    },
+  },
   scan: {
     layer: "curtain",
     close: {

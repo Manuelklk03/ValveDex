@@ -113,7 +113,8 @@
     [data-variant="doors"],
     [data-variant="gate"],
     [data-variant="respawn"],
-    [data-variant="safehouse"]
+    [data-variant="safehouse"],
+    [data-variant="versus"]
   )
   .elevator__door {
   display: none;
@@ -131,7 +132,8 @@
     [data-variant="doors"],
     [data-variant="gate"],
     [data-variant="respawn"],
-    [data-variant="safehouse"]
+    [data-variant="safehouse"],
+    [data-variant="versus"]
   )
   .elevator__curtain {
   display: block;
@@ -307,4 +309,86 @@
 .elevator[data-variant="safehouse"] .elevator__door::after {
   background: #d8362a;
   box-shadow: 0 0 1.5rem #d8362a;
+}
+
+/* --- Counter-Strike: una entrada por juego --- */
+
+/* CS 1.6: arena de Dust con tablones de caja y un estarcido de munición */
+.elevator[data-variant="dust"] .elevator__curtain {
+  border-left: 0.75rem solid #dcb65a;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 7rem,
+      rgb(0 0 0 / 0.28) 7rem calc(7rem + 3px)
+    ),
+    linear-gradient(180deg, #8a6a2e, #4a3a1a);
+}
+
+/* Condition Zero: camuflaje oliva de campaña */
+.elevator[data-variant="camo"] .elevator__curtain {
+  border-bottom: 0.625rem solid #9fc24e;
+  background:
+    radial-gradient(ellipse at 20% 30%, #5b6a34 0 14%, transparent 15%),
+    radial-gradient(ellipse at 70% 65%, #7a6a3c 0 16%, transparent 17%),
+    radial-gradient(ellipse at 85% 20%, #3e4a26 0 12%, transparent 13%),
+    radial-gradient(ellipse at 35% 85%, #4a5a2c 0 13%, transparent 14%), #2c3519;
+}
+
+/* Deleted Scenes: monitor del archivo de Ritual con cinta de barrido */
+.elevator[data-variant="archive"] .elevator__curtain {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgb(127 220 160 / 0.14) 0 2px,
+      transparent 2px 5px
+    ),
+    radial-gradient(ellipse at center, #14231b, #060a08 85%);
+}
+
+/* Source: placa de acero con marcos de HUD en las esquinas */
+.elevator[data-variant="steel"] .elevator__curtain {
+  background:
+    linear-gradient(#9db2c6, #9db2c6) 2rem 2rem / 4rem 3px no-repeat,
+    linear-gradient(#9db2c6, #9db2c6) 2rem 2rem / 3px 4rem no-repeat,
+    linear-gradient(135deg, #2c3944, #141a20 70%);
+}
+
+/* Global Offensive: CT a la izquierda y T a la derecha, con la luz de la ronda en el borde */
+.elevator[data-variant="versus"] .elevator__door {
+  border-right: 2px solid #060a10;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 6rem,
+      rgb(0 0 0 / 0.25) 6rem calc(6rem + 2px)
+    ),
+    linear-gradient(180deg, #3a6aa8, #172c4a);
+  box-shadow: inset -0.5rem 0 1.5rem rgb(0 0 0 / 0.45);
+}
+
+.elevator[data-variant="versus"] .elevator__door--right {
+  border-right: 0;
+  border-left: 2px solid #1a0f04;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 6rem,
+      rgb(0 0 0 / 0.25) 6rem calc(6rem + 2px)
+    ),
+    linear-gradient(180deg, #d98a24, #6a3f0e);
+  box-shadow: inset 0.5rem 0 1.5rem rgb(0 0 0 / 0.45);
+}
+
+.elevator[data-variant="versus"] .elevator__door::after {
+  background: #ffffff;
+  box-shadow: 0 0 1.25rem #ffffff;
+}
+
+/* Counter-Strike 2: cristal frío con la mirilla en el centro */
+.elevator[data-variant="scope"] .elevator__curtain {
+  background:
+    linear-gradient(#6ab6ff, #6ab6ff) 50% 50% / 2px 40% no-repeat,
+    linear-gradient(#6ab6ff, #6ab6ff) 50% 50% / 40% 2px no-repeat,
+    radial-gradient(circle at 50% 50%, #12263a 0, #070d14 75%);
 }
