@@ -290,9 +290,10 @@
     display: none;
   }
 
-  /* Con foco de teclado el modelo llega a estar «listo» aunque no se vea: el render plano se queda */
+  /* Con foco de teclado el modelo llega a estar «listo» aunque no se vea: el render plano se queda, tan tenue
+     como siempre en móvil (sin saltar a opacidad completa detrás del texto) */
   .world-room:has(.world-room__model[data-ready]) .world-room__render {
-    opacity: 1;
+    opacity: 0.55;
   }
 
   .world-room__scene::after {
