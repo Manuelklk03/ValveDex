@@ -2257,11 +2257,27 @@
   }
 
   .game-dossier--hero.game-dossier--stage {
-    min-height: 42rem;
+    min-height: 36rem;
   }
 
   .game-dossier--stage .game-dossier__header {
-    min-height: 36rem;
+    min-height: 30rem;
+  }
+
+  /* El texto ocupa solo su columna: el título largo y las migas no pasan por debajo del visor */
+  .game-dossier--stage .game-dossier__heading {
+    max-width: calc(100% - min(46%, 38rem) - 2.5rem);
+  }
+
+  /* Las migas largas se parten en lugar de pasar por debajo del visor */
+  .game-dossier--stage .game-dossier__crumbs > nav {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .game-dossier--stage .game-dossier__title {
+    font-size: clamp(2rem, 4.2vw, 3.75rem);
+    overflow-wrap: anywhere;
   }
 }
 

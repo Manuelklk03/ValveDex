@@ -472,7 +472,8 @@ export default async function EntryPage({
         title={entry.name}
         summary={entry.summary}
         label={getGameSectionById(category)?.name ?? look.label}
-        specs={[{ label: "Registro", value: entry.id }]}
+        // Los datos clave de la ficha (ranura, munición, afiliación…) se ven desde el primer momento
+        specs={[{ label: "Registro", value: entry.id }, ...facts]}
         breadcrumb={breadcrumb}
         aside={
           <EntryStage layers={layers} category={category}>
