@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import type { EntryCategory } from "@/domain/entry";
 import styles from "./entry-stage.module.css";
 
 export type EntryLayer = {
@@ -15,11 +16,13 @@ type EntryStageProps = {
   // El visor 3D (o la imagen) de la ficha
   children: ReactNode;
   layers: EntryLayer[];
+  // Categoría de la ficha: cada una enmarca el visor a su manera (vitrina, credencial, retícula…)
+  category?: EntryCategory;
 };
 
 // Escenario de una ficha: el visor es el protagonista y, bajo él, una fila de capas (Datos, Desarrollo…). Cada capa
 // se abre sobre el visor sin salir de la cabecera; Escape la cierra y devuelve el foco a su botón
-export function EntryStage({ children, layers }: EntryStageProps) {
+export function EntryStage({ children, layers, category }: EntryStageProps) {
   const [openId, setOpenId] = useState<string | undefined>();
   const buttons = useRef<Record<string, HTMLButtonElement | null>>({});
   const panel = useRef<HTMLElement>(null);
@@ -40,6 +43,7 @@ export function EntryStage({ children, layers }: EntryStageProps) {
   return (
     <div
       className={styles["entry-stage"]}
+      data-category={category}
       onKeyDown={(event) => {
         if (event.key === "Escape" && openId) {
           event.stopPropagation();
