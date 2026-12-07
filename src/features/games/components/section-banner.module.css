@@ -1,0 +1,350 @@
+/* Cabecera baja de un apartado: texto a la izquierda y, a la derecha, la pieza de la sala con los objetos reales.
+   Toma la luz del juego de --world-light (la define el tema de mundo de la página). Texto claro sobre fondo oscuro */
+.section-banner {
+  --banner-bg: #0c0b09;
+  --banner-ink: #f4efe4;
+  --banner-dim: #cbc4b4;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--banner-ink);
+  background: var(--banner-bg);
+  border-bottom: 0.25rem solid var(--world-light);
+}
+
+.section-banner__inner {
+  display: grid;
+  gap: 1.5rem;
+  width: min(100% - 2rem, var(--content-width));
+  margin-inline: auto;
+  padding: 1.25rem 0 1.75rem;
+}
+
+.section-banner__text {
+  --foreground: var(--banner-ink);
+  --muted: var(--banner-dim);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-self: center;
+  min-width: 0;
+}
+
+.section-banner__crumbs {
+  margin-bottom: 0.75rem;
+}
+
+.section-banner__label {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--world-light);
+}
+
+.section-banner__title {
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.section-banner__summary {
+  max-width: 34rem;
+  color: var(--banner-dim);
+}
+
+.section-banner__count {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.625rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8125rem;
+  color: #0c0b09;
+  background: var(--world-light);
+}
+
+/* Escenario: las piezas reales de las fichas; solo adorno, las fichas están debajo */
+.section-banner__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  min-height: 11rem;
+}
+
+.section-banner__sign {
+  align-self: flex-end;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--world-light);
+  border: 1px solid currentColor;
+  padding: 0.125rem 0.5rem;
+}
+
+.section-banner__note {
+  align-self: flex-end;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--banner-dim);
+}
+
+.section-banner__pieces {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+}
+
+.section-banner__piece {
+  position: relative;
+  flex: 0 1 8.5rem;
+  min-width: 0;
+}
+
+.section-banner__image {
+  display: block;
+  width: 100%;
+  height: 7rem;
+  object-fit: contain;
+}
+
+.section-banner__tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6875rem;
+  color: var(--world-light);
+}
+
+@media (min-width: 52rem) {
+  .section-banner__inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: 1.5rem 0 2rem;
+  }
+
+  .section-banner__image {
+    height: 9rem;
+  }
+
+  .section-banner__piece {
+    flex-basis: 10rem;
+  }
+}
+
+/* ARMERO: panel perforado con un raíl del que cuelgan las armas, que se balancean un poco */
+.section-banner--weapons {
+  background:
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--banner-ink) 14%, transparent) 0 1.5px,
+        transparent 2px
+      )
+      0 0 / 1.25rem 1.25rem,
+    linear-gradient(180deg, #14110d, var(--banner-bg));
+}
+
+.section-banner--weapons .section-banner__pieces::before {
+  content: "";
+  position: absolute;
+  inset: 3rem 0 auto;
+  height: 0.5rem;
+  background: linear-gradient(180deg, #5a5348, #2a2620);
+  box-shadow: 0 0.375rem 0.75rem rgb(0 0 0 / 0.5);
+}
+
+.section-banner--weapons .section-banner__pieces {
+  position: static;
+  align-items: flex-start;
+  padding-top: 3.5rem;
+}
+
+/* El gancho que une cada arma con el raíl */
+.section-banner--weapons .section-banner__piece::before {
+  content: "";
+  position: absolute;
+  top: -1.25rem;
+  left: 50%;
+  width: 2px;
+  height: 1.25rem;
+  background: #8a8272;
+}
+
+.section-banner--weapons .section-banner__piece {
+  transform-origin: 50% -1rem;
+  filter: drop-shadow(0 0.75rem 0.5rem rgb(0 0 0 / 0.55));
+}
+
+/* PLANOS: cuadrícula de papel milimetrado y fotos de los mapas clavadas con inclinación */
+.section-banner--maps {
+  background:
+    linear-gradient(
+        color-mix(in srgb, var(--world-light) 16%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 100% 1.5rem,
+    linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--world-light) 16%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 1.5rem 100%,
+    #0a0c10;
+}
+
+.section-banner--maps .section-banner__piece {
+  padding: 0.375rem 0.375rem 1rem;
+  background: #ece6d8;
+  box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.55);
+}
+
+.section-banner--maps .section-banner__piece:nth-child(odd) {
+  transform: rotate(-2.5deg);
+}
+
+.section-banner--maps .section-banner__piece:nth-child(even) {
+  transform: rotate(2deg) translateY(0.5rem);
+}
+
+.section-banner--maps .section-banner__image {
+  height: 6rem;
+  object-fit: cover;
+}
+
+.section-banner--maps .section-banner__tag {
+  top: auto;
+  bottom: 0.125rem;
+  left: 0.5rem;
+  color: #3a3226;
+}
+
+/* EXPEDIENTES: credenciales en fila con cinta de identificación */
+.section-banner--characters {
+  background:
+    linear-gradient(
+      100deg,
+      transparent 0 55%,
+      color-mix(in srgb, var(--world-light) 14%, transparent) 55% 55.4%,
+      transparent 55.4%
+    ),
+    linear-gradient(180deg, #15130f, var(--banner-bg));
+}
+
+.section-banner--characters .section-banner__piece {
+  padding: 0.5rem 0.5rem 1.25rem;
+  background: #1d1a15;
+  border: 1px solid color-mix(in srgb, var(--world-light) 55%, transparent);
+  border-top: 0.5rem solid var(--world-light);
+}
+
+.section-banner--characters .section-banner__tag {
+  top: auto;
+  bottom: 0.25rem;
+  left: 0.5rem;
+}
+
+/* ESPECÍMENES: cada pieza dentro de una retícula de captura con esquinas */
+.section-banner--enemies {
+  background:
+    radial-gradient(
+      ellipse at 75% 50%,
+      color-mix(in srgb, var(--world-light) 20%, transparent),
+      transparent 60%
+    ),
+    var(--banner-bg);
+}
+
+.section-banner--enemies .section-banner__piece {
+  padding: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--world-light) 60%, transparent);
+  background: rgb(0 0 0 / 0.35);
+}
+
+.section-banner--enemies .section-banner__piece::before,
+.section-banner--enemies .section-banner__piece::after {
+  content: "";
+  position: absolute;
+  inset: -0.25rem;
+  border: 0 solid var(--world-light);
+  pointer-events: none;
+}
+
+.section-banner--enemies .section-banner__piece::before {
+  border-width: 2px 0 0 2px;
+  inset: -0.25rem auto auto -0.25rem;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.section-banner--enemies .section-banner__piece::after {
+  border-width: 0 2px 2px 0;
+  inset: auto -0.25rem -0.25rem auto;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+/* ARCHIVO y RESERVADO: sin objetos en el escenario; manda el rótulo, con cinta o sello según la sala */
+.section-banner--trivia {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 1.5rem,
+      color-mix(in srgb, var(--banner-ink) 8%, transparent) 1.5rem
+        calc(1.5rem + 1px)
+    ),
+    var(--banner-bg);
+}
+
+.section-banner--easter-eggs {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--world-light) 12%, transparent) 0 0.75rem,
+      transparent 0.75rem 1.5rem
+    ),
+    var(--banner-bg);
+}
+
+.section-banner--trivia .section-banner__sign,
+.section-banner--easter-eggs .section-banner__sign {
+  align-self: center;
+  padding: 0.5rem 1.25rem;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  transform: rotate(-4deg);
+  background: var(--banner-bg);
+}
+
+.section-banner--trivia .section-banner__stage,
+.section-banner--easter-eggs .section-banner__stage {
+  justify-content: center;
+}
+
+/* El balanceo solo corre sin «reducir movimiento»; los objetos se leen igual quietos */
+@media (prefers-reduced-motion: no-preference) {
+  .section-banner--weapons .section-banner__piece {
+    animation: banner-sway 5s ease-in-out infinite alternate;
+  }
+
+  .section-banner--weapons .section-banner__piece:nth-child(even) {
+    animation-delay: -2.5s;
+  }
+}
+
+@keyframes banner-sway {
+  from {
+    transform: rotate(-1.5deg);
+  }
+
+  to {
+    transform: rotate(1.5deg);
+  }
+}
