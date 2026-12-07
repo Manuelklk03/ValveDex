@@ -27,6 +27,7 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 - Team Fortress tiene seis escenas: cuatro de Team Fortress Classic con los modelos originales de GoldSrc (defensa de 2Fort, asalto en Dustbowl y dos de la torreta del ingeniero) y dos de Team Fortress 2. Nuevo convertidor de modelos animados de GoldSrc (`scripts/goldsrc-anim-to-glb.mjs`) y mÃ³dulo comÃºn de combatientes (`valve-skirmish.ts`).
 - Half-Life tiene cuatro escenas: la HECU contra vortigaunts y alien grunts (Half-Life) y la Resistencia contra el Combine (Half-Life 2), con modelos y animaciones originales. Los NPC de Source caen como muÃ±ecos.
 - Los apartados de Half-Life 2 con fichas (mapas, armas, personajes, enemigos, curiosidades y easter eggs) tienen cada uno su cabecera: planos con fotos clavadas, armero con las armas colgadas de un raíl, expedientes con credenciales y especímenes con retículas de captura. Usan las imágenes reales de las fichas (SectionBanner) y ya no repiten el arte del hub.
+- En el hub de Half-Life 2, cada sala de apartado muestra su pieza en 3D (la primera ficha con modelo) y la hace girar al pasar el ratón o enfocarla con el teclado, en lugar del render plano (RoomModel). Un solo lienzo WebGL por sala y solo al activarla.
 
 ### Cambiado
 
