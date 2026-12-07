@@ -475,7 +475,7 @@ export default async function EntryPage({
         specs={[{ label: "Registro", value: entry.id }]}
         breadcrumb={breadcrumb}
         aside={
-          <EntryStage layers={layers}>
+          <EntryStage layers={layers} category={category}>
             {at.appearance.images ? (
               <EntryMedia
                 appearance={at.appearance}
@@ -484,17 +484,20 @@ export default async function EntryPage({
                 hideCredit
                 hero
               />
+            ) : category === "characters" && gameIcon ? (
+              <div
+                className={stageStyles["entry-stage__icon"]}
+                style={{
+                  maskImage: `url(${gameIcon.src})`,
+                  WebkitMaskImage: `url(${gameIcon.src})`,
+                }}
+                aria-hidden="true"
+              />
             ) : (
-              gameIcon && (
-                <div
-                  className={stageStyles["entry-stage__icon"]}
-                  style={{
-                    maskImage: `url(${gameIcon.src})`,
-                    WebkitMaskImage: `url(${gameIcon.src})`,
-                  }}
-                  aria-hidden="true"
-                />
-              )
+              // El icono del juego es el protagonista del juego, no de un arma o una criatura
+              <p className={stageStyles["entry-stage__empty"]}>
+                Sin imagen todavía
+              </p>
             )}
           </EntryStage>
         }

@@ -30,6 +30,7 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 - En el hub de Half-Life 2, cada sala de apartado muestra su pieza en 3D (la primera ficha con modelo) y la hace girar al pasar el ratón o enfocarla con el teclado, en lugar del render plano (RoomModel). Un solo lienzo WebGL por sala y solo al activarla.
 - La lista de /universos pasa a franjas detalladas: cada saga con su captura de fondo, cifras reales (juegos, fichas y años), la composición de su catálogo (mapas, armas, personajes y enemigos) y una línea de tiempo con cada juego, su imagen y su número de fichas. Un conmutador cambia a la vista de tarjetas, con las mismas cifras y los juegos como lista compacta.
 - Las cabeceras propias por apartado (planos, armero, expedientes y especímenes) pasan de Half-Life 2 a los ocho juegos del universo Half-Life.
+- El visor de cada ficha de un mundo de Half-Life lleva un marco según su categoría: vitrina con regla graduada para las armas, credencial con cinta para los personajes, retícula de captura para los enemigos, papel milimetrado para los mapas y cinta adhesiva para curiosidades y easter eggs. Una ficha sin imagen que no es un personaje muestra «Sin imagen todavía» en lugar del icono de Gordon.
 
 ### Cambiado
 
