@@ -17,6 +17,7 @@ import {
 } from "@/features/catalog/get-entries";
 import { getEntryFacts } from "@/features/catalog/get-entry-facts";
 import { GameHero } from "@/features/games/components/game-hero";
+import { SectionBanner } from "@/features/games/components/section-banner";
 import { WorldHero } from "@/features/games/components/world-hero";
 import { getDossierLook } from "@/features/games/dossier-looks";
 import { isWorldUniverse } from "@/features/games/world-universes";
@@ -149,6 +150,12 @@ export default async function SectionPage({
     ? getDossierLook(game.id)
     : undefined;
 
+  // Cabecera propia por apartado: de momento solo en Half-Life 2 (los apartados con fichas, no el lore)
+  const bannerSectionId =
+    look && game.id === "half-life-2" && section.id !== "lore"
+      ? section.id
+      : undefined;
+
   const teams = getGameTeams(game.id);
   const items = data.kind === "entries" ? data.entries : [];
   const titles = groupTitles[section.id === "enemies" ? "rival" : "own"];
@@ -253,7 +260,20 @@ export default async function SectionPage({
       }
       data-variant={look?.variant}
     >
-      {look ? (
+      {look && bannerSectionId ? (
+        <SectionBanner
+          sectionId={bannerSectionId}
+          title={section.name}
+          summary={section.description}
+          label={game.name}
+          count={`${items.length} ${items.length === 1 ? "ficha" : "fichas"}`}
+          breadcrumb={breadcrumb}
+          previews={items.flatMap(({ entry }) => {
+            const image = getEntryThumbnail(entry, game.id);
+            return image ? [image] : [];
+          })}
+        />
+      ) : look ? (
         <WorldHero
           game={game}
           look={look}
