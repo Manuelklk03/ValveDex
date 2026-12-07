@@ -333,3 +333,46 @@
   pointer-events: none;
   background: color-mix(in srgb, var(--stage-tint) 70%, transparent);
 }
+
+/* Placa con el rótulo de la sala de la que viene la ficha: la misma voz que la cabecera del apartado */
+.entry-stage__plaque {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0.125rem 0.625rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--plate-ink, #0a0908);
+  background: var(--stage-tint);
+}
+
+/* Material del marco por juego: sobre el marco de la categoría, un filo propio del juego */
+.entry-stage[data-variant="opposing-force"] .entry-stage__viewer,
+.entry-stage[data-variant="half-life-2-episode-two"] .entry-stage__viewer {
+  outline: 1px dashed color-mix(in srgb, var(--stage-tint) 55%, transparent);
+  outline-offset: 0.5rem;
+}
+
+.entry-stage[data-variant="blue-shift"] .entry-stage__viewer,
+.entry-stage[data-variant="half-life-alyx"] .entry-stage__viewer {
+  outline: 1px solid color-mix(in srgb, var(--stage-tint) 40%, transparent);
+  outline-offset: 0.5rem;
+  clip-path: polygon(
+    0.75rem 0,
+    100% 0,
+    100% calc(100% - 0.75rem),
+    calc(100% - 0.75rem) 100%,
+    0 100%,
+    0 0.75rem
+  );
+}
+
+.entry-stage[data-variant="decay"] .entry-stage__viewer,
+.entry-stage[data-variant="portal"] .entry-stage__viewer {
+  outline: 1px solid color-mix(in srgb, var(--stage-tint) 30%, transparent);
+  outline-offset: 0.25rem;
+}
