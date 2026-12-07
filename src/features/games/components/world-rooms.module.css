@@ -285,6 +285,11 @@
 
 /* En móvil el texto ocupa todo el ancho: la escena queda de fondo y tenue */
 @media (max-width: 63.99rem) {
+  /* El velo del texto cubre toda la sala y no hay ratón con el que activar el giro: sin modelo */
+  .world-room__model {
+    display: none;
+  }
+
   .world-room__scene::after {
     background: color-mix(in srgb, var(--room-paper) 82%, transparent);
   }
