@@ -361,6 +361,13 @@ pm run check (244 pruebas) y capturas a 1440 px de la lista y de /universos/half
 - _Comprobado:_ `npm run check` (244 pruebas) y capturas a 1440 px (y a 390 px de la lista y de armas) sin errores de página ni desborde. **No se ha ejecutado `npm run build` en local.** Sin revisar: teclado y móvil real en las salas, el conmutador y los marcos; curiosidades y easter eggs de la ficha; Half-Life 1, Blue Shift, Episodes y Alyx a la vista; la lista de universos a 390 px tras el último ajuste.
 - _Límites:_ el armero cuelga las armas con medidas fijas ajustadas a ojo; en móvil las franjas de `/universos` son largas; muchas fichas de Half-Life 1 siguen sin imagen (parejas de Opposing Force y Blue Shift pendientes). **Siguiente:** revisión de Codex de estos commits, la cabecera de lore, y las versiones de Portal, Team Fortress, Left 4 Dead y Counter-Strike si Manuel las quiere.
 
+**Rediseño integral por niveles, pasos 1 y 2 (Claude, 2026-12-07, rama `feature/universe-table-redesign`; petición de Manuel: identidad propia por universo, juego, apartado y ficha; la portada y el 3D quedan fuera salvo su optimización antes de la 1.0; después irán los apartados de Valve, Steam y el buscador con filtros y fichas):**
+
+- _Paso 1, arquitectura temática:_ registro tipado `src/data/themes.ts` y `resolveTheme` (`src/features/theme`): universo -> juego -> apartado, cada nivel sobrescribe al anterior. Colores, luz y suelo de mundo, tono de salas y de cabecera de apartado salen de él. Documentado en [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
+- _Paso 2, Counter-Strike como mundo:_ los seis juegos tienen acento, luz, suelo y entrada animada propios (`dust`, `camo`, `archive`, `steel`, `versus` y `scope`). Cabecera de apartado oscura. 13 pruebas nuevas entre ambos pasos: 267 en total.
+- _Comprobado:_ `npm run check` y capturas a 1440 px de Counter-Strike 1.6, Global Offensive y CS2, de Opposing Force y de Portal, sin errores de página. **No se ha ejecutado `npm run build` en local**; sin revisar móvil, teclado ni las animaciones de entrada en movimiento; sin revisión de Codex.
+- _Límites:_ las salas del hub de Counter-Strike están vacías (solo Source tiene capturas y modelos); falta el gesto propio (menú de compra) y la cabecera de apartado táctica; Team Fortress Classic y 2 aún comparten acento. **Siguiente:** cabeceras de apartado por juego y fichas por juego y categoría.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

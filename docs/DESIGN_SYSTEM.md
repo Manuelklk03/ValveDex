@@ -45,10 +45,11 @@ Un juego no hereda la apariencia de otro del mismo universo: solo la del univers
 
 - Todo tema apunta a un universo o juego real y sus colores son hexadecimales.
 - Cada juego oficial de un universo con mundo tiene luz propia legible sobre las salas.
-- Los juegos oficiales de un mismo universo no comparten acento, salvo la deuda registrada en `knownGaps` (Counter-Strike 1.6 y Source; Team Fortress Classic y 2).
+- Los juegos oficiales de un mismo universo no comparten acento, salvo la deuda registrada en `knownGaps` (Team Fortress Classic y 2).
 
 ## Pendiente (siguientes pasos del rediseño)
 
-- Counter-Strike como mundo, con identidad propia en sus seis juegos (cierra la deuda de `knownGaps`).
+- Imágenes propias de Counter-Strike: sus salas del hub están vacías (solo Source tiene capturas y modelos).
+- Gesto interactivo propio de Counter-Strike (menú de compra) y cabecera de apartado táctica.
 - Cabecera de apartado distinta por juego (hoy son seis composiciones compartidas) y nivel de «detalle de ficha» por categoría dentro del registro.
 - Mover al registro las texturas (`game-theme.module.css`) y la tipografía por juego.
