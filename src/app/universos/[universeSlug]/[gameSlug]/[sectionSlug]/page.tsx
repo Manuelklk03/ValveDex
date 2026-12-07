@@ -150,9 +150,9 @@ export default async function SectionPage({
     ? getDossierLook(game.id)
     : undefined;
 
-  // Cabecera propia por apartado: de momento solo en Half-Life 2 (los apartados con fichas, no el lore)
+  // Cabecera propia por apartado: en todo el universo Half-Life (los apartados con fichas, no el lore)
   const bannerSectionId =
-    look && game.id === "half-life-2" && section.id !== "lore"
+    look && universe.slug === "half-life" && section.id !== "lore"
       ? section.id
       : undefined;
 

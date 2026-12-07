@@ -28,6 +28,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 - Half-Life tiene cuatro escenas: la HECU contra vortigaunts y alien grunts (Half-Life) y la Resistencia contra el Combine (Half-Life 2), con modelos y animaciones originales. Los NPC de Source caen como muÃ±ecos.
 - Los apartados de Half-Life 2 con fichas (mapas, armas, personajes, enemigos, curiosidades y easter eggs) tienen cada uno su cabecera: planos con fotos clavadas, armero con las armas colgadas de un raíl, expedientes con credenciales y especímenes con retículas de captura. Usan las imágenes reales de las fichas (SectionBanner) y ya no repiten el arte del hub.
 - En el hub de Half-Life 2, cada sala de apartado muestra su pieza en 3D (la primera ficha con modelo) y la hace girar al pasar el ratón o enfocarla con el teclado, en lugar del render plano (RoomModel). Un solo lienzo WebGL por sala y solo al activarla.
+- La lista de /universos pasa a franjas detalladas: cada saga con su captura de fondo, cifras reales (juegos, fichas y años), la composición de su catálogo (mapas, armas, personajes y enemigos) y una línea de tiempo con cada juego, su imagen y su número de fichas. Un conmutador cambia a la vista de tarjetas, con las mismas cifras y los juegos como lista compacta.
+- Las cabeceras propias por apartado (planos, armero, expedientes y especímenes) pasan de Half-Life 2 a los ocho juegos del universo Half-Life.
 
 ### Cambiado
 
