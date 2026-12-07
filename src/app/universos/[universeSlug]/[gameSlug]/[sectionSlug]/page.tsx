@@ -277,6 +277,7 @@ export default async function SectionPage({
           count={`${items.length} ${items.length === 1 ? "ficha" : "fichas"}`}
           breadcrumb={breadcrumb}
           tone={theme.banner}
+          variant={look.variant}
           previews={items.flatMap(({ entry }) => {
             const image = getEntryThumbnail(entry, game.id);
             return image ? [image] : [];

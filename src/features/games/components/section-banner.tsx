@@ -1,14 +1,14 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import type { GameSectionId } from "@/domain/game-section";
+import { bannerVoices, defaultBannerVoice } from "@/data/section-banner-voices";
+import type { BannerSection } from "@/data/section-banner-voices";
+import type { BannerTone } from "@/domain/theme";
 import type { MediaAsset } from "@/domain/media-asset";
 import styles from "./section-banner.module.css";
 
-type SectionBannerTone = "dark" | "light";
-
 type SectionBannerProps = {
   // Cada apartado tiene su propia composición (armero, plano, expedientes…)
-  sectionId: Exclude<GameSectionId, "lore">;
+  sectionId: BannerSection;
   title: string;
   summary: string;
   // Etiqueta sobre el título, por ejemplo el nombre del juego
@@ -18,49 +18,25 @@ type SectionBannerProps = {
   breadcrumb: ReactNode;
   // Imágenes reales del apartado, ya elegidas y en orden; solo adornan (las fichas están debajo)
   previews: MediaAsset[];
-  // Oscuro (Half-Life) o claro (paneles blancos de Aperture en Portal)
-  tone?: SectionBannerTone;
+  // Oscuro o claro (paneles blancos de Aperture en Portal): lo decide el tema del juego
+  tone?: BannerTone;
+  // Variante del dossier del juego: su vocabulario, su material y su detalle propios
+  variant?: string;
 };
 
-// Rótulo de sala, número de sala y pie de cada composición
-const rooms: Record<
-  SectionBannerProps["sectionId"],
-  { sign: string; room: string; note: string }
-> = {
-  maps: { sign: "Planos", room: "Sala 02", note: "Cartografía de campo" },
-  weapons: { sign: "Armero", room: "Sala 03", note: "Material reglamentario" },
-  characters: {
-    sign: "Expedientes",
-    room: "Sala 04",
-    note: "Personal e identidades",
-  },
-  enemies: {
-    sign: "Especímenes",
-    room: "Sala 05",
-    note: "Amenazas catalogadas",
-  },
-  trivia: { sign: "Archivo", room: "Sala 06", note: "Notas de desarrollo" },
-  "easter-eggs": {
-    sign: "Reservado",
-    room: "Sala 07",
-    note: "Material oculto",
-  },
+// Rótulo y numeración de cada sala: «Sala 02» en todos los juegos, salvo que el juego tenga su palabra
+const roomNumbers: Record<BannerSection, string> = {
+  maps: "02",
+  weapons: "03",
+  characters: "04",
+  enemies: "05",
+  trivia: "06",
+  "easter-eggs": "07",
 };
 
-// Rótulos de las salas de Aperture: las cámaras de pruebas, el equipo y los sujetos
-const lightRooms: Partial<
-  Record<SectionBannerProps["sectionId"], { sign: string; note: string }>
-> = {
-  maps: { sign: "Cámaras", note: "Cámaras de pruebas" },
-  weapons: { sign: "Equipo", note: "Dispositivos de pruebas" },
-  characters: { sign: "Sujetos", note: "Personal y sujetos de pruebas" },
-  enemies: { sign: "Seguridad", note: "Sistemas de defensa" },
-  trivia: { sign: "Archivo", note: "Registros internos" },
-  "easter-eggs": { sign: "Reservado", note: "Sala sin catalogar" },
-};
-
-// Cabecera baja de un apartado de un mundo (Half-Life 2 de momento): no repite el arte del hub, sino que
-// monta una pieza de su sala con los objetos reales del apartado. Es un componente de servidor, sin JavaScript
+// Cabecera baja de un apartado de un mundo: no repite el arte del hub, sino que monta una pieza de su sala con los
+// objetos reales del apartado. La composición depende del apartado y el vocabulario, el material y el detalle, del
+// juego. Es un componente de servidor, sin JavaScript
 export function SectionBanner({
   sectionId,
   title,
@@ -70,25 +46,30 @@ export function SectionBanner({
   breadcrumb,
   previews,
   tone = "dark",
+  variant,
 }: SectionBannerProps) {
-  const room = {
-    ...rooms[sectionId],
-    ...(tone === "light" ? lightRooms[sectionId] : {}),
-  };
+  const voice = (variant && bannerVoices[variant]) || defaultBannerVoice;
+  const room = voice.sections[sectionId];
   const titleId = `section-banner-${sectionId}`;
   // Las piezas se colocan de 4 en 4: más de eso solo añadiría ruido
   const shown = previews.slice(0, 4);
+  const gameClass = variant ? styles[`section-banner--game-${variant}`] : "";
+  const className = [
+    styles["section-banner"],
+    styles[`section-banner--${sectionId}`],
+    tone === "light" && styles["section-banner--light"],
+    gameClass,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <section
-      className={`${styles["section-banner"]} ${styles[`section-banner--${sectionId}`]} ${tone === "light" ? styles["section-banner--light"] : ""}`}
-      aria-labelledby={titleId}
-    >
+    <section className={className} aria-labelledby={titleId}>
       <div className={styles["section-banner__inner"]}>
         <div className={styles["section-banner__text"]}>
           <div className={styles["section-banner__crumbs"]}>{breadcrumb}</div>
           <p className={styles["section-banner__label"]}>
-            {label} · {room.room}
+            {label} · {voice.roomWord} {roomNumbers[sectionId]}
           </p>
           <h1 id={titleId} className={styles["section-banner__title"]}>
             {title}
