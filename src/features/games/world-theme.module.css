@@ -1,5 +1,5 @@
-/* Tema de mundo de los juegos de Half-Life: la luz y el suelo de cada juego, y el ambiente que cambia al hacer scroll.
-   Lo usan el hub y las páginas de apartado (clase world-theme y data-variant con la variante del dossier) */
+/* Tema de mundo: el ambiente que cambia al hacer scroll y los valores de serie de la luz y el suelo.
+   La luz y el suelo de cada juego los pone la página en línea desde el registro de temas (src/data/themes.ts) */
 .world-theme {
   --world-light: #f39a2e;
   --world-floor: repeating-linear-gradient(
@@ -9,55 +9,6 @@
   );
   position: relative;
   isolation: isolate;
-}
-
-/* La luz de cada juego sobre el fondo oscuro de sus salas */
-.world-theme[data-variant="opposing-force"] {
-  --world-light: #9bd23c;
-  --world-floor: repeating-linear-gradient(
-    45deg,
-    var(--world-light) 0 0.5rem,
-    #0a0d07 0.5rem 1rem
-  );
-}
-
-.world-theme[data-variant="blue-shift"] {
-  --world-light: #8a8aff;
-}
-
-.world-theme[data-variant="decay"] {
-  --world-light: #b79cf0;
-  --world-floor: repeating-linear-gradient(
-    90deg,
-    var(--world-light) 0 2px,
-    transparent 2px 0.875rem
-  );
-}
-
-.world-theme[data-variant="half-life-2"] {
-  --world-light: #f28a1b;
-}
-
-.world-theme[data-variant="half-life-2-episode-one"] {
-  --world-light: #8fd0e6;
-  --world-floor: repeating-linear-gradient(
-    90deg,
-    var(--world-light) 0 2.5rem,
-    #070d10 2.5rem 3rem
-  );
-}
-
-.world-theme[data-variant="half-life-2-episode-two"] {
-  --world-light: #6fcf7a;
-}
-
-.world-theme[data-variant="half-life-alyx"] {
-  --world-light: #00d4ff;
-  --world-floor: repeating-linear-gradient(
-    -45deg,
-    #ffcc00 0 0.75rem,
-    #0a0e12 0.75rem 1.5rem
-  );
 }
 
 /* Del exterior al interior: al bajar, la luz del juego se apaga y la sala se oscurece. Solo con
@@ -113,51 +64,4 @@
 .world-theme--still::before,
 .world-theme--still::after {
   content: none;
-}
-
-/* Portal: la luz de cada juego. Es la de las superficies oscuras de la página (lore, piezas, ambiente): el naranja de
-   los portales y, en Portal 2, el azul de los geles. Las salas claras de Portal usan colores propios más oscuros */
-.world-theme[data-variant="portal"] {
-  --world-light: #ff9a1f;
-  --world-floor: linear-gradient(90deg, #ff9a1f 0 50%, #3fa9f5 50% 100%);
-}
-
-.world-theme[data-variant="portal-2"] {
-  --world-light: #56c8ff;
-  --world-floor: linear-gradient(
-    90deg,
-    #56c8ff 0 33%,
-    #ff9a1f 33% 66%,
-    #7dd35a 66% 100%
-  );
-}
-
-/* Team Fortress: la luz es el rojo del equipo sobre las superficies oscuras de la página; el suelo, RED contra BLU */
-.world-theme[data-variant="team-fortress-2"] {
-  --world-light: #e8665f;
-  --world-floor: linear-gradient(90deg, #b8312b 0 50%, #3d6fae 50% 100%);
-}
-
-.world-theme[data-variant="team-fortress-classic"] {
-  --world-light: #f68f87;
-  --world-floor: linear-gradient(90deg, #f68f87 0 50%, #8fb4ee 50% 100%);
-}
-
-/* Left 4 Dead: la luz es el verde del infectado (en la secuela, más amarillento) y el suelo, cinta de cuarentena */
-.world-theme[data-variant="left-4-dead"] {
-  --world-light: #9cc24a;
-  --world-floor: repeating-linear-gradient(
-    -45deg,
-    #e8a817 0 0.9rem,
-    #14170f 0.9rem 1.8rem
-  );
-}
-
-.world-theme[data-variant="left-4-dead-2"] {
-  --world-light: #b6d44f;
-  --world-floor: repeating-linear-gradient(
-    -45deg,
-    #e0a63a 0 0.9rem,
-    #1c1810 0.9rem 1.8rem
-  );
 }

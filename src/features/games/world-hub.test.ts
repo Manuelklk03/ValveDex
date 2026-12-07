@@ -1,32 +1,20 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { gameThemes } from "@/data/themes";
 
 // El hub de un juego de Half-Life continúa el mundo del dossier: las salas son oscuras y cada juego pone su luz
-// (--world-light en la página) y cada apartado su color (--room-color en la sala). Esta prueba lee esos colores del CSS
-// y exige contraste AA del texto de color sobre el fondo de la sala.
-const pageCss = readFileSync(join(__dirname, "world-theme.module.css"), "utf8");
+// (world.light del registro de temas) y cada apartado su color (--room-color en la sala). Esta prueba lee la luz
+// del registro y los colores de las salas del CSS, y exige contraste AA del texto de color sobre el fondo de la sala.
 const roomsCss = readFileSync(
   join(__dirname, "components", "world-rooms.module.css"),
   "utf8",
 );
 
-const variants = [
-  "half-life",
-  "opposing-force",
-  "blue-shift",
-  "decay",
-  "half-life-2",
-  "half-life-2-episode-one",
-  "half-life-2-episode-two",
-  "half-life-alyx",
-  "portal",
-  "portal-2",
-  "team-fortress-classic",
-  "team-fortress-2",
-  "left-4-dead",
-  "left-4-dead-2",
-] as const;
+// Los juegos con mundo son los que tienen luz propia en el registro
+const variants = Object.entries(gameThemes)
+  .filter(([, theme]) => theme.world)
+  .map(([id]) => id);
 const sections = [
   "lore",
   "maps",
@@ -125,9 +113,7 @@ describe("hub de Half-Life: salas", () => {
     },
   );
   it.each(variants)("la luz de «%s» se lee sobre las salas", (variant) => {
-    const light =
-      hex(pageCss, `.world-theme[data-variant="${variant}"]`, "world-light") ??
-      hex(pageCss, ".world-theme", "world-light");
+    const light = gameThemes[variant].world?.light;
 
     expect(light, variant).toBeDefined();
     expect(

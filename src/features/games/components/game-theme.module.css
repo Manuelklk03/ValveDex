@@ -29,12 +29,6 @@
 /* Opposing Force: lona oliva y verde ácido de la cápsula oficial; títulos estarcidos en mayúsculas.
    Un punto más oscuro que antes para enlazar con el negro de la cabecera */
 .game-theme--half-life-opposing-force {
-  --background: #1b2214;
-  --foreground: #e6ebd6;
-  --surface: #252e1c;
-  --border: #3e4a32;
-  --muted: #b2bc9d;
-  --accent: #9bd23c;
   color-scheme: dark;
   background-image: repeating-linear-gradient(
     45deg,
@@ -50,12 +44,6 @@
 
 /* Blue Shift: marino del uniforme de seguridad y el azul del HUD del casco (RGB 95 95 255, aclarado para AA) */
 .game-theme--half-life-blue-shift {
-  --background: #0e1320;
-  --foreground: #e0e6f3;
-  --surface: #161d2e;
-  --border: #2b3651;
-  --muted: #a5b0c9;
-  --accent: #8a8aff;
   color-scheme: dark;
   background-image: none;
 }
@@ -65,12 +53,6 @@
 
 /* Decay: lavanda de Gina Cross y coral de Colette Green sobre la rejilla del laboratorio */
 .game-theme--half-life-decay {
-  --background: #12141c;
-  --foreground: #e8e9f0;
-  --surface: #1a1d28;
-  --border: #2c3042;
-  --muted: #a3a7bd;
-  --accent: #ff8a4c;
   color-scheme: dark;
   background-image:
     linear-gradient(rgb(160 160 192 / 0.04) 1px, transparent 1px),
@@ -82,12 +64,6 @@
 
 /* Half-Life 2: hormigón de la Ciudad 17 y el naranja del traje HEV */
 .game-theme--half-life-2 {
-  --background: #1b1f1d;
-  --foreground: #ecebe4;
-  --surface: #252a27;
-  --border: #3a403c;
-  --muted: #b6b8ae;
-  --accent: #f28a1b;
   color-scheme: dark;
   background-image: repeating-linear-gradient(
     0deg,
@@ -98,12 +74,6 @@
 
 /* Episode One: placas de metal de la Ciudadela y el azul pálido de la Alianza */
 .game-theme--half-life-2-episode-one {
-  --background: #151a20;
-  --foreground: #e3eaef;
-  --surface: #1d232a;
-  --border: #323c46;
-  --muted: #a6b3bd;
-  --accent: #8fd0e6;
   color-scheme: dark;
   background-image: repeating-linear-gradient(
     90deg,
@@ -114,26 +84,12 @@
 
 /* Episode Two: bosque de White Forest y el verde de la energía vortigaunt */
 .game-theme--half-life-2-episode-two {
-  --background: #141d17;
-  --foreground: #e8ece4;
-  --surface: #1d2a21;
-  --border: #33443a;
-  --muted: #a9b8ac;
-  --accent: #7cc46f;
   color-scheme: dark;
 }
 
 /* Half-Life: Alyx: Zona de Cuarentena de City 17. Paleta de la Alianza (cian/azul),
    tóxico (verde lima/amarillo) y acento Resistencia. Igual que su dossier, en oscuro. */
 .game-theme--half-life-alyx {
-  --background: #12171c;
-  --foreground: #e8ecf0;
-  --surface: #191f27;
-  --border: #2d3a47;
-  --muted: #8a9bb8;
-  --accent: #00d4ff;
-  --accent-toxic: #7ec84a;
-  --accent-warn: #ffcc00;
   color-scheme: dark;
   background-image:
     repeating-linear-gradient(
@@ -146,13 +102,6 @@
 
 /* Team Fortress Classic: base militar, lona, rojo/azul de equipo, clip metálico */
 .game-theme--team-fortress-classic {
-  --background: #1e1c17;
-  --foreground: #e8e4d9;
-  --surface: #2a2620;
-  --border: #4a4236;
-  --muted: #a8a08d;
-  --accent: #e8665f;
-  --accent-2: #2b58a6;
   color-scheme: dark;
   background-image: repeating-linear-gradient(
     90deg,
@@ -165,14 +114,6 @@
 
 /* Team Fortress 2: estilo ilustrado Mann Co., papel envejecido, rojo/azul, Australium */
 .game-theme--team-fortress-2 {
-  --background: #1a1712;
-  --foreground: #f2e8d0;
-  --surface: #24201a;
-  --border: #4a4034;
-  --muted: #b8a890;
-  --accent: #e8665f;
-  --accent-blu: #5b8fcb;
-  --accent-australium: #c9a83c;
   color-scheme: dark;
   background-image:
     radial-gradient(ellipse at 10% 10%, rgb(209 72 65 / 0.06), transparent 40%),
@@ -181,14 +122,6 @@
 
 /* Left 4 Dead: CEDA, alerta sanitaria, verde biohazard, amarillo advertencia, papel oficial */
 .game-theme--left-4-dead {
-  --background: #0e130d;
-  --foreground: #e6edd8;
-  --surface: #151c13;
-  --border: #2b3a26;
-  --muted: #9fb08a;
-  --accent: #8db03c;
-  --accent-blood: #c43d2e;
-  --accent-warn: #e8a817;
   color-scheme: dark;
   background-image: repeating-linear-gradient(
     45deg,
@@ -201,14 +134,6 @@
 
 /* Left 4 Dead 2: militar/CEDA, sureño, bilis verde, ocre sangre seca, papel envejecido */
 .game-theme--left-4-dead-2 {
-  --background: #1d1a16;
-  --foreground: #e8dcc8;
-  --surface: #28241d;
-  --border: #42382a;
-  --muted: #b0a080;
-  --accent: #a4c24a;
-  --accent-bile: #7db83d;
-  --accent-ochre: #c49a3a;
   color-scheme: dark;
   background-image:
     radial-gradient(ellipse at 15% 15%, rgb(168 44 30 / 0.05), transparent 45%),
@@ -226,88 +151,40 @@
 
 /* Portal: panel blanco de Aperture Science de noche, naranja y azul de los portales */
 .game-theme--portal {
-  --background: #0e151c;
-  --foreground: #e9eef2;
-  --surface: #151e27;
-  --border: #2a3947;
-  --muted: #9fb0bf;
-  --accent: #3fa9f5;
   color-scheme: dark;
 }
 
 /* Portal 2: complejo de Aperture abandonado, verdín y azul de los geles de propulsión */
 .game-theme--portal-2 {
-  --background: #101a1c;
-  --foreground: #e6efe9;
-  --surface: #192528;
-  --border: #33443f;
-  --muted: #a2b3ab;
-  --accent: #52c7ff;
   color-scheme: dark;
 }
 
 /* Counter-Strike: lona militar y arena de Dust */
 .game-theme--counter-strike {
-  --background: #12161a;
-  --foreground: #e3e8ec;
-  --surface: #1a2025;
-  --border: #2f3a43;
-  --muted: #9aa7b2;
-  --accent: #8fa1b2;
   color-scheme: dark;
 }
 
 /* Counter-Strike: Source: acero y ámbar */
 .game-theme--counter-strike-source {
-  --background: #13171a;
-  --foreground: #e4e8ea;
-  --surface: #1c2226;
-  --border: #323c42;
-  --muted: #a3adb3;
-  --accent: #8fa1b2;
   color-scheme: dark;
 }
 
 /* Global Offensive: negro competitivo y naranja de la interfaz */
 .game-theme--counter-strike-global-offensive {
-  --background: #12141a;
-  --foreground: #eceae4;
-  --surface: #1b1e26;
-  --border: #333743;
-  --muted: #a7a9b0;
-  --accent: #9fb4c8;
   color-scheme: dark;
 }
 
 /* Counter-Strike 2: azul frío de Source 2 */
 .game-theme--counter-strike-2 {
-  --background: #0f1318;
-  --foreground: #e8edf3;
-  --surface: #181e26;
-  --border: #2f3947;
-  --muted: #a1adbb;
-  --accent: #5ab0ff;
   color-scheme: dark;
 }
 
 /* Condition Zero: verde caqui de campaña y dorado de los logros */
 .game-theme--counter-strike-condition-zero {
-  --background: #14170f;
-  --foreground: #e9e8d2;
-  --surface: #1e2216;
-  --border: #383e26;
-  --muted: #adb08f;
-  --accent: #c8b15a;
   color-scheme: dark;
 }
 
 /* Deleted Scenes: verde apagado de archivo */
 .game-theme--counter-strike-condition-zero-deleted-scenes {
-  --background: #121611;
-  --foreground: #e6e9d6;
-  --surface: #1b2118;
-  --border: #343d2a;
-  --muted: #a9b095;
-  --accent: #b8c07a;
   color-scheme: dark;
 }

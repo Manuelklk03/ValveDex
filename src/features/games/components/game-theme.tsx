@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ChromeSync } from "@/components/ui/chrome-sync";
+import { gameThemes } from "@/data/themes";
 import styles from "./game-theme.module.css";
 
 type GameThemeProps = {
@@ -14,8 +15,21 @@ export function GameTheme({ gameId, children }: GameThemeProps) {
     ? `${styles["game-theme"]} ${themeClass}`
     : styles["game-theme"];
 
+  // Los colores del juego salen del registro de temas; sin ellos hereda los del universo
+  const colors = gameId ? gameThemes[gameId]?.colors : undefined;
+  const style = colors
+    ? ({
+        "--background": colors.background,
+        "--foreground": colors.foreground,
+        "--surface": colors.surface,
+        "--border": colors.border,
+        "--muted": colors.muted,
+        "--accent": colors.accent,
+      } as CSSProperties)
+    : undefined;
+
   return (
-    <div className={className} data-chrome-theme>
+    <div className={className} style={style} data-chrome-theme>
       <ChromeSync />
       {children}
     </div>
