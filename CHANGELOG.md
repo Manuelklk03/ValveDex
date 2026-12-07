@@ -8,6 +8,7 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### AÃ±adido
 
+- Cabeceras de apartado propias por juego en Half-Life y Portal: cada juego llama a sus salas a su manera (Anexo, Puesto, Sector, Galería…), pone su franja de suelo y su material (terminal, lona, cámara de seguridad, papel de cálculo, hormigón, topografía, interfaz de realidad virtual, ruinas). Portal 2 pasa a cabecera oscura.
 - Los continentes del mapa de universos tienen detalle propio (grietas en Half-Life, losas en Portal, estratos en Team Fortress, arbolado en Left 4 Dead y dunas en Counter-Strike) y curvas de nivel de carta topogrÃ¡fica.
 - Wheatley tiene ojo (el modelo del juego no lo trae): se apaga mientras duerme y, al notar a Chell, la pupila la sigue mientras le habla; el ojo queda de frente a Chell (antes se veía de lado).
 - Las migas del hub, los apartados y las fichas suman «← Volver al mapa» (`Breadcrumb` con `mapHref`), que lleva la cámara a la zona de esa saga.
