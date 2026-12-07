@@ -51,5 +51,5 @@ Un juego no hereda la apariencia de otro del mismo universo: solo la del univers
 
 - Imágenes propias de Counter-Strike: sus salas del hub están vacías (solo Source tiene capturas y modelos).
 - Gesto interactivo propio de Counter-Strike (menú de compra) y cabecera de apartado táctica.
-- Cabecera de apartado distinta por juego (hoy son seis composiciones compartidas) y nivel de «detalle de ficha» por categoría dentro del registro.
+- Cabeceras de apartado por juego en Team Fortress, Left 4 Dead y Counter-Strike (Half-Life y Portal ya tienen la suya: `section-banner-voices.ts` y `section-banner.module.css`) y nivel de «detalle de ficha» por categoría dentro del registro.
 - Mover al registro las texturas (`game-theme.module.css`) y la tipografía por juego.
