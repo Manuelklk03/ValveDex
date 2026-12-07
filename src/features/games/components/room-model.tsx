@@ -16,6 +16,8 @@ export function RoomModel({ src }: { src: string }) {
   const [active, setActive] = useState(false);
   const [everActive, setEverActive] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  // El render plano solo se apaga cuando el modelo ya está cargado y encuadrado
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const room = anchor.current?.closest("li");
@@ -34,7 +36,10 @@ export function RoomModel({ src }: { src: string }) {
     const onFocusIn = (event: FocusEvent) => {
       if ((event.target as HTMLElement).matches(":focus-visible")) activate();
     };
-    const deactivate = () => setActive(false);
+    const deactivate = () => {
+      setActive(false);
+      setReady(false);
+    };
     const onFocusOut = (event: FocusEvent) => {
       if (!room.contains(event.relatedTarget as Node | null)) deactivate();
     };
@@ -52,9 +57,18 @@ export function RoomModel({ src }: { src: string }) {
   }, []);
 
   return (
-    <div ref={anchor} className={styles["world-room__model"]}>
+    <div
+      ref={anchor}
+      className={styles["world-room__model"]}
+      data-ready={ready || undefined}
+    >
       {active && everActive && (
-        <ModelSpinner src={src} tilt={0.35} active={!reduceMotion} />
+        <ModelSpinner
+          src={src}
+          tilt={0.35}
+          active={!reduceMotion}
+          onReady={() => setReady(true)}
+        />
       )}
     </div>
   );

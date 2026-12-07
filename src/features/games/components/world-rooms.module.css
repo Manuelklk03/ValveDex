@@ -131,7 +131,7 @@
   height: 100%;
 }
 
-.world-room:has(.world-room__model > *) .world-room__render {
+.world-room:has(.world-room__model[data-ready]) .world-room__render {
   opacity: 0;
 }
 
