@@ -9,10 +9,21 @@
   overflow: clip;
   color: var(--banner-ink);
   background: var(--banner-bg);
-  border-bottom: 0.25rem solid var(--world-light);
+}
+
+/* Franja del suelo del juego (la misma del dossier); sin suelo propio, la luz plana */
+.section-banner::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.375rem;
+  background: var(--world-floor, var(--world-light));
+  pointer-events: none;
 }
 
 .section-banner__inner {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 1.5rem;
   width: min(100% - 2rem, var(--content-width));
@@ -419,4 +430,202 @@
 
 .section-banner--light .section-banner__sign {
   background: transparent;
+}
+
+/* ---------- Material de cada juego: la misma cabecera, otra sala ----------
+   Cada juego pone un velo de baja opacidad (::before, bajo el texto) y retoca su rótulo. Los velos suman poco
+   contraste: el texto sigue sobre el fondo de la sala con AA. */
+.section-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Half-Life 1: terminal de laboratorio, líneas de barrido finas */
+.section-banner--game-half-life::before {
+  background: repeating-linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--world-light) 7%, transparent) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+/* Opposing Force: lona con costuras en diagonal y rótulo de estarcido */
+.section-banner--game-opposing-force::before {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--world-light) 8%, transparent) 0 2px,
+    transparent 2px 0.875rem
+  );
+}
+
+.section-banner--game-opposing-force .section-banner__title,
+.section-banner--game-opposing-force .section-banner__sign {
+  letter-spacing: 0.08em;
+}
+
+/* Blue Shift: monitor de seguridad, rejilla de cámara y piloto REC */
+.section-banner--game-blue-shift::before {
+  background:
+    linear-gradient(
+        color-mix(in srgb, var(--world-light) 9%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 100% 2.5rem,
+    linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--world-light) 9%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 2.5rem 100%;
+}
+
+.section-banner--game-blue-shift .section-banner__label::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: #ff5a4d;
+}
+
+.section-banner--game-blue-shift .section-banner__sign {
+  clip-path: polygon(
+    0.5rem 0,
+    100% 0,
+    100% calc(100% - 0.5rem),
+    calc(100% - 0.5rem) 100%,
+    0 100%,
+    0 0.5rem
+  );
+}
+
+/* Decay: papel de cálculo con regla de marcas */
+.section-banner--game-decay::before {
+  background:
+    repeating-linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--world-light) 22%, transparent) 0 1px,
+        transparent 1px 0.625rem
+      )
+      0 0 / 100% 0.5rem no-repeat,
+    linear-gradient(
+        color-mix(in srgb, var(--world-light) 8%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 100% 0.625rem;
+}
+
+.section-banner--game-decay .section-banner__sign {
+  border-style: dashed;
+}
+
+/* Half-Life 2: hormigón de la Ciudad 17 con tajos de espray y rótulo pintado */
+.section-banner--game-half-life-2::before {
+  background:
+    linear-gradient(
+      115deg,
+      transparent 0 62%,
+      color-mix(in srgb, var(--world-light) 16%, transparent) 62% 63.5%,
+      transparent 63.5% 70%,
+      color-mix(in srgb, var(--world-light) 10%, transparent) 70% 71%,
+      transparent 71%
+    ),
+    radial-gradient(
+        color-mix(in srgb, var(--banner-ink) 6%, transparent) 1px,
+        transparent 1.5px
+      )
+      0 0 / 0.5rem 0.5rem;
+}
+
+.section-banner--game-half-life-2 .section-banner__sign {
+  transform: rotate(-3deg);
+  border-width: 2px;
+}
+
+/* Episode One: banda de alerta en chevrones y brillo de núcleo inestable */
+.section-banner--game-half-life-2-episode-one::before {
+  background:
+    repeating-linear-gradient(
+        -60deg,
+        color-mix(in srgb, var(--world-light) 18%, transparent) 0 0.625rem,
+        transparent 0.625rem 1.25rem
+      )
+      0 100% / 100% 0.75rem no-repeat,
+    radial-gradient(
+      ellipse at 80% 20%,
+      color-mix(in srgb, var(--world-light) 18%, transparent),
+      transparent 55%
+    );
+}
+
+/* Episode Two: curvas de nivel de un mapa topográfico */
+.section-banner--game-half-life-2-episode-two::before {
+  background: repeating-radial-gradient(
+    ellipse at 78% 60%,
+    transparent 0 1.25rem,
+    color-mix(in srgb, var(--world-light) 18%, transparent) 1.25rem
+      calc(1.25rem + 1px)
+  );
+}
+
+/* Alyx: marcos de interfaz de realidad virtual en las esquinas */
+.section-banner--game-half-life-alyx::before {
+  background:
+    linear-gradient(var(--world-light), var(--world-light)) 1rem 1rem / 1.5rem
+      2px no-repeat,
+    linear-gradient(var(--world-light), var(--world-light)) 1rem 1rem / 2px
+      1.5rem no-repeat,
+    linear-gradient(var(--world-light), var(--world-light)) calc(100% - 1rem)
+      calc(100% - 1rem) / 1.5rem 2px no-repeat,
+    linear-gradient(var(--world-light), var(--world-light)) calc(100% - 1rem)
+      calc(100% - 1rem) / 2px 1.5rem no-repeat;
+  opacity: 0.55;
+}
+
+/* Portal (claro): juntas de panel más marcadas, sin velo extra */
+.section-banner--game-portal .section-banner__sign {
+  letter-spacing: 0.2em;
+}
+
+/* Portal 2: ruinas, musgo en la base y un chorro de gel azul */
+.section-banner--game-portal-2::before {
+  background:
+    linear-gradient(
+      100deg,
+      transparent 0 70%,
+      color-mix(in srgb, var(--world-light) 14%, transparent) 70% 72%,
+      transparent 72%
+    ),
+    linear-gradient(
+      0deg,
+      color-mix(in srgb, #5b7a3a 28%, transparent),
+      transparent 40%
+    );
+}
+
+/* El brillo solo late sin «reducir movimiento» */
+@media (prefers-reduced-motion: no-preference) {
+  .section-banner--game-blue-shift .section-banner__label::before {
+    animation: banner-rec 1.6s steps(2, jump-none) infinite;
+  }
+
+  .section-banner--game-half-life-2-episode-one::before {
+    animation: banner-core 3.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes banner-rec {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes banner-core {
+  to {
+    opacity: 0.6;
+  }
 }

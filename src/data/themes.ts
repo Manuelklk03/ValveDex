@@ -146,6 +146,8 @@ export const gameThemes: Record<string, GameThemeDef> = {
     rooms: "light",
   },
   "portal-2": {
+    // Aperture en ruinas: cabeceras de apartado oscuras, no los paneles blancos de Portal
+    banner: "dark",
     colors: {
       background: "#101a1c",
       foreground: "#e6efe9",
