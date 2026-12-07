@@ -361,14 +361,6 @@
 .entry-stage[data-variant="half-life-alyx"] .entry-stage__viewer {
   outline: 1px solid color-mix(in srgb, var(--stage-tint) 40%, transparent);
   outline-offset: 0.5rem;
-  clip-path: polygon(
-    0.75rem 0,
-    100% 0,
-    100% calc(100% - 0.75rem),
-    calc(100% - 0.75rem) 100%,
-    0 100%,
-    0 0.75rem
-  );
 }
 
 .entry-stage[data-variant="decay"] .entry-stage__viewer,
