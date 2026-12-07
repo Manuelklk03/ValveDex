@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { DossierTransition } from "@/domain/dossier-transition";
 import type { SectionPreview } from "../get-game-overview";
 import type { SectionStatus } from "../get-section-statuses";
+import { RoomModel } from "./room-model";
 import styles from "./world-rooms.module.css";
 
 // Nombres de fichas que se ven en cada sala; el resto se resume en «y N más»
@@ -93,6 +94,7 @@ export function WorldRooms({
                   />
                 )
               )}
+              {preview?.model && <RoomModel src={preview.model} />}
             </div>
 
             <div className={styles["world-room__body"]}>
