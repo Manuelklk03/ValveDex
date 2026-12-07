@@ -2,6 +2,7 @@ import type { Entry } from "@/domain/entry";
 import type { MediaAsset } from "@/domain/media-asset";
 import {
   getEntriesByGameAndCategory,
+  getEntryAppearance,
   getEntryThumbnail,
 } from "@/features/catalog/get-entries";
 import { getSectionEntries } from "./get-section-entries";
@@ -12,6 +13,8 @@ export type SectionPreview = {
   thumbnail?: MediaAsset;
   // Los renders de modelos van sobre fondo transparente y se ajustan; las capturas llenan la tarjeta
   isCapture: boolean;
+  // Modelo 3D de esa misma ficha, si lo tiene: gira en la sala al activarla
+  model?: string;
 };
 
 // Miniatura de cada apartado, sacada de sus fichas: nada de imágenes inventadas
@@ -32,6 +35,8 @@ export function getSectionPreviews(
       previews[section.id] = {
         thumbnail: withImage.image,
         isCapture: section.id === "maps",
+        model: getEntryAppearance(withImage.entry, gameId)?.images?.models
+          ?.original,
       };
   }
   return previews;
