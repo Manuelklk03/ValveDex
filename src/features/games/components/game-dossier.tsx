@@ -49,10 +49,12 @@ export function GameDossier({
   const respawn = universeSlug === "team-fortress";
   // Left 4 Dead: el cursor es una linterna y se entra por la puerta del refugio
   const safehouse = universeSlug === "left-4-dead";
+  // Counter-Strike: cada juego tiene su propia entrada táctica
+  const tactical = universeSlug === "counter-strike";
   const tf2Classes = game.id === "team-fortress-2" ? getTf2Classes() : [];
   // Entrada animada propia del juego: la usan el enlace principal y cada puerta
   const transition =
-    (corridor || portals || respawn || safehouse) && look
+    (corridor || portals || respawn || safehouse || tactical) && look
       ? transitionByLook[look.variant]
       : undefined;
   const transitionProps = transition

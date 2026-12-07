@@ -2332,3 +2332,54 @@
     #1c1810 0.9rem 1.8rem
   );
 }
+
+/* --- Counter-Strike como mundo: cada juego tiene su suelo y su luz. 1.6, tablones de caja de Dust; Condition Zero,
+   camuflaje; Deleted Scenes, cinta de archivo; Source, placas de acero; Global Offensive, CT contra T; CS2, cristal frío --- */
+.game-dossier--corridor.game-dossier--counter-strike {
+  --corridor-tint: #dcb65a;
+  --floor: repeating-linear-gradient(
+    90deg,
+    #dcb65a 0 2.5rem,
+    #1a150a 2.5rem 2.65rem
+  );
+}
+
+.game-dossier--corridor.game-dossier--counter-strike-condition-zero {
+  --corridor-tint: #9fc24e;
+  --floor: repeating-linear-gradient(
+    -30deg,
+    #5b6a34 0 1.2rem,
+    #3a4423 1.2rem 2.4rem,
+    #7a6a3c 2.4rem 3.2rem
+  );
+}
+
+.game-dossier--corridor.game-dossier--counter-strike-condition-zero-deleted-scenes {
+  --corridor-tint: #7fdca0;
+  --plate-ink: #08100b;
+  --floor: repeating-linear-gradient(
+    90deg,
+    #7fdca0 0 1rem,
+    #0b110d 1rem 1.25rem
+  );
+}
+
+.game-dossier--corridor.game-dossier--counter-strike-source {
+  --corridor-tint: #9db2c6;
+  --floor: repeating-linear-gradient(
+    90deg,
+    #9db2c6 0 4rem,
+    #25303a 4rem 4.25rem
+  );
+}
+
+.game-dossier--corridor.game-dossier--counter-strike-global-offensive {
+  --corridor-tint: #f0a23a;
+  --floor: linear-gradient(90deg, #5b8fcb 0 50%, #f0a23a 50% 100%);
+}
+
+.game-dossier--corridor.game-dossier--counter-strike-2 {
+  --corridor-tint: #6ab6ff;
+  --plate-ink: #07121c;
+  --floor: linear-gradient(90deg, #1c3a55, #6ab6ff 50%, #1c3a55);
+}

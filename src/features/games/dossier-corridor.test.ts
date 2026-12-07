@@ -122,6 +122,12 @@ describe("entradas de las demás sagas", () => {
     ["team-fortress-2", "respawn"],
     ["left-4-dead", "safehouse"],
     ["left-4-dead-2", "safehouse"],
+    ["counter-strike", "dust"],
+    ["counter-strike-condition-zero", "camo"],
+    ["counter-strike-condition-zero-deleted-scenes", "archive"],
+    ["counter-strike-source", "steel"],
+    ["counter-strike-global-offensive", "versus"],
+    ["counter-strike-2", "scope"],
   ] as const)("«%s» entra con «%s»", (variant, transition) => {
     expect(transitionByLook[variant]).toBe(transition);
     expect(dossierTransitions).toContain(transition);

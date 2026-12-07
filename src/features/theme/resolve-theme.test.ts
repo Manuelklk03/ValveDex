@@ -60,16 +60,19 @@ describe("resolveTheme", () => {
     expect(banner("half-life", "half-life-2", "lore")).toBeUndefined();
   });
 
-  it("fuera de un mundo no hay luz ni suelo", () => {
-    const theme = resolveTheme({
-      universeId: "counter-strike",
-      gameId: "counter-strike-2",
-    });
+  it("Counter-Strike es un mundo con la luz propia de cada juego", () => {
+    const light = (gameId: string) =>
+      resolveTheme({ universeId: "counter-strike", gameId }).world?.light;
 
-    expect(theme.world).toBeUndefined();
-    expect(worldStyle(theme.world)).toBeUndefined();
-    expect(isWorldUniverse("counter-strike")).toBe(false);
-    expect(isWorldUniverse("portal")).toBe(true);
+    expect(isWorldUniverse("counter-strike")).toBe(true);
+    expect(light("counter-strike-global-offensive")).toBe("#f0a23a");
+    expect(light("counter-strike-2")).toBe("#6ab6ff");
+    expect(light("counter-strike")).not.toBe(light("counter-strike-source"));
+  });
+
+  it("un universo sin tema de mundo no tiene luz ni suelo", () => {
+    expect(isWorldUniverse("sin-tema")).toBe(false);
+    expect(worldStyle(undefined)).toBeUndefined();
   });
 });
 
@@ -104,12 +107,9 @@ describe("registro de temas", () => {
   });
 
   // Los juegos de un mismo universo tienen que reconocerse sin leer el título. Esta es la regla mínima
-  // (acento propio); los pares de abajo son deuda conocida de Counter-Strike y se cierran con su rediseño.
+  // (acento propio); los pares de abajo son deuda conocida y se cierran con su rediseño.
   it("los juegos de un mismo universo no comparten acento", () => {
-    const knownGaps = new Set([
-      "counter-strike:counter-strike-source",
-      "team-fortress:team-fortress-2",
-    ]);
+    const knownGaps = new Set(["team-fortress:team-fortress-2"]);
 
     for (const universe of universes) {
       const seen = new Map<string, string>();

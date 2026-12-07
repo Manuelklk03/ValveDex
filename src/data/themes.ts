@@ -23,6 +23,7 @@ export const universeThemes: Record<string, UniverseThemeDef> = {
   portal: { world: true, banner: "light" },
   "team-fortress": { world: true },
   "left-4-dead": { world: true },
+  "counter-strike": { world: true, banner: "dark" },
 };
 
 // Apartados que se salen de la regla de su universo
@@ -220,12 +221,17 @@ export const gameThemes: Record<string, GameThemeDef> = {
   },
   "counter-strike": {
     colors: {
-      background: "#12161a",
-      foreground: "#e3e8ec",
-      surface: "#1a2025",
-      border: "#2f3a43",
-      muted: "#9aa7b2",
-      accent: "#8fa1b2",
+      background: "#1a1710",
+      foreground: "#efe6cb",
+      surface: "#231f15",
+      border: "#4a4026",
+      muted: "#bdb391",
+      accent: "#dcb65a",
+    },
+    world: {
+      light: "#dcb65a",
+      floor:
+        "repeating-linear-gradient(90deg, var(--world-light) 0 2.5rem, #1a150a 2.5rem 2.65rem)",
     },
   },
   "counter-strike-source": {
@@ -235,7 +241,12 @@ export const gameThemes: Record<string, GameThemeDef> = {
       surface: "#1c2226",
       border: "#323c42",
       muted: "#a3adb3",
-      accent: "#8fa1b2",
+      accent: "#9db2c6",
+    },
+    world: {
+      light: "#9db2c6",
+      floor:
+        "repeating-linear-gradient(90deg, var(--world-light) 0 4rem, #25303a 4rem 4.25rem)",
     },
   },
   "counter-strike-global-offensive": {
@@ -245,7 +256,11 @@ export const gameThemes: Record<string, GameThemeDef> = {
       surface: "#1b1e26",
       border: "#333743",
       muted: "#a7a9b0",
-      accent: "#9fb4c8",
+      accent: "#f0a23a",
+    },
+    world: {
+      light: "#f0a23a",
+      floor: "linear-gradient(90deg, #5b8fcb 0 50%, #f0a23a 50% 100%)",
     },
   },
   "counter-strike-2": {
@@ -255,7 +270,11 @@ export const gameThemes: Record<string, GameThemeDef> = {
       surface: "#181e26",
       border: "#2f3947",
       muted: "#a1adbb",
-      accent: "#5ab0ff",
+      accent: "#6ab6ff",
+    },
+    world: {
+      light: "#6ab6ff",
+      floor: "linear-gradient(90deg, #1c3a55, var(--world-light) 50%, #1c3a55)",
     },
   },
   "counter-strike-condition-zero": {
@@ -265,17 +284,27 @@ export const gameThemes: Record<string, GameThemeDef> = {
       surface: "#1e2216",
       border: "#383e26",
       muted: "#adb08f",
-      accent: "#c8b15a",
+      accent: "#9fc24e",
+    },
+    world: {
+      light: "#9fc24e",
+      floor:
+        "repeating-linear-gradient(-30deg, #5b6a34 0 1.2rem, #3a4423 1.2rem 2.4rem, #7a6a3c 2.4rem 3.2rem)",
     },
   },
   "counter-strike-condition-zero-deleted-scenes": {
     colors: {
-      background: "#121611",
-      foreground: "#e6e9d6",
-      surface: "#1b2118",
-      border: "#343d2a",
-      muted: "#a9b095",
-      accent: "#b8c07a",
+      background: "#0d1410",
+      foreground: "#e2eee6",
+      surface: "#141d17",
+      border: "#2c3d32",
+      muted: "#9fb5a6",
+      accent: "#7fdca0",
+    },
+    world: {
+      light: "#7fdca0",
+      floor:
+        "repeating-linear-gradient(90deg, var(--world-light) 0 1rem, #0b110d 1rem 1.25rem)",
     },
   },
 };
