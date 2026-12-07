@@ -348,3 +348,75 @@
     transform: rotate(1.5deg);
   }
 }
+
+/* Tono claro (Portal): paneles blancos de Aperture con juntas finas. El color de acento se oscurece para leerse
+   como texto sobre blanco; el color pleno queda para filetes y chips con texto oscuro */
+.section-banner--light {
+  --banner-bg: #eef1f4;
+  --banner-ink: #14171c;
+  --banner-dim: #39424f;
+  --banner-accent: color-mix(in srgb, var(--world-light) 55%, #000);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgb(20 23 28 / 0.09) 0 1px,
+      transparent 1px 9rem
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgb(20 23 28 / 0.09) 0 1px,
+      transparent 1px 9rem
+    ),
+    linear-gradient(180deg, #f7f9fb, var(--banner-bg));
+}
+
+.section-banner--light .section-banner__label,
+.section-banner--light .section-banner__sign,
+.section-banner--light .section-banner__tag {
+  color: var(--banner-accent);
+}
+
+.section-banner--light .section-banner__count {
+  color: #14171c;
+}
+
+.section-banner--light .section-banner__note {
+  color: var(--banner-dim);
+}
+
+.section-banner--light .section-banner__piece {
+  filter: drop-shadow(0 0.5rem 0.5rem rgb(20 23 28 / 0.25));
+}
+
+.section-banner--light.section-banner--maps .section-banner__piece {
+  background: #fff;
+  box-shadow: 0 0.5rem 1rem rgb(20 23 28 / 0.3);
+}
+
+.section-banner--light.section-banner--maps .section-banner__tag {
+  color: #39424f;
+}
+
+.section-banner--light.section-banner--characters .section-banner__piece {
+  background: #fff;
+  border-color: var(--banner-accent);
+  border-top-color: var(--world-light);
+}
+
+.section-banner--light.section-banner--enemies .section-banner__piece {
+  background: rgb(255 255 255 / 0.75);
+  border-color: var(--banner-accent);
+}
+
+.section-banner--light.section-banner--weapons .section-banner__pieces::before {
+  background: linear-gradient(180deg, #c3cad3, #8d97a3);
+  box-shadow: 0 0.375rem 0.75rem rgb(20 23 28 / 0.25);
+}
+
+.section-banner--light.section-banner--weapons .section-banner__piece::before {
+  background: #5a6470;
+}
+
+.section-banner--light .section-banner__sign {
+  background: transparent;
+}

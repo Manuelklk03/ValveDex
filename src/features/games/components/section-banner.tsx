@@ -4,6 +4,8 @@ import type { GameSectionId } from "@/domain/game-section";
 import type { MediaAsset } from "@/domain/media-asset";
 import styles from "./section-banner.module.css";
 
+type SectionBannerTone = "dark" | "light";
+
 type SectionBannerProps = {
   // Cada apartado tiene su propia composición (armero, plano, expedientes…)
   sectionId: Exclude<GameSectionId, "lore">;
@@ -16,6 +18,8 @@ type SectionBannerProps = {
   breadcrumb: ReactNode;
   // Imágenes reales del apartado, ya elegidas y en orden; solo adornan (las fichas están debajo)
   previews: MediaAsset[];
+  // Oscuro (Half-Life) o claro (paneles blancos de Aperture en Portal)
+  tone?: SectionBannerTone;
 };
 
 // Rótulo de sala, número de sala y pie de cada composición
@@ -43,6 +47,18 @@ const rooms: Record<
   },
 };
 
+// Rótulos de las salas de Aperture: las cámaras de pruebas, el equipo y los sujetos
+const lightRooms: Partial<
+  Record<SectionBannerProps["sectionId"], { sign: string; note: string }>
+> = {
+  maps: { sign: "Cámaras", note: "Cámaras de pruebas" },
+  weapons: { sign: "Equipo", note: "Dispositivos de pruebas" },
+  characters: { sign: "Sujetos", note: "Personal y sujetos de pruebas" },
+  enemies: { sign: "Seguridad", note: "Sistemas de defensa" },
+  trivia: { sign: "Archivo", note: "Registros internos" },
+  "easter-eggs": { sign: "Reservado", note: "Sala sin catalogar" },
+};
+
 // Cabecera baja de un apartado de un mundo (Half-Life 2 de momento): no repite el arte del hub, sino que
 // monta una pieza de su sala con los objetos reales del apartado. Es un componente de servidor, sin JavaScript
 export function SectionBanner({
@@ -53,15 +69,19 @@ export function SectionBanner({
   count,
   breadcrumb,
   previews,
+  tone = "dark",
 }: SectionBannerProps) {
-  const room = rooms[sectionId];
+  const room = {
+    ...rooms[sectionId],
+    ...(tone === "light" ? lightRooms[sectionId] : {}),
+  };
   const titleId = `section-banner-${sectionId}`;
   // Las piezas se colocan de 4 en 4: más de eso solo añadiría ruido
   const shown = previews.slice(0, 4);
 
   return (
     <section
-      className={`${styles["section-banner"]} ${styles[`section-banner--${sectionId}`]}`}
+      className={`${styles["section-banner"]} ${styles[`section-banner--${sectionId}`]} ${tone === "light" ? styles["section-banner--light"] : ""}`}
       aria-labelledby={titleId}
     >
       <div className={styles["section-banner__inner"]}>

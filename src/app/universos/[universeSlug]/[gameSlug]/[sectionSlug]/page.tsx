@@ -152,7 +152,9 @@ export default async function SectionPage({
 
   // Cabecera propia por apartado: en todo el universo Half-Life (los apartados con fichas, no el lore)
   const bannerSectionId =
-    look && universe.slug === "half-life" && section.id !== "lore"
+    look &&
+    (universe.slug === "half-life" || universe.slug === "portal") &&
+    section.id !== "lore"
       ? section.id
       : undefined;
 
@@ -268,6 +270,8 @@ export default async function SectionPage({
           label={game.name}
           count={`${items.length} ${items.length === 1 ? "ficha" : "fichas"}`}
           breadcrumb={breadcrumb}
+          // Portal es Aperture: paneles blancos en lugar del fondo oscuro de Half-Life
+          tone={universe.slug === "portal" ? "light" : "dark"}
           previews={items.flatMap(({ entry }) => {
             const image = getEntryThumbnail(entry, game.id);
             return image ? [image] : [];
