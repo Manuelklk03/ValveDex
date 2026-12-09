@@ -125,9 +125,16 @@ export function ExploreBrowser({
         />
       </div>
 
+      {/* Región viva siempre montada: así el primer resultado también se anuncia */}
+      <p className="sr-only" role="status">
+        {active
+          ? `${results.length} ${results.length === 1 ? "ficha" : "fichas"}`
+          : ""}
+      </p>
+
       {active ? (
         <section aria-label="Resultados">
-          <p className={styles["explore-browser__count"]} role="status">
+          <p className={styles["explore-browser__count"]}>
             {results.length} {results.length === 1 ? "ficha" : "fichas"}
             <button
               type="button"
