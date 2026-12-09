@@ -375,3 +375,15 @@
   .steam-page__era:not(:has([data-kind="hardware"])) {
   display: none;
 }
+
+/* El índice de épocas tampoco enlaza a las épocas que el filtro oculta */
+.steam-page[data-kind-filter="store"]
+  .steam-page__nav-item:not([data-kinds~="store"]),
+.steam-page[data-kind-filter="community"]
+  .steam-page__nav-item:not([data-kinds~="community"]),
+.steam-page[data-kind-filter="client"]
+  .steam-page__nav-item:not([data-kinds~="client"]),
+.steam-page[data-kind-filter="hardware"]
+  .steam-page__nav-item:not([data-kinds~="hardware"]) {
+  display: none;
+}
