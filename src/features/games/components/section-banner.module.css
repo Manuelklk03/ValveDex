@@ -607,6 +607,92 @@
     );
 }
 
+/* Team Fortress Classic: lona con franjas de equipo RED y BLU en la base */
+.section-banner--game-team-fortress-classic::before {
+  background:
+    linear-gradient(90deg, #c8453b 0 50%, #4f7fc0 50% 100%) 0 100% / 100%
+      0.375rem no-repeat,
+    repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--world-light) 8%, transparent) 0 2px,
+      transparent 2px 0.875rem
+    );
+}
+
+/* Team Fortress 2: cartel retro con medios tonos */
+.section-banner--game-team-fortress-2::before {
+  background: radial-gradient(
+      color-mix(in srgb, var(--world-light) 14%, transparent) 1px,
+      transparent 1.5px
+    )
+    0 0 / 0.5rem 0.5rem;
+}
+
+.section-banner--game-team-fortress-2 .section-banner__sign {
+  letter-spacing: 0.12em;
+  border-width: 2px;
+}
+
+/* Left 4 Dead: cinta de cuarentena y mancha de espray */
+.section-banner--game-left-4-dead::before,
+.section-banner--game-left-4-dead-2::before {
+  background:
+    repeating-linear-gradient(
+        -45deg,
+        color-mix(in srgb, var(--world-light) 16%, transparent) 0 0.75rem,
+        transparent 0.75rem 1.5rem
+      )
+      0 0 / 100% 0.5rem no-repeat,
+    radial-gradient(
+      ellipse at 85% 30%,
+      color-mix(in srgb, #a3262a 22%, transparent),
+      transparent 50%
+    );
+}
+
+.section-banner--game-left-4-dead .section-banner__sign,
+.section-banner--game-left-4-dead-2 .section-banner__sign {
+  transform: rotate(-2deg);
+  border-width: 2px;
+}
+
+/* Counter-Strike: retícula táctica y marcas de mira */
+.section-banner--game-counter-strike::before,
+.section-banner--game-counter-strike-source::before,
+.section-banner--game-counter-strike-global-offensive::before,
+.section-banner--game-counter-strike-2::before,
+.section-banner--game-counter-strike-condition-zero::before,
+.section-banner--game-counter-strike-condition-zero-deleted-scenes::before {
+  background:
+    linear-gradient(
+        color-mix(in srgb, var(--world-light) 8%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 100% 2rem,
+    linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--world-light) 8%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 2rem 100%;
+}
+
+.section-banner--game-counter-strike .section-banner__sign,
+.section-banner--game-counter-strike-source .section-banner__sign,
+.section-banner--game-counter-strike-global-offensive .section-banner__sign,
+.section-banner--game-counter-strike-2 .section-banner__sign,
+.section-banner--game-counter-strike-condition-zero .section-banner__sign,
+.section-banner--game-counter-strike-condition-zero-deleted-scenes
+  .section-banner__sign {
+  letter-spacing: 0.14em;
+}
+
+/* Deleted Scenes: material de archivo, línea discontinua */
+.section-banner--game-counter-strike-condition-zero-deleted-scenes
+  .section-banner__sign {
+  border-style: dashed;
+}
+
 /* El brillo solo late sin «reducir movimiento» */
 @media (prefers-reduced-motion: no-preference) {
   .section-banner--game-blue-shift .section-banner__label::before {
