@@ -32,21 +32,41 @@ export function ExploreBrowser({
   children,
 }: ExploreBrowserProps) {
   const params = useSearchParams();
-  const [filters, setFilters] = useState<ExploreFilters>({
-    q: params.get("q") ?? "",
-    category: params.get("categoria") ?? "",
-    universe: params.get("universo") ?? "",
-  });
   const [shown, setShown] = useState(PAGE_SIZE);
+
+  // La URL es la única fuente: atrás, adelante y un enlace con filtros dejan la pantalla como dice la dirección.
+  // Un valor que no existe (?categoria=foo) se ignora en vez de dejar una página vacía sin filtro marcado.
+  const pick = (value: string | null, options: Option[]) =>
+    options.some((option) => option.id === value) ? (value ?? "") : "";
+  // El texto se queda en estado local (la URL se actualiza con retraso y el campo perdería teclas) y solo se
+  // vuelve a leer de la URL cuando el cambio viene de fuera: un valor que no hemos escrito nosotros.
+  const urlQ = params.get("q") ?? "";
+  const [q, setQ] = useState(urlQ);
+  const [written, setWritten] = useState([urlQ]);
+  const [seenUrlQ, setSeenUrlQ] = useState(urlQ);
+  if (urlQ !== seenUrlQ) {
+    setSeenUrlQ(urlQ);
+    if (!written.includes(urlQ)) {
+      setWritten([...written, urlQ]);
+      setQ(urlQ);
+    }
+  }
+
+  const filters: ExploreFilters = {
+    q,
+    category: pick(params.get("categoria"), categories),
+    universe: pick(params.get("universo"), universes),
+  };
 
   function update(next: Partial<ExploreFilters>) {
     const merged = { ...filters, ...next };
-    setFilters(merged);
+    setQ(merged.q);
+    setWritten([...written, merged.q]);
     setShown(PAGE_SIZE);
 
     const url = new URL(window.location.href);
     const pairs: Array<[string, string]> = [
-      ["q", merged.q.trim()],
+      ["q", merged.q],
       ["categoria", merged.category],
       ["universo", merged.universe],
     ];
@@ -54,6 +74,7 @@ export function ExploreBrowser({
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
+    // Next.js integra replaceState: useSearchParams se actualiza con la nueva dirección
     window.history.replaceState(null, "", url);
   }
 
