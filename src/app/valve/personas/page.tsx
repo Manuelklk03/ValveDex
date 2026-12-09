@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ValveHero } from "@/features/valve/components/valve-hero";
 import { getValvePeople } from "@/features/valve/get-valve-people";
-import styles from "./people-page.module.css";
+import { getPersonArea } from "@/features/valve/get-person-area";
+import { PeopleWall } from "@/features/valve/components/people-wall";
 
 export const metadata: Metadata = {
   title: "Gente de Valve",
@@ -13,7 +12,14 @@ export const metadata: Metadata = {
 };
 
 export default function ValvePeoplePage() {
-  const people = getValvePeople();
+  const wallPeople = getValvePeople().map((person) => ({
+    id: person.id,
+    slug: person.slug,
+    name: person.name,
+    role: person.role,
+    area: getPersonArea(person),
+    photo: person.image?.src,
+  }));
 
   return (
     <main>
@@ -31,43 +37,7 @@ export default function ValvePeoplePage() {
         title="Gente de Valve"
         intro="Las personas detrás de los juegos y de la plataforma, con su papel y sus fuentes."
       />
-      <ul className={styles["people-page__grid"]}>
-        {people.map((person) => (
-          <li key={person.id} className={styles["people-page__card"]}>
-            {person.image ? (
-              <Image
-                src={person.image.src}
-                alt=""
-                width={96}
-                height={96}
-                className={styles["people-page__photo"]}
-              />
-            ) : (
-              <span
-                className={styles["people-page__initials"]}
-                aria-hidden="true"
-              >
-                {person.name
-                  .split(" ")
-                  .map((word) => word[0])
-                  .slice(0, 2)
-                  .join("")}
-              </span>
-            )}
-            <div>
-              <h2 className={styles["people-page__name"]}>
-                <Link
-                  href={`/valve/personas/${person.slug}`}
-                  className={styles["people-page__link"]}
-                >
-                  {person.name}
-                </Link>
-              </h2>
-              <p className={styles["people-page__role"]}>{person.role}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <PeopleWall people={wallPeople} />
     </main>
   );
 }
