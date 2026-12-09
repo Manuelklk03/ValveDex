@@ -35,3 +35,74 @@
 .hardware-page__nav-link:hover {
   color: var(--foreground);
 }
+
+/* Carril cronológico: una línea con un punto por dispositivo, del color de su tipo */
+.hardware-page__rail {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.hardware-page__rail-list {
+  display: flex;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: max-content;
+  border-top: 1px solid var(--border);
+}
+
+.hardware-page__rail-item {
+  flex: 1 0 8.5rem;
+}
+
+.hardware-page__rail-link {
+  --hw-accent: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 1rem 0.75rem 0.5rem 0;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  transition: color 0.15s ease;
+}
+
+.hardware-page__rail-link[data-category="controller"] {
+  --hw-accent: #f0a04b;
+}
+.hardware-page__rail-link[data-category="streaming"] {
+  --hw-accent: #4fd1c5;
+}
+.hardware-page__rail-link[data-category="pc"] {
+  --hw-accent: #9ab0ff;
+}
+.hardware-page__rail-link[data-category="vr"] {
+  --hw-accent: #c792ea;
+}
+.hardware-page__rail-link[data-category="handheld"] {
+  --hw-accent: #5ab0ff;
+}
+
+.hardware-page__rail-link::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hw-accent);
+}
+
+.hardware-page__rail-year {
+  font-family: var(--font-mono, monospace);
+  color: var(--hw-accent);
+  font-weight: 600;
+}
+
+.hardware-page__rail-link:hover,
+.hardware-page__rail-link:focus-visible {
+  color: var(--foreground);
+}

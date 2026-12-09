@@ -32,6 +32,33 @@ export default function ValveHardwarePage() {
         intro="De la experimentación con controladores hápticos y sistemas de realidad virtual a escala de habitación, hasta ordenadores portátiles para juegos. El recorrido tecnológico de los dispositivos diseñados por Valve."
       />
       <div className={styles["hardware-page"]}>
+        <nav
+          className={styles["hardware-page__rail"]}
+          aria-label="Cronología de dispositivos"
+        >
+          <ol className={styles["hardware-page__rail-list"]}>
+            {hardwareList.map((device) => (
+              <li
+                key={device.id}
+                className={styles["hardware-page__rail-item"]}
+              >
+                <a
+                  href={`#${device.slug}`}
+                  data-category={device.category}
+                  className={styles["hardware-page__rail-link"]}
+                >
+                  <span className={styles["hardware-page__rail-year"]}>
+                    {device.year}
+                  </span>
+                  <span className={styles["hardware-page__rail-name"]}>
+                    {device.name}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
         <section
           className={styles["hardware-page__grid"]}
           aria-label="Catálogo de hardware de Valve"
