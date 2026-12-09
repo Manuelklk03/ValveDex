@@ -1,5 +1,7 @@
 # Changelog
 
+- Historia de Valve con color por tipo de hito (juego, Steam, hardware, empresa; los juegos de una saga toman su acento) y filtro por tipo.
+
 - Gente de Valve como pared de credenciales: retrato o silueta con iniciales, área y código de registro, con filtro por área (dirección, guion, diseño, sonido, programación).
 
 - Hardware de Valve con carril cronológico y acento de color por tipo de dispositivo (controlador, transmisión, PC, realidad virtual, portátil).
