@@ -1,4 +1,6 @@
-# Changelog
+# Changelo
+
+- Cabeceras de apartado propias en Team Fortress (Classic y 2), Left 4 Dead (1 y 2) y Counter-Strike (los seis juegos): voz, rótulos y material por juego.g
 
 Este archivo recoge cambios relevantes completados. Las tareas futuras se encuentran en el [roadmap](docs/roadmap.md).
 
