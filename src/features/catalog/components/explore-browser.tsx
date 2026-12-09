@@ -1,6 +1,11 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -23,6 +28,18 @@ type ExploreBrowserProps = {
 };
 
 const PAGE_SIZE = 48;
+const URL_EVENT = "explore-url-change";
+
+function subscribeToUrl(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  window.addEventListener(URL_EVENT, onChange);
+  return () => {
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener(URL_EVENT, onChange);
+  };
+}
+
+const readUrl = () => window.location.search;
 
 // Buscador y filtros de /explorar. El estado vive en la URL (?q=, ?categoria=, ?universo=) para poder compartirlo.
 export function ExploreBrowser({
@@ -31,37 +48,28 @@ export function ExploreBrowser({
   universes,
   children,
 }: ExploreBrowserProps) {
-  const params = useSearchParams();
+  // Next avisa de cada navegación (también hacia /explorar sin filtros) con useSearchParams; la dirección real ya
+  // está cambiada cuando corre este efecto, así que se vuelve a leer
+  const nextSearch = useSearchParams().toString();
+  useEffect(() => {
+    window.dispatchEvent(new Event(URL_EVENT));
+  }, [nextSearch]);
   const [shown, setShown] = useState(PAGE_SIZE);
 
-  // La URL es la única fuente: atrás, adelante y un enlace con filtros dejan la pantalla como dice la dirección.
-  // Un valor que no existe (?categoria=foo) se ignora en vez de dejar una página vacía sin filtro marcado.
+  // La URL es la única fuente y se lee de la dirección real del navegador: se actualiza al instante al escribir
+  // (replaceState) y con atrás, adelante o un enlace. Un valor que no existe (?categoria=foo) se ignora.
+  const search = useSyncExternalStore(subscribeToUrl, readUrl, () => "");
+  const params = new URLSearchParams(search);
   const pick = (value: string | null, options: Option[]) =>
     options.some((option) => option.id === value) ? (value ?? "") : "";
-  // El texto se queda en estado local (la URL se actualiza con retraso y el campo perdería teclas) y solo se
-  // vuelve a leer de la URL cuando el cambio viene de fuera: un valor que no hemos escrito nosotros.
-  const urlQ = params.get("q") ?? "";
-  const [q, setQ] = useState(urlQ);
-  const [written, setWritten] = useState([urlQ]);
-  const [seenUrlQ, setSeenUrlQ] = useState(urlQ);
-  if (urlQ !== seenUrlQ) {
-    setSeenUrlQ(urlQ);
-    if (!written.includes(urlQ)) {
-      setWritten([...written, urlQ]);
-      setQ(urlQ);
-    }
-  }
-
   const filters: ExploreFilters = {
-    q,
+    q: params.get("q") ?? "",
     category: pick(params.get("categoria"), categories),
     universe: pick(params.get("universo"), universes),
   };
 
   function update(next: Partial<ExploreFilters>) {
     const merged = { ...filters, ...next };
-    setQ(merged.q);
-    setWritten([...written, merged.q]);
     setShown(PAGE_SIZE);
 
     const url = new URL(window.location.href);
@@ -74,8 +82,8 @@ export function ExploreBrowser({
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
-    // Next.js integra replaceState: useSearchParams se actualiza con la nueva dirección
     window.history.replaceState(null, "", url);
+    window.dispatchEvent(new Event(URL_EVENT));
   }
 
   const active = hasFilters(filters);
