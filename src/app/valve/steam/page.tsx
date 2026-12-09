@@ -3,6 +3,8 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import { SteamMotion } from "@/features/valve/components/steam-motion";
 import { getSteamEras } from "@/features/valve/get-steam-eras";
+import { steamEventKinds } from "@/data/steam-event-kinds";
+import { SteamKindFilter } from "@/features/valve/components/steam-kind-filter";
 import styles from "./steam-page.module.css";
 
 export const metadata: Metadata = {
@@ -20,6 +22,10 @@ const steamFacts = [
 
 export default function SteamPage() {
   const eras = getSteamEras();
+  const kindCounts = { store: 0, community: 0, client: 0, hardware: 0 };
+  for (const era of eras) {
+    for (const event of era.events) kindCounts[steamEventKinds[event.id]] += 1;
+  }
 
   return (
     <main className={styles["steam-page"]}>
@@ -55,6 +61,7 @@ export default function SteamPage() {
               </div>
             ))}
           </dl>
+          <SteamKindFilter counts={kindCounts} />
         </header>
 
         <nav aria-label="Épocas de Steam">
@@ -106,6 +113,7 @@ export default function SteamPage() {
                   key={event.id}
                   className={styles["steam-page__event"]}
                   data-steam-event
+                  data-kind={steamEventKinds[event.id]}
                 >
                   <time
                     className={styles["steam-page__event-year"]}
