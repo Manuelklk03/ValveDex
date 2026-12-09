@@ -1,5 +1,7 @@
 # Changelog
 
+- `/explorar` con buscador y filtros por categoría y universo, resultados con miniatura y estado en la URL (`?q=`, `?categoria=`, `?universo=`); sin filtros se ven las filas por categoría de siempre.
+
 - Steam con filtro por función (tienda, comunidad, cliente y servicios, streaming y hardware) sobre las tres épocas; las épocas sin hechos del tipo elegido se ocultan.
 
 - Historia de Valve con color por tipo de hito (juego, Steam, hardware, empresa; los juegos de una saga toman su acento) y filtro por tipo.
