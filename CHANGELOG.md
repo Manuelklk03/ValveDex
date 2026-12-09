@@ -1,5 +1,7 @@
 # Changelog
 
+- Gente de Valve como pared de credenciales: retrato o silueta con iniciales, área y código de registro, con filtro por área (dirección, guion, diseño, sonido, programación).
+
 - Hardware de Valve con carril cronológico y acento de color por tipo de dispositivo (controlador, transmisión, PC, realidad virtual, portátil).
 
 Este archivo recoge cambios relevantes completados. Las tareas futuras se encuentran en el [roadmap](docs/roadmap.md).
