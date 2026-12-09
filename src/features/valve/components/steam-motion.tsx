@@ -12,6 +12,14 @@ export function SteamMotion() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
 
+    // El filtro por función oculta hechos y épocas: hay que recalcular dónde se dispara cada animación
+    const main = document.querySelector("[data-steam-era]")?.closest("main");
+    const observer = main
+      ? new MutationObserver(() => ScrollTrigger.refresh())
+      : null;
+    if (main)
+      observer?.observe(main, { attributeFilter: ["data-kind-filter"] });
+
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.utils.toArray<HTMLElement>("[data-steam-era]").forEach((era) => {
         gsap
@@ -37,6 +45,8 @@ export function SteamMotion() {
           );
       });
     });
+
+    return () => observer?.disconnect();
   });
 
   return null;
