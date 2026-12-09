@@ -33,6 +33,22 @@ describe("filtro de /explorar", () => {
     expect(result[0].name.toLowerCase()).toContain("palanca");
   });
 
+  it("encuentra una palabra que está al final de un resumen largo", () => {
+    const long = items.find((item) => item.summary.length > 300);
+    expect(long).toBeDefined();
+    const word = long!.summary
+      .split(/\s+/)
+      .filter((w) => /^[a-záéíóúñ]{7,}$/i.test(w))
+      .at(-1);
+    expect(word).toBeDefined();
+    const result = filterExploreItems(items, {
+      q: word!,
+      category: "",
+      universe: "",
+    });
+    expect(result.map((item) => item.slug)).toContain(long!.slug);
+  });
+
   it("un texto que no aparece no devuelve nada", () => {
     expect(
       filterExploreItems(items, { q: "zzzqqq", category: "", universe: "" }),

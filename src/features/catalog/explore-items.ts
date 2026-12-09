@@ -2,7 +2,8 @@ import type { EntryCategory } from "@/domain/entry";
 import { getEntries, getEntryThumbnail } from "./get-entries";
 import { getGameById } from "@/features/universes/get-universes";
 
-// Lo mínimo de una ficha para listarla y filtrarla en /explorar: viaja al navegador, así que va recortado
+// Lo mínimo de una ficha para listarla y filtrarla en /explorar. El resumen va entero porque se busca en él;
+// la tarjeta lo recorta a tres líneas con CSS.
 export type ExploreItem = {
   slug: string;
   name: string;
@@ -12,14 +13,6 @@ export type ExploreItem = {
   gameCount: number;
   thumb?: { src: string; alt: string; width: number; height: number };
 };
-
-const SUMMARY_LIMIT = 140;
-
-function shorten(text: string): string {
-  return text.length > SUMMARY_LIMIT
-    ? `${text.slice(0, SUMMARY_LIMIT).trimEnd()}…`
-    : text;
-}
 
 export function getExploreItems(): ExploreItem[] {
   return getEntries().map((entry) => {
@@ -40,7 +33,7 @@ export function getExploreItems(): ExploreItem[] {
       slug: entry.slug,
       name: entry.name,
       category: entry.category,
-      summary: shorten(entry.summary),
+      summary: entry.summary,
       universeIds,
       gameCount: entry.appearances.length,
       thumb: image
