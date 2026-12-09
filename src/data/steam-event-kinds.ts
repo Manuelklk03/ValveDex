@@ -31,7 +31,7 @@ export const steamEventKinds: Record<string, SteamEventKind> = {
   "steam-family-sharing": "community",
   "steam-in-home-streaming": "hardware",
   "steam-link-app": "hardware",
-  "steam-proton": "hardware",
+  "steam-proton": "client",
   "steam-remote-play": "hardware",
   "steam-game-festival": "community",
   "steam-points": "community",
