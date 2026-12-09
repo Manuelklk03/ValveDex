@@ -1,4 +1,7 @@
 .hardware-card {
+  --hw-accent: var(--accent);
+  position: relative;
+  scroll-margin-top: 6rem;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -10,8 +13,34 @@
     transform 0.2s ease;
 }
 
-.hardware-card:hover {
-  border-color: var(--accent);
+/* Acento por tipo de dispositivo: el mismo color que su punto en el carril cronológico */
+.hardware-card[data-category="controller"] {
+  --hw-accent: #f0a04b;
+}
+.hardware-card[data-category="streaming"] {
+  --hw-accent: #4fd1c5;
+}
+.hardware-card[data-category="pc"] {
+  --hw-accent: #9ab0ff;
+}
+.hardware-card[data-category="vr"] {
+  --hw-accent: #c792ea;
+}
+.hardware-card[data-category="handheld"] {
+  --hw-accent: #5ab0ff;
+}
+
+.hardware-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--hw-accent);
+}
+
+.hardware-card:hover,
+.hardware-card:target {
+  border-color: var(--hw-accent);
 }
 
 .hardware-card__header {
@@ -31,12 +60,12 @@
 }
 
 .hardware-card__year {
-  color: var(--accent);
+  color: var(--hw-accent);
   font-family: var(--font-mono, monospace);
 }
 
 .hardware-card__category {
-  color: var(--muted);
+  color: var(--hw-accent);
   background: rgba(255, 255, 255, 0.05);
   padding: 0.125rem 0.5rem;
   border-radius: 2px;
