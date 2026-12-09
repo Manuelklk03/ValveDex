@@ -1,5 +1,5 @@
 // Qué es cada hito de la historia de Valve: un juego (con su saga, si la tiene), la plataforma Steam, un
-// dispositivo o la propia empresa. Se guarda aparte de los hitos para no tocar sus textos ni sus fuentes.
+// dispositivo o la empresa (que incluye su tecnología y sus eventos, como Source 2 o The International). Se guarda aparte de los hitos para no tocar sus textos ni sus fuentes.
 
 export type MilestoneKind = "game" | "platform" | "hardware" | "company";
 
@@ -7,7 +7,7 @@ export const milestoneKindLabels: Record<MilestoneKind, string> = {
   game: "Juegos",
   platform: "Steam",
   hardware: "Hardware",
-  company: "Empresa",
+  company: "Empresa y eventos",
 };
 
 type KindEntry = { kind: MilestoneKind; universeId?: string };
@@ -31,11 +31,11 @@ export const milestoneKinds: Record<string, KindEntry> = {
   "orange-box-release": game(),
   "left-4-dead-release": game("left-4-dead"),
   "portal-2-release": game("portal"),
-  "the-international-2011": game(),
+  "the-international-2011": company,
   "csgo-release": game("counter-strike"),
   "dota-2-release": game(),
   "dota-2-launch-date": game(),
-  "source-2-announced": game(),
+  "source-2-announced": company,
   "steam-machines": hardware,
   "htc-vive": hardware,
   artifact: game(),

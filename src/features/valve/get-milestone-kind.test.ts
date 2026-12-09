@@ -20,6 +20,11 @@ describe("tipos de hito", () => {
     }
   });
 
+  it("lo que no es un juego ni un dispositivo cuenta como empresa", () => {
+    expect(getMilestoneKind("the-international-2011").kind).toBe("company");
+    expect(getMilestoneKind("source-2-announced").kind).toBe("company");
+  });
+
   it("un juego de saga usa el acento de su saga y el resto, el de su tipo", () => {
     expect(getMilestoneKind("counter-strike-2").color).toBe(
       universePalettes["counter-strike"].accent,
