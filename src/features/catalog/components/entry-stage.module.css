@@ -368,3 +368,27 @@
   outline: 1px solid color-mix(in srgb, var(--stage-tint) 30%, transparent);
   outline-offset: 0.25rem;
 }
+
+/* Team Fortress: cartel de Mann Co., doble filo */
+.entry-stage[data-variant="team-fortress-2"] .entry-stage__viewer {
+  outline: 2px solid color-mix(in srgb, var(--stage-tint) 45%, transparent);
+  outline-offset: 0.25rem;
+}
+
+.entry-stage[data-variant="team-fortress-classic"] .entry-stage__viewer {
+  outline: 1px dashed color-mix(in srgb, var(--stage-tint) 55%, transparent);
+  outline-offset: 0.5rem;
+}
+
+/* Left 4 Dead: refugio, filo discontinuo como cinta */
+.entry-stage[data-variant="left-4-dead"] .entry-stage__viewer,
+.entry-stage[data-variant="left-4-dead-2"] .entry-stage__viewer {
+  outline: 2px dashed color-mix(in srgb, var(--stage-tint) 45%, transparent);
+  outline-offset: 0.5rem;
+}
+
+/* Counter-Strike: marco táctico fino */
+.entry-stage[data-variant^="counter-strike"] .entry-stage__viewer {
+  outline: 1px solid color-mix(in srgb, var(--stage-tint) 35%, transparent);
+  outline-offset: 0.25rem;
+}
