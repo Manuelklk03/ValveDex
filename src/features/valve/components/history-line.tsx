@@ -1,13 +1,27 @@
+"use client";
+
+import { useState } from "react";
 import type { Milestone } from "@/domain/milestone";
+import {
+  milestoneKindLabels,
+  type MilestoneKind,
+} from "@/data/milestone-kinds";
 import styles from "./history-line.module.css";
 
-type HistoryLineProps = {
-  milestones: Milestone[];
+export type HistoryMilestone = Milestone & {
+  kind: MilestoneKind;
+  color: string;
 };
 
+type HistoryLineProps = {
+  milestones: HistoryMilestone[];
+};
+
+type Filter = MilestoneKind | "all";
+
 // Agrupa los hitos por década, en orden cronológico
-function groupByDecade(milestones: Milestone[]) {
-  const eras = new Map<number, Milestone[]>();
+function groupByDecade(milestones: HistoryMilestone[]) {
+  const eras = new Map<number, HistoryMilestone[]>();
 
   for (const milestone of [...milestones].sort((a, b) => a.year - b.year)) {
     const decade = Math.floor(milestone.year / 10) * 10;
@@ -20,11 +34,38 @@ function groupByDecade(milestones: Milestone[]) {
 // La historia de Valve como una línea de producción vertical: una tubería que se llena al bajar, una estación por
 // hito y una cabecera de década que se queda a la vista mientras se recorre
 export function HistoryLine({ milestones }: HistoryLineProps) {
+  const [filter, setFilter] = useState<Filter>("all");
+  const kinds = (Object.keys(milestoneKindLabels) as MilestoneKind[]).filter(
+    (kind) => milestones.some((m) => m.kind === kind),
+  );
+  const visible =
+    filter === "all" ? milestones : milestones.filter((m) => m.kind === filter);
+
   return (
     <div className={styles["history-line"]}>
+      <div
+        className={styles["history-line__filters"]}
+        role="group"
+        aria-label="Filtrar por tipo de hito"
+      >
+        {(["all", ...kinds] as Filter[]).map((option) => (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={filter === option}
+            className={styles["history-line__filter"]}
+            onClick={() => setFilter(option)}
+          >
+            {option === "all" ? "Todos" : milestoneKindLabels[option]}
+          </button>
+        ))}
+        <span className={styles["history-line__count"]} role="status">
+          {visible.length} {visible.length === 1 ? "hito" : "hitos"}
+        </span>
+      </div>
       <div className={styles["history-line__pipe"]} aria-hidden="true" />
       <ol className={styles["history-line__eras"]}>
-        {groupByDecade(milestones).map(({ decade, items }) => (
+        {groupByDecade(visible).map(({ decade, items }) => (
           <li key={decade}>
             <h2 className={styles["history-line__decade"]}>{decade}s</h2>
             <ol className={styles["history-line__stations"]}>
@@ -32,12 +73,18 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
                 <li
                   key={milestone.id}
                   className={styles["history-line__station"]}
+                  style={
+                    { "--kind-color": milestone.color } as React.CSSProperties
+                  }
                 >
                   <span
                     className={styles["history-line__valve"]}
                     aria-hidden="true"
                   />
                   <article className={styles["history-line__plate"]}>
+                    <p className={styles["history-line__kind"]}>
+                      {milestoneKindLabels[milestone.kind]}
+                    </p>
                     <p className={styles["history-line__when"]}>
                       <time dateTime={String(milestone.year)}>
                         {/* Las fechas completas ya llevan el año: no se repite */}
