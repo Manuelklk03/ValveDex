@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { gameSections } from "@/data/game-sections";
-import { gameThemes } from "@/data/themes";
+import { gameThemes, universeThemes } from "@/data/themes";
 import { universes } from "@/data/universes";
 import { games } from "@/data/games";
 import { getDossierLook } from "@/features/games/dossier-looks";
@@ -37,10 +37,9 @@ describe("voces de la cabecera de apartado", () => {
   });
 
   it("los juegos con cabecera de apartado tienen voz propia", () => {
+    // Todo universo que es un mundo con cabecera de apartado
     const worldIds = new Set(
-      universes
-        .filter((u) => u.id === "half-life" || u.id === "portal")
-        .map((u) => u.id),
+      universes.filter((u) => universeThemes[u.id]?.banner).map((u) => u.id),
     );
 
     for (const game of games) {
