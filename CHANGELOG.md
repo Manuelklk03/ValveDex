@@ -1,3 +1,5 @@
+- Salas del hub sin imagen ni modelo (Counter-Strike y los apartados vacíos de Team Fortress 2) muestran el dibujo de línea del juego teñido con el color de la sala, y cada sala elige una pieza distinta (el Engineer en «Enemigos» en vez de repetir al Demoman).
+
 # Changelog
 
 - `/explorar` con buscador y filtros por categoría y universo, resultados con miniatura y estado en la URL (`?q=`, `?categoria=`, `?universo=`); sin filtros se ven las filas por categoría de siempre.

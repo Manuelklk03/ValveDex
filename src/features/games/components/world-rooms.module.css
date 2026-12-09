@@ -112,6 +112,29 @@
   filter: grayscale(0.4);
 }
 
+/* Sala sin imagen: el dibujo de línea del juego, teñido con el color de la sala, ocupa el hueco del render */
+.world-room__icon {
+  position: absolute;
+  top: 50%;
+  right: 6%;
+  height: min(82%, 26rem);
+  max-width: 46%;
+  translate: 0 -50%;
+  background: color-mix(in srgb, var(--room-color) 75%, white);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  opacity: 0.85;
+}
+
+.world-room--flip .world-room__icon {
+  right: auto;
+  left: 6%;
+}
+
 /* Los renders de modelos van enteros, grandes y con luz propia */
 .world-room__render {
   padding: 2rem 3rem 2rem 45%;

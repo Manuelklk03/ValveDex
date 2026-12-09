@@ -23,6 +23,9 @@ export function getSectionPreviews(
   statuses: SectionStatus[],
 ): Record<string, SectionPreview> {
   const previews: Record<string, SectionPreview> = {};
+  // Una pieza distinta por sala: si una ficha (por ejemplo un mercenario) sale en dos apartados, la segunda sala
+  // elige la siguiente con imagen en vez de repetir la misma
+  const used = new Set<string>();
   for (const { section } of statuses) {
     if (section.id === "lore") continue;
     const entries = getSectionEntries(gameId, section.id).map(
@@ -30,7 +33,8 @@ export function getSectionPreviews(
     );
     const withImage = entries
       .map((entry) => ({ entry, image: getEntryThumbnail(entry, gameId) }))
-      .find((candidate) => candidate.image);
+      .find((candidate) => candidate.image && !used.has(candidate.image.src));
+    if (withImage?.image) used.add(withImage.image.src);
     if (withImage)
       previews[section.id] = {
         thumbnail: withImage.image,
