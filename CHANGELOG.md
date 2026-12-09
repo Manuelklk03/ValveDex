@@ -1,5 +1,7 @@
 # Changelog
 
+- Hardware de Valve con carril cronológico y acento de color por tipo de dispositivo (controlador, transmisión, PC, realidad virtual, portátil).
+
 Este archivo recoge cambios relevantes completados. Las tareas futuras se encuentran en el [roadmap](docs/roadmap.md).
 
 Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), con apartados como AÃ±adido, Cambiado y Corregido cuando tengan contenido.
