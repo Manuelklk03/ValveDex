@@ -177,6 +177,7 @@ export default async function GamePage({
           statuses={statuses}
           previews={previews}
           fallbackScene={dossierArt[game.id]?.backdrop}
+          fallbackIcons={dossierArt[game.id]?.icons}
           tone={theme.rooms}
           transition={
             transitionName
