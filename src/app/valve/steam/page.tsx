@@ -67,7 +67,13 @@ export default function SteamPage() {
         <nav aria-label="Épocas de Steam">
           <ol className={styles["steam-page__nav"]}>
             {eras.map((era) => (
-              <li key={era.id}>
+              <li
+                key={era.id}
+                className={styles["steam-page__nav-item"]}
+                data-kinds={[
+                  ...new Set(era.events.map((e) => steamEventKinds[e.id])),
+                ].join(" ")}
+              >
                 <a
                   href={`#${era.id}`}
                   className={`${styles["steam-page__nav-link"]} ${styles[`steam-page__nav-link--${era.id}`]}`}
