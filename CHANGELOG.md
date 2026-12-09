@@ -1,6 +1,4 @@
-# Changelo
-
-- Cabeceras de apartado propias en Team Fortress (Classic y 2), Left 4 Dead (1 y 2) y Counter-Strike (los seis juegos): voz, rótulos y material por juego.g
+# Changelog
 
 Este archivo recoge cambios relevantes completados. Las tareas futuras se encuentran en el [roadmap](docs/roadmap.md).
 
@@ -10,6 +8,7 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### AÃ±adido
 
+- Cabeceras de apartado propias en Team Fortress (Classic y 2), Left 4 Dead (1 y 2) y Counter-Strike (los seis juegos): voz, rótulos y material por juego.
 - Las fichas de los juegos de Half-Life heredan la voz de su apartado: una placa con el rótulo de la sala («Credenciales», «Alijo»…) sobre el visor y un marco con el filo propio de cada juego.
 - Cabeceras de apartado propias por juego en Half-Life y Portal: cada juego llama a sus salas a su manera (Anexo, Puesto, Sector, Galería…), pone su franja de suelo y su material (terminal, lona, cámara de seguridad, papel de cálculo, hormigón, topografía, interfaz de realidad virtual, ruinas). Portal 2 pasa a cabecera oscura.
 - Los continentes del mapa de universos tienen detalle propio (grietas en Half-Life, losas en Portal, estratos en Team Fortress, arbolado en Left 4 Dead y dunas en Counter-Strike) y curvas de nivel de carta topogrÃ¡fica.
