@@ -4,7 +4,7 @@ export type PersonArea =
   "direction" | "writing" | "design" | "sound" | "engineering";
 
 export const personAreaLabels: Record<PersonArea, string> = {
-  direction: "Dirección",
+  direction: "Dirección y gestión",
   writing: "Guion",
   design: "Diseño",
   sound: "Sonido",
@@ -16,7 +16,7 @@ const rules: Array<[RegExp, PersonArea]> = [
   [/guionista/i, "writing"],
   [/compositor/i, "sound"],
   [/programador/i, "engineering"],
-  [/dise[ñn]ador/i, "design"],
+  [/dise[ñn]ador|cocreador/i, "design"],
 ];
 
 export function getPersonArea(person: Pick<ValvePerson, "role">): PersonArea {

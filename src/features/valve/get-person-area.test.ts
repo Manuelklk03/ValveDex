@@ -26,4 +26,34 @@ describe("getPersonArea", () => {
       expect(getPersonArea(person), person.id).toBeTruthy();
     }
   });
+
+  it("cada persona queda en su área esperada", () => {
+    const expected: Record<string, string> = {
+      "gabe-newell": "direction",
+      "mike-harrington": "direction",
+      "erik-johnson": "direction",
+      "doug-lombardi": "direction",
+      "marc-laidlaw": "writing",
+      "chet-faliszek": "writing",
+      "erik-wolpaw": "writing",
+      "robin-walker": "design",
+      "kim-swift": "design",
+      "ken-birdwell": "design",
+      icefrog: "design",
+      "greg-coomer": "design",
+      "minh-le": "design",
+      "kelly-bailey": "sound",
+      "mike-morasky": "sound",
+      "jeep-barnett": "engineering",
+      "michael-abrash": "engineering",
+    };
+    const people = getValvePeople();
+
+    expect(people.map((p) => p.id).sort()).toEqual(
+      Object.keys(expected).sort(),
+    );
+    for (const person of people) {
+      expect(getPersonArea(person), person.id).toBe(expected[person.id]);
+    }
+  });
 });
