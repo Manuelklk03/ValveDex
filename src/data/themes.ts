@@ -21,8 +21,8 @@ export const universeThemes: Record<string, UniverseThemeDef> = {
   "half-life": { world: true, banner: "dark" },
   // Portal es Aperture: cabeceras de apartado con paneles blancos
   portal: { world: true, banner: "light" },
-  "team-fortress": { world: true },
-  "left-4-dead": { world: true },
+  "team-fortress": { world: true, banner: "dark" },
+  "left-4-dead": { world: true, banner: "dark" },
   "counter-strike": { world: true, banner: "dark" },
 };
 
