@@ -72,29 +72,39 @@ export function Emblem({
   color,
   size,
   depthTest = false,
+  aspect = 1,
+  original = false,
 }: {
   src: string;
   color: string;
   size: number;
+  // Alto entre ancho de la imagen (un logotipo apaisado)
+  aspect?: number;
+  // Dibuja la imagen con sus colores en vez de teñir su silueta con `color`
+  original?: boolean;
   // Por defecto se dibuja por encima de todo (sobre su esfera); con true queda tapado por lo que tenga delante
   depthTest?: boolean;
 }) {
   const map = useTexture(src);
   const uniforms = useMemo(
-    () => ({ map: { value: map }, color: { value: new THREE.Color(color) } }),
-    [map, color],
+    () => ({
+      map: { value: map },
+      color: { value: new THREE.Color(color) },
+      original: { value: original ? 1 : 0 },
+    }),
+    [map, color, original],
   );
 
   return (
     <Billboard>
       <mesh renderOrder={5}>
-        <planeGeometry args={[size, size]} />
+        <planeGeometry args={[size, size * aspect]} />
         <shaderMaterial
           transparent
           depthTest={depthTest}
           uniforms={uniforms}
           vertexShader="varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }"
-          fragmentShader="uniform sampler2D map; uniform vec3 color; varying vec2 vUv; void main(){ float a = texture2D(map, vUv).a; gl_FragColor = vec4(color, a * 0.92); }"
+          fragmentShader="uniform sampler2D map; uniform vec3 color; uniform float original; varying vec2 vUv; void main(){ vec4 t = texture2D(map, vUv); gl_FragColor = vec4(mix(color, t.rgb, original), t.a * 0.92); }"
         />
       </mesh>
     </Billboard>

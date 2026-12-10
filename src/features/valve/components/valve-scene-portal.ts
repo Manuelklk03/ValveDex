@@ -259,6 +259,20 @@ const wheatley: Actor = {
     yaw: FRONT,
     keep: true,
   },
+  // Ojo propio (en el juego es un sprite): dormido hasta notar a Chell y después su pupila la sigue; el giro del cuerpo ya
+  // la encara, así que la pupila solo corrige lo que falta, más una mirada algo hacia abajo (ella está más baja)
+  eye: {
+    y: 0.17,
+    z: 0.15,
+    r: 0.07,
+    look: (u) => {
+      if (u < NOTICE) return [Number.NaN, 0];
+      const left = Math.PI * (1 - seg(u, TURN[0], TURN[1]));
+      const x = Math.max(-1, Math.min(1, Math.sin(left) * 1.6));
+      const flick = Math.sin(u * 3.1) * 0.06;
+      return [x + flick, -0.25 + Math.sin(u * 2.3) * 0.05];
+    },
+  },
   fn: (u): Pose => {
     const bob = wheatleyY + Math.sin(u * 1.8) * 0.02;
     const toChell = face(wheatleyAt, chellStop);

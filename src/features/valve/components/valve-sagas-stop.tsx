@@ -15,6 +15,7 @@ import { Action } from "./valve-sagas-action";
 import { SCENES, SceneAction } from "./valve-scenes";
 import { Sparkles } from "./valve-props";
 import { StopLight } from "./valve-light-pool";
+import { MapTable } from "./valve-map-table";
 
 // Parada 5 · Universos: una mesa-mapa vista desde arriba. Cada saga es un territorio con el suelo y el decorado de su
 // temática; sus juegos son hitos con su icono de línea sobre un pedestal. Al acercar el cursor, el territorio se levanta, sus
@@ -32,6 +33,14 @@ export type SagaWorldData = {
   name: string;
   accent: string;
   emblem: string;
+  // Logotipo oficial de la saga, si lo hay: el mapa lo usa en lugar del emblema
+  logo?: {
+    src: string;
+    aspect: number;
+    original: boolean;
+    scale?: number;
+    plate?: string;
+  };
   games: SagaGame[];
   // Capturas de mapas del universo, que giran en carrusel sobre su territorio
   // game: el juego de esa captura, para que una escena pida el mapa de su época
@@ -84,8 +93,8 @@ export function mapLayout(portrait: boolean) {
       }
     : {
         look: [-3, 0, 0] as const,
-        height: 40,
-        back: 14,
+        height: 43,
+        back: 15,
         spots: DESKTOP_SPOTS,
       };
 }
@@ -243,65 +252,6 @@ function makeGround(id: string, accent: string) {
 }
 
 // Superficie de la mesa: círculos concéntricos grabados, marcas de graduación y puntos cardinales, como un mapa de mando
-function makeTable() {
-  const W = 2048;
-  const H = 940;
-  const canvas = document.createElement("canvas");
-  canvas.width = W;
-  canvas.height = H;
-  const g = canvas.getContext("2d");
-  if (g) {
-    const base = g.createLinearGradient(0, 0, 0, H);
-    base.addColorStop(0, "#10141d");
-    base.addColorStop(1, "#080a10");
-    g.fillStyle = base;
-    g.fillRect(0, 0, W, H);
-    for (let x = 0; x <= W; x += 64) {
-      g.strokeStyle =
-        x % 256 === 0 ? "rgba(160,175,200,0.2)" : "rgba(160,175,200,0.07)";
-      g.lineWidth = x % 256 === 0 ? 2 : 1;
-      g.beginPath();
-      g.moveTo(x, 0);
-      g.lineTo(x, H);
-      g.stroke();
-    }
-    for (let y = 0; y <= H; y += 64) {
-      g.strokeStyle =
-        y % 256 === 0 ? "rgba(160,175,200,0.2)" : "rgba(160,175,200,0.07)";
-      g.lineWidth = y % 256 === 0 ? 2 : 1;
-      g.beginPath();
-      g.moveTo(0, y);
-      g.lineTo(W, y);
-      g.stroke();
-    }
-    // Marcas de graduación en los bordes, como un plano de mando
-    g.strokeStyle = "rgba(200,210,230,0.45)";
-    g.lineWidth = 2;
-    for (let x = 0; x <= W; x += 32) {
-      const len = x % 128 === 0 ? 26 : 12;
-      g.beginPath();
-      g.moveTo(x, 0);
-      g.lineTo(x, len);
-      g.moveTo(x, H);
-      g.lineTo(x, H - len);
-      g.stroke();
-    }
-    for (let y = 0; y <= H; y += 32) {
-      const len = y % 128 === 0 ? 26 : 12;
-      g.beginPath();
-      g.moveTo(0, y);
-      g.lineTo(len, y);
-      g.moveTo(W, y);
-      g.lineTo(W - len, y);
-      g.stroke();
-    }
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
-  return texture;
-}
-
 // Cielo: degradado oscuro en una esfera que rodea la parada (se ve por dentro) para que no se asome el pasillo
 function makeSky() {
   const canvas = document.createElement("canvas");
@@ -969,6 +919,7 @@ function MapStage({
     m.displacementScale = (0.02 + 0.11 * s.factor) * (1 + hover.current * 0.7);
   });
 
+  const feather = useMemo(() => featherMask(), []);
   if (!cur) return null;
   return (
     <>
@@ -983,6 +934,9 @@ function MapStage({
         <meshStandardMaterial
           ref={mat}
           map={cur.color}
+          alphaMap={feather}
+          transparent
+          depthWrite={false}
           displacementMap={cur.depth}
           displacementScale={0.13}
           displacementBias={-0.01}
@@ -1056,6 +1010,66 @@ const BIOME: Record<string, string> = {
   "left-4-dead": "#2a3328",
   "counter-strike": "#8a7650",
 };
+
+// Factor de brillo del suelo en (x, z) según el universo del terreno (por su tinte): ~1 es neutro, menos oscurece
+function biomeDetail(tint: string | undefined, x: number, z: number) {
+  switch (tint) {
+    // Half-Life: roca oscura de Black Mesa con grietas
+    case BIOME["half-life"]: {
+      const crack = Math.abs(valueNoise(x * 4.5, z * 4.5) - 0.5);
+      return (
+        (0.84 + valueNoise(x * 9, z * 9) * 0.3) * (crack < 0.035 ? 0.55 : 1)
+      );
+    }
+    // Portal: losas de Aperture con juntas finas y paneles de distinto brillo
+    case BIOME.portal: {
+      const cx = Math.floor(x * 2);
+      const cz = Math.floor(z * 2);
+      const joint = x * 2 - cx < 0.06 || z * 2 - cz < 0.06 ? 0.8 : 1;
+      return joint * (0.94 + ((cx * 73 + cz * 151) % 7) * 0.012);
+    }
+    // Team Fortress: estratos rojizos de cañón
+    case BIOME["team-fortress"]:
+      return 0.88 + 0.14 * Math.sin(z * 7 + fbm(x * 0.8, z * 0.8) * 7);
+    // Left 4 Dead: arbolado oscuro a manchas
+    case BIOME["left-4-dead"]:
+      return valueNoise(x * 7, z * 7) > 0.62 ? 0.62 : 1.08;
+    // Counter-Strike: rizado de dunas
+    case BIOME["counter-strike"]:
+      return 0.94 + 0.08 * Math.sin((x * 0.7 + z * 1.1) * 8 + fbm(x, z) * 8);
+    default:
+      return 1;
+  }
+}
+
+// Máscara de borde suave para el suelo y la maqueta de cada zona: opaca en el centro y transparente en el borde, para que
+// la escena se funda con la tierra del continente en vez de verse como una placa rectangular
+let featherBase: THREE.DataTexture | null = null;
+function featherMask() {
+  if (featherBase) return featherBase;
+  const N = 128;
+  const data = new Uint8Array(N * N * 4);
+  for (let y = 0; y < N; y += 1) {
+    for (let x = 0; x < N; x += 1) {
+      const u = (x + 0.5) / N - 0.5;
+      const v = (y + 0.5) / N - 0.5;
+      // Cuadrado redondeado: la norma 4 se acerca a un cuadrado con las esquinas suavizadas
+      const d = Math.pow(
+        Math.pow(Math.abs(u) * 2, 4) + Math.pow(Math.abs(v) * 2, 4),
+        0.25,
+      );
+      const a = 1 - smooth(0.86, 1, d);
+      const o = (y * N + x) * 4;
+      data[o] = data[o + 1] = data[o + 2] = Math.round(a * 255);
+      data[o + 3] = 255;
+    }
+  }
+  featherBase = new THREE.DataTexture(data, N, N, THREE.RGBAFormat);
+  featherBase.magFilter = THREE.LinearFilter;
+  featherBase.minFilter = THREE.LinearFilter;
+  featherBase.needsUpdate = true;
+  return featherBase;
+}
 
 // Nivel del mar y fondo marino: la tierra firme parte de 0 (el suelo de las zonas) y el agua queda un poco por debajo
 const SEA_FLOOR = -0.3;
@@ -1158,8 +1172,8 @@ function MapTerrain({
     const geo = new THREE.PlaneGeometry(
       width,
       depth,
-      Math.round(width * 3.4),
-      Math.round(depth * 3.4),
+      Math.round(width * 3),
+      Math.round(depth * 3),
     );
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position;
@@ -1178,8 +1192,8 @@ function MapTerrain({
   // la página; hasta entonces es todo mar
   const rowRef = useRef(0);
   const [colorMap, paintColorMap] = useMemo(() => {
-    const TW = Math.round(width * 7);
-    const TH = Math.round(depth * 7);
+    const TW = Math.round(width * 18);
+    const TH = Math.round(depth * 18);
     const data = new Uint8Array(TW * TH * 4);
     const sea = SEA_RGB.map((v) => Math.round(srgb(v) * 255));
     for (let i = 0; i < TW * TH; i += 1)
@@ -1226,13 +1240,28 @@ function MapTerrain({
           }
           const biome = near >= 0 ? biomes[near] : null;
           if (biome) mix(c, c, biome, 0.85 * (1 - smooth(1.5, 9, nearDist)));
+          // Detalle propio de cada universo (grietas, paneles, estratos, arbolado, dunas), más fuerte cerca de su zona
+          if (near >= 0 && biome) {
+            const k = biomeDetail(zones[near].tint, x, z) - 1;
+            const f = 1 + k * (1 - smooth(2, 10, nearDist));
+            c[0] *= f;
+            c[1] *= f;
+            c[2] *= f;
+          }
+          // Curvas de nivel de carta topográfica sobre la tierra firme
+          const contour = Math.abs(((h * 6) % 1) - 0.5);
+          if (land > 0.8 && h > 0.15 && contour > 0.46) {
+            c[0] *= 0.8;
+            c[1] *= 0.8;
+            c[2] *= 0.8;
+          }
           const grain = 0.85 + valueNoise(x * 1.7, z * 1.7) * 0.3;
           c[0] *= grain;
           c[1] *= grain;
           c[2] *= grain;
           // Playa en la costa y mar donde no hay tierra
           mix(c, c, SAND_RGB, 0.8 * (1 - smooth(0.45, 0.7, land)));
-          const wet = 1 - smooth(SEA_LEVEL - 0.02, SEA_LEVEL + 0.04, h);
+          const wet = 1 - smooth(SEA_LEVEL - 0.07, SEA_LEVEL + 0.09, h);
           if (wet > 0) {
             const depthK = smooth(SEA_FLOOR, SEA_LEVEL, h);
             const sb = [
@@ -1266,8 +1295,9 @@ function MapTerrain({
   }, [paintColorMap]);
   useEffect(() => () => colorMap.dispose(), [colorMap]);
 
-  // Caminos: una curva suave de zona a zona, pegada al terreno
-  const paths = useMemo(
+  // Rutas marítimas: una curva suave de costa a costa. Empiezan en el borde de cada zona (no bajo su escena) y llevan un
+  // puerto en cada extremo; sobre el mar van un poco por encima del fondo
+  const routes = useMemo(
     () =>
       roads.map(([a, b]) => {
         const mx = (a.x + b.x) / 2 + (b.z - a.z) * 0.12;
@@ -1277,13 +1307,27 @@ function MapTerrain({
           new THREE.Vector3(mx, 0, mz),
           new THREE.Vector3(b.x, 0, b.z),
         );
-        return curve
-          .getPoints(40)
+        const all = curve.getPoints(80);
+        const outside = (point: THREE.Vector3, zone: Zone) =>
+          Math.abs(point.x - zone.x) > zone.w / 2 + 0.4 ||
+          Math.abs(point.z - zone.z) > zone.d / 2 + 0.4;
+        const first = Math.max(
+          all.findIndex((point) => outside(point, a)),
+          0,
+        );
+        let last = all.length - 1;
+        while (last > first && !outside(all[last], b)) last -= 1;
+        const points = all
+          .slice(first, last + 1)
           .map((point): [number, number, number] => [
             point.x,
-            heightAt(point.x, point.z, zones, width / 2, depth / 2) + 0.07,
+            Math.max(
+              heightAt(point.x, point.z, zones, width / 2, depth / 2),
+              SEA_LEVEL,
+            ) + 0.07,
             point.z,
           ]);
+        return { points, ports: [points[0], points[points.length - 1]] };
       }),
     [roads, zones, width, depth],
   );
@@ -1300,19 +1344,42 @@ function MapTerrain({
           metalness={0.05}
         />
       </mesh>
-      {paths.map((points, i) => (
-        <Line
-          key={i}
-          points={points}
-          color="#d9c27a"
-          lineWidth={2}
-          dashed
-          dashSize={0.5}
-          gapSize={0.4}
-          transparent
-          opacity={0.7}
-          raycast={() => null}
-        />
+      {routes.map(({ points, ports }, i) => (
+        <group key={i}>
+          {/* Base oscura para que la ruta se lea sobre el mar y sobre la tierra */}
+          <Line
+            points={points}
+            color="#04060c"
+            lineWidth={5}
+            transparent
+            opacity={0.55}
+            raycast={() => null}
+          />
+          <Line
+            points={points}
+            color="#e8d28a"
+            lineWidth={2}
+            dashed
+            dashSize={0.5}
+            gapSize={0.36}
+            transparent
+            opacity={0.85}
+            raycast={() => null}
+          />
+          {/* Puertos: un anillo con un punto en cada extremo */}
+          {ports.map((port, k) => (
+            <group key={k} position={[port[0], port[1] + 0.02, port[2]]}>
+              <mesh rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+                <ringGeometry args={[0.2, 0.3, 24]} />
+                <meshBasicMaterial color="#e8d28a" toneMapped={false} />
+              </mesh>
+              <mesh rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+                <circleGeometry args={[0.1, 16]} />
+                <meshBasicMaterial color="#e8d28a" toneMapped={false} />
+              </mesh>
+            </group>
+          ))}
+        </group>
       ))}
     </group>
   );
@@ -1642,28 +1709,7 @@ function Territory({
 }) {
   const R = spot.r;
   const [W, D] = zoneSize(R);
-  const outline = useMemo(() => {
-    const w = W / 2;
-    const d = D / 2;
-    const t = 0.1;
-    const shape = new THREE.Shape();
-    shape.moveTo(-w, -d);
-    shape.lineTo(w, -d);
-    shape.lineTo(w, d);
-    shape.lineTo(-w, d);
-    shape.closePath();
-    const hole = new THREE.Path();
-    hole.moveTo(-w + t, -d + t);
-    hole.lineTo(-w + t, d - t);
-    hole.lineTo(w - t, d - t);
-    hole.lineTo(w - t, -d + t);
-    hole.closePath();
-    shape.holes.push(hole);
-    return new THREE.ShapeGeometry(shape);
-  }, [W, D]);
-  useEffect(() => () => outline.dispose(), [outline]);
   const inner = useRef<THREE.Group>(null);
-  const ringMat = useRef<THREE.MeshBasicMaterial>(null);
   const glowMat = useRef<THREE.MeshBasicMaterial>(null);
   const hover = useRef(0);
   const target = useRef(0);
@@ -1724,6 +1770,7 @@ function Territory({
     return () => window.clearTimeout(id);
   }, [scenes, liveIndex, liveNext, ready, reduced]);
   const frame = useRef(0);
+  const feather = useMemo(() => featherMask(), []);
   const ground = useMemo(
     () => makeGround(saga.id, saga.accent),
     [saga.id, saga.accent],
@@ -1773,9 +1820,6 @@ function Territory({
         });
       }
     }
-    if (ringMat.current)
-      ringMat.current.opacity +=
-        ((dim ? 0.3 : 0.7) + h * 0.3 - ringMat.current.opacity) * fade;
     if (glowMat.current)
       glowMat.current.opacity +=
         ((dim ? 0.12 : 0.3) + h * 0.35 - glowMat.current.opacity) * fade;
@@ -1823,17 +1867,15 @@ function Territory({
         />
       </mesh>
       <group ref={inner}>
-        <mesh position={[0, 0.03, 0]}>
-          <boxGeometry args={[W, 0.06, D]} />
-          <meshStandardMaterial
-            color="#14161c"
-            metalness={0.6}
-            roughness={0.5}
-          />
-        </mesh>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.062, 0]}>
           <planeGeometry args={[W * 0.985, D * 0.985]} />
-          <meshStandardMaterial map={ground} roughness={0.85} />
+          <meshStandardMaterial
+            map={ground}
+            alphaMap={feather}
+            transparent
+            depthWrite={false}
+            roughness={0.85}
+          />
         </mesh>
         <MapStage
           id={saga.id}
@@ -1844,19 +1886,6 @@ function Territory({
           reduced={reduced}
           stage={stage}
         />
-        <mesh
-          rotation={[-Math.PI / 2, 0, 0]}
-          position={[0, 0.068, 0]}
-          geometry={outline}
-        >
-          <meshBasicMaterial
-            ref={ringMat}
-            color={saga.accent}
-            transparent
-            opacity={0.7}
-            toneMapped={false}
-          />
-        </mesh>
         <group position={[0, 0.062, 0]} scale={R / 3}>
           <ZoneDecor id={saga.id} />
         </group>
@@ -1911,8 +1940,48 @@ function Territory({
           color={saga.accent}
         />
         {/* Emblema de la saga flotando sobre el centro */}
-        <Billboard position={[0, R * 0.55, -R * 1.05]}>
-          <Emblem src={saga.emblem} color="#ffffff" size={R * 0.7} depthTest />
+        <Billboard position={[0, saga.logo ? R * 0.8 : R * 0.55, -R * 1.05]}>
+          {saga.logo ? (
+            <>
+              {saga.logo.plate && (
+                <mesh
+                  raycast={() => null}
+                  renderOrder={4}
+                  position={[0, 0, -0.03]}
+                >
+                  <planeGeometry
+                    args={[
+                      R * 1.5 * (saga.logo.scale ?? 1) * 1.05,
+                      R * 1.5 * (saga.logo.scale ?? 1) * saga.logo.aspect +
+                        R * 0.06,
+                    ]}
+                  />
+                  <meshBasicMaterial
+                    color={saga.logo.plate}
+                    transparent
+                    opacity={0.88}
+                    depthTest
+                    toneMapped={false}
+                  />
+                </mesh>
+              )}
+              <Emblem
+                src={saga.logo.src}
+                color="#ffffff"
+                size={R * 1.5 * (saga.logo.scale ?? 1)}
+                aspect={saga.logo.aspect}
+                original={saga.logo.original}
+                depthTest
+              />
+            </>
+          ) : (
+            <Emblem
+              src={saga.emblem}
+              color="#ffffff"
+              size={R * 0.7}
+              depthTest
+            />
+          )}
         </Billboard>
         {saga.games.map((game, i) => {
           const ang = (i / count) * Math.PI * 2 - Math.PI / 2;
@@ -1992,15 +2061,14 @@ export function SagasStop({
 }) {
   // Memoizado: si cambiara en cada render, las zonas también y el terreno se regeneraría al elegir un universo
   const layout = useMemo(() => mapLayout(portrait), [portrait]);
-  const tableMap = useMemo(() => makeTable(), []);
   const futureLabel = useMemo(() => makeName("Próximamente", "#8a93a6"), []);
-  useEffect(() => () => tableMap.dispose(), [tableMap]);
   useEffect(() => () => futureLabel.dispose(), [futureLabel]);
   // La mesa es enorme y la cámara la ve entera de lejos; su centro depende de la disposición
-  const [mw, md] = portrait ? [13, 25] : [48, 27];
+  const [mw, md] = portrait ? [13, 25] : [52, 30];
   const tx = 0;
   const tz = portrait ? 2 : 0;
-  const [tw, td] = portrait ? [14, 29] : [56, 33];
+  // En vertical la mesa es más ancha que el mapa (13): hacen falta unas 1,8 unidades de margen para la escala de coordenadas
+  const [tw, td] = portrait ? [16.6, 29] : [60, 36];
   const zones = useMemo<Zone[]>(
     () =>
       [
@@ -2074,35 +2142,8 @@ export function SagasStop({
         accent={active ? active.accent : null}
         reduced={reduced}
       />
-      {/* La mesa-mapa: un tablero rectangular grabado, con grosor y bordes de metal */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[tx, -0.34, tz]}>
-        <planeGeometry args={[tw, td]} />
-        <meshStandardMaterial map={tableMap} roughness={0.55} metalness={0.5} />
-      </mesh>
-      <mesh position={[tx, -0.66, tz]}>
-        <boxGeometry args={[tw + 0.5, 0.6, td + 0.5]} />
-        <meshStandardMaterial color="#12141b" metalness={0.8} roughness={0.4} />
-      </mesh>
-      {[-1, 1].map((side) => (
-        <group key={side}>
-          <mesh position={[tx, 0.05, tz + side * (td / 2 + 0.12)]}>
-            <boxGeometry args={[tw + 0.5, 0.2, 0.3]} />
-            <meshStandardMaterial
-              color="#59606f"
-              metalness={0.9}
-              roughness={0.3}
-            />
-          </mesh>
-          <mesh position={[tx + side * (tw / 2 + 0.12), 0.05, tz]}>
-            <boxGeometry args={[0.3, 0.2, td + 0.5]} />
-            <meshStandardMaterial
-              color="#59606f"
-              metalness={0.9}
-              roughness={0.3}
-            />
-          </mesh>
-        </group>
-      ))}
+      {/* La mesa-mapa: carta náutica con marco de latón, peana y resplandor */}
+      <MapTable tx={tx} tz={tz} tw={tw} td={td} mw={mw} md={md} glow={glow} />
       {/* El mapa en relieve, sobre la mesa */}
       <group position={[tx, 0, tz]}>
         <MapTerrain width={mw} depth={md} zones={zones} roads={roads} />

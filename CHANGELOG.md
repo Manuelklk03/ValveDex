@@ -8,6 +8,12 @@ Seguimos la organización de [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ### Añadido
 
+- Los continentes del mapa de universos tienen detalle propio (grietas en Half-Life, losas en Portal, estratos en Team Fortress, arbolado en Left 4 Dead y dunas en Counter-Strike) y curvas de nivel de carta topográfica.
+- Wheatley tiene ojo (el modelo del juego no lo trae): se apaga mientras duerme y, al notar a Chell, la pupila la sigue mientras le habla.
+- Counter-Strike 1.6, Condition Zero y Deleted Scenes tienen sus propias escenas en la mesa: dos rondas por juego (los CT frenan la entrada y los T se imponen) con los modelos y animaciones originales de GoldSrc, cada una sobre el mapa de su juego. Condition Zero usa sus modelos más detallados; Deleted Scenes reutiliza los de 1.6.
+- Half-Life tiene cuatro escenas más de la época de los episodios: Alyx y Dog resisten a tres soldados del Combine en la Ciudadela, Dog arrasa a cuatro lanzándoles escombros, y en White Forest las hormigas león frenan a dos Hunters (y los Hunters acaban con tres hormigas león). Tres modelos nuevos horneados con sus animaciones: Dog, Hunter y hormiga león.
+- La mesa del mapa de universos es una carta náutica con marco de latón, escala de coordenadas, rosa de los vientos y rótulo; las rutas entre continentes salen de la costa con un puerto en cada extremo, y los escenarios de cada universo se funden con su continente en lugar de verse como una placa rectangular.
+
 - La parada de Universos es una mesa rectangular alejada del pasillo, con un mapa 3D en relieve, una zona separada por universo (terreno, decorado y escena propios), caminos entre ellas y parcelas libres para universos futuros. Un selector lleva la cámara en zoom a cada zona y su botón entra al universo.
 - Escenas guionizadas en cada zona con modelos 3D reales. Left 4 Dead ya la tiene: los cuatro supervivientes de la primera y de la segunda parte, espalda con espalda, disparan con su animación, recargan y se enfrentan a una horda con sus infectados especiales.
 - Decodificador de animaciones de modelos de Source (`scripts/lib/mdl-anim.mjs`) y script de horneado (`scripts/bake-scene-models.mjs`): los clips (correr, caer, apuntar, disparar y recargar) se guardan como objetivos de morfado y el arma sigue a la mano.
