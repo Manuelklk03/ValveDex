@@ -4,7 +4,7 @@ name: Tamaño de la PR
 # docs/STATUS.md, CHANGELOG.md ni package-lock.json. Una PR que lo supere a propósito lleva la etiqueta «pr-grande».
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
 
 permissions:
   contents: read
