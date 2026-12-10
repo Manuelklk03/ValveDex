@@ -4,6 +4,7 @@ import {
   getGameTeams,
   leaderIds,
   mercenaryIds,
+  neutralIds,
 } from "@/data/game-teams";
 import {
   getEntries,
@@ -11,12 +12,13 @@ import {
 } from "@/features/catalog/get-entries";
 
 export type SectionGroup =
-  "leader" | "mercenaries" | "robots" | "units" | "others";
+  "leader" | "mercenaries" | "neutral" | "robots" | "units" | "others";
 
 // Orden en que se pintan los grupos de un apartado
 export const groupOrder: SectionGroup[] = [
   "leader",
   "mercenaries",
+  "neutral",
   "robots",
   "units",
   "others",
@@ -34,6 +36,7 @@ export type SectionEntry = {
 function getGroup(entry: Entry, isBound: boolean): SectionGroup {
   if (leaderIds.has(entry.id)) return "leader";
   if (mercenaryIds.has(entry.id)) return "mercenaries";
+  if (neutralIds.has(entry.id)) return "neutral";
   if (!isBound) return "others";
   // Una ficha de enemigo ligada a un equipo es un robot de GRAY; las demás, unidades de su bando
   return entry.category === "enemies" ? "robots" : "units";

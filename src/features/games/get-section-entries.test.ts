@@ -58,6 +58,23 @@ describe("getSectionEntries", () => {
     expect(robot?.group).toBe("robots");
   });
 
+  it("Saxton Hale, la Administradora y Miss Pauling son neutrales y se ven con todos los equipos", () => {
+    const game = "team-fortress-2";
+
+    for (const id of [
+      "tf-char-saxton-hale",
+      "tf-char-administrator",
+      "tf-char-miss-pauling",
+    ]) {
+      const item = getSectionEntries(game, "characters").find(
+        (entry) => entry.entry.id === id,
+      );
+
+      expect(item?.group, id).toBe("neutral");
+      expect(item?.teams, id).toBeUndefined();
+    }
+  });
+
   it("los mercenarios son personajes de RED y BLU y nunca enemigos", () => {
     const game = "team-fortress-2";
 

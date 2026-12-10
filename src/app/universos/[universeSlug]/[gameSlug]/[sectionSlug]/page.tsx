@@ -122,6 +122,7 @@ const groupTitles: Record<"own" | "rival", Record<SectionGroup, string>> = {
   own: {
     leader: "Líder del equipo",
     mercenaries: "Mercenarios",
+    neutral: "Neutrales (Mann Co.)",
     robots: "Robots",
     units: "Unidades",
     others: "Otros personajes",
@@ -129,6 +130,7 @@ const groupTitles: Record<"own" | "rival", Record<SectionGroup, string>> = {
   rival: {
     leader: "Líder rival",
     mercenaries: "Mercenarios rivales",
+    neutral: "Neutrales",
     robots: "Robots",
     units: "Unidades rivales",
     others: "Otros enemigos",

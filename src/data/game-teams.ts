@@ -105,6 +105,14 @@ export const leaderIds = new Set<string>([
   "tf-char-gray-mann",
 ]);
 
+// Personajes neutrales: no luchan en ningún equipo. Saxton Hale dirige Mann Co., que arma a RED y a BLU; la
+// Administradora y Miss Pauling trabajan por encima de los dos bandos
+export const neutralIds = new Set<string>([
+  "tf-char-administrator",
+  "tf-char-miss-pauling",
+  "tf-char-saxton-hale",
+]);
+
 // Fichas de personaje que son mercenarios (los demás personajes salen en un grupo aparte)
 export const mercenaryIds = new Set<string>([
   "tf-scout",
