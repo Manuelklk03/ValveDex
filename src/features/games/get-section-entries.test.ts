@@ -50,6 +50,14 @@ describe("getSectionEntries", () => {
       );
     }
   });
+  it("los robots de Team Fortress 2 siguen agrupados como robots en Enemigos", () => {
+    const robot = getSectionEntries("team-fortress-2", "enemies").find(
+      (item) => item.entry.id === "tf-enemy-scout-robot",
+    );
+
+    expect(robot?.group).toBe("robots");
+  });
+
   it("los mercenarios son personajes de RED y BLU y nunca enemigos", () => {
     const game = "team-fortress-2";
 
