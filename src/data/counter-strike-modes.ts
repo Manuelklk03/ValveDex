@@ -139,8 +139,11 @@ export const counterStrikeModes: Entry[] = [
     category: "modes",
     summary:
       "Sin dinero ni menú de compra: cada baja da un arma nueva, cada vez menos potente y más difícil. Gana el primero que consiga una baja con todas, la última con cuchillo.",
-    appearances: appearances("csgo"),
-    sources: [csgo],
+    notes: [
+      "Counter-Strike 2 la retiró al salir y su lista actual de modos la incluye de nuevo.",
+    ],
+    appearances: appearances("csgo", "cs2"),
+    sources: [csgo, cs2],
   },
   {
     id: "cs-mode-retakes",
