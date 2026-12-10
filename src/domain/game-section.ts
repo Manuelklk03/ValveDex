@@ -5,7 +5,10 @@ export type GameSectionId =
   | "characters"
   | "enemies"
   | "trivia"
-  | "easter-eggs";
+  | "easter-eggs"
+  // Solo en los juegos multijugador: los modos de juego y los equipos o bandos
+  | "modes"
+  | "teams";
 
 export type GameSection = {
   id: GameSectionId;

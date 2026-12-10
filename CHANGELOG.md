@@ -1,3 +1,4 @@
+- Apartados propios por juego (`src/data/game-section-layouts.ts`): Team Fortress con Equipos, Clases, Modos y Enemigos (solo robots y jefes; los mercenarios ya no son enemigos), Counter-Strike con Bandos, Unidades (Operadores en CS2) y Modos, y Left 4 Dead con Supervivientes, Infectados, Campañas y Modos. Los apartados nuevos «Modos» y «Equipos» aún no tienen fichas.
 - Salas del hub sin imagen ni modelo (Counter-Strike y los apartados vacíos de Team Fortress 2) muestran el dibujo de línea del juego teñido con el color de la sala, y cada sala elige una pieza distinta (el Engineer en «Enemigos» en vez de repetir al Demoman).
 
 # Changelog

@@ -16,18 +16,16 @@ function visibleFor(
 }
 
 describe("getSectionEntries", () => {
-  it("en Counter-Strike muestra tu bando en personajes y el rival en enemigos", () => {
+  it("en Counter-Strike muestra tu bando en personajes y no pone al rival en enemigos", () => {
     const game = "counter-strike-source";
 
     expect(visibleFor(game, "characters", "t")).toContain(
       "cs-char-phoenix-connexion",
     );
     expect(visibleFor(game, "characters", "t")).not.toContain("cs-char-sas");
-    expect(visibleFor(game, "enemies", "t")).toContain("cs-char-sas");
-    expect(visibleFor(game, "enemies", "t")).not.toContain(
-      "cs-char-phoenix-connexion",
-    );
-    expect(visibleFor(game, "enemies", "ct")).toContain(
+    // Los bandos son equipos: ninguna unidad rival es un «enemigo»
+    expect(visibleFor(game, "enemies", "t")).not.toContain("cs-char-sas");
+    expect(visibleFor(game, "enemies", "ct")).not.toContain(
       "cs-char-phoenix-connexion",
     );
   });
@@ -57,12 +55,13 @@ describe("getSectionEntries", () => {
     );
   });
 
-  it("los mercenarios son enemigos de cualquier equipo, porque están en RED y en BLU", () => {
+  it("los mercenarios son personajes de RED y BLU y nunca enemigos", () => {
     const game = "team-fortress-2";
 
     for (const team of ["red", "blu", "gray"]) {
-      expect(visibleFor(game, "enemies", team)).toContain("tf-heavy");
+      expect(visibleFor(game, "enemies", team)).not.toContain("tf-heavy");
     }
+    expect(visibleFor(game, "characters", "red")).toContain("tf-heavy");
     expect(visibleFor(game, "characters", "gray")).not.toContain("tf-heavy");
   });
 
@@ -103,9 +102,7 @@ describe("navegación de la ficha", () => {
 
     expect(siblings.previous?.id).toBe(list[index - 1]?.id);
     expect(siblings.next?.id).toBe(list[index + 1]?.id);
-    // Los mercenarios rivales van antes que los robots, como en la página del apartado
-    expect(list.findIndex((entry) => entry.id === "tf-heavy")).toBeLessThan(
-      index,
-    );
+    // Los mercenarios ya no son enemigos
+    expect(list.some((entry) => entry.id === "tf-heavy")).toBe(false);
   });
 });

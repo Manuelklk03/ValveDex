@@ -21,6 +21,8 @@
   --sector-enemies: #fb8c00;
   --sector-trivia: #8e24aa;
   --sector-easter-eggs: #fdd835;
+  --sector-modes: #26a69a;
+  --sector-teams: #d81b60;
   /* Épocas de Steam (interpretación de ValveDex, docs/design.md): cada una con su paleta, compartida por la portada y /valve/steam */
   --steam-origins-bg: #3e4637;
   --steam-origins-bg-deep: #2f3629;

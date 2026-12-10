@@ -32,6 +32,20 @@ const roomNumbers: Record<BannerSection, string> = {
   enemies: "05",
   trivia: "06",
   "easter-eggs": "07",
+  modes: "08",
+  teams: "09",
+};
+
+// «Modos» y «Equipos» no tienen composición propia: toman la de los planos y la de los expedientes
+const compositions: Record<BannerSection, BannerSection> = {
+  maps: "maps",
+  weapons: "weapons",
+  characters: "characters",
+  enemies: "enemies",
+  trivia: "trivia",
+  "easter-eggs": "easter-eggs",
+  modes: "maps",
+  teams: "characters",
 };
 
 // Cabecera baja de un apartado de un mundo: no repite el arte del hub, sino que monta una pieza de su sala con los
@@ -49,14 +63,15 @@ export function SectionBanner({
   variant,
 }: SectionBannerProps) {
   const voice = (variant && bannerVoices[variant]) || defaultBannerVoice;
-  const room = voice.sections[sectionId];
+  const room =
+    voice.sections[sectionId] ?? defaultBannerVoice.sections[sectionId];
   const titleId = `section-banner-${sectionId}`;
   // Las piezas se colocan de 4 en 4: más de eso solo añadiría ruido
   const shown = previews.slice(0, 4);
   const gameClass = variant ? styles[`section-banner--game-${variant}`] : "";
   const className = [
     styles["section-banner"],
-    styles[`section-banner--${sectionId}`],
+    styles[`section-banner--${compositions[sectionId]}`],
     tone === "light" && styles["section-banner--light"],
     gameClass,
   ]

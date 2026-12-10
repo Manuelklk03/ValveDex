@@ -1,0 +1,139 @@
+// Apartados de cada juego: cuáles tiene, en qué orden y cómo los llama. Un juego sin entrada usa los de serie
+// (lore, mapas, armas, personajes, enemigos, curiosidades y easter eggs, como los de Half-Life). Los juegos por
+// equipos y de modos de juego se cuentan distinto: en Team Fortress hay equipos, clases y modos; en Counter-Strike,
+// bandos y unidades; en Left 4 Dead, supervivientes e infectados. El slug de cada apartado no cambia (lo fija su id).
+
+import type { GameSectionId } from "@/domain/game-section";
+
+export type SectionLayoutItem = {
+  id: GameSectionId;
+  // Nombre y descripción propios de este juego; sin ellos, los del apartado de serie
+  name?: string;
+  description?: string;
+};
+
+const lore: SectionLayoutItem = { id: "lore" };
+const trivia: SectionLayoutItem = { id: "trivia" };
+const easterEggs: SectionLayoutItem = { id: "easter-eggs" };
+
+const teamFortress = (includeEnemies: boolean): SectionLayoutItem[] => [
+  lore,
+  {
+    id: "teams",
+    name: "Equipos",
+    description: "RED, BLU y los demás bandos del conflicto.",
+  },
+  {
+    id: "characters",
+    name: "Clases",
+    description: "Las clases de mercenario y los personajes del juego.",
+  },
+  {
+    id: "weapons",
+    name: "Armas",
+    description: "Armas, herramientas y equipo de cada clase.",
+  },
+  { id: "maps", name: "Mapas", description: "Mapas y modos en que se juegan." },
+  {
+    id: "modes",
+    name: "Modos",
+    description: "Modos de juego y sus reglas.",
+  },
+  ...(includeEnemies
+    ? [
+        {
+          id: "enemies" as const,
+          name: "Enemigos",
+          description: "Robots, jefes y criaturas ajenas a los equipos.",
+        },
+      ]
+    : []),
+  trivia,
+  easterEggs,
+];
+
+const counterStrike = (
+  unitsName: string,
+  includeEnemies: boolean,
+): SectionLayoutItem[] => [
+  lore,
+  {
+    id: "teams",
+    name: "Bandos",
+    description: "Terroristas y antiterroristas.",
+  },
+  {
+    id: "characters",
+    name: unitsName,
+    description: "Las unidades de cada bando y los rehenes.",
+  },
+  {
+    id: "weapons",
+    name: "Armas",
+    description: "Armas y equipo de la tienda de compras.",
+  },
+  { id: "maps", name: "Mapas", description: "Mapas oficiales del juego." },
+  {
+    id: "modes",
+    name: "Modos",
+    description: "Desactivación, rehenes y demás modos de juego.",
+  },
+  ...(includeEnemies
+    ? [
+        {
+          id: "enemies" as const,
+          name: "Bots",
+          description: "Los enemigos controlados por el juego.",
+        },
+      ]
+    : []),
+  trivia,
+  easterEggs,
+];
+
+const left4Dead: SectionLayoutItem[] = [
+  lore,
+  {
+    id: "characters",
+    name: "Supervivientes",
+    description: "Los cuatro supervivientes y quienes los acompañan.",
+  },
+  {
+    id: "enemies",
+    name: "Infectados",
+    description: "Infectados comunes, especiales y jefes.",
+  },
+  {
+    id: "weapons",
+    name: "Armas",
+    description: "Armas de fuego, cuerpo a cuerpo y objetos.",
+  },
+  {
+    id: "maps",
+    name: "Campañas",
+    description: "Campañas y capítulos de cada una.",
+  },
+  {
+    id: "modes",
+    name: "Modos",
+    description: "Campaña, Versus, Supervivencia y demás modos.",
+  },
+  trivia,
+  easterEggs,
+];
+
+export const gameSectionLayouts: Record<string, SectionLayoutItem[]> = {
+  "team-fortress-classic": teamFortress(false),
+  "team-fortress-2": teamFortress(true),
+  "left-4-dead": left4Dead,
+  "left-4-dead-2": left4Dead,
+  "counter-strike": counterStrike("Unidades", false),
+  "counter-strike-source": counterStrike("Unidades", false),
+  "counter-strike-global-offensive": counterStrike("Unidades", false),
+  "counter-strike-2": counterStrike("Operadores", false),
+  "counter-strike-condition-zero": counterStrike("Unidades", true),
+  "counter-strike-condition-zero-deleted-scenes": counterStrike(
+    "Unidades",
+    true,
+  ),
+};

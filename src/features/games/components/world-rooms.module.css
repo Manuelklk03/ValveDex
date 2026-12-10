@@ -50,6 +50,14 @@
   --room-color: #f6c24a;
 }
 
+.world-room--modes {
+  --room-color: #3fc4b0;
+}
+
+.world-room--teams {
+  --room-color: #e6799f;
+}
+
 /* Suelo entre salas, con el material del juego; la primera sala ya tiene el suelo de la cabecera encima */
 .world-room::before {
   content: "";
@@ -421,6 +429,14 @@
   --room-color: #735200;
 }
 
+.world-rooms--light .world-room--modes {
+  --room-color: #0b6b62;
+}
+
+.world-rooms--light .world-room--teams {
+  --room-color: #a23a67;
+}
+
 /* Cuadrícula fina del panel en lugar del rayado de las salas oscuras */
 .world-rooms--light .world-room__scene {
   background:
@@ -473,6 +489,14 @@
 
 .world-rooms--poster .world-room--easter-eggs {
   --room-color: #6b4d00;
+}
+
+.world-rooms--poster .world-room--modes {
+  --room-color: #0b6b62;
+}
+
+.world-rooms--poster .world-room--teams {
+  --room-color: #a23a67;
 }
 
 /* Medios tonos del cartel en lugar del rayado de las salas oscuras */

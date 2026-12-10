@@ -61,7 +61,9 @@ export type Entry =
   | (EntryBase & { category: "maps"; details: MapDetails })
   | (EntryBase & { category: "characters"; details: CharacterDetails })
   | (EntryBase & { category: "enemies"; details: EnemyDetails })
-  | (EntryBase & { category: "trivia" | "easter-eggs" });
+  | (EntryBase & {
+      category: "trivia" | "easter-eggs" | "modes" | "teams";
+    });
 
 export function isEntryCategory(
   sectionId: GameSectionId,

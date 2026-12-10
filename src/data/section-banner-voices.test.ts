@@ -13,7 +13,8 @@ const css = readFileSync(
 );
 const sectionIds = gameSections
   .map((section) => section.id)
-  .filter((id) => id !== "lore");
+  // «Modos» y «Equipos» solo los nombran los juegos multijugador; la voz de serie sí los tiene
+  .filter((id) => id !== "lore" && id !== "modes" && id !== "teams");
 
 describe("voces de la cabecera de apartado", () => {
   it("cada voz nombra los seis apartados", () => {
@@ -27,6 +28,13 @@ describe("voces de la cabecera de apartado", () => {
         expect(room?.sign, `${variant}.${id}`).toBeTruthy();
         expect(room?.note, `${variant}.${id}`).toBeTruthy();
       }
+    }
+  });
+
+  it("la voz de serie nombra también modos y equipos, para cualquier juego", () => {
+    for (const id of ["modes", "teams"] as const) {
+      expect(defaultBannerVoice.sections[id].sign, id).toBeTruthy();
+      expect(defaultBannerVoice.sections[id].note, id).toBeTruthy();
     }
   });
 

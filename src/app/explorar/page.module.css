@@ -98,6 +98,14 @@
   --sector-color: var(--sector-easter-eggs);
 }
 
+.explore-page__index-link--modes {
+  --sector-color: var(--sector-modes);
+}
+
+.explore-page__index-link--teams {
+  --sector-color: var(--sector-teams);
+}
+
 .explore-page__index-count {
   color: var(--muted);
   font-family: var(--font-plex-mono), monospace;

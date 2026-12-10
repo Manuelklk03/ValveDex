@@ -13,7 +13,7 @@ export type SectionStatus = {
 
 // Estado de cada apartado de un juego: qué fichas tiene y qué texto mostrar
 export function getSectionStatuses(gameId: string): SectionStatus[] {
-  return getGameSections().map((section) => {
+  return getGameSections(gameId).map((section) => {
     const entryNames = isEntryCategory(section.id)
       ? getSectionEntries(gameId, section.id).map((item) => item.entry.name)
       : [];

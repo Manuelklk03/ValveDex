@@ -6,13 +6,20 @@ import type { GameSectionId } from "@/domain/game-section";
 
 export type BannerSection = Exclude<GameSectionId, "lore">;
 
+// «Modos» y «Equipos» solo existen en los juegos multijugador: el resto de voces no los nombra
+type LegacySection = Exclude<BannerSection, "modes" | "teams">;
+type Room = { sign: string; note: string };
+
 export type BannerVoice = {
   // Cómo se numera cada sala: «Sala 02», «Anexo 02»…
   roomWord: string;
-  sections: Record<BannerSection, { sign: string; note: string }>;
+  sections: Record<LegacySection, Room> &
+    Partial<Record<"modes" | "teams", Room>>;
 };
 
-export const defaultBannerVoice: BannerVoice = {
+export const defaultBannerVoice: BannerVoice & {
+  sections: Record<BannerSection, Room>;
+} = {
   roomWord: "Sala",
   sections: {
     maps: { sign: "Planos", note: "Cartografía de campo" },
@@ -21,6 +28,8 @@ export const defaultBannerVoice: BannerVoice = {
     enemies: { sign: "Especímenes", note: "Amenazas catalogadas" },
     trivia: { sign: "Archivo", note: "Notas de desarrollo" },
     "easter-eggs": { sign: "Reservado", note: "Material oculto" },
+    modes: { sign: "Reglamento", note: "Cómo se juega cada partida" },
+    teams: { sign: "Bandos", note: "Quién se enfrenta a quién" },
   },
 };
 
@@ -267,3 +276,37 @@ export const bannerVoices: Record<string, BannerVoice> = {
     },
   },
 };
+
+// Modos y equipos de los juegos multijugador: cada saga los cuenta a su manera. Se añaden a las voces ya
+// escritas para no tocar los seis apartados de siempre
+const multiplayerRooms: Record<
+  string,
+  Partial<Record<"modes" | "teams", Room>>
+> = {
+  "team-fortress-classic": {
+    teams: { sign: "Cuarteles", note: "RED y BLU, base contra base" },
+    modes: { sign: "Reglamento", note: "Captura la bandera y compañía" },
+  },
+  "team-fortress-2": {
+    teams: { sign: "Vestuario", note: "RED, BLU y el ejército GRAY" },
+    modes: { sign: "Cartelera", note: "Los modos de las partidas de Mann Co." },
+  },
+  "left-4-dead": {
+    modes: { sign: "Director", note: "Campaña, Versus y Supervivencia" },
+  },
+  "left-4-dead-2": {
+    modes: { sign: "Director", note: "Los modos de la secuela" },
+  },
+};
+
+for (const variant of Object.keys(bannerVoices)) {
+  const rooms =
+    multiplayerRooms[variant] ??
+    (variant.startsWith("counter-strike")
+      ? {
+          teams: { sign: "Bandos", note: "Terroristas contra antiterroristas" },
+          modes: { sign: "Objetivos", note: "Bomba, rehenes y más" },
+        }
+      : undefined);
+  if (rooms) Object.assign(bannerVoices[variant].sections, rooms);
+}
