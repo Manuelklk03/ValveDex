@@ -82,7 +82,7 @@ export const teamFortressModes: Entry[] = [
     "medieval",
     "medieval",
     "Modo medieval",
-    "Los jugadores solo pueden usar armas cuerpo a cuerpo y de apoyo, con alguna excepción de proyectiles de temática medieval. No es un modo en sí: los mapas oficiales usan variantes de Ataque y defensa, y algunas frases del chat se sustituyen por otras en tono de época.",
+    "Los jugadores solo pueden usar armas cuerpo a cuerpo y de apoyo, con alguna excepción de proyectiles de temática medieval. No está ligado a un modo concreto, aunque los mapas oficiales usan variantes de Ataque y defensa; además, algunas frases del chat de texto se sustituyen por otras de tono medieval.",
   ),
   mode(
     "pass-time",
