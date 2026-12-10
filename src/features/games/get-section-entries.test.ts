@@ -38,23 +38,18 @@ describe("getSectionEntries", () => {
     expect(visibleFor(game, "enemies", "t")).not.toContain("cs-char-hostage");
   });
 
-  it("en Team Fortress 2 los robots son el equipo GRAY y el enemigo de RED y BLU", () => {
+  it("en Team Fortress 2 los robots son enemigos de todos y no salen en «Clases»", () => {
     const game = "team-fortress-2";
 
-    expect(visibleFor(game, "characters", "gray")).toContain(
-      "tf-enemy-scout-robot",
-    );
-    expect(visibleFor(game, "characters", "red")).not.toContain(
-      "tf-enemy-scout-robot",
-    );
-    expect(visibleFor(game, "enemies", "red")).toContain(
-      "tf-enemy-scout-robot",
-    );
-    expect(visibleFor(game, "enemies", "gray")).not.toContain(
-      "tf-enemy-scout-robot",
-    );
+    for (const team of ["red", "blu", "gray"]) {
+      expect(visibleFor(game, "enemies", team)).toContain(
+        "tf-enemy-scout-robot",
+      );
+      expect(visibleFor(game, "characters", team)).not.toContain(
+        "tf-enemy-scout-robot",
+      );
+    }
   });
-
   it("los mercenarios son personajes de RED y BLU y nunca enemigos", () => {
     const game = "team-fortress-2";
 

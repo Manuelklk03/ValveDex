@@ -40,8 +40,7 @@ function getGroup(entry: Entry, isBound: boolean): SectionGroup {
 }
 
 // Fichas de un apartado de un juego. En los juegos con equipos, «Personajes» depende del equipo elegido (cada
-// ficha ligada a un equipo sale con el suyo) y «Enemigos» solo recoge lo que no es un equipo: los robots de GRAY
-// son enemigos de RED y BLU, y las criaturas sin bando se ven siempre.
+// ficha ligada a un equipo sale con el suyo) y «Enemigos» solo recoge criaturas y robots, que se ven siempre.
 export function getSectionEntries(
   gameId: string,
   category: EntryCategory,
@@ -74,33 +73,21 @@ export function getSectionEntries(
         teamIds.includes(id),
       );
 
+      // Los robots y las criaturas son enemigos de todos los equipos, no personajes de ninguno
+      if (entry.category === "enemies") {
+        return category === "enemies" ? [plain(entry)] : [];
+      }
+
       if (bound.length === 0) {
-        return entry.category === category ? [plain(entry)] : [];
+        return category === "characters" ? [plain(entry)] : [];
       }
 
-      if (category === "characters") {
-        return [
-          { entry, teams: bound, isRival: false, group: getGroup(entry, true) },
-        ];
-      }
+      // Los equipos son equipos, no enemigos: un mercenario o una unidad del otro bando no sale en «Enemigos»
+      if (category !== "characters") return [];
 
-      // Los equipos son equipos, no enemigos: un mercenario o una unidad del otro bando no sale en «Enemigos».
-      // Ahí solo van las criaturas y los robots, que tienen enfrente a los equipos
-      if (entry.category !== "enemies") return [];
-
-      // Enemigo de cada equipo que tiene enfrente a otro equipo de la ficha
-      const rivals = teamIds.filter((id) => bound.some((team) => team !== id));
-
-      return rivals.length === 0
-        ? []
-        : [
-            {
-              entry,
-              teams: rivals.length === teamIds.length ? undefined : rivals,
-              isRival: true,
-              group: getGroup(entry, true),
-            },
-          ];
+      return [
+        { entry, teams: bound, isRival: false, group: getGroup(entry, true) },
+      ];
     })
     .sort(byGroup);
 }
