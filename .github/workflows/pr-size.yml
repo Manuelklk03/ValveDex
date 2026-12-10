@@ -1,0 +1,47 @@
+name: Tamaño de la PR
+
+# Falla si una PR pasa de 2.000 líneas de código (añadidas más borradas). No cuentan los archivos de pruebas,
+# docs/STATUS.md, CHANGELOG.md ni package-lock.json. Una PR que lo supere a propósito lleva la etiqueta «pr-grande».
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-size-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MAX_LINES: 2000
+
+jobs:
+  size:
+    name: Tamaño de la PR
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Contar líneas de código
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          SKIP: ${{ contains(github.event.pull_request.labels.*.name, 'pr-grande') }}
+        run: |
+          git fetch --no-tags origin "$BASE_REF"
+          lines=$(git diff --numstat "origin/$BASE_REF...HEAD" -- . \
+            ':(exclude,glob)**/*.test.ts' ':(exclude,glob)**/*.test.tsx' \
+            ':(exclude)docs/STATUS.md' ':(exclude)CHANGELOG.md' ':(exclude)package-lock.json' |
+            awk '$1 ~ /^[0-9]+$/ { total += $1 + $2 } END { print total + 0 }')
+          echo "Líneas de código de la PR: $lines (máximo $MAX_LINES)"
+          echo "### Tamaño de la PR: $lines líneas de código (máximo $MAX_LINES)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$lines" -gt "$MAX_LINES" ]; then
+            if [ "$SKIP" = "true" ]; then
+              echo "Pasa del máximo, pero lleva la etiqueta pr-grande."
+            else
+              echo "::error::La PR tiene $lines líneas de código y el máximo es $MAX_LINES. Pártela en PRs más pequeñas o añade la etiqueta pr-grande si es a propósito."
+              exit 1
+            fi
+          fi
