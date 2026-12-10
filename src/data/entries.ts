@@ -78,6 +78,7 @@ import {
   left4DeadMoreMaps,
   left4DeadMoreWeapons,
 } from "./left-4-dead-expansion";
+import { counterStrikeModes } from "./counter-strike-modes";
 import { teamFortressModes, teamFortressTeams } from "./team-fortress-modes";
 import { left4DeadModes } from "./left-4-dead-modes";
 import { counterStrikeEntries } from "./counter-strike-entries";
@@ -139,6 +140,7 @@ const baseEntries: Entry[] = [
   ...left4DeadMoreExtras,
   ...left4DeadModes,
   ...teamFortressModes,
+  ...counterStrikeModes,
   ...teamFortressTeams,
   ...teamFortressMoreMaps,
   ...teamFortressMoreWeapons,
@@ -231,8 +233,8 @@ const counterStrikeZeroAppearances: Record<string, EntryAppearance[]> = {
       "cs-char-gign",
       "cs-char-gsg9",
       "cs-char-sas",
-      "cs-char-terrorists",
-      "cs-char-counter-terrorists",
+      "cs-team-t",
+      "cs-team-ct",
       "cs-trivia-condition-zero",
     ].map((id) => [id, [cz, ds]]),
   ),

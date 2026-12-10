@@ -4,6 +4,15 @@ import type { MediaAsset } from "@/domain/media-asset";
 
 // Los capítulos de un mismo juego van en su orden; el resto, por nombre.
 // Entre juegos distintos se agrupan por juego para no intercalar sus capítulos
+// Equipos en el orden de juego (RED, BLU, GRAY; Terroristas, Antiterroristas) y no por orden alfabético.
+const teamOrder = [
+  "tf-team-red",
+  "tf-team-blu",
+  "tf-team-gray",
+  "cs-team-t",
+  "cs-team-ct",
+];
+
 export function compareEntries(a: Entry, b: Entry): number {
   if (a.category === "maps" && b.category === "maps") {
     const gameA = a.appearances[0]?.gameId ?? "";
@@ -13,6 +22,13 @@ export function compareEntries(a: Entry, b: Entry): number {
       ? a.details.chapter - b.details.chapter
       : gameA.localeCompare(gameB);
   }
+  if (a.category === "teams" && b.category === "teams") {
+    const rankA = teamOrder.indexOf(a.id);
+    const rankB = teamOrder.indexOf(b.id);
+
+    if (rankA !== -1 && rankB !== -1) return rankA - rankB;
+  }
+
   return a.name.localeCompare(b.name, "es");
 }
 

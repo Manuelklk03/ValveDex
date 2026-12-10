@@ -88,10 +88,8 @@ export const entryTeams: Record<string, string[]> = {
   "tf-enemy-tank-robot": ["gray"],
   "tf-enemy-sentry-buster": ["gray"],
   // Counter-Strike: cada unidad con su bando
-  "cs-char-terrorists": ["t"],
   "cs-char-phoenix-connexion": ["t"],
   "cs-char-elite-crew": ["t"],
-  "cs-char-counter-terrorists": ["ct"],
   "cs-char-seal-team-6": ["ct"],
   "cs-char-gign": ["ct"],
   "cs-char-gsg9": ["ct"],
