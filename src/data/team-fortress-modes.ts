@@ -1,0 +1,162 @@
+import type { Entry } from "@/domain/entry";
+import type { Source } from "@/domain/source";
+
+// Equipos y modos de juego de Team Fortress 2. Fuente: Wikipedia (apartados de modos de juego y trasfondo).
+// Los modos de Team Fortress Classic y los equipos de Classic (cuatro colores) quedan pendientes de investigar.
+const tf2: Source = {
+  title: "Team Fortress 2 - Wikipedia",
+  url: "https://en.wikipedia.org/wiki/Team_Fortress_2",
+  kind: "wiki",
+};
+
+const only = [{ gameId: "team-fortress-2" }];
+
+function mode(id: string, slug: string, name: string, summary: string): Entry {
+  return {
+    id: `tf-mode-${id}`,
+    slug: `modo-${slug}`,
+    name,
+    category: "modes",
+    summary,
+    appearances: only,
+    sources: [tf2],
+  };
+}
+
+export const teamFortressModes: Entry[] = [
+  mode(
+    "attack-defend",
+    "ataque-y-defensa",
+    "Ataque y defensa",
+    "BLU intenta capturar en orden los puntos de control de RED, que defiende. Cuando BLU captura un punto, el avance queda fijado y RED retrocede al siguiente.",
+  ),
+  mode(
+    "capture-the-flag",
+    "capturar-la-bandera",
+    "Capturar la bandera",
+    "Cada equipo guarda un maletín de inteligencia en su base. Gana el primero que robe el del rival y lo lleve a la suya tres veces.",
+  ),
+  mode(
+    "control-points",
+    "puntos-de-control",
+    "Puntos de control",
+    "Ambos equipos pelean por los mismos puntos repartidos por el mapa. Gana quien tenga todos, en variantes de tres o de cinco puntos.",
+  ),
+  mode(
+    "king-of-the-hill",
+    "rey-de-la-colina",
+    "Rey de la colina",
+    "Hay un único punto central. Gana el primer equipo que lo mantenga capturado durante 180 segundos acumulados.",
+  ),
+  mode(
+    "payload",
+    "carga",
+    "Carga",
+    "BLU empuja un carro explosivo por una vía hasta la base de RED mientras RED lo frena. Cada punto de control de la vía añade tiempo.",
+  ),
+  mode(
+    "payload-race",
+    "carrera-de-cargas",
+    "Carrera de cargas",
+    "Cada equipo tiene su propio carro y su propia vía, y debe impedir que el rival avance con el suyo. Sin límite de tiempo; gana quien lleve primero su carro al final, y la partida se juega a dos puntos.",
+  ),
+  mode(
+    "arena",
+    "arena",
+    "Arena",
+    "Sin reapariciones: cada ronda se gana eliminando al equipo contrario o capturando el punto de control, que se abre pasado un tiempo.",
+  ),
+  mode(
+    "mann-vs-machine",
+    "mann-vs-machine",
+    "Mann vs. Machine",
+    "Modo cooperativo: un equipo de jugadores defiende una base contra oleadas de robots del equipo GRAY, y mejora a sus mercenarios con el dinero que sueltan los robots derrotados.",
+  ),
+  mode(
+    "mannpower",
+    "mannpower",
+    "Mannpower",
+    "Variante de Capturar la bandera con un gancho de agarre y potenciadores que se recogen por el mapa. Gana el primer equipo que consiga diez capturas. Está basado en Threewave CTF.",
+  ),
+  mode(
+    "medieval",
+    "medieval",
+    "Modo medieval",
+    "Los jugadores solo pueden usar armas cuerpo a cuerpo y de apoyo, con alguna excepción de proyectiles de temática medieval. No es un modo en sí: los mapas oficiales usan variantes de Ataque y defensa, y algunas frases del chat se sustituyen por otras en tono de época.",
+  ),
+  mode(
+    "pass-time",
+    "pass-time",
+    "PASS Time",
+    "Modo cronometrado inspirado en el rugby, creado por Valve con Bad Robot Interactive y Escalation Studios. Un balón, el JACK, aparece en el centro y hay que llevarlo o lanzarlo a las porterías del rival. Gana quien marque cinco goles o tenga más cuando acabe el tiempo.",
+  ),
+  mode(
+    "player-destruction",
+    "destruccion-de-jugadores",
+    "Destrucción de jugadores",
+    "Modo creado por la comunidad: al morir, un jugador suelta un objeto. Gana el primer equipo que recoja una cantidad fijada y la entregue en un punto de entrega.",
+  ),
+  mode(
+    "special-delivery",
+    "entrega-especial",
+    "Entrega especial",
+    "Parecido a Capturar la bandera, pero con un solo maletín neutral que pueden coger los dos equipos. Gana quien lo lleve a una plataforma de carga, que sube poco a poco hasta lo más alto.",
+  ),
+  mode(
+    "territorial-control",
+    "control-territorial",
+    "Control territorial",
+    "Varios puntos de control repartidos por un solo mapa, de los que solo dos están accesibles a la vez. Al capturar uno termina esa fase y cambian los puntos accesibles. Gana quien los capture todos.",
+  ),
+];
+
+export const teamFortressTeams: Entry[] = [
+  {
+    id: "tf-team-red",
+    slug: "equipo-red",
+    name: "RED",
+    category: "teams",
+    summary:
+      "Reliable Excavation Demolition: la empresa de Redmond Mann y uno de los dos equipos enfrentados en los mapas de Team Fortress 2.",
+    appearances: [
+      {
+        gameId: "team-fortress-2",
+        summary:
+          "Reliable Excavation Demolition, la empresa de Redmond Mann. Los mercenarios de RED se enfrentan a los de BLU en los mapas de cada modo.",
+      },
+    ],
+    sources: [tf2],
+  },
+  {
+    id: "tf-team-blu",
+    slug: "equipo-blu",
+    name: "BLU",
+    category: "teams",
+    summary:
+      "Builders' League United: la empresa de Blutarch Mann y el otro equipo enfrentado en los mapas de Team Fortress 2.",
+    appearances: [
+      {
+        gameId: "team-fortress-2",
+        summary:
+          "Builders' League United, la empresa de Blutarch Mann. Los mercenarios de BLU se enfrentan a los de RED en los mapas de cada modo.",
+      },
+    ],
+    sources: [tf2],
+  },
+  {
+    id: "tf-team-gray",
+    slug: "equipo-gray",
+    name: "GRAY",
+    category: "teams",
+    summary:
+      "El equipo de Gray Mann: los robots que los jugadores combaten en el modo cooperativo Mann vs. Machine.",
+    appearances: [
+      {
+        gameId: "team-fortress-2",
+        summary:
+          "El equipo de los robots de Gray Mann, rival de los jugadores en el modo cooperativo Mann vs. Machine. Los jugadores no pueden elegirlo.",
+      },
+    ],
+    sources: [tf2],
+  },
+];
