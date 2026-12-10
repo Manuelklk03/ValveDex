@@ -42,14 +42,26 @@ describe("getSectionEntries", () => {
     const game = "team-fortress-2";
 
     for (const team of ["red", "blu", "gray"]) {
-      expect(visibleFor(game, "enemies", team)).toContain(
-        "tf-enemy-scout-robot",
-      );
       expect(visibleFor(game, "characters", team)).not.toContain(
         "tf-enemy-scout-robot",
       );
     }
+    for (const team of ["red", "blu"]) {
+      expect(visibleFor(game, "enemies", team)).toContain(
+        "tf-enemy-scout-robot",
+      );
+    }
   });
+
+  it("GRAY no ve sus propios robots como enemigos, pero sí las criaturas sin equipo", () => {
+    const game = "team-fortress-2";
+
+    expect(visibleFor(game, "enemies", "gray")).not.toContain(
+      "tf-enemy-scout-robot",
+    );
+    expect(visibleFor(game, "enemies", "gray").length).toBeGreaterThan(0);
+  });
+
   it("los robots de Team Fortress 2 siguen agrupados como robots en Enemigos", () => {
     const robot = getSectionEntries("team-fortress-2", "enemies").find(
       (item) => item.entry.id === "tf-enemy-scout-robot",

@@ -79,11 +79,14 @@ export function getSectionEntries(
       // Los robots y las criaturas son enemigos de todos los equipos, no personajes de ninguno
       if (entry.category === "enemies") {
         if (category !== "enemies") return [];
-        // Los ligados a un equipo (los robots de GRAY) siguen agrupados como «Robots»
+        // Los ligados a un equipo (los robots de GRAY) siguen agrupados como «Robots» y solo los ven sus rivales
+        if (bound.length === 0) return [plain(entry)];
+
         return [
           {
             ...plain(entry),
-            group: bound.length > 0 ? "robots" : "others",
+            teams: teamIds.filter((id) => !bound.includes(id)),
+            group: "robots",
           },
         ];
       }

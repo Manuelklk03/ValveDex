@@ -98,9 +98,20 @@ export const counterStrikeModes: Entry[] = [
     name: "Premier",
     category: "modes",
     summary:
-      "Modo emparejado de Counter-Strike 2 parecido al Competitivo, pero con una selección de siete mapas con votación y vetos, y una puntuación numérica basada en el rendimiento en vez de los dieciocho rangos de Global Offensive.",
-    appearances: appearances("cs2"),
-    sources: [cs2],
+      "Modo emparejado oficial, junto al Competitivo, presente en Global Offensive y en Counter-Strike 2.",
+    appearances: [
+      {
+        gameId: ids.csgo,
+        summary:
+          "Modo emparejado oficial de Global Offensive: su Wikipedia lo cita junto al Competitivo y al de Pareja como uno de los modos con estadísticas detalladas de partida.",
+      },
+      {
+        gameId: ids.cs2,
+        summary:
+          "Parecido al Competitivo, pero con una selección de siete mapas con votación y vetos, y una puntuación numérica basada en el rendimiento en vez de los dieciocho rangos de Global Offensive.",
+      },
+    ],
+    sources: [csgo, cs2],
   },
   {
     id: "cs-mode-wingman",
