@@ -11,6 +11,13 @@ export const dossierTransitions = [
   "portal",
   "respawn",
   "safehouse",
+  // Counter-Strike: una entrada táctica por juego
+  "dust",
+  "camo",
+  "archive",
+  "steel",
+  "versus",
+  "scope",
 ] as const;
 
 export type DossierTransition = (typeof dossierTransitions)[number];

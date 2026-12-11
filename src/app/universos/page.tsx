@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { universeArt, lineIcons } from "@/data/universe-art";
+import { universeArt, officialLogos } from "@/data/universe-art";
 import { UniverseViewSwitch } from "@/features/universes/components/universe-view-switch";
 import { getUniverseOverview } from "@/features/universes/get-universe-overview";
 import { getUniverses } from "@/features/universes/get-universes";
@@ -43,8 +43,7 @@ export default function UniversesPage() {
       <UniverseViewSwitch listClassName={styles["universes-page__stage"]}>
         <ul className={styles["universes-page__list"]}>
           {universes.map((universe) => {
-            const emblem =
-              lineIcons[`emblem-${universe.id}` as keyof typeof lineIcons];
+            const logo = officialLogos[universe.id];
             const art = universeArt[universe.id];
             const open = universe.status === "available";
             const overview = open ? getUniverseOverview(universe) : undefined;
@@ -59,7 +58,6 @@ export default function UniversesPage() {
                 style={
                   {
                     "--saga": art?.accent ?? "#8a8f98",
-                    "--emblem": emblem ? `url(${emblem.src})` : "none",
                   } as CSSProperties
                 }
               >
@@ -79,10 +77,29 @@ export default function UniversesPage() {
                 )}
 
                 <div className={styles["universes-page__head"]}>
-                  <span
-                    className={styles["universes-page__emblem"]}
-                    aria-hidden="true"
-                  />
+                  {logo && (
+                    <span
+                      className={styles["universes-page__logo"]}
+                      style={
+                        logo.plate
+                          ? ({ "--plate": logo.plate } as CSSProperties)
+                          : undefined
+                      }
+                      aria-hidden="true"
+                    >
+                      <Image
+                        src={logo.src}
+                        alt=""
+                        width={640}
+                        height={Math.round(640 * logo.aspect)}
+                        className={
+                          logo.original
+                            ? undefined
+                            : styles["universes-page__logo-silhouette"]
+                        }
+                      />
+                    </span>
+                  )}
                   <div className={styles["universes-page__intro-block"]}>
                     <h2 className={styles["universes-page__name"]}>
                       {universe.name}
@@ -145,6 +162,15 @@ export default function UniversesPage() {
                               className={styles["universes-page__game-thumb"]}
                               aria-hidden="true"
                             >
+                              {!game.thumbnail && logo && (
+                                <Image
+                                  src={logo.src}
+                                  alt=""
+                                  width={320}
+                                  height={Math.round(320 * logo.aspect)}
+                                  className={`${styles["universes-page__game-logo"]} ${logo.original ? "" : styles["universes-page__logo-silhouette"]}`}
+                                />
+                              )}
                               {game.thumbnail && (
                                 <Image
                                   src={game.thumbnail.src}

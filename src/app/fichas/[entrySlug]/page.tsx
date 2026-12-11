@@ -18,7 +18,11 @@ import { EntryTile } from "@/features/catalog/components/entry-tile";
 import { GameTheme } from "@/features/games/components/game-theme";
 import { WorldHero } from "@/features/games/components/world-hero";
 import { getDossierLook } from "@/features/games/dossier-looks";
-import { isWorldUniverse } from "@/features/games/world-universes";
+import {
+  isWorldUniverse,
+  resolveTheme,
+  worldStyle,
+} from "@/features/theme/resolve-theme";
 import worldTheme from "@/features/games/world-theme.module.css";
 import {
   getEntries,
@@ -177,6 +181,12 @@ export default async function EntryPage({
     };
 
     const moreLook = worldLookOf(first);
+    const moreLookTheme = first
+      ? resolveTheme({
+          universeId: first.universe.id,
+          gameId: first.game.id,
+        })
+      : undefined;
 
     const more = (
       <section
@@ -237,6 +247,7 @@ export default async function EntryPage({
       <div
         className={`${worldTheme["world-theme"]} ${worldTheme["world-theme--still"]}`}
         data-variant={moreLook.variant}
+        style={worldStyle(moreLookTheme?.world)}
       >
         {more}
       </div>
@@ -472,7 +483,8 @@ export default async function EntryPage({
         title={entry.name}
         summary={entry.summary}
         label={getGameSectionById(category)?.name ?? look.label}
-        specs={[{ label: "Registro", value: entry.id }]}
+        // Los datos clave de la ficha (ranura, munición, afiliación…) se ven desde el primer momento
+        specs={[{ label: "Registro", value: entry.id }, ...facts]}
         breadcrumb={breadcrumb}
         aside={
           <EntryStage layers={layers} category={category}>

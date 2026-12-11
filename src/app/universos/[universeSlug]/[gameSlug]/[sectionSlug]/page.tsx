@@ -20,7 +20,11 @@ import { GameHero } from "@/features/games/components/game-hero";
 import { SectionBanner } from "@/features/games/components/section-banner";
 import { WorldHero } from "@/features/games/components/world-hero";
 import { getDossierLook } from "@/features/games/dossier-looks";
-import { isWorldUniverse } from "@/features/games/world-universes";
+import {
+  isWorldUniverse,
+  resolveTheme,
+  worldStyle,
+} from "@/features/theme/resolve-theme";
 import { getGameLore } from "@/features/games/get-game-lore";
 import {
   getRivalTeam,
@@ -146,15 +150,18 @@ export default async function SectionPage({
 
   const { universe, game, section } = data;
   // Los juegos de Half-Life con dossier mantienen su mundo dentro del apartado: cabecera del juego y piezas sin tarjeta
-  const look = isWorldUniverse(universe.slug)
+  const theme = resolveTheme({
+    universeId: universe.id,
+    gameId: game.id,
+    sectionId: section.id,
+  });
+  const look = isWorldUniverse(universe.id)
     ? getDossierLook(game.id)
     : undefined;
 
-  // Cabecera propia por apartado: en todo el universo Half-Life (los apartados con fichas, no el lore)
+  // Cabecera propia por apartado: la decide el tema (universo, juego y apartado) y el lore nunca la usa
   const bannerSectionId =
-    look && universe.slug === "half-life" && section.id !== "lore"
-      ? section.id
-      : undefined;
+    look && theme.banner && section.id !== "lore" ? section.id : undefined;
 
   const teams = getGameTeams(game.id);
   const items = data.kind === "entries" ? data.entries : [];
@@ -259,6 +266,7 @@ export default async function SectionPage({
           : styles["section-page"]
       }
       data-variant={look?.variant}
+      style={worldStyle(theme.world)}
     >
       {look && bannerSectionId ? (
         <SectionBanner
@@ -268,6 +276,8 @@ export default async function SectionPage({
           label={game.name}
           count={`${items.length} ${items.length === 1 ? "ficha" : "fichas"}`}
           breadcrumb={breadcrumb}
+          tone={theme.banner}
+          variant={look.variant}
           previews={items.flatMap(({ entry }) => {
             const image = getEntryThumbnail(entry, game.id);
             return image ? [image] : [];

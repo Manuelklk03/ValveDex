@@ -11,7 +11,11 @@ import { StatStrip } from "@/features/games/components/stat-strip";
 import { WorldHero } from "@/features/games/components/world-hero";
 import { WorldRooms } from "@/features/games/components/world-rooms";
 import { getDossierLook } from "@/features/games/dossier-looks";
-import { isWorldUniverse } from "@/features/games/world-universes";
+import {
+  isWorldUniverse,
+  resolveTheme,
+  worldStyle,
+} from "@/features/theme/resolve-theme";
 import { transitionByLook } from "@/features/games/dossier-transitions";
 import {
   getChapterShots,
@@ -84,7 +88,8 @@ export default async function GamePage({
   const availableCount = statuses.filter((status) => status.isAvailable).length;
 
   // Los juegos de Half-Life con dossier continúan su mundo dentro: cabecera con su material y apartados como salas
-  const look = isWorldUniverse(universe.slug)
+  const theme = resolveTheme({ universeId: universe.id, gameId: game.id });
+  const look = isWorldUniverse(universe.id)
     ? getDossierLook(game.id)
     : undefined;
   const hubHref = `/universos/${universe.slug}/${game.slug}`;
@@ -142,6 +147,7 @@ export default async function GamePage({
           : styles["game-page"]
       }
       data-variant={look?.variant}
+      style={worldStyle(theme.world)}
     >
       {look ? (
         <WorldHero
@@ -171,13 +177,7 @@ export default async function GamePage({
           statuses={statuses}
           previews={previews}
           fallbackScene={dossierArt[game.id]?.backdrop}
-          tone={
-            look.variant === "portal"
-              ? "light"
-              : look.variant === "team-fortress-2"
-                ? "poster"
-                : undefined
-          }
+          tone={theme.rooms}
           transition={
             transitionName
               ? { name: transitionName, title: game.name, label: look.label }

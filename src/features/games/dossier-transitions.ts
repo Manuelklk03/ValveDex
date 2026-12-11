@@ -13,6 +13,8 @@ import type { DossierLook } from "./dossier-looks";
 // - Portal y Portal 2: un portal se abre desde el centro.
 // - Team Fortress Classic y 2: puertas de reaparición, RED y BLU.
 // - Left 4 Dead y 2: la puerta de seguridad del refugio.
+// - Counter-Strike: arena de Dust (1.6), camuflaje (Condition Zero), monitor del archivo (Deleted Scenes), placa de acero
+//   (Source), puertas CT contra T (Global Offensive) y mirilla (Counter-Strike 2).
 export const transitionByLook: Partial<
   Record<DossierLook["variant"], DossierTransition>
 > = {
@@ -33,4 +35,11 @@ export const transitionByLook: Partial<
   // Portal: un portal se abre y te atraviesa
   portal: "portal",
   "portal-2": "portal",
+  // Counter-Strike: cada juego entra a su manera
+  "counter-strike": "dust",
+  "counter-strike-condition-zero": "camo",
+  "counter-strike-condition-zero-deleted-scenes": "archive",
+  "counter-strike-source": "steel",
+  "counter-strike-global-offensive": "versus",
+  "counter-strike-2": "scope",
 };
