@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { getMilestoneKind } from "@/features/valve/get-milestone-kind";
 import { getValveMilestones } from "@/features/valve/get-valve-milestones";
 import { HistoryLine } from "@/features/valve/components/history-line";
 import { ValveHero } from "@/features/valve/components/valve-hero";
@@ -10,7 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function ValveHistoryPage() {
-  const milestones = getValveMilestones();
+  const milestones = getValveMilestones().map((milestone) => ({
+    ...milestone,
+    ...getMilestoneKind(milestone.id),
+  }));
 
   return (
     <main>

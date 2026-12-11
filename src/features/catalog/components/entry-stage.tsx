@@ -18,11 +18,20 @@ type EntryStageProps = {
   layers: EntryLayer[];
   // Categoría de la ficha: cada una enmarca el visor a su manera (vitrina, credencial, retícula…)
   category?: EntryCategory;
+  // Variante del dossier del juego (su material) y rótulo de la sala de la que viene la ficha («Alijo», «Intendencia»…)
+  variant?: string;
+  plaque?: string;
 };
 
 // Escenario de una ficha: el visor es el protagonista y, bajo él, una fila de capas (Datos, Desarrollo…). Cada capa
 // se abre sobre el visor sin salir de la cabecera; Escape la cierra y devuelve el foco a su botón
-export function EntryStage({ children, layers, category }: EntryStageProps) {
+export function EntryStage({
+  children,
+  layers,
+  category,
+  variant,
+  plaque,
+}: EntryStageProps) {
   const [openId, setOpenId] = useState<string | undefined>();
   const buttons = useRef<Record<string, HTMLButtonElement | null>>({});
   const panel = useRef<HTMLElement>(null);
@@ -44,6 +53,7 @@ export function EntryStage({ children, layers, category }: EntryStageProps) {
     <div
       className={styles["entry-stage"]}
       data-category={category}
+      data-variant={variant}
       onKeyDown={(event) => {
         if (event.key === "Escape" && openId) {
           event.stopPropagation();
@@ -51,6 +61,8 @@ export function EntryStage({ children, layers, category }: EntryStageProps) {
         }
       }}
     >
+      {plaque && <p className={styles["entry-stage__plaque"]}>{plaque}</p>}
+
       {/* Con una capa abierta el visor queda tapado: sin foco ni lectores de pantalla */}
       <div className={styles["entry-stage__viewer"]} inert={Boolean(open)}>
         {children}

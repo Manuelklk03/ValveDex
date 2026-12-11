@@ -16,6 +16,7 @@ export function HardwareCard({ hardware }: { hardware: ValveHardware }) {
   return (
     <article
       id={hardware.slug}
+      data-category={hardware.category}
       className={styles["hardware-card"]}
       aria-labelledby={`hw-title-${hardware.id}`}
     >

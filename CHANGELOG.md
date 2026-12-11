@@ -1,5 +1,13 @@
 # Changelog
 
+- Steam con filtro por función (tienda, comunidad, cliente y servicios, streaming y hardware) sobre las tres épocas; las épocas sin hechos del tipo elegido se ocultan.
+
+- Historia de Valve con color por tipo de hito (juego, Steam, hardware, empresa; los juegos de una saga toman su acento) y filtro por tipo.
+
+- Gente de Valve como pared de credenciales: retrato o silueta con iniciales, área y código de registro, con filtro por área (dirección, guion, diseño, sonido, programación).
+
+- Hardware de Valve con carril cronológico y acento de color por tipo de dispositivo (controlador, transmisión, PC, realidad virtual, portátil).
+
 Este archivo recoge cambios relevantes completados. Las tareas futuras se encuentran en el [roadmap](docs/roadmap.md).
 
 Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), con apartados como AÃ±adido, Cambiado y Corregido cuando tengan contenido.
@@ -8,6 +16,9 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### AÃ±adido
 
+- Cabeceras de apartado propias en Team Fortress (Classic y 2), Left 4 Dead (1 y 2) y Counter-Strike (los seis juegos): voz, rótulos y material por juego.
+- Las fichas de los juegos de Half-Life heredan la voz de su apartado: una placa con el rótulo de la sala («Credenciales», «Alijo»…) sobre el visor y un marco con el filo propio de cada juego.
+- Cabeceras de apartado propias por juego en Half-Life y Portal: cada juego llama a sus salas a su manera (Anexo, Puesto, Sector, Galería…), pone su franja de suelo y su material (terminal, lona, cámara de seguridad, papel de cálculo, hormigón, topografía, interfaz de realidad virtual, ruinas). Portal 2 pasa a cabecera oscura.
 - Los continentes del mapa de universos tienen detalle propio (grietas en Half-Life, losas en Portal, estratos en Team Fortress, arbolado en Left 4 Dead y dunas en Counter-Strike) y curvas de nivel de carta topogrÃ¡fica.
 - Wheatley tiene ojo (el modelo del juego no lo trae): se apaga mientras duerme y, al notar a Chell, la pupila la sigue mientras le habla; el ojo queda de frente a Chell (antes se veía de lado).
 - Las migas del hub, los apartados y las fichas suman «← Volver al mapa» (`Breadcrumb` con `mapHref`), que lleva la cámara a la zona de esa saga.

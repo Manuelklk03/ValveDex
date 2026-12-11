@@ -18,6 +18,7 @@ import { EntryTile } from "@/features/catalog/components/entry-tile";
 import { GameTheme } from "@/features/games/components/game-theme";
 import { WorldHero } from "@/features/games/components/world-hero";
 import { getDossierLook } from "@/features/games/dossier-looks";
+import { bannerVoices, defaultBannerVoice } from "@/data/section-banner-voices";
 import {
   isWorldUniverse,
   resolveTheme,
@@ -487,7 +488,16 @@ export default async function EntryPage({
         specs={[{ label: "Registro", value: entry.id }, ...facts]}
         breadcrumb={breadcrumb}
         aside={
-          <EntryStage layers={layers} category={category}>
+          <EntryStage
+            layers={layers}
+            category={category}
+            variant={look.variant}
+            plaque={
+              (bannerVoices[look.variant] ?? defaultBannerVoice).sections[
+                category
+              ].sign
+            }
+          >
             {at.appearance.images ? (
               <EntryMedia
                 appearance={at.appearance}

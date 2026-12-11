@@ -151,4 +151,119 @@ export const bannerVoices: Record<string, BannerVoice> = {
       "easter-eggs": { sign: "Sin catalogar", note: "Rincones olvidados" },
     },
   },
+  // Team Fortress Classic: parte de guerra de un campo de batalla de 1999
+  "team-fortress-classic": {
+    roomWord: "Frente",
+    sections: {
+      maps: { sign: "Campos", note: "Mapas de captura" },
+      weapons: { sign: "Arsenal", note: "Armas por clase" },
+      characters: { sign: "Alistados", note: "Clases y mercenarios" },
+      enemies: { sign: "Bando rival", note: "El otro equipo" },
+      trivia: { sign: "Diario", note: "Notas de campaña" },
+      "easter-eggs": { sign: "Secreto", note: "Rincones del campo" },
+    },
+  },
+  // Team Fortress 2: cartel retro de Mann Co.
+  "team-fortress-2": {
+    roomWord: "Anuncio",
+    sections: {
+      maps: { sign: "Cartelera", note: "Mapas de Mann Co." },
+      weapons: { sign: "Catálogo", note: "Armas y equipo" },
+      characters: { sign: "Reparto", note: "Mercenarios y rostros" },
+      enemies: { sign: "Rivales", note: "Robots y monstruos" },
+      trivia: { sign: "Noticias", note: "Curiosidades de Mann Co." },
+      "easter-eggs": { sign: "Oferta oculta", note: "Solo para clientes" },
+    },
+  },
+  // Left 4 Dead: refugio, paredes con spray y cinta de cuarentena
+  "left-4-dead": {
+    roomWord: "Refugio",
+    sections: {
+      maps: { sign: "Rutas", note: "Campañas y refugios" },
+      weapons: { sign: "Suministros", note: "Armas y objetos" },
+      characters: { sign: "Supervivientes", note: "Los cuatro inmunes" },
+      enemies: { sign: "Infectados", note: "Comunes y especiales" },
+      trivia: { sign: "Diario", note: "Notas de los supervivientes" },
+      "easter-eggs": { sign: "Pintada", note: "Mensajes en las paredes" },
+    },
+  },
+  // Left 4 Dead 2: el Sur profundo
+  "left-4-dead-2": {
+    roomWord: "Parada",
+    sections: {
+      maps: { sign: "Carretera", note: "Campañas del Sur" },
+      weapons: { sign: "Alijo", note: "Armas y objetos" },
+      characters: { sign: "Grupo", note: "Los cuatro supervivientes" },
+      enemies: { sign: "Infectados", note: "Comunes y especiales" },
+      trivia: { sign: "Cuaderno", note: "Notas de viaje" },
+      "easter-eggs": { sign: "Escondrijo", note: "Mensajes en las paredes" },
+    },
+  },
+  // Counter-Strike: sala táctica, comunicaciones y mapas de operaciones
+  "counter-strike": {
+    roomWord: "Ronda",
+    sections: {
+      maps: { sign: "Mapas", note: "Zonas de bombas y rehenes" },
+      weapons: { sign: "Compra", note: "Menú de armas y equipo" },
+      characters: { sign: "Unidades", note: "T y antiterroristas" },
+      enemies: { sign: "Bando rival", note: "Unidades contrarias" },
+      trivia: { sign: "Informe", note: "Notas de la comunidad" },
+      "easter-eggs": { sign: "Secreto", note: "Rincones de los mapas" },
+    },
+  },
+  "counter-strike-source": {
+    roomWord: "Ronda",
+    sections: {
+      maps: { sign: "Mapas", note: "Zonas de bombas y rehenes" },
+      weapons: { sign: "Compra", note: "Menú de armas y equipo" },
+      characters: { sign: "Unidades", note: "T y antiterroristas" },
+      enemies: { sign: "Bando rival", note: "Unidades contrarias" },
+      trivia: { sign: "Informe", note: "Notas de la comunidad" },
+      "easter-eggs": { sign: "Secreto", note: "Rincones de los mapas" },
+    },
+  },
+  "counter-strike-global-offensive": {
+    roomWord: "Ronda",
+    sections: {
+      maps: { sign: "Mapas", note: "Pool competitivo" },
+      weapons: { sign: "Compra", note: "Armas y economía" },
+      characters: { sign: "Agentes", note: "T y antiterroristas" },
+      enemies: { sign: "Bando rival", note: "Unidades contrarias" },
+      trivia: { sign: "Estadísticas", note: "Datos de partida" },
+      "easter-eggs": { sign: "Secreto", note: "Rincones de los mapas" },
+    },
+  },
+  "counter-strike-2": {
+    roomWord: "Ronda",
+    sections: {
+      maps: { sign: "Mapas", note: "Source 2" },
+      weapons: { sign: "Compra", note: "Armas y economía" },
+      characters: { sign: "Agentes", note: "T y antiterroristas" },
+      enemies: { sign: "Bando rival", note: "Unidades contrarias" },
+      trivia: { sign: "Estadísticas", note: "Datos de partida" },
+      "easter-eggs": { sign: "Secreto", note: "Rincones de los mapas" },
+    },
+  },
+  "counter-strike-condition-zero": {
+    roomWord: "Misión",
+    sections: {
+      maps: { sign: "Operaciones", note: "Misiones de campaña" },
+      weapons: { sign: "Armería", note: "Equipo de misión" },
+      characters: { sign: "Escuadra", note: "Unidades y bots" },
+      enemies: { sign: "Objetivos", note: "Fuerzas hostiles" },
+      trivia: { sign: "Informe", note: "Notas de campaña" },
+      "easter-eggs": { sign: "Reservado", note: "Material oculto" },
+    },
+  },
+  "counter-strike-condition-zero-deleted-scenes": {
+    roomWord: "Archivo",
+    sections: {
+      maps: { sign: "Escenas", note: "Mapas descartados" },
+      weapons: { sign: "Armería", note: "Equipo de misión" },
+      characters: { sign: "Escuadra", note: "Unidades y bots" },
+      enemies: { sign: "Objetivos", note: "Fuerzas hostiles" },
+      trivia: { sign: "Cinta", note: "Material recortado" },
+      "easter-eggs": { sign: "Reservado", note: "Material oculto" },
+    },
+  },
 };
