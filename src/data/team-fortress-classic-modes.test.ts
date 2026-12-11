@@ -1,4 +1,8 @@
 import { describe, expect, it } from "vitest";
+import {
+  getEntryBySlug,
+  getEntrySummaryForGame,
+} from "@/features/catalog/get-entries";
 import { getSectionEntries } from "@/features/games/get-section-entries";
 
 const names = (gameId: string, category: "modes" | "teams") =>
@@ -28,5 +32,24 @@ describe("modos y equipos de Team Fortress Classic", () => {
 
   it("la Escolta no sale en Team Fortress 2", () => {
     expect(names("team-fortress-2", "modes")).not.toContain("Escolta");
+  });
+
+  it("las fichas compartidas no enseñan texto de Team Fortress 2 en Classic", () => {
+    for (const slug of [
+      "modo-capturar-la-bandera",
+      "modo-control-territorial",
+      "equipo-red",
+      "equipo-blu",
+    ]) {
+      const entry = getEntryBySlug(slug);
+      expect(entry).toBeDefined();
+      if (!entry) continue;
+
+      // El resumen general sirve para los dos juegos
+      expect(entry.summary).not.toMatch(/Team Fortress 2|Redmond|Blutarch/);
+      expect(getEntrySummaryForGame(entry, "team-fortress-classic")).not.toBe(
+        getEntrySummaryForGame(entry, "team-fortress-2"),
+      );
+    }
   });
 });

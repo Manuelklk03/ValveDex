@@ -167,31 +167,50 @@ const classic: Source = {
   kind: "wiki",
 };
 
-// Apariciones de Classic en fichas que ya existen para Team Fortress 2
-const classicAppearances: Record<string, string> = {
-  "tf-mode-capture-the-flag":
-    "Uno de los escenarios de Classic. En 2Fort, por ejemplo, un grupo del equipo azul ataca la base roja para llevarse la bandera.",
-  "tf-mode-territorial-control":
-    "Uno de los escenarios de Classic, junto a capturar la bandera y la escolta de un VIP.",
-  "tf-team-red":
-    "En Classic los equipos son dos, uno rojo y otro azul, con nueve clases jugables; un servidor admite hasta 32 jugadores.",
-  "tf-team-blu":
-    "En Classic los equipos son dos, uno rojo y otro azul, con nueve clases jugables; un servidor admite hasta 32 jugadores.",
-};
+// Fichas compartidas con Team Fortress 2: el resumen general es neutro (la cabecera de la ficha lo usa
+// para los dos juegos) y el texto de cada juego va en su aparición
+const sharedWithClassic: Record<string, { neutral: string; classic: string }> =
+  {
+    "tf-mode-capture-the-flag": {
+      neutral:
+        "Cada equipo guarda su objetivo en su base y gana quien se lleva el del rival hasta la suya.",
+      classic:
+        "Uno de los escenarios de Classic. En 2Fort, por ejemplo, un grupo del equipo azul ataca la base roja para llevarse la bandera.",
+    },
+    "tf-mode-territorial-control": {
+      neutral: "Los equipos pelean por el control del territorio de un mapa.",
+      classic:
+        "Uno de los escenarios de Classic, junto a capturar la bandera y la escolta de un VIP.",
+    },
+    "tf-team-red": {
+      neutral: "El equipo rojo, uno de los dos que se enfrentan en los mapas.",
+      classic:
+        "En Classic los equipos son dos, uno rojo y otro azul, con nueve clases jugables; un servidor admite hasta 32 jugadores.",
+    },
+    "tf-team-blu": {
+      neutral: "El equipo azul, uno de los dos que se enfrentan en los mapas.",
+      classic:
+        "En Classic los equipos son dos, uno rojo y otro azul, con nueve clases jugables; un servidor admite hasta 32 jugadores.",
+    },
+  };
 
 function withClassic(entry: Entry): Entry {
-  const summary = classicAppearances[entry.id];
-  if (summary === undefined) return entry;
+  const shared = sharedWithClassic[entry.id];
+  if (shared === undefined) return entry;
   return {
     ...entry,
+    summary: shared.neutral,
     appearances: [
-      ...entry.appearances,
-      { gameId: "team-fortress-classic", summary },
+      // El texto que era general pasa a ser el de Team Fortress 2
+      ...entry.appearances.map((appearance) => ({
+        ...appearance,
+        summary: appearance.summary ?? entry.summary,
+      })),
+      { gameId: "team-fortress-classic", summary: shared.classic },
     ],
     sources: [...entry.sources, classic],
   };
 }
-
 const classicEscort: Entry = {
   id: "tfc-mode-escort",
   slug: "modo-escolta",
