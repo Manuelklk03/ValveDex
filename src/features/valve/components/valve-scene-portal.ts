@@ -275,7 +275,8 @@ const wheatley: Actor = {
   },
   fn: (u): Pose => {
     const bob = wheatleyY + Math.sin(u * 1.8) * 0.02;
-    const toChell = face(wheatleyAt, chellStop);
+    // El ojo del modelo no queda justo en su +x: 0,49 rad lo encara a Chell (medido a ojo con la esfera ampliada)
+    const toChell = face(wheatleyAt, chellStop) + 0.49;
     // Empieza de espaldas a ella y se gira al notarla
     const yaw = toChell + Math.PI * (1 - seg(u, TURN[0], TURN[1]));
     const base = {

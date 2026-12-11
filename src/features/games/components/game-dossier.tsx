@@ -40,6 +40,9 @@ export function GameDossier({
   // Half-Life es un pasillo de Black Mesa: cada apartado es una puerta con la foto real de sus fichas
   const corridor = universeSlug === "half-life";
   const previews = corridor ? getSectionPreviews(game.id, statuses) : {};
+  // Escena de reserva para las puertas sin foto: la captura del dossier. Decay no tiene captura propia (el juego no
+  // está instalado) y repetir la cara de otra ficha en todas las puertas se veía peor que el color liso
+  const sceneSrc = art?.backdrop;
   // Portal tiene su gesto: dos portales que siguen el cursor por el dossier
   const portals = universeSlug === "portal";
   // Team Fortress: entrada por las puertas de reaparición y, en TF2, el selector de clase
@@ -154,19 +157,24 @@ export function GameDossier({
       >
         {statuses.map(({ section, entryNames, isAvailable, label }, index) => {
           const preview = previews[section.id];
+          // Sin foto propia (lore, curiosidades…), la puerta enseña la escena del juego en vez de quedar vacía
+          const doorSrc =
+            preview?.thumbnail?.src ??
+            (corridor && isAvailable ? sceneSrc : undefined);
+          const doorIsCapture = preview ? preview.isCapture : true;
           return (
             <li
               key={section.id}
               className={`${styles["game-dossier__sector"]} ${styles[`game-dossier__sector--${section.id}`]} ${isAvailable ? "" : styles["game-dossier__sector--empty"]}`}
               data-expandable={isAvailable || undefined}
             >
-              {preview?.thumbnail && (
+              {doorSrc && (
                 <span
-                  className={`${styles["game-dossier__door"]} ${preview.isCapture ? styles["game-dossier__door--capture"] : ""}`}
+                  className={`${styles["game-dossier__door"]} ${doorIsCapture ? styles["game-dossier__door--capture"] : ""}`}
                   aria-hidden="true"
                 >
                   <Image
-                    src={preview.thumbnail.src}
+                    src={doorSrc}
                     alt=""
                     fill
                     sizes="(min-width: 64rem) 14vw, 45vw"

@@ -97,6 +97,7 @@ export default async function GamePage({
   ];
   const breadcrumb = (
     <Breadcrumb
+      mapHref={`/?universo=${universe.slug}`}
       items={[
         { label: "Universos", href: "/universos" },
         { label: universe.name, href: `/universos/${universe.slug}` },

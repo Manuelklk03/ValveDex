@@ -28,6 +28,10 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@gmvjs/codecs": "0.1.3",
+    "@gmvjs/core": "0.1.6",
+    "@gmvjs/source1": "0.1.2",
+    "@gmvjs/source2": "0.1.2",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^24.19.2",
     "@types/react": "^19",
