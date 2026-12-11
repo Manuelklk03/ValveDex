@@ -119,6 +119,26 @@
   filter: drop-shadow(0 1.5rem 2rem rgb(0 0 0 / 0.7));
 }
 
+/* El protagonista 3D ocupa el mismo hueco que el render y lo sustituye mientras gira (el render se apaga debajo) */
+.world-room__model {
+  position: absolute;
+  inset: 0;
+  padding: 0.5rem 1rem 0.5rem 42%;
+}
+
+.world-room__model > * {
+  width: 100%;
+  height: 100%;
+}
+
+.world-room:has(.world-room__model[data-ready]) .world-room__render {
+  opacity: 0;
+}
+
+.world-room--flip .world-room__model {
+  padding: 0.5rem 42% 0.5rem 1rem;
+}
+
 .world-room__body {
   position: relative;
   display: grid;
@@ -265,6 +285,17 @@
 
 /* En móvil el texto ocupa todo el ancho: la escena queda de fondo y tenue */
 @media (max-width: 63.99rem) {
+  /* El velo del texto cubre toda la sala y no hay ratón con el que activar el giro: sin modelo */
+  .world-room__model {
+    display: none;
+  }
+
+  /* Con foco de teclado el modelo llega a estar «listo» aunque no se vea: el render plano se queda, tan tenue
+     como siempre en móvil (sin saltar a opacidad completa detrás del texto) */
+  .world-room:has(.world-room__model[data-ready]) .world-room__render {
+    opacity: 0.55;
+  }
+
   .world-room__scene::after {
     background: color-mix(in srgb, var(--room-paper) 82%, transparent);
   }

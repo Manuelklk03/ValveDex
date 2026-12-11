@@ -1,11 +1,11 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { universeArt, lineIcons } from "@/data/universe-art";
-import {
-  getUniverses,
-  getOfficialGamesByUniverse,
-} from "@/features/universes/get-universes";
+import { UniverseViewSwitch } from "@/features/universes/components/universe-view-switch";
+import { getUniverseOverview } from "@/features/universes/get-universe-overview";
+import { getUniverses } from "@/features/universes/get-universes";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -13,7 +13,9 @@ export const metadata: Metadata = {
   description: "Todas las sagas de Valve y los juegos que las forman.",
 };
 
-// Lista de sagas para quien prefiere no usar el mapa 3D (o no puede: móvil flojo, lector de pantalla). El mapa vive en la portada
+// Lista de sagas para quien prefiere no usar el mapa 3D (o no puede: móvil flojo, lector de pantalla). El mapa vive en la
+// portada. Cada saga lleva sus cifras, la composición de su catálogo y una línea de tiempo con cada juego; el conmutador
+// pasa de franjas a tarjetas sin cambiar el contenido
 export default function UniversesPage() {
   const universes = getUniverses();
   const available = universes.filter((u) => u.status === "available");
@@ -38,41 +40,140 @@ export default function UniversesPage() {
         </Link>
       </header>
 
-      <ul className={styles["universes-page__list"]}>
-        {universes.map((universe) => {
-          const emblem =
-            lineIcons[`emblem-${universe.id}` as keyof typeof lineIcons];
-          const art = universeArt[universe.id];
-          const games = getOfficialGamesByUniverse(universe.id);
-          const open = universe.status === "available";
+      <UniverseViewSwitch listClassName={styles["universes-page__stage"]}>
+        <ul className={styles["universes-page__list"]}>
+          {universes.map((universe) => {
+            const emblem =
+              lineIcons[`emblem-${universe.id}` as keyof typeof lineIcons];
+            const art = universeArt[universe.id];
+            const open = universe.status === "available";
+            const overview = open ? getUniverseOverview(universe) : undefined;
+            const backdrop = art?.backdrop
+              ? { src: art.backdrop }
+              : overview?.thumbnail;
 
-          return (
-            <li
-              key={universe.id}
-              className={`${styles["universes-page__card"]} ${open ? "" : styles["universes-page__card--soon"]}`}
-              style={
-                {
-                  "--saga": art?.accent ?? "#8a8f98",
-                  "--emblem": emblem ? `url(${emblem.src})` : "none",
-                } as CSSProperties
-              }
-            >
-              <span
-                className={styles["universes-page__emblem"]}
-                aria-hidden="true"
-              />
-              <div className={styles["universes-page__body"]}>
-                <h2 className={styles["universes-page__name"]}>
-                  {universe.name}
-                </h2>
-                <p className={styles["universes-page__summary"]}>
-                  {universe.description.split(/(?<=\.)\s/)[0]}
-                </p>
-                {open ? (
-                  <>
-                    <p className={styles["universes-page__games"]}>
-                      {games.map((game) => game.name).join(" · ")}
+            return (
+              <li
+                key={universe.id}
+                className={`${styles["universes-page__card"]} ${open ? "" : styles["universes-page__card--soon"]}`}
+                style={
+                  {
+                    "--saga": art?.accent ?? "#8a8f98",
+                    "--emblem": emblem ? `url(${emblem.src})` : "none",
+                  } as CSSProperties
+                }
+              >
+                {backdrop && (
+                  <div
+                    className={styles["universes-page__backdrop"]}
+                    aria-hidden="true"
+                  >
+                    <Image
+                      src={backdrop.src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 64rem) 70vw, 100vw"
+                      className={styles["universes-page__backdrop-image"]}
+                    />
+                  </div>
+                )}
+
+                <div className={styles["universes-page__head"]}>
+                  <span
+                    className={styles["universes-page__emblem"]}
+                    aria-hidden="true"
+                  />
+                  <div className={styles["universes-page__intro-block"]}>
+                    <h2 className={styles["universes-page__name"]}>
+                      {universe.name}
+                    </h2>
+                    <p className={styles["universes-page__summary"]}>
+                      {universe.description}
                     </p>
+                  </div>
+                </div>
+
+                {overview ? (
+                  <>
+                    <dl className={styles["universes-page__stats"]}>
+                      <div className={styles["universes-page__stat"]}>
+                        <dt>Juegos</dt>
+                        <dd>{overview.games.length}</dd>
+                      </div>
+                      <div className={styles["universes-page__stat"]}>
+                        <dt>Fichas</dt>
+                        <dd>{overview.entryCount}</dd>
+                      </div>
+                      <div className={styles["universes-page__stat"]}>
+                        <dt>Años</dt>
+                        <dd>
+                          {overview.firstYear === overview.lastYear
+                            ? overview.firstYear
+                            : `${overview.firstYear}–${overview.lastYear}`}
+                        </dd>
+                      </div>
+                    </dl>
+
+                    <ul
+                      className={styles["universes-page__categories"]}
+                      aria-label={`Contenido de ${universe.name}`}
+                    >
+                      {overview.categories.map((category) => (
+                        <li
+                          key={category.label}
+                          className={styles["universes-page__category"]}
+                        >
+                          <strong>{category.value}</strong> {category.label}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <ol
+                      className={styles["universes-page__games"]}
+                      aria-label={`Juegos de ${universe.name} por año`}
+                    >
+                      {overview.games.map((game) => (
+                        <li
+                          key={game.id}
+                          className={styles["universes-page__game"]}
+                        >
+                          <Link
+                            href={`/universos/${universe.slug}/${game.slug}`}
+                            className={styles["universes-page__game-link"]}
+                          >
+                            <span
+                              className={styles["universes-page__game-thumb"]}
+                              aria-hidden="true"
+                            >
+                              {game.thumbnail && (
+                                <Image
+                                  src={game.thumbnail.src}
+                                  alt=""
+                                  fill
+                                  sizes="10rem"
+                                  className={
+                                    styles["universes-page__game-image"]
+                                  }
+                                />
+                              )}
+                            </span>
+                            <span className={styles["universes-page__year"]}>
+                              {game.year}
+                            </span>
+                            <span
+                              className={styles["universes-page__game-name"]}
+                            >
+                              {game.name}
+                            </span>
+                            <span className={styles["universes-page__count"]}>
+                              {game.entryCount}{" "}
+                              {game.entryCount === 1 ? "ficha" : "fichas"}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ol>
+
                     <p className={styles["universes-page__actions"]}>
                       <Link
                         href={`/universos/${universe.slug}`}
@@ -89,15 +190,13 @@ export default function UniversesPage() {
                     </p>
                   </>
                 ) : (
-                  <p className={styles["universes-page__games"]}>
-                    Próximamente
-                  </p>
+                  <p className={styles["universes-page__soon"]}>Próximamente</p>
                 )}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+              </li>
+            );
+          })}
+        </ul>
+      </UniverseViewSwitch>
     </main>
   );
 }
