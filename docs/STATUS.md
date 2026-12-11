@@ -404,6 +404,14 @@ pm run check (244 pruebas) y capturas a 1440 px de la lista y de /universos/half
 - _Comprobado:_ `npm run check` y capturas a 1440 px de Counter-Strike 1.6, Global Offensive y CS2, de Opposing Force y de Portal, sin errores de página. **No se ha ejecutado `npm run build` en local**; sin revisar móvil, teclado ni las animaciones de entrada en movimiento; sin revisión de Codex.
 - _Límites:_ las salas del hub de Counter-Strike están vacías (solo Source tiene capturas y modelos); falta el gesto propio (menú de compra) y la cabecera de apartado táctica; Team Fortress Classic y 2 aún comparten acento. **Siguiente:** cabeceras de apartado por juego y fichas por juego y categoría.
 
+**Reparto en PRs encadenadas y CI de tamaño (Claude, 2026-12-10 y 2026-12-11, a petición de Manuel):**
+
+- _Qué se hizo:_ la PR #194 (más de 9.000 líneas de código) se cerró sin tocar su rama y su contenido se repartió en 7 PRs encadenadas por tema (#196 a #202, de 711 a 2.016 líneas de código cada una), más la #195 con el CI de tamaño. Las 8 se fusionaron en `main` el 2026-12-11, con mensaje propio y sin ninguna línea `Co-Authored-By`. `main` quedó con el mismo árbol que la rama original más el workflow del CI.
+- _CI `pr-size.yml` («Tamaño de la PR»):_ en cada PR hacia `main` suma líneas añadidas y borradas frente a la base y falla si pasan de 2.000. No cuentan `*.test.ts`, `*.test.tsx`, `docs/STATUS.md`, `CHANGELOG.md`, `package-lock.json` ni los binarios; la etiqueta `pr-grande` lo salta (la #197 la lleva: 2.016 líneas, casi todo borrados). Se recalcula también cuando cambia la base de la PR (`edited`), que es lo que pasa en las PRs apiladas. Decisión de Manuel: las PRs que ya superaban el tope se quedan como están.
+- _Incidencias del reparto, para no repetirlas:_ (1) al fusionar con `--delete-branch`, GitHub cerró la #198 porque su base era la rama borrada de la #197 y hubo que recrearla y reabrirla; en PRs apiladas no se borra la rama base hasta reapuntar la siguiente a `main`. (2) Tras reapuntar la base, GitHub no lanza los checks: hay que cerrar y reabrir la PR, y aun así «Tamaño de la PR» no se ejecutó en la #198 a la #202 (el tamaño se comprobó a mano). (3) La prueba del registro de temas fallaba en la #200 porque su expectativa de Portal 2 había quedado en la #201; se corrigió con un commit en la #200 y se rebasaron las dos siguientes. (4) Quité de 15 commits la línea `Co-Authored-By`; no se vuelve a añadir en commits, PRs ni merges.
+- _Pendiente de Manuel:_ marcar «Tamaño de la PR» como check obligatorio en la regla de `main` (ajuste en GitHub).
+- _Comprobado:_ los checks de calidad, SonarCloud, build de Next.js y Docker pasaron en cada PR antes de fusionarla (la #195 y la #197 también con «Tamaño de la PR»). No se ha ejecutado `npm run build` en local. Sin revisar móvil ni teclado.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
