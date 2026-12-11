@@ -83,6 +83,8 @@ export function getEntryFacts(entry: Entry): EntryFact[] {
 
     case "trivia":
     case "easter-eggs":
+    case "modes":
+    case "teams":
       return [];
   }
 }

@@ -74,7 +74,7 @@ export function TeamPicker({ leaders }: TeamPickerProps) {
           </p>
         )}
         <p className={styles["team-picker__hint"]}>
-          «Personajes» muestra a tu equipo y «Enemigos», a los rivales.
+          El apartado de personajes muestra a tu equipo.
         </p>
       </div>
     </section>

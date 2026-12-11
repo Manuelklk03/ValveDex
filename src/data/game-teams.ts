@@ -88,10 +88,8 @@ export const entryTeams: Record<string, string[]> = {
   "tf-enemy-tank-robot": ["gray"],
   "tf-enemy-sentry-buster": ["gray"],
   // Counter-Strike: cada unidad con su bando
-  "cs-char-terrorists": ["t"],
   "cs-char-phoenix-connexion": ["t"],
   "cs-char-elite-crew": ["t"],
-  "cs-char-counter-terrorists": ["ct"],
   "cs-char-seal-team-6": ["ct"],
   "cs-char-gign": ["ct"],
   "cs-char-gsg9": ["ct"],
@@ -103,6 +101,14 @@ export const leaderIds = new Set<string>([
   "tf-char-redmond-mann",
   "tf-char-blutarch-mann",
   "tf-char-gray-mann",
+]);
+
+// Personajes neutrales: no luchan en ningún equipo. Saxton Hale dirige Mann Co., que arma a RED y a BLU; la
+// Administradora y Miss Pauling trabajan por encima de los dos bandos
+export const neutralIds = new Set<string>([
+  "tf-char-administrator",
+  "tf-char-miss-pauling",
+  "tf-char-saxton-hale",
 ]);
 
 // Fichas de personaje que son mercenarios (los demás personajes salen en un grupo aparte)

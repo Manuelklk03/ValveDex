@@ -882,11 +882,10 @@ const weapons: Entry[] = [
 // Bandos, facciones y personajes jugables o de objetivo.
 const characters: Entry[] = [
   {
-    id: "cs-char-terrorists",
-    slug: "personaje-terroristas",
+    id: "cs-team-t",
+    slug: "bando-terroristas",
     name: "Terroristas",
-    category: "characters",
-    details: { affiliation: "Bando Terrorista" },
+    category: "teams",
     summary:
       "Uno de los dos bandos de todos los juegos de Counter-Strike, frente a los Antiterroristas. En las partidas de bomba deben plantar el C4 en un punto de bomba y evitar que lo desactiven; en las de rehenes, impedir el rescate; y en el modo asesinato, matar al VIP. También ganan si eliminan al equipo rival.",
     notes: [
@@ -901,11 +900,10 @@ const characters: Entry[] = [
     ],
   },
   {
-    id: "cs-char-counter-terrorists",
-    slug: "personaje-antiterroristas",
+    id: "cs-team-ct",
+    slug: "bando-antiterroristas",
     name: "Antiterroristas",
-    category: "characters",
-    details: { affiliation: "Bando Antiterrorista" },
+    category: "teams",
     summary:
       "El otro bando de todos los juegos de la serie, frente a los Terroristas. Impiden que se plante la bomba o la desactivan si ya está colocada, rescatan a los rehenes y escoltan al VIP. En todos los juegos su color de equipo es el azul.",
     notes: [

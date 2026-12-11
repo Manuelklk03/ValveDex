@@ -23,6 +23,8 @@ const sections = [
   "enemies",
   "trivia",
   "easter-eggs",
+  "modes",
+  "teams",
 ] as const;
 
 function hex(css: string, selector: string, name: string) {

@@ -23,6 +23,17 @@ const nextConfig: NextConfig = {
         destination: "/fichas/ingenieros-hecu",
         permanent: true,
       },
+      {
+        // Terroristas y Antiterroristas pasaron de personajes a bandos
+        source: "/fichas/personaje-terroristas",
+        destination: "/fichas/bando-terroristas",
+        permanent: true,
+      },
+      {
+        source: "/fichas/personaje-antiterroristas",
+        destination: "/fichas/bando-antiterroristas",
+        permanent: true,
+      },
     ];
   },
   turbopack: {

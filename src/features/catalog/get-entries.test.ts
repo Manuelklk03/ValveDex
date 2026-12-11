@@ -168,3 +168,13 @@ describe("getEntrySiblings", () => {
     expect(getEntrySiblings(entry, "left-4-dead")).toEqual({ others: [] });
   });
 });
+
+describe("orden de los equipos", () => {
+  it("pone los equipos en orden de juego y no alfabético", () => {
+    const names = (gameId: string) =>
+      getEntriesByGameAndCategory(gameId, "teams").map((entry) => entry.name);
+
+    expect(names("team-fortress-2")).toEqual(["RED", "BLU", "GRAY"]);
+    expect(names("counter-strike")).toEqual(["Terroristas", "Antiterroristas"]);
+  });
+});

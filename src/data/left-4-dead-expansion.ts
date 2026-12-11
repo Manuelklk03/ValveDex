@@ -1014,7 +1014,7 @@ export const left4DeadMoreExtras: Entry[] = [
     id: "l4d-versus-mode",
     slug: "modo-versus",
     name: "Modo Versus",
-    category: "trivia",
+    category: "modes",
     summary:
       "Modo competitivo en el que dos equipos de cuatro jugadores alternan los papeles de supervivientes e infectados especiales. Cada ronda tiene dos turnos y solo puntúa el equipo que juega como supervivientes. Se juega en dificultad Normal.",
     appearances: both,
@@ -1024,7 +1024,7 @@ export const left4DeadMoreExtras: Entry[] = [
     id: "l4d-survival-mode",
     slug: "modo-supervivencia",
     name: "Modo Supervivencia (Survival)",
-    category: "trivia",
+    category: "modes",
     summary:
       "Modo estrenado con el Survival Pack, publicado el 21 de abril de 2009. Una oleada tras otra de infectados ataca a los supervivientes hasta que caen todos o quedan incapacitados; no se gana, se mide el tiempo resistido y se otorgan medallas. Incluyó el mapa «The Lighthouse», de la campaña The Last Stand.",
     appearances: both,
@@ -1037,7 +1037,7 @@ export const left4DeadMoreExtras: Entry[] = [
     id: "l4d2-scavenge-mode",
     slug: "modo-scavenge",
     name: "Modo Scavenge",
-    category: "trivia",
+    category: "modes",
     summary:
       "Modo competitivo por rondas de Left 4 Dead 2. Los supervivientes buscan bidones de gasolina para repostar un generador o un coche, mientras los infectados especiales son controlados por jugadores. El equipo que gane más rondas gana la partida, no el que recoja más bidones en total.",
     appearances: l4d2,
@@ -1047,7 +1047,7 @@ export const left4DeadMoreExtras: Entry[] = [
     id: "l4d2-realism-mode",
     slug: "modo-realismo",
     name: "Modo Realismo (Realism)",
-    category: "trivia",
+    category: "modes",
     summary:
       "Versión más difícil del modo campaña de Left 4 Dead 2, que puede jugarse en cualquier dificultad. Quita los contornos que muestran a los compañeros a través de las paredes, hace que los infectados comunes reciban menos daño en el cuerpo y elimina los cuartos de rescate, de modo que solo el desfibrilador puede revivir a un muerto hasta la sala segura. Las Witch matan al instante salvo en Fácil.",
     appearances: l4d2,
@@ -1060,7 +1060,7 @@ export const left4DeadMoreExtras: Entry[] = [
     id: "l4d2-mutations",
     slug: "mutaciones",
     name: "Mutaciones (Mutations)",
-    category: "trivia",
+    category: "modes",
     summary:
       "Variantes del modo de juego que cambian reglas: qué infectados aparecen, qué armas llevan los supervivientes o qué objetos curativos se pueden usar. La primera se publicó con The Passing y se renovaban cada semana con un anuncio en el blog del juego. Todas quedaron disponibles de forma permanente el 24 de julio de 2012. Realism Versus fue la primera y se hizo modo oficial el 21 de mayo de 2010.",
     appearances: l4d2,

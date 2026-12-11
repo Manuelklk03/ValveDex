@@ -123,7 +123,7 @@ export default async function EntryPage({
     const firstGamePath = first
       ? `/universos/${first.universe.slug}/${first.game.slug}`
       : undefined;
-    const origin = getGameSectionById(category);
+    const origin = getGameSectionById(category, first?.game.id);
 
     return (
       <Breadcrumb
@@ -158,7 +158,7 @@ export default async function EntryPage({
     const first = at;
     if (!first) return null;
 
-    const origin = getGameSectionById(category);
+    const origin = getGameSectionById(category, first.game.id);
     const siblings = getEntrySiblings(
       entry,
       first.game.id,
@@ -264,14 +264,15 @@ export default async function EntryPage({
   ) => {
     if (!first || origins.length <= 1) return render(entry.category, first);
 
-    const ownSection = getGameSectionById(entry.category)?.slug ?? "";
+    const ownSection =
+      getGameSectionById(entry.category, first.game.id)?.slug ?? "";
 
     return (
       <OriginSwitch
         fallback={`${first.game.slug}/${ownSection}`}
         variants={Object.fromEntries(
           origins.map(({ at, category }) => [
-            `${at.game.slug}/${getGameSectionById(category)?.slug ?? category}`,
+            `${at.game.slug}/${getGameSectionById(category, at.game.id)?.slug ?? category}`,
             render(category, at),
           ]),
         )}
@@ -483,7 +484,7 @@ export default async function EntryPage({
         compact
         title={entry.name}
         summary={entry.summary}
-        label={getGameSectionById(category)?.name ?? look.label}
+        label={getGameSectionById(category, at.game.id)?.name ?? look.label}
         // Los datos clave de la ficha (ranura, munición, afiliación…) se ven desde el primer momento
         specs={[{ label: "Registro", value: entry.id }, ...facts]}
         breadcrumb={breadcrumb}
@@ -495,7 +496,7 @@ export default async function EntryPage({
             plaque={
               (bannerVoices[look.variant] ?? defaultBannerVoice).sections[
                 category
-              ].sign
+              ]?.sign ?? defaultBannerVoice.sections[category].sign
             }
           >
             {at.appearance.images ? (

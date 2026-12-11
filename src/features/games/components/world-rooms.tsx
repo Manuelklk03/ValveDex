@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import type { DossierTransition } from "@/domain/dossier-transition";
+import type { LineIcon } from "@/data/universe-art";
 import type { SectionPreview } from "../get-game-overview";
 import type { SectionStatus } from "../get-section-statuses";
 import { RoomModel } from "./room-model";
@@ -8,6 +10,19 @@ import styles from "./world-rooms.module.css";
 
 // Nombres de fichas que se ven en cada sala; el resto se resume en «y N más»
 const PREVIEW_COUNT = 4;
+
+// Giros pequeños para que dos salas seguidas con el mismo dibujo no se vean idénticas
+const ICON_TILTS = [-4, 3, -2, 5];
+
+// El dibujo de línea es una máscara (trazo negro con alfa) que se tiñe con el color de la sala
+function iconStyle(icon: LineIcon, index: number): CSSProperties {
+  return {
+    maskImage: `url(${icon.src})`,
+    WebkitMaskImage: `url(${icon.src})`,
+    aspectRatio: `${icon.width} / ${icon.height}`,
+    rotate: `${ICON_TILTS[index % ICON_TILTS.length]}deg`,
+  };
+}
 
 type WorldRoomsProps = {
   gameName: string;
@@ -17,6 +32,8 @@ type WorldRoomsProps = {
   previews: Record<string, SectionPreview>;
   // Escena del juego para las salas sin foto propia (el lore)
   fallbackScene?: string;
+  // Dibujos de línea del juego para las salas sin imagen ni modelo: cada sala toma uno, tintado con su color
+  fallbackIcons?: LineIcon[];
   // Tono de las salas: claras (paneles blancos de Aperture), de cartel (papel crema de Mann Co.) o, sin indicar, las
   // oscuras de Half-Life
   tone?: "light" | "poster";
@@ -36,6 +53,7 @@ export function WorldRooms({
   statuses,
   previews,
   fallbackScene,
+  fallbackIcons,
   tone,
   transition,
 }: WorldRoomsProps) {
@@ -84,15 +102,26 @@ export function WorldRooms({
                   }
                 />
               ) : (
-                fallbackScene && (
-                  <Image
-                    src={fallbackScene}
-                    alt=""
-                    fill
-                    sizes="(min-width: 64rem) 55vw, 100vw"
-                    className={`${styles["world-room__capture"]} ${styles["world-room__capture--dim"]}`}
-                  />
-                )
+                <>
+                  {fallbackScene && (
+                    <Image
+                      src={fallbackScene}
+                      alt=""
+                      fill
+                      sizes="(min-width: 64rem) 55vw, 100vw"
+                      className={`${styles["world-room__capture"]} ${styles["world-room__capture--dim"]}`}
+                    />
+                  )}
+                  {fallbackIcons && fallbackIcons.length > 0 && (
+                    <span
+                      className={styles["world-room__icon"]}
+                      style={iconStyle(
+                        fallbackIcons[index % fallbackIcons.length],
+                        index,
+                      )}
+                    />
+                  )}
+                </>
               )}
               {preview?.model && <RoomModel src={preview.model} />}
             </div>

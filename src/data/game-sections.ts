@@ -43,4 +43,16 @@ export const gameSections: GameSection[] = [
     name: "Easter eggs",
     description: "Secretos y guiños escondidos.",
   },
+  {
+    id: "modes",
+    slug: "modos",
+    name: "Modos",
+    description: "Modos de juego y sus reglas.",
+  },
+  {
+    id: "teams",
+    slug: "equipos",
+    name: "Equipos",
+    description: "Los bandos que se enfrentan.",
+  },
 ];

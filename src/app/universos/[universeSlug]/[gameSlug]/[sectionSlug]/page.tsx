@@ -62,7 +62,7 @@ export function generateStaticParams() {
     .filter((universe) => universe.status === "available")
     .flatMap((universe) =>
       getGamesByUniverse(universe.id).flatMap((game) =>
-        getGameSections()
+        getGameSections(game.id)
           .filter((section) => hasSectionContent(game.id, section))
           .map((section) => ({
             universeSlug: universe.slug,
@@ -79,9 +79,14 @@ function getSectionPageData(
   sectionSlug: string,
 ) {
   const result = getUniverseAndGame(universeSlug, gameSlug);
-  const section = getGameSectionBySlug(sectionSlug);
+  if (!result) {
+    return undefined;
+  }
 
-  if (!result || !section) {
+  // Cada juego tiene sus apartados: «modos» no existe en Half-Life ni «infectados» fuera de Left 4 Dead
+  const section = getGameSectionBySlug(sectionSlug, result.game.id);
+
+  if (!section) {
     return undefined;
   }
 
@@ -117,6 +122,7 @@ const groupTitles: Record<"own" | "rival", Record<SectionGroup, string>> = {
   own: {
     leader: "Líder del equipo",
     mercenaries: "Mercenarios",
+    neutral: "Neutrales (Mann Co.)",
     robots: "Robots",
     units: "Unidades",
     others: "Otros personajes",
@@ -124,6 +130,7 @@ const groupTitles: Record<"own" | "rival", Record<SectionGroup, string>> = {
   rival: {
     leader: "Líder rival",
     mercenaries: "Mercenarios rivales",
+    neutral: "Neutrales",
     robots: "Robots",
     units: "Unidades rivales",
     others: "Otros enemigos",

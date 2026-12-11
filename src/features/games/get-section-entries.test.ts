@@ -16,18 +16,16 @@ function visibleFor(
 }
 
 describe("getSectionEntries", () => {
-  it("en Counter-Strike muestra tu bando en personajes y el rival en enemigos", () => {
+  it("en Counter-Strike muestra tu bando en personajes y no pone al rival en enemigos", () => {
     const game = "counter-strike-source";
 
     expect(visibleFor(game, "characters", "t")).toContain(
       "cs-char-phoenix-connexion",
     );
     expect(visibleFor(game, "characters", "t")).not.toContain("cs-char-sas");
-    expect(visibleFor(game, "enemies", "t")).toContain("cs-char-sas");
-    expect(visibleFor(game, "enemies", "t")).not.toContain(
-      "cs-char-phoenix-connexion",
-    );
-    expect(visibleFor(game, "enemies", "ct")).toContain(
+    // Los bandos son equipos: ninguna unidad rival es un «enemigo»
+    expect(visibleFor(game, "enemies", "t")).not.toContain("cs-char-sas");
+    expect(visibleFor(game, "enemies", "ct")).not.toContain(
       "cs-char-phoenix-connexion",
     );
   });
@@ -40,29 +38,62 @@ describe("getSectionEntries", () => {
     expect(visibleFor(game, "enemies", "t")).not.toContain("cs-char-hostage");
   });
 
-  it("en Team Fortress 2 los robots son el equipo GRAY y el enemigo de RED y BLU", () => {
-    const game = "team-fortress-2";
-
-    expect(visibleFor(game, "characters", "gray")).toContain(
-      "tf-enemy-scout-robot",
-    );
-    expect(visibleFor(game, "characters", "red")).not.toContain(
-      "tf-enemy-scout-robot",
-    );
-    expect(visibleFor(game, "enemies", "red")).toContain(
-      "tf-enemy-scout-robot",
-    );
-    expect(visibleFor(game, "enemies", "gray")).not.toContain(
-      "tf-enemy-scout-robot",
-    );
-  });
-
-  it("los mercenarios son enemigos de cualquier equipo, porque están en RED y en BLU", () => {
+  it("en Team Fortress 2 los robots son enemigos de todos y no salen en «Clases»", () => {
     const game = "team-fortress-2";
 
     for (const team of ["red", "blu", "gray"]) {
-      expect(visibleFor(game, "enemies", team)).toContain("tf-heavy");
+      expect(visibleFor(game, "characters", team)).not.toContain(
+        "tf-enemy-scout-robot",
+      );
     }
+    for (const team of ["red", "blu"]) {
+      expect(visibleFor(game, "enemies", team)).toContain(
+        "tf-enemy-scout-robot",
+      );
+    }
+  });
+
+  it("GRAY no ve sus propios robots como enemigos, pero sí las criaturas sin equipo", () => {
+    const game = "team-fortress-2";
+
+    expect(visibleFor(game, "enemies", "gray")).not.toContain(
+      "tf-enemy-scout-robot",
+    );
+    expect(visibleFor(game, "enemies", "gray").length).toBeGreaterThan(0);
+  });
+
+  it("los robots de Team Fortress 2 siguen agrupados como robots en Enemigos", () => {
+    const robot = getSectionEntries("team-fortress-2", "enemies").find(
+      (item) => item.entry.id === "tf-enemy-scout-robot",
+    );
+
+    expect(robot?.group).toBe("robots");
+  });
+
+  it("Saxton Hale, la Administradora y Miss Pauling son neutrales y se ven con todos los equipos", () => {
+    const game = "team-fortress-2";
+
+    for (const id of [
+      "tf-char-saxton-hale",
+      "tf-char-administrator",
+      "tf-char-miss-pauling",
+    ]) {
+      const item = getSectionEntries(game, "characters").find(
+        (entry) => entry.entry.id === id,
+      );
+
+      expect(item?.group, id).toBe("neutral");
+      expect(item?.teams, id).toBeUndefined();
+    }
+  });
+
+  it("los mercenarios son personajes de RED y BLU y nunca enemigos", () => {
+    const game = "team-fortress-2";
+
+    for (const team of ["red", "blu", "gray"]) {
+      expect(visibleFor(game, "enemies", team)).not.toContain("tf-heavy");
+    }
+    expect(visibleFor(game, "characters", "red")).toContain("tf-heavy");
     expect(visibleFor(game, "characters", "gray")).not.toContain("tf-heavy");
   });
 
@@ -103,9 +134,7 @@ describe("navegación de la ficha", () => {
 
     expect(siblings.previous?.id).toBe(list[index - 1]?.id);
     expect(siblings.next?.id).toBe(list[index + 1]?.id);
-    // Los mercenarios rivales van antes que los robots, como en la página del apartado
-    expect(list.findIndex((entry) => entry.id === "tf-heavy")).toBeLessThan(
-      index,
-    );
+    // Los mercenarios ya no son enemigos
+    expect(list.some((entry) => entry.id === "tf-heavy")).toBe(false);
   });
 });

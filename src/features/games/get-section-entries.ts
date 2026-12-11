@@ -4,6 +4,7 @@ import {
   getGameTeams,
   leaderIds,
   mercenaryIds,
+  neutralIds,
 } from "@/data/game-teams";
 import {
   getEntries,
@@ -11,12 +12,13 @@ import {
 } from "@/features/catalog/get-entries";
 
 export type SectionGroup =
-  "leader" | "mercenaries" | "robots" | "units" | "others";
+  "leader" | "mercenaries" | "neutral" | "robots" | "units" | "others";
 
 // Orden en que se pintan los grupos de un apartado
 export const groupOrder: SectionGroup[] = [
   "leader",
   "mercenaries",
+  "neutral",
   "robots",
   "units",
   "others",
@@ -34,13 +36,14 @@ export type SectionEntry = {
 function getGroup(entry: Entry, isBound: boolean): SectionGroup {
   if (leaderIds.has(entry.id)) return "leader";
   if (mercenaryIds.has(entry.id)) return "mercenaries";
+  if (neutralIds.has(entry.id)) return "neutral";
   if (!isBound) return "others";
   // Una ficha de enemigo ligada a un equipo es un robot de GRAY; las demás, unidades de su bando
   return entry.category === "enemies" ? "robots" : "units";
 }
 
-// Fichas de un apartado de un juego. En los juegos con equipos, «Personajes» y «Enemigos» dependen del equipo
-// elegido: una ficha ligada a un equipo sale en «Personajes» con el suyo y en «Enemigos» con los rivales.
+// Fichas de un apartado de un juego. En los juegos con equipos, «Personajes» depende del equipo elegido (cada
+// ficha ligada a un equipo sale con el suyo) y «Enemigos» solo recoge criaturas y robots, que se ven siempre.
 export function getSectionEntries(
   gameId: string,
   category: EntryCategory,
@@ -73,29 +76,31 @@ export function getSectionEntries(
         teamIds.includes(id),
       );
 
-      if (bound.length === 0) {
-        return entry.category === category ? [plain(entry)] : [];
-      }
+      // Los robots y las criaturas son enemigos de todos los equipos, no personajes de ninguno
+      if (entry.category === "enemies") {
+        if (category !== "enemies") return [];
+        // Los ligados a un equipo (los robots de GRAY) siguen agrupados como «Robots» y solo los ven sus rivales
+        if (bound.length === 0) return [plain(entry)];
 
-      if (category === "characters") {
         return [
-          { entry, teams: bound, isRival: false, group: getGroup(entry, true) },
+          {
+            ...plain(entry),
+            teams: teamIds.filter((id) => !bound.includes(id)),
+            group: "robots",
+          },
         ];
       }
 
-      // Enemigo de cada equipo que tiene enfrente a otro equipo de la ficha
-      const rivals = teamIds.filter((id) => bound.some((team) => team !== id));
+      if (bound.length === 0) {
+        return category === "characters" ? [plain(entry)] : [];
+      }
 
-      return rivals.length === 0
-        ? []
-        : [
-            {
-              entry,
-              teams: rivals.length === teamIds.length ? undefined : rivals,
-              isRival: true,
-              group: getGroup(entry, true),
-            },
-          ];
+      // Los equipos son equipos, no enemigos: un mercenario o una unidad del otro bando no sale en «Enemigos»
+      if (category !== "characters") return [];
+
+      return [
+        { entry, teams: bound, isRival: false, group: getGroup(entry, true) },
+      ];
     })
     .sort(byGroup);
 }

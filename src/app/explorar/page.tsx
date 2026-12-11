@@ -1,8 +1,12 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { isEntryCategory } from "@/domain/entry";
 import { EntryRow } from "@/features/catalog/components/entry-row";
 import { getEntriesByCategory } from "@/features/catalog/get-entries";
 import { getGameSections } from "@/features/games/get-game-sections";
+import { ExploreBrowser } from "@/features/catalog/components/explore-browser";
+import { getExploreItems } from "@/features/catalog/explore-items";
+import { getUniverses } from "@/features/universes/get-universes";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -22,19 +26,8 @@ export default function ExplorePage() {
   });
   const entryCount = rows.reduce((total, row) => total + row.entries.length, 0);
 
-  return (
-    <main className={styles["explore-page"]}>
-      <header className={styles["explore-page__header"]}>
-        <p className={styles["explore-page__eyebrow"]}>
-          {entryCount} fichas · {rows.length} categorías
-        </p>
-        <h1 className={styles["explore-page__title"]}>Explorar</h1>
-        <p className={styles["explore-page__intro"]}>
-          Todas las fichas de ValveDex, de todos los juegos, agrupadas por
-          categoría.
-        </p>
-      </header>
-
+  const rowsView = (
+    <>
       {/* Índice del archivo: salta a cada fila, con el color de su sector */}
       <nav aria-label="Categorías" className={styles["explore-page__index"]}>
         <ul className={styles["explore-page__index-list"]}>
@@ -66,6 +59,36 @@ export default function ExplorePage() {
           />
         ))}
       </div>
+    </>
+  );
+
+  return (
+    <main className={styles["explore-page"]}>
+      <header className={styles["explore-page__header"]}>
+        <p className={styles["explore-page__eyebrow"]}>
+          {entryCount} fichas · {rows.length} categorías
+        </p>
+        <h1 className={styles["explore-page__title"]}>Explorar</h1>
+        <p className={styles["explore-page__intro"]}>
+          Todas las fichas de ValveDex, de todos los juegos, agrupadas por
+          categoría.
+        </p>
+      </header>
+
+      <Suspense fallback={rowsView}>
+        <ExploreBrowser
+          items={getExploreItems()}
+          categories={rows.map(({ section }) => ({
+            id: section.id,
+            name: section.name,
+          }))}
+          universes={getUniverses()
+            .filter((universe) => universe.status === "available")
+            .map((universe) => ({ id: universe.id, name: universe.name }))}
+        >
+          {rowsView}
+        </ExploreBrowser>
+      </Suspense>
     </main>
   );
 }

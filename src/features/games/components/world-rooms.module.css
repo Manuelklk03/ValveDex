@@ -50,6 +50,14 @@
   --room-color: #f6c24a;
 }
 
+.world-room--modes {
+  --room-color: #3fc4b0;
+}
+
+.world-room--teams {
+  --room-color: #e6799f;
+}
+
 /* Suelo entre salas, con el material del juego; la primera sala ya tiene el suelo de la cabecera encima */
 .world-room::before {
   content: "";
@@ -110,6 +118,29 @@
 .world-room__capture--dim {
   opacity: 0.45;
   filter: grayscale(0.4);
+}
+
+/* Sala sin imagen: el dibujo de línea del juego, teñido con el color de la sala, ocupa el hueco del render */
+.world-room__icon {
+  position: absolute;
+  top: 50%;
+  right: 6%;
+  height: min(82%, 26rem);
+  max-width: 46%;
+  translate: 0 -50%;
+  background: color-mix(in srgb, var(--room-color) 75%, white);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  opacity: 0.85;
+}
+
+.world-room--flip .world-room__icon {
+  right: auto;
+  left: 6%;
 }
 
 /* Los renders de modelos van enteros, grandes y con luz propia */
@@ -398,6 +429,14 @@
   --room-color: #735200;
 }
 
+.world-rooms--light .world-room--modes {
+  --room-color: #0b6b62;
+}
+
+.world-rooms--light .world-room--teams {
+  --room-color: #a23a67;
+}
+
 /* Cuadrícula fina del panel en lugar del rayado de las salas oscuras */
 .world-rooms--light .world-room__scene {
   background:
@@ -450,6 +489,14 @@
 
 .world-rooms--poster .world-room--easter-eggs {
   --room-color: #6b4d00;
+}
+
+.world-rooms--poster .world-room--modes {
+  --room-color: #0b6b62;
+}
+
+.world-rooms--poster .world-room--teams {
+  --room-color: #a23a67;
 }
 
 /* Medios tonos del cartel en lugar del rayado de las salas oscuras */
