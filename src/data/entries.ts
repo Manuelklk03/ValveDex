@@ -79,6 +79,7 @@ import {
   left4DeadMoreWeapons,
 } from "./left-4-dead-expansion";
 import { counterStrikeModes } from "./counter-strike-modes";
+import { counterStrike2Operators } from "./counter-strike-2-operators";
 import { teamFortressModes, teamFortressTeams } from "./team-fortress-modes";
 import { left4DeadModes } from "./left-4-dead-modes";
 import { counterStrikeEntries } from "./counter-strike-entries";
@@ -141,6 +142,7 @@ const baseEntries: Entry[] = [
   ...left4DeadModes,
   ...teamFortressModes,
   ...counterStrikeModes,
+  ...counterStrike2Operators,
   ...teamFortressTeams,
   ...teamFortressMoreMaps,
   ...teamFortressMoreWeapons,

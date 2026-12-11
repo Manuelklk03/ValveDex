@@ -1,4 +1,5 @@
 import type { Team } from "@/domain/team";
+import { counterStrike2OperatorTeams } from "./counter-strike-2-operators";
 
 // Equipos elegibles de cada juego. Un juego sin entrada no tiene selector.
 const redBlu: Team[] = [
@@ -94,6 +95,8 @@ export const entryTeams: Record<string, string[]> = {
   "cs-char-gign": ["ct"],
   "cs-char-gsg9": ["ct"],
   "cs-char-sas": ["ct"],
+  // Los operadores de Counter-Strike 2, cada uno con su bando
+  ...counterStrike2OperatorTeams,
 };
 
 // Líder de cada equipo: los hermanos Mann (Redmond en RED, Blutarch en BLU y Gray, el tercero, con los robots)
