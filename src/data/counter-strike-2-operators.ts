@@ -6,7 +6,7 @@ import type { Source } from "@/domain/source";
 // no cuentan más de lo que dicen esos archivos. Faltan los agentes sin nombre localizado (unos diez).
 const source: Source = {
   title:
-    "Counter-Strike 2 (archivos del juego: items_game.txt y csgo_english.txt)",
+    "Counter-Strike 2, archivos del juego instalado (scripts/items/items_game.txt y resource/csgo_english.txt; solo se pueden comprobar con el juego instalado)",
   url: "https://store.steampowered.com/app/730/CounterStrike_2/",
   kind: "official",
 };
@@ -103,15 +103,6 @@ const agents: [key: string, name: string, faction: string][] = [
   ["tm_professional_varj", "Getaway Sally", "The Professionals"],
 ];
 
-function slugify(text: string): string {
-  return text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
 const sideOf = (key: string): "ct" | "t" =>
   key.startsWith("ctm_") ? "ct" : "t";
 const sideName = { ct: "Antiterroristas", t: "Terroristas" } as const;
@@ -119,7 +110,7 @@ const sideName = { ct: "Antiterroristas", t: "Terroristas" } as const;
 export const counterStrike2Operators: Entry[] = agents.map(
   ([key, name, faction]): Entry => ({
     id: `cs2-agent-${key.replaceAll("_", "-")}`,
-    slug: `operador-${slugify(name)}`,
+    slug: `operador-${key.replaceAll("_", "-")}`,
     name,
     category: "characters",
     details: { affiliation: `${faction} (${sideName[sideOf(key)]})` },

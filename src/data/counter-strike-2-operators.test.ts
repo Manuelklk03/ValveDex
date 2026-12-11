@@ -13,6 +13,10 @@ describe("operadores de Counter-Strike 2", () => {
     expect(counterStrike2Operators.length).toBeGreaterThan(0);
     expect(new Set(ids).size).toBe(ids.length);
     expect(new Set(slugs).size).toBe(slugs.length);
+    // El slug sale de la clave del juego, no del nombre: corregir un nombre no rompe enlaces
+    expect(
+      slugs.every((slug) => /^operador-(ctm|tm)-[a-z0-9-]+$/.test(slug)),
+    ).toBe(true);
 
     for (const id of ids) {
       expect(["ct", "t"]).toContain(counterStrike2OperatorTeams[id]?.[0]);
