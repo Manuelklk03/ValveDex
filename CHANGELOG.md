@@ -22,6 +22,7 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### AÃ±adido
 
+- Modos y equipos de Team Fortress Classic: Capturar la bandera, Control territorial, Escolta, RED y BLU (fuente: Wikipedia).
 - Operadores de Counter-Strike 2: 56 fichas de agente (nombre, facción y bando leídos de los archivos del juego), con el selector de bando y sin imágenes todavía.
 - Comprobación «Tamaño de la PR» en el CI (.github/workflows/pr-size.yml): una PR no puede pasar de 2.000 líneas de código, sin contar pruebas, STATUS.md, CHANGELOG.md, package-lock.json ni binarios; la etiqueta pr-grande la salta.
 - Cabeceras de apartado propias en Team Fortress (Classic y 2), Left 4 Dead (1 y 2) y Counter-Strike (los seis juegos): voz, rótulos y material por juego.

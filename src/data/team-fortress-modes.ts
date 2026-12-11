@@ -2,7 +2,7 @@ import type { Entry } from "@/domain/entry";
 import type { Source } from "@/domain/source";
 
 // Equipos y modos de juego de Team Fortress 2. Fuente: Wikipedia (apartados de modos de juego y trasfondo).
-// Los modos de Team Fortress Classic y los equipos de Classic (cuatro colores) quedan pendientes de investigar.
+// Team Fortress Classic reutiliza las fichas de los modos y de los equipos que comparte con Team Fortress 2 (apariciones propias) y añade la escolta de un VIP. Fuente de Classic: Wikipedia; la wiki oficial de TF bloquea las descargas automáticas.
 const tf2: Source = {
   title: "Team Fortress 2 - Wikipedia",
   url: "https://en.wikipedia.org/wiki/Team_Fortress_2",
@@ -23,7 +23,7 @@ function mode(id: string, slug: string, name: string, summary: string): Entry {
   };
 }
 
-export const teamFortressModes: Entry[] = [
+const tf2Modes: Entry[] = [
   mode(
     "attack-defend",
     "ataque-y-defensa",
@@ -110,7 +110,7 @@ export const teamFortressModes: Entry[] = [
   ),
 ];
 
-export const teamFortressTeams: Entry[] = [
+const tf2Teams: Entry[] = [
   {
     id: "tf-team-red",
     slug: "equipo-red",
@@ -160,3 +160,71 @@ export const teamFortressTeams: Entry[] = [
     sources: [tf2],
   },
 ];
+
+const classic: Source = {
+  title: "Team Fortress Classic - Wikipedia",
+  url: "https://en.wikipedia.org/wiki/Team_Fortress_Classic",
+  kind: "wiki",
+};
+
+// Fichas compartidas con Team Fortress 2: el resumen general es neutro (la cabecera de la ficha lo usa
+// para los dos juegos) y el texto de cada juego va en su aparición
+const sharedWithClassic: Record<string, { neutral: string; classic: string }> =
+  {
+    "tf-mode-capture-the-flag": {
+      neutral:
+        "Cada equipo guarda su objetivo en su base y gana quien se lleva el del rival hasta la suya.",
+      classic:
+        "Uno de los escenarios de Classic. En 2Fort, por ejemplo, un grupo del equipo azul ataca la base roja para llevarse la bandera.",
+    },
+    "tf-mode-territorial-control": {
+      neutral: "Los equipos pelean por el control del territorio de un mapa.",
+      classic:
+        "Uno de los escenarios de Classic, junto a capturar la bandera y la escolta de un VIP.",
+    },
+    "tf-team-red": {
+      neutral: "El equipo rojo de los mapas por equipos.",
+      classic:
+        "En Classic las partidas suelen tener dos equipos, uno rojo y otro azul, y nueve clases jugables; un servidor admite hasta 32 jugadores.",
+    },
+    "tf-team-blu": {
+      neutral: "El equipo azul de los mapas por equipos.",
+      classic:
+        "En Classic las partidas suelen tener dos equipos, uno rojo y otro azul, y nueve clases jugables; un servidor admite hasta 32 jugadores.",
+    },
+  };
+
+function withClassic(entry: Entry): Entry {
+  const shared = sharedWithClassic[entry.id];
+  if (shared === undefined) return entry;
+  return {
+    ...entry,
+    summary: shared.neutral,
+    appearances: [
+      // El texto que era general pasa a ser el de Team Fortress 2
+      ...entry.appearances.map((appearance) => ({
+        ...appearance,
+        summary: appearance.summary ?? entry.summary,
+      })),
+      { gameId: "team-fortress-classic", summary: shared.classic },
+    ],
+    sources: [...entry.sources, classic],
+  };
+}
+const classicEscort: Entry = {
+  id: "tfc-mode-escort",
+  slug: "modo-escolta",
+  name: "Escolta",
+  category: "modes",
+  summary:
+    "Un equipo escolta y protege a un jugador VIP. Solo en estos modos se puede elegir el Civil, que va armado con un paraguas, sin armadura y con muy poca vida.",
+  appearances: [{ gameId: "team-fortress-classic" }],
+  sources: [classic],
+};
+
+export const teamFortressModes: Entry[] = [
+  ...tf2Modes.map(withClassic),
+  classicEscort,
+];
+
+export const teamFortressTeams: Entry[] = tf2Teams.map(withClassic);
