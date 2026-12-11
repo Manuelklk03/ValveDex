@@ -412,6 +412,11 @@ pm run check (244 pruebas) y capturas a 1440 px de la lista y de /universos/half
 - _Pendiente de Manuel:_ marcar «Tamaño de la PR» como check obligatorio en la regla de `main` (ajuste en GitHub).
 - _Comprobado:_ los checks de calidad, SonarCloud, build de Next.js y Docker pasaron en cada PR antes de fusionarla (la #195 y la #197 también con «Tamaño de la PR»). No se ha ejecutado `npm run build` en local. Sin revisar móvil ni teclado.
 
+**Operadores de Counter-Strike 2 (Claude, 2026-12-11, rama `feature/cs2-operators`; decisiones de Manuel tras `grill-me`: una ficha por agente, sin imágenes y solo Counter-Strike 2):**
+
+- _Qué hay:_ `src/data/counter-strike-2-operators.ts` genera 56 fichas de personaje (24 antiterroristas y 32 terroristas, de 17 facciones) con nombre, facción y bando leídos de `items_game.txt` y `csgo_english.txt` del juego instalado; `game-teams.ts` liga cada una a T o CT, así que salen en «Operadores» con el selector de bando junto a las seis fichas de unidad de siempre. El resumen es corto a propósito: el juego no trae historia por agente y no se ha inventado ninguna. Los nombres repetidos llevan su facción («Dragomir (Sabre)» y «Dragomir (Sabre Footsoldier)»).
+- _Comprobado:_ vitest (304, 3 nuevas), eslint, tsc y capturas del apartado a 1440 y 390 px sin errores de página ni desborde.
+- _Límites:_ unos diez agentes sin nombre localizado en los archivos del juego quedan fuera; sin imágenes (las tarjetas muestran el hueco grande de «sin imagen»); dentro del grupo el orden es alfabético y no por facción, así que una facción no sale seguida; apariciones solo en Counter-Strike 2 (no se ha comprobado cuáles estaban ya en Global Offensive); sin `npm run build`, móvil real, teclado ni revisión de Codex.
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
