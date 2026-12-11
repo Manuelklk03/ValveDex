@@ -183,14 +183,14 @@ const sharedWithClassic: Record<string, { neutral: string; classic: string }> =
         "Uno de los escenarios de Classic, junto a capturar la bandera y la escolta de un VIP.",
     },
     "tf-team-red": {
-      neutral: "El equipo rojo, uno de los dos que se enfrentan en los mapas.",
+      neutral: "El equipo rojo de los mapas por equipos.",
       classic:
-        "En Classic los equipos son dos, uno rojo y otro azul, con nueve clases jugables; un servidor admite hasta 32 jugadores.",
+        "En Classic las partidas suelen tener dos equipos, uno rojo y otro azul, y nueve clases jugables; un servidor admite hasta 32 jugadores.",
     },
     "tf-team-blu": {
-      neutral: "El equipo azul, uno de los dos que se enfrentan en los mapas.",
+      neutral: "El equipo azul de los mapas por equipos.",
       classic:
-        "En Classic los equipos son dos, uno rojo y otro azul, con nueve clases jugables; un servidor admite hasta 32 jugadores.",
+        "En Classic las partidas suelen tener dos equipos, uno rojo y otro azul, y nueve clases jugables; un servidor admite hasta 32 jugadores.",
     },
   };
 

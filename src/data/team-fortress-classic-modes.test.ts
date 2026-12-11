@@ -47,6 +47,15 @@ describe("modos y equipos de Team Fortress Classic", () => {
 
       // El resumen general sirve para los dos juegos
       expect(entry.summary).not.toMatch(/Team Fortress 2|Redmond|Blutarch/);
+      // Classic tiene mapas con más de dos equipos: ningún resumen puede afirmar que son solo dos
+      for (const text of [
+        entry.summary,
+        getEntrySummaryForGame(entry, "team-fortress-classic"),
+      ]) {
+        expect(text).not.toMatch(
+          /uno de los dos|equipos son dos|los dos equipos/,
+        );
+      }
       expect(getEntrySummaryForGame(entry, "team-fortress-classic")).not.toBe(
         getEntrySummaryForGame(entry, "team-fortress-2"),
       );
