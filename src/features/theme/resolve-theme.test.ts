@@ -55,7 +55,8 @@ describe("resolveTheme", () => {
       }).banner;
 
     expect(banner("half-life", "half-life-2")).toBe("dark");
-    expect(banner("portal", "portal-2")).toBe("light");
+    expect(banner("portal", "portal")).toBe("light");
+    expect(banner("portal", "portal-2")).toBe("dark");
     expect(banner("team-fortress", "team-fortress-2")).toBeUndefined();
     expect(banner("half-life", "half-life-2", "lore")).toBeUndefined();
   });
