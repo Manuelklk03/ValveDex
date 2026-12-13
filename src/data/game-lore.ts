@@ -274,7 +274,7 @@ export const gameLore: GameLore[] = [
       },
       {
         spoiler: true,
-        text: "Equipada con los «guantes Rusell» (gravitatorios) y armas modificadas, Alyx intercepta y descarrila el tren, rescatando a su padre con la intervención de un vortigaunt aliado. Durante la operación descubren la existencia de la «Bóveda» (The Vault), una colosal prisión flotante suspendida sobre la ciudad.",
+        text: "Equipada con los «guantes Russell» (gravitatorios) y armas modificadas, Alyx intercepta y descarrila el tren, rescatando a su padre con la intervención de un vortigaunt aliado. Durante la operación descubren la existencia de la «Bóveda» (The Vault), una colosal prisión flotante suspendida sobre la ciudad.",
       },
       {
         spoiler: true,

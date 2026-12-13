@@ -525,7 +525,7 @@ export const alyxExtras: Entry[] = [
     name: "El headcrab y el maniquí",
     category: "easter-eggs",
     summary:
-      "En un momento del juego se ve un headcrab intentando agarrarse a la cabeza de un maniquí, lo que sugiere que estas criaturas cazan por la vista y no por el olfato.",
+      "En un momento del juego se ve un headcrab intentando agarrarse a la cabeza de un maniquí, una escena a medio camino entre el humor y el terror.",
     appearances: hlaAppearances,
     sources: [wiki("Half-Life:_Alyx", "Half-Life: Alyx")],
   },

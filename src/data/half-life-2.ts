@@ -164,7 +164,7 @@ export const halfLife2Chapters: Entry[] = [
       ],
     },
     summary:
-      "Gordon debe atravesar playas infestadas de hormigas león sin tocar la arena. Tras abatir al guardia de las hormigas, un vortigaunt le extrae las feromonas que le permiten controlar al enjambre.",
+      "Gordon debe atravesar playas infestadas de hormigas león sin tocar la arena y se enfrenta a un enemigo nuevo, el guardia de las hormigas.",
     appearances: hl2Appearances,
     sources: [overwiki("Sandtraps", "Sandtraps")],
   },
