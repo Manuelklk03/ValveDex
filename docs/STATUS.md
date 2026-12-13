@@ -4,8 +4,9 @@
 Fuente: Claude Code y Antigravity con acceso al repositorio local; la comprobaciÃƒÆ’Ã‚Â³n del estado de `main` y de las PR es de Claude Code (2026-11-06).
 Este archivo es el punto de continuaciÃƒÆ’Ã‚Â³n entre Claude, ChatGPT y Codex.
 
-## VersiÃƒÆ’Ã‚Â³n actual: `v0.6.0` (portada como mundo 3D de Valve)
+## VersiÃƒÆ’Ã‚Â³n actual: `v0.7.0` (rediseño por niveles y apartados por juego)
 
+**`v0.7.0` publicada (2026-12-11):** rediseño por niveles. Cada universo, juego, apartado y ficha tiene identidad propia (registro de temas `themes.ts`, Counter-Strike como mundo, cabeceras de apartado con voz propia por juego); los juegos multijugador tienen apartados distintos (equipos, bandos, operadores, modos e infectados en Team Fortress, Left 4 Dead y Counter-Strike); `/universos` es una lista con conmutador de vistas y el mapa de universos es un atlas con escenas animadas; Valve y Steam renovados (pared de personas, historia y Steam con filtros, hardware con carril cronológico); buscador con filtros en `/explorar`; y el CI «Tamaño de la PR» (tope de 2.000 líneas). Comprobado en `main` antes de publicar: `npm run check` (308 pruebas) y `npm run build` (2.007 páginas). Sin medir en móvil real ni con teclado completo; despliegue pendiente. **Siguiente:** Deleted Scenes como campaña y el camino a la `v1.0.0`.
 **`v0.6.0` publicada (2026-11-23):** la portada es un recorrido 3D (pared, esquina y pasillo) con paradas de Historia, Personal, Hardware, Steam y Universos; la parada de Universos es una mesa-mapa con territorios, mapas en relieve y combates en miniatura con modelos reales (PR #185). Comprobado: `npm run check` (244 pruebas) y los cuatro checks del CI. Sin medir en mÃƒÆ’Ã‚Â³vil real. **Siguiente (decidido por Manuel):** escenas guionizadas por universo en esa mesa (Left 4 Dead, Counter-Strike, Portal, Team Fortress con modelos de TFC y Half-Life con cuatro ÃƒÆ’Ã‚Â©pocas), en PR abierta sin fusionar.
 
 **`v0.5.0` (2026-11-16):** buscador Ctrl+K y menÃƒÆ’Ã‚Âºs grandes en la cabecera, portada cinematogrÃƒÆ’Ã‚Â¡fica, paleta de marca y paisaje por saga, ambiente vivo de partÃƒÆ’Ã‚Â­culas, y los dossieres de Half-Life convertidos en mundos: material propio de cada juego, puertas en arco en perspectiva 3D, protagonista 3D que aparece con el ratÃƒÆ’Ã‚Â³n y una entrada animada propia por juego (ascensor, persiana, compuerta, monitor, tajo, destello, energÃƒÆ’Ã‚Â­a vortigaunt y rejilla).
@@ -945,7 +946,7 @@ DecisiÃƒÆ’Ã‚Â³n de Manuel (2026-10-16): versionado semÃƒÆ’Ã‚Â
 | `v1.0.0`       | **Todo el universo Half-Life**: todos sus juegos, expansiones y episodios, con proyectos cancelados y mods, revisado y desplegado     |
 | `v1.x.0`       | Cada universo nuevo (Portal, Team FortressÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦) o funcionalidad grande posterior                                           |
 
-Publicadas: **`v0.1.0`** (2026-10-23, esqueleto), **`v0.2.0`** (2026-10-26, bloque Half-Life 1), **`v0.3.0`** (2026-11-05, bloque Valve, Steam y apertura de la etapa Source) **`v0.4.0`** (2026-11-15, universos rediseÃƒÆ’Ã‚Â±ados, Portal y Counter-Strike abiertos, modelos de Source, equipos y paleta por saga) **`v0.5.0`** (2026-11-16, Half-Life como mundos con entradas animadas, navegaciÃƒÆ’Ã‚Â³n y buscador) y **`v0.6.0`** (2026-11-23, portada como mundo 3D de Valve).
+Publicadas: **`v0.1.0`** (2026-10-23, esqueleto), **`v0.2.0`** (2026-10-26, bloque Half-Life 1), **`v0.3.0`** (2026-11-05, bloque Valve, Steam y apertura de la etapa Source) **`v0.4.0`** (2026-11-15, universos rediseÃƒÆ’Ã‚Â±ados, Portal y Counter-Strike abiertos, modelos de Source, equipos y paleta por saga) **`v0.5.0`** (2026-11-16, Half-Life como mundos con entradas animadas, navegaciÃƒÆ’Ã‚Â³n y buscador) **`v0.6.0`** (2026-11-23, portada como mundo 3D de Valve) y **`v0.7.0`** (2026-12-11, rediseño por niveles y apartados por juego).
 
 CÃƒÆ’Ã‚Â³mo se crea una versiÃƒÆ’Ã‚Â³n, cuando Manuel lo indique (siempre sobre `main` actualizado y con `npm run check` y `npm run build` superados):
 

@@ -20,6 +20,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ## Sin publicar
 
+## [0.7.0] — 2026-12-11
+
 ### AÃ±adido
 
 - Modos y equipos de Team Fortress Classic: Capturar la bandera, Control territorial, Escolta, RED y BLU (fuente: Wikipedia).
