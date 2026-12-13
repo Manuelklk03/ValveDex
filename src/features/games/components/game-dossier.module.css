@@ -2219,6 +2219,14 @@
   margin-bottom: 0.75rem;
 }
 
+/* El dossier de /universos deja pasar el clic a su enlace principal (la cabecera es pointer-events: none),
+   pero la cabecera de mundo no tiene esa capa: sin esto, las migas, «Volver al mapa» y los enlaces del texto
+   quedaban tapados y no se podían pulsar */
+.game-dossier--hero .game-dossier__heading,
+.game-dossier--hero .game-dossier__specs {
+  pointer-events: auto;
+}
+
 /* Blue Shift: su cabecera es una banda azul con texto claro; como hub, todo el fondo es esa banda */
 .game-dossier--hero.game-dossier--blue-shift {
   --foreground: #ffffff;
