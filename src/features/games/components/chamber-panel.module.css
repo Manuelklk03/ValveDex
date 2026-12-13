@@ -1,0 +1,132 @@
+/* Panel de cámaras de Aperture Science (mapas de Portal): paneles blancos con cuadrícula, rótulos naranja y azul.
+   Texto oscuro sobre el panel claro: la tinta y el naranja oscuro pasan AA sobre #eef1f4 */
+.chamber-panel {
+  --panel-paper: #eef1f4;
+  --panel-ink: #12151a;
+  --panel-muted: #44505d;
+  --panel-orange: #9a4a08;
+  --panel-blue: #0b5f8f;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+}
+
+@media (min-width: 56rem) {
+  .chamber-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.chamber-panel__item {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding: 1.5rem;
+  border-top: 6px solid #ff9a1f;
+  border-bottom: 6px solid #56c8ff;
+  background-color: var(--panel-paper);
+  background-image:
+    linear-gradient(rgb(18 21 26 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(18 21 26 / 0.07) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  color: var(--panel-ink);
+}
+
+.chamber-panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.chamber-panel__tag {
+  color: var(--panel-orange);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.chamber-panel__range {
+  color: var(--panel-blue);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chamber-panel__title {
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.chamber-panel__link {
+  color: var(--panel-ink);
+  text-decoration: none;
+}
+
+/* El panel entero es el enlace, sin anidar enlaces */
+.chamber-panel__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.chamber-panel__item:has(:focus-visible) {
+  outline: 3px solid #ff9a1f;
+  outline-offset: 4px;
+}
+
+.chamber-panel__item:hover {
+  border-top-color: #56c8ff;
+  border-bottom-color: #ff9a1f;
+}
+
+.chamber-panel__cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  gap: 0.375rem;
+  list-style: none;
+}
+
+.chamber-panel__cell {
+  display: grid;
+  gap: 0.125rem;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem;
+  border: 1px solid var(--panel-ink);
+  background: #fff;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+}
+
+.chamber-panel__cell--advanced {
+  border-color: var(--panel-blue);
+  color: var(--panel-blue);
+}
+
+.chamber-panel__badge {
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chamber-panel__summary {
+  color: var(--panel-muted);
+  line-height: 1.6;
+}
+
+.chamber-panel__status {
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--panel-muted);
+  color: var(--panel-orange);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
