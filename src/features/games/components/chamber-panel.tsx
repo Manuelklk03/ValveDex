@@ -20,7 +20,7 @@ function getRange(name: string) {
 }
 
 // Mapas de Portal como panel de cámaras de Aperture Science: un tramo por panel, con una casilla por archivo de
-// mapa. El juego no da una mecánica por cámara en los datos de ValveDex, así que cada panel lo dice (por revisar)
+// mapa. Los datos agrupan las cámaras por tramos y no traen la mecánica de cada una: el panel solo muestra lo que se sabe
 export function ChamberPanel({ items }: ChamberPanelProps) {
   return (
     <ol className={styles["chamber-panel"]}>
@@ -66,7 +66,11 @@ export function ChamberPanel({ items }: ChamberPanelProps) {
 
             <p className={styles["chamber-panel__summary"]}>{item.summary}</p>
             <p className={styles["chamber-panel__status"]}>
-              Mecánica que introduce: por revisar
+              {item.mapFiles.length}{" "}
+              {item.mapFiles.length === 1
+                ? "archivo de mapa"
+                : "archivos de mapa"}
+              <span aria-hidden="true"> · Abrir la ficha →</span>
             </p>
           </li>
         );
