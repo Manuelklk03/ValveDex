@@ -14,6 +14,10 @@
 </p>
 
 <p align="center">
+  <img src="docs/assets/readme/hero.svg" alt="ValveDex: cinco sagas con identidad propia camino de la versión 1.0" width="100%" />
+</p>
+
+<p align="center">
   <img src="https://combineoverwiki.net/images/f/fc/Valvhead.jpg" alt="El hombre de la introducción de Valve, con una válvula roja en la parte posterior de la cabeza" width="560" />
 </p>
 
@@ -24,10 +28,16 @@
   <img src="https://img.shields.io/badge/Tailwind_CSS-0F172A?style=for-the-badge&amp;logo=tailwindcss&amp;logoColor=38BDF8" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&amp;logo=eslint&amp;logoColor=white" alt="ESLint" />
   <img src="https://img.shields.io/badge/Prettier-1A2C34?style=for-the-badge&amp;logo=prettier&amp;logoColor=F7B93E" alt="Prettier" />
+  <img src="https://img.shields.io/badge/Three.js-111111?style=for-the-badge&amp;logo=threedotjs&amp;logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&amp;logo=greensock&amp;logoColor=111111" alt="GSAP" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&amp;logo=docker&amp;logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/v1.0-en_curso-F7AA61?style=for-the-badge" alt="Versión 1.0 en curso" />
+  <img src="https://img.shields.io/badge/5_sagas-identidad_propia-1B2838?style=for-the-badge" alt="Cinco sagas con identidad propia" />
+  <img src="https://img.shields.io/badge/Demo-sin_publicar-555555?style=for-the-badge" alt="Demo todavía sin publicar" />
 </p>
 
 <p align="center">
-  <strong>🚧 En desarrollo · 🎮 Proyecto de portfolio · 📚 Wiki interactiva</strong>
+  <strong>🚧 v1.0 en curso · 🌌 Cinco sagas · 🎮 Proyecto de portfolio · 📚 Wiki interactiva · 🌐 Demo pendiente</strong>
 </p>
 
 <p align="center">
@@ -47,7 +57,9 @@
 
 Desde los laboratorios de **Half-Life** y **Portal** hasta las partidas de **Counter-Strike**, **Team Fortress**, **Left 4 Dead** y **Dota**: la idea es tener todo Valve en un mismo lugar, **incluidas las expansiones, los clásicos, los proyectos cancelados y los mods más famosos**.
 
-El contenido se incorpora de forma progresiva. **Empezamos por el universo Half-Life con Half-Life, Opposing Force y Blue Shift**, y después ampliaremos la enciclopedia con el resto de sagas y juegos.
+La **versión 1.0 está en curso** con un objetivo claro: publicar las **cinco sagas principales con un umbral común de detalle**, no una sola saga completa y el resto como simple escaparate. La intro 3D, el recorrido con scroll 3D y el mapa ya forman parte de la experiencia; el trabajo actual se concentra en los interiores de cada universo, los dossieres de juego, la entrada a cada apartado y las listas y fichas internas.
+
+Cada universo debe sentirse como un viaje propio —paleta, motivos, composición y microdetalles fieles a su mundo— y cada juego debe aportar rasgos reconocibles para un fan, no limitarse a cambiar un color de acento. Half-Life es hoy la referencia más trabajada, pero la v1.0 busca que Portal, Counter-Strike, Team Fortress y Left 4 Dead alcancen un nivel comparable de detalle e interactividad.
 
 Proyecto personal desarrollado por **Manuel Casinos Pérez** para su portfolio, con el objetivo de reforzar React, TypeScript y Next.js mediante una aplicación completa y documentada.
 
@@ -67,7 +79,7 @@ Valve (portada)  →  Universos  →  Universo  →  Juego  →  Apartado  →  
 | 🗂️ **Apartado** | Las fichas de una categoría en ese juego (por ejemplo, sus armas). | Tema del juego. |
 | 📖 **Ficha** | Descripción, juegos en los que aparece y fuentes. | Tema del primer juego en el que aparece. |
 
-Más adelante, un hub **Explorar** reunirá todo el contenido con un buscador global y carruseles por categoría.
+La entrada ya combina **intro 3D, scroll con elementos 3D y mapa**; esa base no se replantea en la v1.0. El foco está en lo que ocurre después de entrar: interiores de universo, dossieres de juego, apartados y fichas con identidad propia. Más adelante, un hub **Explorar** reunirá todo el contenido con un buscador global y carruseles por categoría.
 
 ## 🕹️ Un proyecto para todo el catálogo de Valve
 
@@ -126,7 +138,7 @@ Más adelante, un hub **Explorar** reunirá todo el contenido con un buscador gl
   </tr>
 </table>
 
-Estas son algunas de las sagas que formarán parte de ValveDex. El alcance incluye **todo el catálogo de videojuegos de Valve**:
+La v1.0 se centra en **Half-Life, Portal, Counter-Strike, Team Fortress y Left 4 Dead**, con un umbral común de detalle. El alcance a largo plazo sigue incluyendo **todo el catálogo de videojuegos de Valve**:
 
 - 🎮 **Juegos principales y expansiones** de cada saga.
 - 🕰️ **Clásicos** y títulos que no aparecen en esta selección.
@@ -136,9 +148,9 @@ Estas son algunas de las sagas que formarán parte de ValveDex. El alcance inclu
 
 ## 🚧 Estado del proyecto
 
-**En desarrollo · Primer recorrido navegable.**
+**v1.0 en curso · Recorrido navegable · Sin demo pública todavía.**
 
-Ya se puede navegar desde la portada hasta la ficha de cada arma de Half-Life. Todavía no hay demo publicada: las capturas y el enlace se añadirán cuando exista una versión desplegada.
+La estructura general, la intro 3D, el scroll 3D y el mapa ya están construidos. Ahora el esfuerzo está en igualar el detalle interior de las cinco sagas: páginas de universo, dossieres de juego, entradas a apartados, listas y fichas de armas, personajes y demás contenido. La demo se publicará cuando ese umbral común esté cerrado y los datos estén verificados.
 
 | Parte | Estado |
 | --- | --- |
@@ -147,7 +159,10 @@ Ya se puede navegar desde la portada hasta la ficha de cada arma de Half-Life. T
 | 🌌 Página de universos con «Próximamente» | ✅ Hecha |
 | ☢️ Página de universo con paleta propia y 404 para universos inexistentes | ✅ Hecha |
 | 🎮 Hub de juego con tema propio y apartados | ✅ Hecho |
-| 📖 Apartados y fichas | 🛠️ En curso (primeras armas de Half-Life) |
+| 🎬 Intro 3D, scroll 3D y mapa | ✅ Hechos; no se replantean para la v1.0 |
+| 🌌 Cinco sagas con umbral común de detalle | 🛠️ En curso para la v1.0 |
+| 🎮 Dossieres e interiores de juego con identidad propia | 🛠️ Foco actual |
+| 📖 Apartados y fichas | 🛠️ En curso en las cinco sagas |
 | 🔎 Hub Explorar con buscador y carruseles | 📋 Previsto |
 | ⭐ Favoritos, comparador y control de spoilers | 📋 Previsto |
 | 🗃️ Proyectos cancelados y 🧩 mods famosos | 📋 Previsto |
@@ -158,6 +173,8 @@ El estado detallado de cada paso está en [docs/STATUS.md](docs/STATUS.md).
 
 ## ☢️ Primera fase: universo Half-Life
 
+Half-Life fue la primera fase y sigue siendo la referencia de profundidad. Para la v1.0, ese nivel se usa como listón para las demás sagas: no se trata de dejar Half-Life completo y el resto en beta, sino de que las cinco compartan un mínimo común de detalle, interactividad y cuidado visual.
+
 | Juego | Año | Desarrollo | Contenido previsto |
 | --- | --- | --- | --- |
 | Half-Life | 1998 | Valve | Catálogo del juego original. |
@@ -166,7 +183,7 @@ El estado detallado de cada paso está en [docs/STATUS.md](docs/STATUS.md).
 
 Cada juego tendrá lore, mapas, armas, personajes, enemigos, curiosidades y easter eggs. Las fichas compartidas entre juegos tendrán una identidad común y recogerán sus diferencias cuando corresponda.
 
-Después se completará **todo el universo Half-Life**, y a continuación el resto de sagas.
+El detalle de Half-Life se seguirá puliendo junto al resto de sagas hasta cerrar la v1.0; después se ampliará el catálogo con más juegos, cancelados y mods.
 
 ### 🌌 El universo Half-Life al completo
 
@@ -214,6 +231,8 @@ Después se completará **todo el universo Half-Life**, y a continuación el res
 - 🕰️ **Cronología de Valve** con fuentes enlazadas.
 - 🚫 **Páginas 404** para universos, juegos, apartados y fichas inexistentes.
 - ♿ **Base accesible:** HTML semántico, foco visible y navegación por teclado.
+- 🎬 **Intro y recorrido 3D:** entrada, scroll y mapa ya integrados como parte de la identidad del proyecto.
+- 🪪 **Identidad por universo y juego:** paleta, motivos y detalles propios en interiores, dossieres, apartados y fichas.
 
 **Previstas**
 
@@ -236,6 +255,8 @@ Después se completará **todo el universo Half-Life**, y a continuación el res
 | Next.js 16 · App Router | Rutas dinámicas, layouts anidados, metadatos y prerenderizado. |
 | TypeScript (modo estricto) | Tipado de componentes, propiedades y datos. |
 | Tailwind CSS 4 | Variables de tema y utilidades. |
+| Three.js | Intro 3D, elementos del scroll y mapa interactivo. |
+| GSAP | Animaciones y transiciones del recorrido. |
 | CSS Modules + BEM | Estilos propios de cada componente. |
 | ESLint y Prettier | Revisión y formato del código. |
 | npm | Gestión de dependencias y comandos. |
@@ -243,7 +264,7 @@ Después se completará **todo el universo Half-Life**, y a continuación el res
 
 Las versiones exactas están en `package.json` y `package-lock.json`.
 
-Las pruebas con Vitest, React Testing Library y Playwright, junto con la integración continua mediante GitHub Actions, se incorporarán en las fases correspondientes.
+La integración continua con GitHub Actions y el análisis de SonarCloud ya acompañan el desarrollo; la cobertura de pruebas se ampliará junto al cierre de la v1.0.
 
 ## 🧱 Organización y estilos
 
@@ -335,12 +356,12 @@ Cada funcionalidad se desarrolla en su propia rama y entra en `main` mediante un
 
 ## 🗺️ Próximos pasos
 
-- Añadir más fichas (personajes, enemigos, mapas…) y completar los apartados de Half-Life, Opposing Force y Blue Shift.
+- Igualar el umbral de detalle de las cinco sagas: interiores, dossieres, apartados y fichas de armas, personajes, enemigos, mapas, curiosidades y easter eggs.
 - Crear el hub Explorar con buscador, filtros y carruseles.
 - Añadir favoritos, control de spoilers y comparación de armas.
-- Incorporar pruebas, automatizar comprobaciones y publicar una demo.
-- Completar el universo Half-Life: Uplink, Decay, Half-Life: Source, Half-Life 2 y sus episodios, Half-Life: Alyx y sus proyectos cancelados.
-- Ampliar el catálogo al resto de sagas, con los proyectos cancelados y los mods famosos de cada juego.
+- Verificar datos y fuentes, ampliar pruebas y publicar la demo cuando la v1.0 alcance el umbral común.
+- Seguir completando cada universo —empezando por el detalle interno de sus juegos— y sus proyectos cancelados.
+- Tras la v1.0, ampliar el catálogo al resto de sagas y juegos, con cancelados y mods famosos.
 - Traducir la web a otros idiomas.
 
 La API, la base de datos y la gestión de contenido se valorarán en una fase posterior. El alcance detallado se mantiene en el [roadmap](docs/roadmap.md).
@@ -352,6 +373,7 @@ ValveDex es un proyecto de fans independiente, sin afiliación oficial con Valve
 - **Imagen de cabecera:** identidad visual de Valve, consultada en [Combine OverWiki — Mr. Valve](https://combineoverwiki.net/wiki/Mr._Valve).
 - **Iconos de juegos:** recursos de las fichas de [Steam](https://store.steampowered.com/publisher/valve), enlazadas en cada icono.
 - **Insignias tecnológicas:** [Shields.io](https://shields.io/).
+- **Hero del README:** composición propia en `docs/assets/readme/hero.svg`, con los colores de las cinco sagas de la v1.0.
 - **Datos del contenido:** cada hito, juego y ficha enlaza a sus fuentes (Wikipedia, Combine OverWiki, ModDB…).
 
 Las imágenes y marcas de los juegos pertenecen a sus respectivos titulares.
