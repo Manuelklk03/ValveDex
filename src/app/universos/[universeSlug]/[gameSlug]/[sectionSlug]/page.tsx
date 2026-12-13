@@ -322,7 +322,10 @@ export default async function SectionPage({
       )}
 
       <div className={styles["section-page__content"]}>
-        <TeamPicker leaders={getTeamLeaders(game.id)} />
+        {/* El selector solo tiene sentido si alguna ficha de esta página depende del equipo (no en el lore, mapas ni armas) */}
+        {items.some((item) => item.teams?.length) && (
+          <TeamPicker leaders={getTeamLeaders(game.id)} />
+        )}
 
         {data.kind === "lore" && (
           <article
