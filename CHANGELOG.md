@@ -20,6 +20,10 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ## Sin publicar
 
+### Cambiado
+
+- Deleted Scenes se presenta como campaña de un jugador: misiones, armas y equipo, escuadra y facciones, amenazas, curiosidades y easter eggs, sin bandos ni modos de partida (Condition Zero no cambia).
+
 ## [0.7.0] — 2026-12-11
 
 ### AÃ±adido
