@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="title desc">
+<title id="title">ValveDex</title><desc id="desc">Cinco sagas de Valve con identidad propia camino de la versión 1.0</desc>
+<style>.pulse{animation:p 2.4s ease-in-out infinite alternate}@keyframes p{from{opacity:.45}to{opacity:1}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10161c"/><stop offset="1" stop-color="#1b120c"/></linearGradient></defs>
+<rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+<g opacity=".16" stroke="#f7aa61"><path d="M0 64h1200M0 128h1200M0 192h1200M0 256h1200M160 0v320M320 0v320M480 0v320M640 0v320M800 0v320M960 0v320"/></g>
+<text x="64" y="118" font-family="Consolas,Menlo,monospace" font-size="76" font-weight="700" fill="#f4f7f8">λ ValveDex</text>
+<text x="68" y="166" font-family="system-ui,sans-serif" font-size="27" fill="#cbd6dc">Cinco sagas · identidad por universo · v1.0 en curso</text>
+<g font-family="system-ui,sans-serif" font-size="19" font-weight="700">
+<rect x="64" y="205" width="190" height="58" rx="12" fill="#2a1a0e" stroke="#f7aa61"/><text x="86" y="242" fill="#f7aa61">HALF-LIFE</text>
+<rect x="274" y="205" width="150" height="58" rx="12" fill="#0b2028" stroke="#55c7e8"/><text x="306" y="242" fill="#55c7e8">PORTAL</text>
+<rect x="444" y="205" width="220" height="58" rx="12" fill="#211a0d" stroke="#e5c15c"/><text x="472" y="242" fill="#e5c15c">COUNTER-STRIKE</text>
+<rect x="684" y="205" width="220" height="58" rx="12" fill="#26110f" stroke="#e06c5a"/><text x="714" y="242" fill="#e06c5a">TEAM FORTRESS</text>
+<rect x="924" y="205" width="190" height="58" rx="12" fill="#111c12" stroke="#8fca7a"/><text x="950" y="242" fill="#8fca7a">LEFT 4 DEAD</text></g>
+<circle class="pulse" cx="1110" cy="72" r="12" fill="#f7aa61"/><path d="M1030 72h44l14-28 22 52 14-24h44" fill="none" stroke="#f7aa61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
