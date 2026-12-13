@@ -148,7 +148,7 @@ export const halfLifeCharacters: Entry[] = [
       "Los cuatro modelos originales se llaman en los archivos Glasses, Einstein, Luther y Slick; el High Definition Pack rebautizó a Glasses como «Walter».",
       "Según Marc Laidlaw, todas las conversaciones al azar de los científicos las escribió Kelly Bailey.",
       "Los científicos pueden curar 25 puntos al jugador cuando este tiene 50 de salud o menos; los que llevan traje aislante no pueden.",
-      "La presentación dice que Black Mesa ofrece igualdad de oportunidades, pero la única mujer del juego es el asistente holográfico: las científicas se recortaron.",
+      "La presentación dice que Black Mesa ofrece igualdad de oportunidades, pero la única mujer del equipo científico que se ve es el asistente holográfico: las científicas se recortaron.",
     ],
     appearances: [
       {

@@ -33,7 +33,7 @@ function sourceRuns(page: string, title: string): Source {
 const skillCfg: Source = {
   title: "skill.cfg de Half-Life (copia en GitHub)",
   url: "https://raw.githubusercontent.com/TheOverfloater/hl-retail/main/skill.cfg",
-  kind: "official",
+  kind: "community",
 };
 
 const weaponsH = sdk("weapons.h");

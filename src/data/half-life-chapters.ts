@@ -181,7 +181,7 @@ export const halfLifeChapters: Entry[] = [
       ],
     },
     summary:
-      "Gordon entra en un viejo complejo de misiles de la Guerra Fría, casi sellado y usado como vertedero tóxico, donde vive en un silo una criatura nueva y letal. Para librarse de ella tiene que restablecer el combustible, la energía y el oxígeno.",
+      "Gordon entra en un viejo complejo de misiles de la Guerra Fría, casi sellado y usado como vertedero tóxico, donde vive en un silo una criatura nueva y letal. Para librarse de ella le espera un puzle de varias fases.",
     notes: [
       "El título original del capítulo era «Screams and Whispers», según el archivo titles.txt de Half-Life: Day One.",
       "La primera versión del silo se reaprovechó como el silo abandonado e inundado del capítulo Apprehension.",
@@ -201,7 +201,7 @@ export const halfLifeChapters: Entry[] = [
       designers: ["Dario Casali"],
     },
     summary:
-      "Un gargantúa que combate contra los soldados en el transporte de materiales del Sector E corta el paso a Gordon. Un guardia moribundo le explica que, si devuelve la corriente, podrá salir en el monorraíl, y Gordon baja a túneles plagados de houndeyes.",
+      "Un gargantúa que combate contra los soldados en el transporte de materiales del Sector E corta el paso a Gordon. Un guardia moribundo le explica cómo seguir, y Gordon baja a túneles plagados de houndeyes.",
     notes: [
       "El título original del capítulo era «Footfall», según el archivo titles.txt de Half-Life: Day One.",
       "Según su diseñador, Dario Casali, la idea de oír los gritos del gargantúa durante todo el capítulo mientras tiembla el escenario viene de la película Parque Jurásico.",
@@ -356,7 +356,7 @@ export const halfLifeChapters: Entry[] = [
       mapFiles: ["c3a2", "c3a2a", "c3a2b", "c3a2c", "c3a2d", "c3a2e", "c3a2f"],
     },
     summary:
-      "Gordon llega al complejo Lambda y lo encuentra casi tomado por las criaturas. Para alcanzar el núcleo tiene que inundar las cámaras del reactor, donde le espera un equipo de científicos.",
+      "Gordon llega al complejo Lambda y lo encuentra casi tomado por las criaturas. Para alcanzar el núcleo tiene que abrirse paso por el reactor, donde le espera un equipo de científicos.",
     notes: [
       "El título original del capítulo era «Down And Out», según el archivo titles.txt de Half-Life: Day One.",
       "En el mapa c3a2a, los dos vortigaunts que hablan junto a un científico muerto se llaman internamente «abbott» y «costello», por el dúo cómico.",

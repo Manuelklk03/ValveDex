@@ -180,7 +180,7 @@ export const halfLifeDecayChapters: Entry[] = [
       mapFiles: ["dy_fubar", "dy_outro"],
     },
     summary:
-      "Gina y Colette defienden el balizador de una oleada de criaturas xen, incluida una nave alienígena, para que Keller inicie la reversión de resonancia. La operación las atrapa en un «reflujo armónico» del que salen ilesas.",
+      "Gina y Colette defienden el balizador de una oleada de criaturas xen, incluida una nave alienígena, para que Keller inicie la reversión de resonancia. La operación las atrapa en un «reflujo armónico».",
     notes: [
       "Durante el reflujo se oye a Rosenberg avisar de que no puede mantener el portal abierto mucho más: es el mismo momento en que Barney Calhoun cruza Xen en Blue Shift.",
     ],
@@ -355,7 +355,7 @@ export const halfLifeDecayExtras: Entry[] = [
     name: "Hazard Team, el nombre antes de Decay",
     category: "trivia",
     summary:
-      "El proyecto cooperativo se llamó primero «Hazard Team» y, en algún momento, «Operation Decay». Los nombres de los archivos de mapa todavía conservan el prefijo «ht» de aquella primera versión.",
+      "El proyecto cooperativo se llamó primero «Hazard Team» y, en algún momento, «Operation Decay».",
     appearances: decay,
     sources: [decayPage],
   },
