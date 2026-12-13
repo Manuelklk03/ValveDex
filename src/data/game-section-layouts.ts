@@ -91,6 +91,33 @@ const counterStrike = (
   easterEggs,
 ];
 
+// Deleted Scenes es la campaña para un jugador de Condition Zero: misiones, no equipos ni modos de partida
+const deletedScenes: SectionLayoutItem[] = [
+  lore,
+  {
+    id: "maps",
+    name: "Misiones",
+    description: "Las misiones de la campaña y sus mapas.",
+  },
+  {
+    id: "weapons",
+    name: "Armas y equipo",
+    description: "Armas y utensilios que se usan en las misiones.",
+  },
+  {
+    id: "characters",
+    name: "Escuadra y facciones",
+    description:
+      "Las unidades que juegas y las facciones que se enfrentan a ellas.",
+  },
+  {
+    id: "enemies",
+    name: "Amenazas",
+    description: "Los enemigos propios de la campaña.",
+  },
+  trivia,
+  easterEggs,
+];
 const left4Dead: SectionLayoutItem[] = [
   lore,
   {
@@ -132,8 +159,5 @@ export const gameSectionLayouts: Record<string, SectionLayoutItem[]> = {
   "counter-strike-global-offensive": counterStrike("Unidades", false),
   "counter-strike-2": counterStrike("Operadores", false),
   "counter-strike-condition-zero": counterStrike("Unidades", true),
-  "counter-strike-condition-zero-deleted-scenes": counterStrike(
-    "Unidades",
-    true,
-  ),
+  "counter-strike-condition-zero-deleted-scenes": deletedScenes,
 };

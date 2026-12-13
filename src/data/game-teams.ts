@@ -44,7 +44,6 @@ export const gameTeams: Record<string, Team[]> = {
   "team-fortress-2": [...redBlu, gray],
   "counter-strike": sides,
   "counter-strike-condition-zero": sides,
-  "counter-strike-condition-zero-deleted-scenes": sides,
   "counter-strike-source": sides,
   "counter-strike-global-offensive": sides,
   "counter-strike-2": sides,

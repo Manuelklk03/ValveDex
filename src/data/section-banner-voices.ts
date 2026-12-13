@@ -265,12 +265,12 @@ export const bannerVoices: Record<string, BannerVoice> = {
     },
   },
   "counter-strike-condition-zero-deleted-scenes": {
-    roomWord: "Archivo",
+    roomWord: "Misión",
     sections: {
-      maps: { sign: "Escenas", note: "Mapas descartados" },
+      maps: { sign: "Misiones", note: "Cuaderno de campaña" },
       weapons: { sign: "Armería", note: "Equipo de misión" },
-      characters: { sign: "Escuadra", note: "Unidades y bots" },
-      enemies: { sign: "Objetivos", note: "Fuerzas hostiles" },
+      characters: { sign: "Escuadra", note: "Unidades y facciones" },
+      enemies: { sign: "Amenazas", note: "Fuerzas hostiles" },
       trivia: { sign: "Cinta", note: "Material recortado" },
       "easter-eggs": { sign: "Reservado", note: "Material oculto" },
     },

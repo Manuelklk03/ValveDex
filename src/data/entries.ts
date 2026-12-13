@@ -235,11 +235,11 @@ const counterStrikeZeroAppearances: Record<string, EntryAppearance[]> = {
       "cs-char-gign",
       "cs-char-gsg9",
       "cs-char-sas",
-      "cs-team-t",
-      "cs-team-ct",
       "cs-trivia-condition-zero",
     ].map((id) => [id, [cz, ds]]),
   ),
+  // Los bandos son de partida multijugador: Deleted Scenes es campaña y no los tiene
+  ...Object.fromEntries(["cs-team-t", "cs-team-ct"].map((id) => [id, [cz]])),
 };
 
 const extraAppearances = {
