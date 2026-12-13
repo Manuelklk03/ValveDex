@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isEntryCategory } from "@/domain/entry";
 import type { GameSection } from "@/domain/game-section";
@@ -26,6 +27,7 @@ import {
   worldStyle,
 } from "@/features/theme/resolve-theme";
 import { getGameLore } from "@/features/games/get-game-lore";
+import { getGameYearLabel } from "@/features/games/get-game-year-label";
 import {
   getRivalTeam,
   groupOrder,
@@ -40,6 +42,7 @@ import {
 } from "@/features/games/get-game-sections";
 import {
   getGamesByUniverse,
+  getStagesByUniverse,
   getUniverseAndGame,
   getUniverses,
 } from "@/features/universes/get-universes";
@@ -169,6 +172,14 @@ export default async function SectionPage({
   // Cabecera propia por apartado: la decide el tema (universo, juego y apartado) y el lore nunca la usa
   const bannerSectionId =
     look && theme.banner && section.id !== "lore" ? section.id : undefined;
+
+  // Ficha al margen del lore: datos del juego y los demás apartados con contenido
+  const stage = game.stageId
+    ? getStagesByUniverse(universe.id).find((s) => s.id === game.stageId)
+    : undefined;
+  const otherSections = getGameSections(game.id).filter(
+    (other) => other.id !== "lore" && hasSectionContent(game.id, other),
+  );
 
   const teams = getGameTeams(game.id);
   const items = data.kind === "entries" ? data.entries : [];
@@ -325,57 +336,105 @@ export default async function SectionPage({
         <TeamPicker leaders={getTeamLeaders(game.id)} />
 
         {data.kind === "lore" && (
-          <article
-            className={
-              look
-                ? `${styles["section-page__lore"]} ${styles["section-page__lore--world"]}`
-                : styles["section-page__lore"]
-            }
-          >
-            {data.lore.paragraphs
-              .filter((paragraph) => !paragraph.spoiler)
-              .map((paragraph, index) => (
-                <p
-                  key={`lore-premise-${index}`}
-                  className={styles["section-page__lore-text"]}
-                >
-                  {paragraph.text}
-                </p>
-              ))}
-            {data.lore.paragraphs.some((paragraph) => paragraph.spoiler) && (
-              <details className={styles["section-page__spoilers"]}>
-                <summary className={styles["section-page__spoilers-toggle"]}>
-                  {look
-                    ? "Material clasificado, contiene spoilers: desclasificar el resto de la historia"
-                    : "Contiene spoilers: mostrar el resto de la historia"}
-                </summary>
-                {data.lore.paragraphs
-                  .filter((paragraph) => paragraph.spoiler)
-                  .map((paragraph, index) => (
-                    <p
-                      key={`lore-spoiler-${index}`}
-                      className={styles["section-page__lore-text"]}
-                    >
-                      {paragraph.text}
-                    </p>
-                  ))}
-              </details>
-            )}
-            <p className={styles["section-page__sources"]}>
-              Fuente:{" "}
-              {data.lore.sources.map((source, index) => (
-                <span key={source.url}>
-                  {index > 0 && ", "}
-                  <a
-                    href={source.url}
-                    className={styles["section-page__source-link"]}
+          <div className={styles["section-page__lore-layout"]}>
+            <article
+              className={
+                look
+                  ? `${styles["section-page__lore"]} ${styles["section-page__lore--world"]}`
+                  : styles["section-page__lore"]
+              }
+            >
+              {data.lore.paragraphs
+                .filter((paragraph) => !paragraph.spoiler)
+                .map((paragraph, index) => (
+                  <p
+                    key={`lore-premise-${index}`}
+                    className={styles["section-page__lore-text"]}
                   >
-                    {source.title}
-                  </a>
-                </span>
-              ))}
-            </p>
-          </article>
+                    {paragraph.text}
+                  </p>
+                ))}
+              {data.lore.paragraphs.some((paragraph) => paragraph.spoiler) && (
+                <details className={styles["section-page__spoilers"]}>
+                  <summary className={styles["section-page__spoilers-toggle"]}>
+                    {look
+                      ? "Material clasificado, contiene spoilers: desclasificar el resto de la historia"
+                      : "Contiene spoilers: mostrar el resto de la historia"}
+                  </summary>
+                  {data.lore.paragraphs
+                    .filter((paragraph) => paragraph.spoiler)
+                    .map((paragraph, index) => (
+                      <p
+                        key={`lore-spoiler-${index}`}
+                        className={styles["section-page__lore-text"]}
+                      >
+                        {paragraph.text}
+                      </p>
+                    ))}
+                </details>
+              )}
+              <p className={styles["section-page__sources"]}>
+                Fuente:{" "}
+                {data.lore.sources.map((source, index) => (
+                  <span key={source.url}>
+                    {index > 0 && ", "}
+                    <a
+                      href={source.url}
+                      className={styles["section-page__source-link"]}
+                    >
+                      {source.title}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            </article>
+            <aside
+              className={styles["section-page__lore-card"]}
+              aria-label={`Ficha de ${game.name}`}
+            >
+              <h2 className={styles["section-page__lore-card-title"]}>
+                Ficha del juego
+              </h2>
+              <dl className={styles["section-page__lore-card-facts"]}>
+                <div>
+                  <dt>Juego</dt>
+                  <dd>{game.name}</dd>
+                </div>
+                <div>
+                  <dt>Año</dt>
+                  <dd>{getGameYearLabel(game)}</dd>
+                </div>
+                <div>
+                  <dt>Desarrollo</dt>
+                  <dd>{game.developer}</dd>
+                </div>
+                {stage && (
+                  <div>
+                    <dt>Motor</dt>
+                    <dd>{stage.name}</dd>
+                  </div>
+                )}
+              </dl>
+              {otherSections.length > 0 && (
+                <nav aria-label="Otros apartados del juego">
+                  <p className={styles["section-page__lore-card-title"]}>
+                    Seguir leyendo
+                  </p>
+                  <ul className={styles["section-page__lore-card-links"]}>
+                    {otherSections.map((other) => (
+                      <li key={other.id}>
+                        <Link
+                          href={`/universos/${universe.slug}/${game.slug}/${other.slug}`}
+                        >
+                          {other.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
+            </aside>
+          </div>
         )}
 
         {data.kind === "entries" &&
