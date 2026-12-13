@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Créditos y fuentes ya no se desplaza en horizontal en móvil: las URL largas se parten dentro de su columna.
+
 - Revisión de Codex del contenido de Half-Life: menos spoilers y soluciones de puzles en los resúmenes (Decay, Blast Pit, Power Up, Lambda Core, Trampas de arena), Barney fuera de Episode Two (solo sale en el comentario del desarrollador), y fuente de `skill.cfg` marcada como de la comunidad.
 
 - Deleted Scenes se presenta como campaña de un jugador: misiones, armas y equipo, escuadra y facciones, amenazas, curiosidades y easter eggs, sin bandos ni modos de partida (Condition Zero no cambia).
