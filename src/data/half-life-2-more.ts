@@ -697,13 +697,8 @@ export const halfLife2EpisodeAppearances: Record<string, EntryAppearance[]> = {
   "hl2-combine-dropship": inBoth,
   "hl2-gordon-freeman": inBoth,
   "hl2-g-man": inBoth,
-  "hl2-barney-calhoun": [
-    { gameId: ep1 },
-    {
-      gameId: ep2,
-      summary: "Solo aparece en los comentarios del desarrollador.",
-    },
-  ],
+  // En Episode Two solo sale en el comentario del desarrollador, no en la campaña
+  "hl2-barney-calhoun": [{ gameId: ep1 }],
   "hl2-eli-vance": [
     { gameId: ep1, summary: "Solo se oye su voz." },
     { gameId: ep2 },
