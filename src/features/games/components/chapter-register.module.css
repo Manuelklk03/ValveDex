@@ -1,0 +1,269 @@
+/* Registro de incidentes de Black Mesa (mapas de Half-Life 1): un capítulo por fila, con el índice arriba.
+   Usa la luz y el suelo del juego (--world-light y --world-floor, definidos en la página) */
+.chapter-register {
+  --register-line: color-mix(in srgb, var(--world-light) 32%, transparent);
+  display: grid;
+  gap: 2rem;
+}
+
+.chapter-register__index {
+  position: static;
+  top: 4.5rem;
+  z-index: 3;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--register-line);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--background) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.chapter-register__index-title {
+  color: var(--muted);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.chapter-register__ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.chapter-register__tick {
+  display: grid;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  place-items: center;
+  border: 1px solid var(--register-line);
+  border-radius: 3px;
+  color: var(--foreground);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.chapter-register__tick:hover,
+.chapter-register__tick:focus-visible {
+  background: var(--world-light);
+  color: #12100d;
+}
+
+.chapter-register__list {
+  position: relative;
+  display: grid;
+  list-style: none;
+}
+
+.chapter-register__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--register-line);
+  scroll-margin-top: 9rem;
+}
+
+/* Marca de la fila: un nodo sobre la línea, como una entrada de registro */
+.chapter-register__item::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--world-light);
+}
+
+.chapter-register__item:target {
+  background: color-mix(in srgb, var(--world-light) 8%, transparent);
+}
+
+@media (min-width: 56rem) {
+  .chapter-register__item {
+    grid-template-columns: 7rem minmax(0, 1fr) 18rem;
+  }
+}
+
+.chapter-register__rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+}
+
+@media (min-width: 56rem) {
+  .chapter-register__rail {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+  }
+}
+
+.chapter-register__label {
+  color: var(--muted);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.chapter-register__number {
+  color: transparent;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  -webkit-text-stroke: 1.5px var(--world-light);
+}
+
+.chapter-register__body {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.chapter-register__title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.chapter-register__link {
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+/* La fila entera es el enlace, sin anidar enlaces */
+.chapter-register__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.chapter-register__item:has(:focus-visible) {
+  outline: 2px solid var(--world-light);
+  outline-offset: 4px;
+}
+
+.chapter-register__files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  list-style: none;
+}
+
+.chapter-register__file {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--register-line);
+  border-radius: 3px;
+  color: var(--muted);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+}
+
+.chapter-register__summary {
+  max-width: 60ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.chapter-register__open {
+  color: var(--world-light);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chapter-register__item:hover .chapter-register__open::after,
+.chapter-register__item:focus-within .chapter-register__open::after {
+  content: " →";
+}
+
+.chapter-register__capture {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--register-line);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--world-light) 12%, transparent) 0 8px,
+      transparent 8px 16px
+    ),
+    var(--background);
+}
+
+/* Líneas de barrido, como un monitor de seguridad */
+.chapter-register__capture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgb(0 0 0 / 0.18) 0 1px,
+    transparent 1px 3px
+  );
+  pointer-events: none;
+}
+
+.chapter-register__image {
+  object-fit: cover;
+  filter: saturate(0.85) contrast(1.05);
+}
+
+.chapter-register__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-register__item {
+    transition: background-color 160ms ease-out;
+  }
+}
+
+/* El índice se queda fijo solo donde sobra altura: en móvil, 20 casillas ocuparían media pantalla */
+@media (min-width: 56rem) {
+  .chapter-register__index {
+    position: sticky;
+  }
+}
+
+/* Enlace para saltar las 20 casillas del índice con el teclado: solo se ve al enfocarlo */
+.chapter-register__skip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.chapter-register__skip:focus-visible {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  color: var(--world-light);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+}
+
+.chapter-register__list:focus {
+  outline: none;
+}
