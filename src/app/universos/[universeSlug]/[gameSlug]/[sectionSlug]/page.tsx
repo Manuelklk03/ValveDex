@@ -16,6 +16,8 @@ import {
   getEntrySummaryForGame,
 } from "@/features/catalog/get-entries";
 import { getEntryFacts } from "@/features/catalog/get-entry-facts";
+import { ChamberPanel } from "@/features/games/components/chamber-panel";
+import { ChapterRegister } from "@/features/games/components/chapter-register";
 import { GameHero } from "@/features/games/components/game-hero";
 import { SectionBanner } from "@/features/games/components/section-banner";
 import { WorldHero } from "@/features/games/components/world-hero";
@@ -383,6 +385,42 @@ export default async function SectionPage({
             <p className={styles["section-page__empty"]}>
               Todavía no hay fichas en este apartado.
             </p>
+          ) : game.id === "half-life" && section.id === "maps" ? (
+            // Muestra: los mapas de Half-Life 1 son un registro de incidentes por capítulos, no una rejilla de tarjetas
+            <ChapterRegister
+              items={items.flatMap(({ entry }) =>
+                entry.category === "maps"
+                  ? [
+                      {
+                        id: entry.id,
+                        name: entry.name,
+                        href: entryHref(entry),
+                        summary: getEntrySummaryForGame(entry, game.id),
+                        chapter: entry.details.chapter,
+                        mapFiles: entry.details.mapFiles,
+                        image: getEntryThumbnail(entry, game.id),
+                      },
+                    ]
+                  : [],
+              )}
+            />
+          ) : game.id === "portal" && section.id === "maps" ? (
+            // Muestra: los mapas de Portal son un panel de cámaras de Aperture, con una casilla por archivo de mapa
+            <ChamberPanel
+              items={items.flatMap(({ entry }) =>
+                entry.category === "maps"
+                  ? [
+                      {
+                        id: entry.id,
+                        name: entry.name,
+                        href: entryHref(entry),
+                        summary: getEntrySummaryForGame(entry, game.id),
+                        mapFiles: entry.details.mapFiles,
+                      },
+                    ]
+                  : [],
+              )}
+            />
           ) : isGrouped ? (
             groups.map(({ group, items: groupItems }) => (
               <section

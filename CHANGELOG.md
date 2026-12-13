@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Muestra de diseño final: los mapas de Half-Life 1 son un registro de incidentes por capítulos y los de Portal, un panel de cámaras de Aperture Science.
+
 - Corregido: las migas de pan, «Volver al mapa» y los enlaces del texto de la cabecera de mundo (hub del juego, fichas y lore) no se podían pulsar porque la cabecera dejaba pasar el clic a una capa que no existe ahí.
 
 - Revisión de Codex del contenido de Half-Life: menos spoilers y soluciones de puzles en los resúmenes (Decay, Blast Pit, Power Up, Lambda Core, Trampas de arena), Barney fuera de Episode Two (solo sale en el comentario del desarrollador), y fuente de `skill.cfg` marcada como de la comunidad.
