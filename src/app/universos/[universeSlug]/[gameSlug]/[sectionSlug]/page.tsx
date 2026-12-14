@@ -16,7 +16,7 @@ import {
   getEntryThumbnail,
   getEntrySummaryForGame,
 } from "@/features/catalog/get-entries";
-import { getEntryFacts } from "@/features/catalog/get-entry-facts";
+import { getTileFacts } from "@/features/catalog/get-entry-facts";
 import { ChamberPanel } from "@/features/games/components/chamber-panel";
 import { ChapterRegister } from "@/features/games/components/chapter-register";
 import { GameHero } from "@/features/games/components/game-hero";
@@ -241,7 +241,7 @@ export default async function SectionPage({
         teamImages={isRival ? rivalImages : images?.teams}
         isCapture={section.id === "maps"}
         model={images?.models?.original}
-        facts={getEntryFacts(entry).slice(0, 2)}
+        facts={getTileFacts(entry)}
         teams={visibleTeams?.join(" ")}
         world={Boolean(look)}
       >

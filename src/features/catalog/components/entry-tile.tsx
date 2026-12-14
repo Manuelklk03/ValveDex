@@ -13,6 +13,16 @@ const ModelSpinner = dynamic(() => import("@/components/ui/model-spinner"), {
   ssr: false,
 });
 
+// Iniciales de un nombre («Revólver .357» → «R», «Cañón tau» → «CT») para la placa de las fichas sin imagen
+function getInitials(name: string): string {
+  const words = name.split(/\s+/).filter((word) => /^[\p{L}\p{N}]/u.test(word));
+
+  return (words.length > 1 ? words.slice(0, 2) : words)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+}
+
 type EntryTileProps = {
   href: string;
   name: string;
@@ -93,6 +103,11 @@ export function EntryTile({
             }}
           />
         )}
+        {!shownImage && !fallbackIcon && !model && (
+          <span className={styles["entry-tile__plate"]}>
+            {getInitials(name)}
+          </span>
+        )}
         {showModel && model && (
           <div className={styles["entry-tile__model"]}>
             <ModelSpinner src={model} tilt={0.35} active={!reduceMotion} />
@@ -118,6 +133,9 @@ export function EntryTile({
         )}
         <p className={styles["entry-tile__summary"]}>{summary}</p>
         {children}
+        <span className={styles["entry-tile__open"]} aria-hidden="true">
+          Abrir ficha →
+        </span>
       </div>
     </li>
   );
