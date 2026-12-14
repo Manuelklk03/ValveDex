@@ -507,7 +507,10 @@ export default async function EntryPage({
                 hideCredit
                 hero
               />
-            ) : category === "characters" && gameIcon ? (
+            ) : (category === "characters" ||
+                category === "modes" ||
+                category === "teams") &&
+              gameIcon ? (
               <div
                 className={stageStyles["entry-stage__icon"]}
                 style={{
@@ -517,7 +520,7 @@ export default async function EntryPage({
                 aria-hidden="true"
               />
             ) : (
-              // El icono del juego es el protagonista del juego, no de un arma o una criatura
+              // El icono del juego es el protagonista del juego, no de un arma o una criatura (sí vale para personajes, modos y equipos)
               <p className={stageStyles["entry-stage__empty"]}>
                 Sin imagen todavía
               </p>
