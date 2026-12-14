@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Muestra de diseño final: los mapas de Half-Life 1 son un registro de incidentes por capítulos y los de Portal, un panel de cámaras de Aperture Science.
+
 - Corregido: las migas de pan, «Volver al mapa» y los enlaces del texto de la cabecera de mundo (hub del juego, fichas y lore) no se podían pulsar porque la cabecera dejaba pasar el clic a una capa que no existe ahí.
 - Créditos y fuentes ya no se desplaza en horizontal en móvil: las URL largas se parten dentro de su columna.
 - El lore de cada juego gana una ficha al margen (año, desarrollo, motor y enlaces a sus otros apartados); en pantallas estrechas pasa debajo del texto.
