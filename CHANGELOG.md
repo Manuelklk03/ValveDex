@@ -23,6 +23,10 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 ### Cambiado
 
 - Corregido: las migas de pan, «Volver al mapa» y los enlaces del texto de la cabecera de mundo (hub del juego, fichas y lore) no se podían pulsar porque la cabecera dejaba pasar el clic a una capa que no existe ahí.
+- Créditos y fuentes ya no se desplaza en horizontal en móvil: las URL largas se parten dentro de su columna.
+- El lore de cada juego gana una ficha al margen (año, desarrollo, motor y enlaces a sus otros apartados); en pantallas estrechas pasa debajo del texto.
+- Las fichas de modos, equipos, bandos y operadores sin imagen muestran el dibujo de línea de su juego, teñido con el acento, en la tarjeta del apartado y en la ficha (antes quedaba un hueco vacío o «Sin imagen todavía»).
+- El selector de equipo solo sale en las páginas de apartado con fichas ligadas a un equipo (personajes y enemigos); deja de verse en el lore, los mapas y las armas.
 
 - Revisión de Codex del contenido de Half-Life: menos spoilers y soluciones de puzles en los resúmenes (Decay, Blast Pit, Power Up, Lambda Core, Trampas de arena), Barney fuera de Episode Two (solo sale en el comentario del desarrollador), y fuente de `skill.cfg` marcada como de la comunidad.
 

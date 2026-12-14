@@ -34,6 +34,20 @@
   filter: saturate(0.85) brightness(0.85);
 }
 
+/* Sin imagen: el dibujo de línea del juego, teñido con el acento de la ficha */
+.entry-tile__icon {
+  position: absolute;
+  inset: 14% 16%;
+  background-color: color-mix(in srgb, var(--accent) 65%, var(--foreground));
+  opacity: 0.5;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
 .entry-tile__model {
   position: absolute;
   inset: 0.5rem;
