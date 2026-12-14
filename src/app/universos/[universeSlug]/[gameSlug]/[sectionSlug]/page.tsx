@@ -216,6 +216,13 @@ export default async function SectionPage({
         name={entry.name}
         summary={getEntrySummaryForGame(entry, game.id)}
         image={getEntryThumbnail(entry, game.id)}
+        fallbackIcon={
+          section.id === "characters" ||
+          section.id === "modes" ||
+          section.id === "teams"
+            ? dossierArt[game.id]?.icons[0]?.src
+            : undefined
+        }
         teamImages={isRival ? rivalImages : images?.teams}
         isCapture={section.id === "maps"}
         model={images?.models?.original}
