@@ -29,6 +29,7 @@ import {
   worldStyle,
 } from "@/features/theme/resolve-theme";
 import { getGameLore } from "@/features/games/get-game-lore";
+import { getSectionPresentation } from "@/features/games/get-section-presentation";
 import { getGameYearLabel } from "@/features/games/get-game-year-label";
 import {
   getRivalTeam,
@@ -185,6 +186,7 @@ export default async function SectionPage({
 
   const teams = getGameTeams(game.id);
   const items = data.kind === "entries" ? data.entries : [];
+  const presentation = getSectionPresentation(game.id, section.id);
   const titles = groupTitles[section.id === "enemies" ? "rival" : "own"];
   const groups = groupOrder
     .map((group) => ({
@@ -454,8 +456,8 @@ export default async function SectionPage({
             <p className={styles["section-page__empty"]}>
               Todavía no hay fichas en este apartado.
             </p>
-          ) : game.id === "half-life" && section.id === "maps" ? (
-            // Muestra: los mapas de Half-Life 1 son un registro de incidentes por capítulos, no una rejilla de tarjetas
+          ) : presentation === "chapter-register" ? (
+            // Registro de incidentes por capítulos en lugar de la rejilla de tarjetas (src/data/section-presentations.ts)
             <ChapterRegister
               items={items.flatMap(({ entry }) =>
                 entry.category === "maps"
@@ -473,8 +475,8 @@ export default async function SectionPage({
                   : [],
               )}
             />
-          ) : game.id === "portal" && section.id === "maps" ? (
-            // Muestra: los mapas de Portal son un panel de cámaras de Aperture, con una casilla por archivo de mapa
+          ) : presentation === "chamber-panel" ? (
+            // Panel de cámaras de Aperture, con una casilla por archivo de mapa (src/data/section-presentations.ts)
             <ChamberPanel
               items={items.flatMap(({ entry }) =>
                 entry.category === "maps"

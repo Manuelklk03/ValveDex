@@ -18,16 +18,18 @@ Un juego no hereda la apariencia de otro del mismo universo: solo la del univers
 
 ## Dónde vive cada cosa
 
-| Qué                                                                                      | Dónde                                                   |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Tipos (`ThemeColors`, `WorldTheme`, `UniverseThemeDef`, `GameThemeDef`, `ResolvedTheme`) | `src/domain/theme.ts`                                   |
-| Valores: qué universos son mundo, colores/luz/suelo/salas/cabecera por juego             | `src/data/themes.ts`                                    |
-| Paleta de marca de cada saga (nivel universo)                                            | `src/data/universe-palettes.ts`                         |
-| Resolución y utilidades (`resolveTheme`, `isWorldUniverse`, `worldStyle`)                | `src/features/theme/resolve-theme.ts`                   |
-| Rótulos del dossier (etiqueta, sello, borde)                                             | `src/features/games/dossier-looks.ts`                   |
-| Entrada animada de cada juego                                                            | `src/features/games/dossier-transitions.ts`             |
-| Texturas de fondo de cada juego (composición, no color)                                  | `src/features/games/components/game-theme.module.css`   |
-| Material del dossier de cada juego                                                       | `src/features/games/components/game-dossier.module.css` |
+| Qué                                                                                      | Dónde                                                          |
+| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Tipos (`ThemeColors`, `WorldTheme`, `UniverseThemeDef`, `GameThemeDef`, `ResolvedTheme`) | `src/domain/theme.ts`                                          |
+| Valores: qué universos son mundo, colores/luz/suelo/salas/cabecera por juego             | `src/data/themes.ts`                                           |
+| Paleta de marca de cada saga (nivel universo)                                            | `src/data/universe-palettes.ts`                                |
+| Resolución y utilidades (`resolveTheme`, `isWorldUniverse`, `worldStyle`)                | `src/features/theme/resolve-theme.ts`                          |
+| Rótulos del dossier (etiqueta, sello, borde)                                             | `src/features/games/dossier-looks.ts`                          |
+| Entrada animada de cada juego                                                            | `src/features/games/dossier-transitions.ts`                    |
+| Texturas de fondo de cada juego (composición, no color)                                  | `src/features/games/components/game-theme.module.css`          |
+| Material del dossier de cada juego                                                       | `src/features/games/components/game-dossier.module.css`        |
+| Composición propia de un apartado (registro de incidentes, panel de cámaras)             | `src/data/section-presentations.ts` y `getSectionPresentation` |
+| Biblia de identidad por saga (contrato, no código)                                       | [identity-bible.md](identity-bible.md)                         |
 
 ## Cómo se aplica
 
@@ -52,4 +54,5 @@ Un juego no hereda la apariencia de otro del mismo universo: solo la del univers
 - Imágenes propias de Counter-Strike: sus salas del hub están vacías (solo Source tiene capturas y modelos).
 - Gesto interactivo propio de Counter-Strike (menú de compra) y cabecera de apartado táctica.
 - Cabeceras de apartado por juego en Team Fortress, Left 4 Dead y Counter-Strike (Half-Life y Portal ya tienen la suya: `section-banner-voices.ts` y `section-banner.module.css`) y nivel de «detalle de ficha» por categoría dentro del registro.
+- Extender las composiciones propias de apartado (`section-presentations.ts`) al resto de sagas, según la biblia de identidad una vez aprobada.
 - Mover al registro las texturas (`game-theme.module.css`) y la tipografía por juego.
