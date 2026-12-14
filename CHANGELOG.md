@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Las composiciones propias de apartado (registro de incidentes de Half-Life 1 y panel de cámaras de Portal) se eligen en un registro (`src/data/section-presentations.ts`) en vez de comparar el juego a mano, y `docs/identity-bible.md` recoge la identidad de cada saga.
+
 - Muestra de diseño final: los mapas de Half-Life 1 son un registro de incidentes por capítulos y los de Portal, un panel de cámaras de Aperture Science.
 
 - Corregido: las migas de pan, «Volver al mapa» y los enlaces del texto de la cabecera de mundo (hub del juego, fichas y lore) no se podían pulsar porque la cabecera dejaba pasar el clic a una capa que no existe ahí.
