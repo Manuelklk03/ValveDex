@@ -2,9 +2,23 @@ import { describe, expect, it } from "vitest";
 import { games } from "@/data/games";
 import { getGameSections } from "@/features/games/get-game-sections";
 import { getSectionEntries } from "@/features/games/get-section-entries";
+import { getSectionPresentation } from "@/features/games/get-section-presentation";
 import { sectionPresentations } from "./section-presentations";
 
 describe("presentaciones propias de apartado", () => {
+  it("cada composición corresponde a su juego y el resto usa la rejilla de serie", () => {
+    // Fija el reparto actual: un intercambio entre juegos rompería la muestra aprobada
+    expect(getSectionPresentation("half-life", "maps")).toBe(
+      "chapter-register",
+    );
+    expect(getSectionPresentation("portal", "maps")).toBe("chamber-panel");
+    // Mismo apartado en otros juegos, otros apartados y juegos inexistentes
+    expect(getSectionPresentation("half-life-2", "maps")).toBeUndefined();
+    expect(getSectionPresentation("portal-2", "maps")).toBeUndefined();
+    expect(getSectionPresentation("half-life", "weapons")).toBeUndefined();
+    expect(getSectionPresentation("no-existe", "maps")).toBeUndefined();
+  });
+
   it("cada una apunta a un juego y a un apartado que ese juego tiene", () => {
     for (const [gameId, bySection] of Object.entries(sectionPresentations)) {
       expect(
