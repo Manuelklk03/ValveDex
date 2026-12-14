@@ -436,6 +436,12 @@ pm run check (244 pruebas) y capturas a 1440 px de la lista y de /universos/half
 - _Revisión de Codex:_ 1 hallazgo válido, corregido: la prueba recorría el propio registro y no habría notado un intercambio entre Half-Life 1 y Portal; ahora fija los dos pares y comprueba que el resto devuelve `undefined`. Sin más defectos en el registro, los colores, voces, entradas y apartados de la biblia ni en los enlaces. Codex no ejecutó pruebas ni navegador.
 - _Pendiente de Manuel (puerta 2):_ aprobar la biblia, el registro mínimo y el orden de extensión, y decidir si investigo los datos que piden las propuestas de composición. Propuesta de regla, sin aplicar: AGENTS.md aún dice «modo guiado»; por la instrucción expresa de Manuel para el diseño final habría que actualizarlo en una PR documental aparte.
 
+**Listas de apartado con más información (Claude, 2026-12-14, rama `feature/section-list-cards`; segundo bloque de la petición de Manuel sobre los interiores, tras las fichas):**
+
+- _Qué cambia:_ la tarjeta de un apartado (`EntryTile`) enseña hasta tres datos (antes dos, y ahora sin el paréntesis de la etiqueta: «Daño 10 / 10 / 10» en vez de «Daño (fácil / normal / difícil)…» cortado), cuatro líneas de resumen (antes tres) y una señal «Abrir ficha →». Las fichas sin imagen, icono ni modelo (Mina láser, Revólver .357…) llevan una placa con las iniciales de la pieza en trazo en lugar de un óvalo vacío. `getTileFacts` (3 pruebas) prepara los datos.
+- _Comprobado:_ 317 pruebas, tsc, eslint y Prettier; capturas a 1440 px de Armas de Half-Life 1 y a 390 px de Enemigos (sin desborde horizontal) sin errores de página. Sin `npm run build` local, sin teclado completo y sin revisión de Codex.
+- _Límites:_ la placa de iniciales es una solución tipográfica mientras no haya render; el glifo por apartado teñido por juego (decidido con Manuel) necesita el brief de assets para Codex y llega en el bloque siguiente. El bloque «Más de…» de la ficha sigue con dos datos: esa línea está en la PR de las fichas (#217) y se unifica al fusionarla. **Siguiente:** glifos por apartado y salas del hub sin siluetas repetidas.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Las tarjetas de las listas de apartado enseñan hasta tres datos, más resumen y «Abrir ficha», y las fichas sin imagen llevan una placa con sus iniciales en lugar de un hueco vacío.
+
 - Las composiciones propias de apartado (registro de incidentes de Half-Life 1 y panel de cámaras de Portal) se eligen en un registro (`src/data/section-presentations.ts`) en vez de comparar el juego a mano, y `docs/identity-bible.md` recoge la identidad de cada saga.
 
 - Muestra de diseño final: los mapas de Half-Life 1 son un registro de incidentes por capítulos y los de Portal, un panel de cámaras de Aperture Science.
