@@ -18,6 +18,8 @@ type EntryTileProps = {
   name: string;
   summary: string;
   image?: { src: string; width: number; height: number };
+  // Dibujo de línea del juego (teñido) para las fichas sin imagen: modos, equipos y personajes
+  fallbackIcon?: string;
   // Imagen de cada equipo (RED/BLU) cuando hay una variante; si falta la del equipo elegido, vale `image`
   teamImages?: Record<string, { src: string; width: number; height: number }>;
   // Las capturas (mapas) llenan el marco; los renders con fondo transparente se ajustan enteros
@@ -38,6 +40,7 @@ export function EntryTile({
   name,
   summary,
   image,
+  fallbackIcon,
   teamImages,
   isCapture = false,
   model,
@@ -79,6 +82,15 @@ export function EntryTile({
                 ? `${styles["entry-tile__image"]} ${styles["entry-tile__image--capture"]}`
                 : styles["entry-tile__image"]
             }
+          />
+        )}
+        {!shownImage && fallbackIcon && (
+          <span
+            className={styles["entry-tile__icon"]}
+            style={{
+              maskImage: `url(${fallbackIcon})`,
+              WebkitMaskImage: `url(${fallbackIcon})`,
+            }}
           />
         )}
         {showModel && model && (

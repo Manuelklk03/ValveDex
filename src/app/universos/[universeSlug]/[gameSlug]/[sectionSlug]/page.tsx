@@ -227,6 +227,13 @@ export default async function SectionPage({
         name={entry.name}
         summary={getEntrySummaryForGame(entry, game.id)}
         image={getEntryThumbnail(entry, game.id)}
+        fallbackIcon={
+          section.id === "characters" ||
+          section.id === "modes" ||
+          section.id === "teams"
+            ? dossierArt[game.id]?.icons[0]?.src
+            : undefined
+        }
         teamImages={isRival ? rivalImages : images?.teams}
         isCapture={section.id === "maps"}
         model={images?.models?.original}
@@ -333,7 +340,10 @@ export default async function SectionPage({
       )}
 
       <div className={styles["section-page__content"]}>
-        <TeamPicker leaders={getTeamLeaders(game.id)} />
+        {/* El selector solo tiene sentido si alguna ficha de esta página depende del equipo (no en el lore, mapas ni armas) */}
+        {items.some((item) => item.teams?.length) && (
+          <TeamPicker leaders={getTeamLeaders(game.id)} />
+        )}
 
         {data.kind === "lore" && (
           <div className={styles["section-page__lore-layout"]}>
