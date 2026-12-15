@@ -109,6 +109,25 @@ El asistente debe **acordarse de estas skills y usarlas cuando la tarea las pida
 | eanimate (clona animaciones de webs ajenas), huashu-motion y lemo-opuscar (vídeos), scroll-world (genera escenas con servicios de pago), meshy-3d (modelos generados por IA: ValveDex no inventa modelos), las unas 90 skills de Blender (lender-modeler,                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | igging, export-pipeline…: los modelos se convierten con scripts propios, no con Blender; solo si Manuel decide usarlo), ship-mate, conductor, gent-teams, efore-you-build (producto y negocio), cli-anything y, de operating-kit, session-start, session-end y deploy-with-verification (ya existen STATUS.md y el flujo de despliegue de [deploy.md](deploy.md)). ship-local y steward solo los inicia Manuel escribiéndolos. **No hay nada que activar:** todos los plugins están activos en la configuración global y .claude/settings.json solo apaga caveman, superpowers y claude-mem; este último se reinstaló el 2026-12-09 y sigue apagado en el proyecto para no duplicar la memoria de MemPalace. Las skills de diseño que ya estaban (`frontend-stack` como director, `impeccable`, `emil-design-eng`, `taste`, `ui-ux-pro-max`, `antislop`, `grill-me`) siguen como en `CLAUDE.md`. |
 
+### Skills de diseño: decisión del 2026-12-15
+
+Tras revisar las skills globales nuevas, esto es lo que se usa en ValveDex. Sigue mandando el modo mentor: Manuel escribe el código, un archivo cada vez, y el asistente propone y explica antes de cada paso (qué skill usa y por qué).
+
+| Tarea                                          | Skill principal                                                                   | Apoyo                                                                |
+| ---------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Dirección visual de una saga, juego o apartado | `frontend-stack` (decide quién lidera)                                            | `frontend-design`, `impeccable` (`critique`, `polish`)               |
+| Texto visible y páginas nuevas                 | `antislop`                                                                        | `avoid-ai-writing`                                                   |
+| Movimiento y entradas animadas                 | `emil-design-eng:animate`                                                         | `choreograph`, `interrupt-ui`, `gsap-performance`                    |
+| Accesibilidad, teclado y casos límite          | `accessibility-compliance:wcag-audit-patterns`                                    | `chrome-devtools-mcp:a11y-debugging`, `break-ui`, `fix-layout-shift` |
+| Contenido con fuentes                          | `anthropic-skills:deep-research`                                                  | revisión de Codex en solo lectura                                    |
+| Decisiones de diseño dudosas                   | `grill-me`, antes de decidir                                                      | —                                                                    |
+| Revisión visual                                | Playwright o Chrome DevTools a 390 y 1440 px                                      | —                                                                    |
+| Assets nuevos                                  | brief cerrado ([assets-brief-2.md](assets-brief-2.md)) para Codex y su `imagegen` | —                                                                    |
+
+- **`web-layers`:** solo si Manuel lo pide expresamente. Referencias de composición, interacción y tipografía (máximo cinco por bloque), anotadas en [recursos-externos.md](recursos-externos.md). Sin dependencias, cuentas ni servicios de pago.
+- **Descartadas:** `premium-frontend-orchestrator` (segundo router que compite con `frontend-stack`); `taste`, `ui-ux-pro-max` y los estilos prefabricados como líderes (solo consulta); `shaders-cursor-ripples`, `webgl-3d-object` y `webgl-landing-steering` (la intro, el scroll y el mapa están cerrados); las skills de Vercel, hasta la optimización final (el despliegue va por Render).
+- **Nota:** `.claude/settings.json` solo apaga `caveman`, `superpowers` y `claude-mem`. Los textos antiguos que dicen que `taste` o `ui-ux-pro-max` están desactivados en el proyecto están desfasados.
+
 ## Entorno y vistas previas
 
 - Comprobaciones: `npm run check` (lint, tipos, formato y pruebas) y `npm run build`.
