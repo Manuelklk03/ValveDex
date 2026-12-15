@@ -214,7 +214,7 @@
 
 .universes-page__logo img {
   display: block;
-  width: 9.5rem;
+  width: var(--logo-width, 9.5rem);
   max-width: 100%;
   height: auto;
 }
@@ -247,6 +247,12 @@
   letter-spacing: -0.01em;
   line-height: 0.95;
   color: var(--saga);
+}
+
+/* Título con logotipo: sin el tamaño ni el color del título de texto */
+.universes-page__name--logo {
+  margin: 0;
+  line-height: 0;
 }
 
 .universes-page__summary {
