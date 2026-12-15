@@ -43,6 +43,24 @@ export const decorImages: { image: MediaAsset; usedIn: string }[] = [
     },
   })),
   {
+    usedIn:
+      "Lista de universos · logotipo de Portal (versión para fondo oscuro)",
+    image: {
+      src: "/images/decor/logo-portal-light.webp",
+      alt: "Logotipo de Portal",
+      width: 640,
+      height: 209,
+      source: {
+        title: "Logotipo de Portal en la tienda de Steam",
+        url: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/400/logo.png",
+        kind: "official",
+      },
+      credit:
+        "Valve, logotipo original distribuido en Steam; ValveDex aclara sus letras para leerlas sobre fondo oscuro",
+      license: "Material © Valve",
+    },
+  },
+  {
     usedIn: "Mapa de universos de la portada · logotipo de Counter-Strike",
     image: {
       src: "/images/decor/logo-counter-strike.webp",
