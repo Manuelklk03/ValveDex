@@ -10,7 +10,9 @@ import { DossierMotion } from "@/features/games/components/dossier-motion";
 import { GameDossier } from "@/features/games/components/game-dossier";
 import { GameHero } from "@/features/games/components/game-hero";
 import { getDossierLook } from "@/features/games/dossier-looks";
+import { GameShelf } from "@/features/universes/components/game-shelf";
 import { UniverseStage } from "@/features/universes/components/universe-stage";
+import { getUniverseOverview } from "@/features/universes/get-universe-overview";
 import {
   getGamesByStage,
   getOfficialGamesByUniverse,
@@ -72,16 +74,30 @@ export default async function UniversePage({
     return first === last ? String(first) : `${first}–${last}`;
   };
 
-  const renderDossiers = (games: Game[]) =>
-    games.map((game) => (
-      <GameDossier
-        key={game.id}
-        game={game}
-        universeName={universe.name}
-        universeSlug={universe.slug}
-        look={getDossierLook(game.id)}
-      />
-    ));
+  const overviewByGame = new Map(
+    getUniverseOverview(universe).games.map((game) => [game.id, game]),
+  );
+
+  // Estantería de portadas con el dossier del juego elegido debajo
+  const renderDossiers = (games: Game[]) => (
+    <GameShelf
+      games={games.map((game) => ({
+        id: game.id,
+        name: game.name,
+        year: getGameYear(game),
+        entryCount: overviewByGame.get(game.id)?.entryCount ?? 0,
+        cover: overviewByGame.get(game.id)?.cover,
+        dossier: (
+          <GameDossier
+            game={game}
+            universeName={universe.name}
+            universeSlug={universe.slug}
+            look={getDossierLook(game.id)}
+          />
+        ),
+      }))}
+    />
+  );
 
   return (
     <main className={styles["universe-page"]}>
