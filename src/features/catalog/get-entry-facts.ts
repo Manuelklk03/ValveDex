@@ -102,3 +102,14 @@ export function getEntryFacts(entry: Entry): EntryFact[] {
       return [];
   }
 }
+
+// Datos de una tarjeta de apartado: hasta `max`, sin el paréntesis de la etiqueta («Daño (fácil / normal / difícil)»
+// pasa a «Daño»), que en una casilla pequeña solo estorba
+export function getTileFacts(entry: Entry, max = 3): EntryFact[] {
+  return getEntryFacts(entry)
+    .slice(0, max)
+    .map((fact) => ({
+      label: fact.label.replace(/\s*\(.*\)\s*$/, ""),
+      value: fact.value,
+    }));
+}
