@@ -13,6 +13,20 @@ function formatDifficulty(values: DifficultyValues): string {
     .join(" / ");
 }
 
+export type EntryDifficulty = {
+  // «Daño» o «Salud»
+  label: string;
+  values: DifficultyValues;
+};
+
+// Cifras por dificultad de una ficha (daño de un arma, salud de un enemigo): la ficha las dibuja como barras
+export function getEntryDifficulty(entry: Entry): EntryDifficulty | undefined {
+  if (entry.category === "weapons" && entry.details.damage)
+    return { label: "Daño", values: entry.details.damage };
+  if (entry.category === "enemies" && entry.details.health)
+    return { label: "Salud", values: entry.details.health };
+  return undefined;
+}
 export function getEntryFacts(entry: Entry): EntryFact[] {
   switch (entry.category) {
     case "weapons":
@@ -87,4 +101,15 @@ export function getEntryFacts(entry: Entry): EntryFact[] {
     case "teams":
       return [];
   }
+}
+
+// Datos de una tarjeta de apartado: hasta `max`, sin el paréntesis de la etiqueta («Daño (fácil / normal / difícil)»
+// pasa a «Daño»), que en una casilla pequeña solo estorba
+export function getTileFacts(entry: Entry, max = 3): EntryFact[] {
+  return getEntryFacts(entry)
+    .slice(0, max)
+    .map((fact) => ({
+      label: fact.label.replace(/\s*\(.*\)\s*$/, ""),
+      value: fact.value,
+    }));
 }
