@@ -7,6 +7,7 @@ import { entryRelations } from "./entry-relations";
 import { gameSections } from "./game-sections";
 import { games } from "./games";
 import { decorImages } from "./decor-images";
+import { gameCovers } from "./game-covers";
 import { gameLore } from "./game-lore";
 import { levelDetails } from "./level-details";
 import { entityEntries } from "./levels/entity-entries";
@@ -37,6 +38,10 @@ const entryImages = entries.flatMap((entry) =>
 const allImages = [
   ...entryImages,
   ...decorImages.map(({ image, usedIn }) => ({ label: usedIn, image })),
+  ...Object.entries(gameCovers).map(([gameId, image]) => ({
+    label: `Portada · ${gameId}`,
+    image,
+  })),
   ...valvePeople.flatMap((person) =>
     person.image ? [{ label: person.name, image: person.image }] : [],
   ),

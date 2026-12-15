@@ -1,6 +1,7 @@
 import type { EntryCategory } from "@/domain/entry";
 import { getGameYear } from "@/domain/game";
 import type { MediaAsset } from "@/domain/media-asset";
+import { getGameCover } from "@/data/game-covers";
 import type { Universe } from "@/domain/universe";
 import {
   getEntries,
@@ -32,6 +33,8 @@ export type UniverseGameSummary = {
   year: number;
   entryCount: number;
   thumbnail?: MediaAsset;
+  // Portada de la tienda de Steam, si el juego la tiene
+  cover?: MediaAsset;
 };
 
 export type UniverseOverview = {
@@ -40,7 +43,7 @@ export type UniverseOverview = {
   firstYear: number;
   lastYear: number;
   // Cuántas fichas tiene la saga de cada categoría contada (sin las categorías vacías)
-  categories: { label: string; value: number }[];
+  categories: { category: EntryCategory; label: string; value: number }[];
   // Imagen real de la saga: la del primer juego que la tiene
   thumbnail?: MediaAsset;
 };
@@ -71,6 +74,7 @@ export function getUniverseOverview(universe: Universe): UniverseOverview {
           entry.appearances.some((appearance) => appearance.gameId === game.id),
         ).length,
         thumbnail,
+        cover: getGameCover(game.id),
       };
     })
     .sort((a, b) => a.year - b.year);
@@ -83,6 +87,7 @@ export function getUniverseOverview(universe: Universe): UniverseOverview {
     firstYear: Math.min(...years),
     lastYear: Math.max(...years),
     categories: COUNTED.map(({ category, label }) => ({
+      category,
       label,
       value: universeEntries.filter((entry) => entry.category === category)
         .length,

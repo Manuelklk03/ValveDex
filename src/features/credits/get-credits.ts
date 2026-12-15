@@ -1,4 +1,5 @@
 import { decorImages } from "@/data/decor-images";
+import { gameCovers } from "@/data/game-covers";
 import { entries } from "@/data/entries";
 import { gameLore } from "@/data/game-lore";
 import { games } from "@/data/games";
@@ -96,5 +97,10 @@ export function getImageCredits(): ImageCredit[] {
     person.image ? [{ image: person.image, usedIn: person.name }] : [],
   );
 
-  return [...entryImages, ...personImages, ...decorImages];
+  const coverImages = Object.entries(gameCovers).map(([gameId, image]) => ({
+    image,
+    usedIn: `Portada en la lista de universos · ${getGameName(gameId)}`,
+  }));
+
+  return [...entryImages, ...personImages, ...decorImages, ...coverImages];
 }

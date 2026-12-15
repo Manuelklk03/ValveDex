@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { universeArt, officialLogos } from "@/data/universe-art";
-import { UniverseViewSwitch } from "@/features/universes/components/universe-view-switch";
 import { getUniverseOverview } from "@/features/universes/get-universe-overview";
 import { getUniverses } from "@/features/universes/get-universes";
 import styles from "./page.module.css";
@@ -14,8 +13,7 @@ export const metadata: Metadata = {
 };
 
 // Lista de sagas para quien prefiere no usar el mapa 3D (o no puede: móvil flojo, lector de pantalla). El mapa vive en la
-// portada. Cada saga lleva sus cifras, la composición de su catálogo y una línea de tiempo con cada juego; el conmutador
-// pasa de franjas a tarjetas sin cambiar el contenido
+// portada. Cada saga lleva sus cifras, la composición de su catálogo y una línea de tiempo con cada juego
 export default function UniversesPage() {
   const universes = getUniverses();
   const available = universes.filter((u) => u.status === "available");
@@ -66,7 +64,7 @@ export default function UniversesPage() {
         </nav>
       </header>
 
-      <UniverseViewSwitch listClassName={styles["universes-page__stage"]}>
+      <div className={styles["universes-page__stage"]}>
         <ul className={styles["universes-page__list"]}>
           {universes.map((universe, universeIndex) => {
             const logo = officialLogos[universe.id];
@@ -179,7 +177,13 @@ export default function UniversesPage() {
                           key={category.label}
                           className={styles["universes-page__category"]}
                         >
-                          <strong>{category.value}</strong> {category.label}
+                          <Link
+                            href={`/explorar?categoria=${category.category}&universo=${universe.id}`}
+                            className={styles["universes-page__category-link"]}
+                            aria-label={`${category.value} ${category.label} de ${universe.name}`}
+                          >
+                            <strong>{category.value}</strong> {category.label}
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -195,13 +199,13 @@ export default function UniversesPage() {
                         >
                           <Link
                             href={`/universos/${universe.slug}/${game.slug}`}
-                            className={`${styles["universes-page__game-link"]} ${game.thumbnail ? "" : styles["universes-page__game-link--plate"]}`}
+                            className={`${styles["universes-page__game-link"]} ${game.cover ? "" : styles["universes-page__game-link--plate"]}`}
                           >
                             <span
                               className={styles["universes-page__game-thumb"]}
                               aria-hidden="true"
                             >
-                              {!game.thumbnail && (
+                              {!game.cover && (
                                 <span
                                   className={
                                     styles["universes-page__game-plate"]
@@ -210,9 +214,9 @@ export default function UniversesPage() {
                                   {game.year}
                                 </span>
                               )}
-                              {game.thumbnail && (
+                              {game.cover && (
                                 <Image
-                                  src={game.thumbnail.src}
+                                  src={game.cover.src}
                                   alt=""
                                   fill
                                   sizes="10rem"
@@ -261,7 +265,7 @@ export default function UniversesPage() {
             );
           })}
         </ul>
-      </UniverseViewSwitch>
+      </div>
     </main>
   );
 }
