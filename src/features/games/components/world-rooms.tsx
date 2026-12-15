@@ -34,6 +34,8 @@ type WorldRoomsProps = {
   fallbackScene?: string;
   // Dibujos de línea del juego para las salas sin imagen ni modelo: cada sala toma uno, tintado con su color
   fallbackIcons?: LineIcon[];
+  // Glifo propio de cada apartado (por id): tiene prioridad sobre el dibujo del juego, que repite siempre la misma silueta
+  sectionGlyphs?: Partial<Record<string, LineIcon>>;
   // Tono de las salas: claras (paneles blancos de Aperture), de cartel (papel crema de Mann Co.) o, sin indicar, las
   // oscuras de Half-Life
   tone?: "light" | "poster";
@@ -54,6 +56,7 @@ export function WorldRooms({
   previews,
   fallbackScene,
   fallbackIcons,
+  sectionGlyphs,
   tone,
   transition,
 }: WorldRoomsProps) {
@@ -76,6 +79,11 @@ export function WorldRooms({
     >
       {statuses.map(({ section, entryNames, isAvailable, label }, index) => {
         const preview = previews[section.id];
+        const roomIcon =
+          sectionGlyphs?.[section.id] ??
+          (fallbackIcons?.length
+            ? fallbackIcons[index % fallbackIcons.length]
+            : undefined);
         const thumbnail = preview?.thumbnail;
         const className = [
           styles["world-room"],
@@ -112,13 +120,10 @@ export function WorldRooms({
                       className={`${styles["world-room__capture"]} ${styles["world-room__capture--dim"]}`}
                     />
                   )}
-                  {fallbackIcons && fallbackIcons.length > 0 && (
+                  {roomIcon && (
                     <span
                       className={styles["world-room__icon"]}
-                      style={iconStyle(
-                        fallbackIcons[index % fallbackIcons.length],
-                        index,
-                      )}
+                      style={iconStyle(roomIcon, index)}
                     />
                   )}
                 </>
