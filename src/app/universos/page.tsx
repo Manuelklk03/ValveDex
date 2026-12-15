@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { universeArt, officialLogos } from "@/data/universe-art";
-import { UniverseViewSwitch } from "@/features/universes/components/universe-view-switch";
 import { getUniverseOverview } from "@/features/universes/get-universe-overview";
 import { getUniverses } from "@/features/universes/get-universes";
 import styles from "./page.module.css";
@@ -66,7 +65,7 @@ export default function UniversesPage() {
         </nav>
       </header>
 
-      <UniverseViewSwitch listClassName={styles["universes-page__stage"]}>
+      <div className={styles["universes-page__stage"]}>
         <ul className={styles["universes-page__list"]}>
           {universes.map((universe, universeIndex) => {
             const logo = officialLogos[universe.id];
@@ -266,7 +265,7 @@ export default function UniversesPage() {
             );
           })}
         </ul>
-      </UniverseViewSwitch>
+      </div>
     </main>
   );
 }
