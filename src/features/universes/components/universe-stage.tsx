@@ -7,6 +7,11 @@ type UniverseStageProps = {
   gameCount: number;
   // Años de sus juegos («1998–2001»); vacío si aún no tiene ninguno
   years?: string;
+  // Posición de la etapa en el universo («Capítulo 1 de 3») y las etapas vecinas para saltar a ellas
+  number: number;
+  total: number;
+  previous?: { id: string; name: string };
+  next?: { id: string; name: string };
   children?: ReactNode;
 };
 
@@ -15,6 +20,10 @@ export function UniverseStage({
   stage,
   gameCount,
   years,
+  number,
+  total,
+  previous,
+  next,
   children,
 }: UniverseStageProps) {
   const titleId = `${stage.id}-title`;
@@ -39,6 +48,12 @@ export function UniverseStage({
       </div>
 
       <header className={styles["universe-stage__plate"]}>
+        {total > 1 && (
+          <p className={styles["universe-stage__chapter"]}>
+            Capítulo {String(number).padStart(2, "0")} de{" "}
+            {String(total).padStart(2, "0")}
+          </p>
+        )}
         <h2 id={titleId} className={styles["universe-stage__name"]}>
           {stage.name}
         </h2>
@@ -46,7 +61,7 @@ export function UniverseStage({
         <p className={styles["universe-stage__summary"]}>{stage.summary}</p>
         <p className={styles["universe-stage__meta"]}>
           {isAvailable
-            ? `${gameCount} ${gameCount === 1 ? "juego" : "juegos"}`
+            ? `${years ? `${years} · ` : ""}${gameCount} ${gameCount === 1 ? "juego" : "juegos"}`
             : "En preparación"}
         </p>
       </header>
@@ -81,6 +96,28 @@ export function UniverseStage({
             Sus dossiers se abrirán cuando tengan fichas con fuentes.
           </p>
         </div>
+      )}
+
+      {(previous || next) && (
+        <nav
+          className={styles["universe-stage__jump"]}
+          aria-label={`Saltar desde ${stage.name}`}
+        >
+          {previous ? (
+            <a href={`#${previous.id}`}>
+              <span aria-hidden="true">← </span>
+              {previous.name}
+            </a>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <a href={`#${next.id}`}>
+              {next.name}
+              <span aria-hidden="true"> →</span>
+            </a>
+          )}
+        </nav>
       )}
     </section>
   );

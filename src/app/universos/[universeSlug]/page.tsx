@@ -168,7 +168,7 @@ export default async function UniversePage({
       </GameHero>
 
       {stages.length > 0 ? (
-        stages.map((stage) => {
+        stages.map((stage, index) => {
           const stageGames = getGamesByStage(stage.id);
 
           return (
@@ -177,6 +177,10 @@ export default async function UniversePage({
               stage={stage}
               gameCount={stageGames.length}
               years={stageYears(stageGames) || undefined}
+              number={index + 1}
+              total={stages.length}
+              previous={stages[index - 1]}
+              next={stages[index + 1]}
             >
               {renderDossiers(stageGames)}
             </UniverseStage>
