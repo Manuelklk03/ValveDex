@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { decorImages } from "@/data/decor-images";
+import { gameCovers } from "@/data/game-covers";
 import { valvePeople } from "@/data/valve-people";
 import { entries } from "@/data/entries";
 import { getImageCredits, getSourceCredits } from "./get-credits";
@@ -25,7 +26,7 @@ describe("getSourceCredits", () => {
 });
 
 describe("getImageCredits", () => {
-  it("incluye todas las imágenes de las fichas y las decorativas", () => {
+  it("incluye las imágenes de las fichas, las decorativas y las portadas", () => {
     const imageCount = entries
       .flatMap((entry) => entry.appearances)
       .flatMap((appearance) => [
@@ -37,7 +38,10 @@ describe("getImageCredits", () => {
     const personCount = valvePeople.filter((person) => person.image).length;
 
     expect(getImageCredits()).toHaveLength(
-      imageCount + personCount + decorImages.length,
+      imageCount +
+        personCount +
+        decorImages.length +
+        Object.keys(gameCovers).length,
     );
   });
 
