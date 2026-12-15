@@ -24,6 +24,7 @@ import {
 } from "@/features/games/get-game-overview";
 import { getGameYearLabel } from "@/features/games/get-game-year-label";
 import { getTeamLeaders } from "@/features/games/get-section-entries";
+import { getSectionGlyphs } from "@/features/games/get-section-glyphs";
 import { getSectionStatuses } from "@/features/games/get-section-statuses";
 import {
   getGameById,
@@ -178,6 +179,9 @@ export default async function GamePage({
           previews={previews}
           fallbackScene={dossierArt[game.id]?.backdrop}
           fallbackIcons={dossierArt[game.id]?.icons}
+          sectionGlyphs={getSectionGlyphs(
+            statuses.map(({ section }) => section.id),
+          )}
           tone={theme.rooms}
           transition={
             transitionName
