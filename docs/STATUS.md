@@ -436,6 +436,12 @@ pm run check (244 pruebas) y capturas a 1440 px de la lista y de /universos/half
 - _Revisión de Codex:_ 1 hallazgo válido, corregido: la prueba recorría el propio registro y no habría notado un intercambio entre Half-Life 1 y Portal; ahora fija los dos pares y comprueba que el resto devuelve `undefined`. Sin más defectos en el registro, los colores, voces, entradas y apartados de la biblia ni en los enlaces. Codex no ejecutó pruebas ni navegador.
 - _Pendiente de Manuel (puerta 2):_ aprobar la biblia, el registro mínimo y el orden de extensión, y decidir si investigo los datos que piden las propuestas de composición. Propuesta de regla, sin aplicar: AGENTS.md aún dice «modo guiado»; por la instrucción expresa de Manuel para el diseño final habría que actualizarlo en una PR documental aparte.
 
+**Glifos por apartado en las salas del hub (Claude, 2026-12-15, rama `feature/section-glyphs`; decisión de Manuel tras `grill-me`: un glifo por apartado, teñido por juego, porque la silueta del juego —Gordon en Half-Life 1— se repetía en cuatro o cinco salas):**
+
+- _Qué hay:_ `docs/assets-brief-2.md` es el brief cerrado para Codex: nueve glifos de línea (Lore, Mapas, Armas, Personajes, Enemigos, Curiosidades, Easter eggs, Modos y Equipos), 1000 × 1000 px, WebP con alfa, máximo 60 KB, sin texto, con criterios de rechazo. `getSectionGlyphs` (`src/features/games/get-section-glyphs.ts`, 2 pruebas) recoge de `public/images/glyphs/section-<id>.webp` solo los que existen, y `WorldRooms` los usa antes que el dibujo del juego en las salas sin imagen ni modelo. Hasta que Codex entregue los archivos no cambia nada a la vista.
+- _Comprobado:_ vitest (138 en `src/features/games`), eslint y tsc. Con un glifo temporal de prueba (borrado) el HTML del hub de Half-Life 1 incluía `section-lore.webp` y la captura a 1440 px salió sin errores de página. No se ha ejecutado `npm run build`; sin revisión de Codex.
+- _Pendiente:_ Manuel pasa el brief a Codex; Claude revisa la entrega contra el brief, copia los archivos a `public/images/glyphs/` y los acredita aquí. Los glifos solo cubren las salas del hub: las cabeceras de apartado y la ficha siguen con sus imágenes.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
