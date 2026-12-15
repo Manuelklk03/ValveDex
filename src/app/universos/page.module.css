@@ -23,8 +23,48 @@
 
 .universes-page__title {
   margin: 0;
-  font-size: clamp(2.6rem, 7vw, 4.6rem);
-  line-height: 1;
+  font-size: clamp(2.8rem, 8vw, 5.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+/* Índice de sagas: salta a cada franja sin recorrer las demás */
+.universes-page__index {
+  margin-block-start: 0.75rem;
+}
+
+.universes-page__index-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.universes-page__index-link {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding-block: 0.4rem;
+  color: var(--foreground);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.universes-page__index-link span {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--saga);
+}
+
+.universes-page__index-link:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
 }
 
 .universes-page__intro {
@@ -71,10 +111,62 @@
   display: grid;
   align-content: start;
   gap: 1.25rem;
-  padding: 1.5rem;
+  padding: 2rem 1.5rem 1.5rem;
   border: 1px solid color-mix(in srgb, var(--saga) 45%, transparent);
-  border-left: 0.25rem solid var(--saga);
   background: var(--card-bg);
+  scroll-margin-top: 5rem;
+}
+
+/* Riel superior propio de cada saga: el material con el que se la reconoce, no solo el color */
+.universes-page__card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0.6rem;
+  background: var(--saga);
+}
+
+/* Half-Life: regla de calibración de Black Mesa */
+.universes-page__card[data-saga="half-life"]::before {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--saga) 0 2px,
+    transparent 2px 0.75rem
+  );
+}
+
+/* Portal: paneles de cámara con su junta */
+.universes-page__card[data-saga="portal"]::before {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--saga) 0 4.5rem,
+    transparent 4.5rem 4.65rem
+  );
+}
+
+/* Team Fortress: trama de puntos de cartel */
+.universes-page__card[data-saga="team-fortress"]::before {
+  background-image: radial-gradient(circle, var(--saga) 38%, transparent 40%);
+  background-color: transparent;
+  background-size: 0.6rem 0.6rem;
+}
+
+/* Left 4 Dead: cinta de cuarentena */
+.universes-page__card[data-saga="left-4-dead"]::before {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--saga) 0 0.6rem,
+    #0d0e12 0.6rem 1.2rem
+  );
+}
+
+/* Counter-Strike: ruta táctica discontinua */
+.universes-page__card[data-saga="counter-strike"]::before {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--saga) 0 1.25rem,
+    transparent 1.25rem 1.75rem
+  );
 }
 
 .universes-page__card--soon {
@@ -122,8 +214,19 @@
 
 .universes-page__logo img {
   display: block;
-  width: min(100%, 16rem);
+  width: 9.5rem;
+  max-width: 100%;
   height: auto;
+}
+
+/* Numeración de archivo: qué saga es y qué años abarca */
+.universes-page__code {
+  margin: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--saga);
 }
 
 /* Logotipos negros de origen: se pintan como silueta clara */
@@ -138,8 +241,11 @@
 
 .universes-page__name {
   margin: 0;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  line-height: 1;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  text-wrap: balance;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
   color: var(--saga);
 }
 
@@ -243,16 +349,29 @@
   background: color-mix(in srgb, var(--saga) 14%, #0d0e12);
 }
 
-/* Juego sin imagen propia: el logotipo de la saga, apagado, en lugar de un hueco vacío */
-.universes-page__game-logo {
+/* Juego sin imagen propia: su año en grande y en trazo, distinto en cada juego, en vez de repetir el logotipo de la saga */
+.universes-page__game-plate {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0.75rem;
-  object-fit: contain;
-  opacity: 0.7;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--saga);
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--saga) 14%, transparent) 0 2px,
+    transparent 2px 0.5rem
+  );
 }
+
+[data-view="strips"] .universes-page__game-link--plate .universes-page__year {
+  display: none;
+}
+
 .universes-page__game-image {
   object-fit: contain;
 }

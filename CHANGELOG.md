@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- La lista de `/universos` es un índice de archivo: título «Universos de Valve», índice de sagas, riel propio por saga y año en trazo en los juegos sin imagen (antes repetían el logotipo de la saga).
+
 - Las salas del hub sin imagen usan un glifo de línea por apartado (brief en docs/assets-brief-2.md) en lugar de repetir la silueta del juego; cada sala lo recoge cuando existe su archivo.
 - Las tarjetas de las listas de apartado enseñan hasta tres datos, más resumen y «Abrir ficha», y las fichas sin imagen llevan una placa con sus iniciales en lugar de un hueco vacío.
 - La ficha de un arma, personaje, enemigo o mapa es un expediente: sin pestañas encima del visor, con un índice lateral y todas las secciones a la vista, y con barras para el daño y la salud por dificultad.

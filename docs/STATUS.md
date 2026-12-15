@@ -455,6 +455,13 @@ pm run check (244 pruebas) y capturas a 1440 px de la lista y de /universos/half
 
 **Decisión de skills de diseño (Claude, 2026-12-15, rama `docs/skills-decision`; a petición de Manuel tras revisar las skills globales nuevas):** `frontend-stack` sigue de principal y apoyan `frontend-design`, `impeccable`, `antislop`, `emil-design-eng` y las de accesibilidad según la tarea. `web-layers` solo se usa si Manuel lo pide expresamente (referencias anotadas en `docs/recursos-externos.md`, sin dependencias ni cuentas); `premium-frontend-orchestrator` se descarta por duplicar el router, `taste` y `ui-ux-pro-max` quedan solo de consulta y las skills de WebGL y shaders se descartan. Documentado en `CLAUDE.md` y en `docs/workflow.md` (tabla del 2026-12-15). Modo mentor vigente: Manuel escribe el código, un archivo cada vez. Solo documentación: no se ha ejecutado ninguna skill nueva ni `npm run build`.
 
+**Lista de `/universos` como índice de archivo (Claude, 2026-12-15, rama `feature/universes-list-archive`; primer bloque de «universos por dentro» con Web Layers como referencia):**
+
+- _Qué cambia:_ el título pasa de «Universos» a «Universos de Valve», más grande, con la etiqueta «Archivo de Valve» y un índice de las cinco sagas con ancla a cada franja. Cada saga lleva su código («Saga 01 · 1998–2020»), un logotipo más pequeño y su nombre en grande. Se quita el filo lateral de las tarjetas y cada saga recibe un riel superior propio: regla de calibración en Half-Life, paneles en Portal, trama de puntos en Team Fortress, ruta discontinua en Counter-Strike y cinta de cuarentena en Left 4 Dead. Un juego sin imagen propia muestra su año en grande y en trazo en lugar de repetir el logotipo de la saga (Counter-Strike repetía el mismo en cinco juegos).
+- _Referencias:_ registradas en [recursos-externos.md](recursos-externos.md). Solo se ha aplicado el principio del archivo numerado; la vista previa al enfocar y la continuidad del emblema quedan pendientes. Las referencias se conocen por resultados de búsqueda, no se han abierto en un navegador.
+- _Comprobado:_ eslint y tsc; capturas a 1440 y 390 px de las franjas y a 1440 px de las tarjetas, sin errores de página ni desplazamiento horizontal. No se ha ejecutado `npm run build` ni se ha revisado el teclado completo ni el índice con lector de pantalla; sin revisión de Codex.
+- _Límites:_ el interior de cada universo (etapas como capítulos) no se ha tocado, y el logotipo de Portal sigue con su placa blanca. **Siguiente:** vista previa de apartados al enfocar una saga y el interior de universo.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
