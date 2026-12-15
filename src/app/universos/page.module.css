@@ -304,10 +304,28 @@
 }
 
 .universes-page__category {
-  padding: 0.25rem 0.625rem;
   font-size: 0.8125rem;
   border: 1px solid color-mix(in srgb, var(--saga) 55%, transparent);
   background: color-mix(in srgb, var(--saga) 10%, transparent);
+}
+
+/* Cada categoría lleva a Explorar ya filtrada por la saga */
+.universes-page__category-link {
+  display: block;
+  padding: 0.25rem 0.625rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.universes-page__category-link:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .universes-page__category:hover {
+    background: color-mix(in srgb, var(--saga) 24%, transparent);
+  }
 }
 
 .universes-page__category strong {

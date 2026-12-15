@@ -43,7 +43,7 @@ export type UniverseOverview = {
   firstYear: number;
   lastYear: number;
   // Cuántas fichas tiene la saga de cada categoría contada (sin las categorías vacías)
-  categories: { label: string; value: number }[];
+  categories: { category: EntryCategory; label: string; value: number }[];
   // Imagen real de la saga: la del primer juego que la tiene
   thumbnail?: MediaAsset;
 };
@@ -87,6 +87,7 @@ export function getUniverseOverview(universe: Universe): UniverseOverview {
     firstYear: Math.min(...years),
     lastYear: Math.max(...years),
     categories: COUNTED.map(({ category, label }) => ({
+      category,
       label,
       value: universeEntries.filter((entry) => entry.category === category)
         .length,

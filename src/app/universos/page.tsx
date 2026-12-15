@@ -179,7 +179,12 @@ export default function UniversesPage() {
                           key={category.label}
                           className={styles["universes-page__category"]}
                         >
-                          <strong>{category.value}</strong> {category.label}
+                          <Link
+                            href={`/explorar?categoria=${category.category}&universo=${universe.id}`}
+                            className={styles["universes-page__category-link"]}
+                          >
+                            <strong>{category.value}</strong> {category.label}
+                          </Link>
                         </li>
                       ))}
                     </ul>
