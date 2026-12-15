@@ -195,13 +195,13 @@ export default function UniversesPage() {
                         >
                           <Link
                             href={`/universos/${universe.slug}/${game.slug}`}
-                            className={`${styles["universes-page__game-link"]} ${game.thumbnail ? "" : styles["universes-page__game-link--plate"]}`}
+                            className={`${styles["universes-page__game-link"]} ${game.cover ? "" : styles["universes-page__game-link--plate"]}`}
                           >
                             <span
                               className={styles["universes-page__game-thumb"]}
                               aria-hidden="true"
                             >
-                              {!game.thumbnail && (
+                              {!game.cover && (
                                 <span
                                   className={
                                     styles["universes-page__game-plate"]
@@ -210,9 +210,9 @@ export default function UniversesPage() {
                                   {game.year}
                                 </span>
                               )}
-                              {game.thumbnail && (
+                              {game.cover && (
                                 <Image
-                                  src={game.thumbnail.src}
+                                  src={game.cover.src}
                                   alt=""
                                   fill
                                   sizes="10rem"

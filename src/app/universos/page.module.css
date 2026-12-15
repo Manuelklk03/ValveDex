@@ -344,7 +344,7 @@
 .universes-page__game-thumb {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
   background: color-mix(in srgb, var(--saga) 14%, #0d0e12);
 }
@@ -373,7 +373,7 @@
 }
 
 .universes-page__game-image {
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .universes-page__year {
