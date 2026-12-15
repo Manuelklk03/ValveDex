@@ -46,7 +46,11 @@ const steamCovers: Record<keyof typeof steamApps, MediaAsset> =
           height: 600,
           source: {
             title: `Cápsula de ${game?.name ?? gameId} en la tienda de Steam`,
-            url: `https://store.steampowered.com/app/${app}`,
+            // La tienda del app 100 (Deleted Scenes) redirige a la de Condition Zero: ahí se enlaza la propia cápsula
+            url:
+              app === 100
+                ? `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${app}/library_600x900_2x.jpg`
+                : `https://store.steampowered.com/app/${app}`,
             kind: "official",
           },
           credit: `${owner}, cápsula original distribuida en la tienda de Steam, reducida a 400 × 600 px y convertida a WebP`,
@@ -83,7 +87,7 @@ export const gameCovers: Record<CoverGameId, MediaAsset> = {
       kind: "wiki",
     },
     credit:
-      "Composición de ValveDex: arte promocional previo al lanzamiento de Colette Green y Gina Cross (recortado) con el logotipo del menú de Half-Life: Decay. Decay no tiene carátula libre ni está en Steam",
+      "Composición de ValveDex: arte promocional previo al lanzamiento de Colette Green y Gina Cross (recortado) con el logotipo del menú de Half-Life: Decay (https://combineoverwiki.net/wiki/File:Decay_menu_logo.png). Decay no tiene carátula libre ni está en Steam",
     license: "Material del juego © Valve y Gearbox Software",
   },
 };

@@ -1,4 +1,4 @@
-/* Lista de sagas: cada universo con el color de su saga, en franjas o en tarjetas según la vista */
+/* Lista de sagas: cada universo con el color de su saga, en franjas */
 .universes-page {
   width: min(72rem, 100% - 2rem);
   margin-inline: auto;

@@ -13,8 +13,7 @@ export const metadata: Metadata = {
 };
 
 // Lista de sagas para quien prefiere no usar el mapa 3D (o no puede: móvil flojo, lector de pantalla). El mapa vive en la
-// portada. Cada saga lleva sus cifras, la composición de su catálogo y una línea de tiempo con cada juego; el conmutador
-// pasa de franjas a tarjetas sin cambiar el contenido
+// portada. Cada saga lleva sus cifras, la composición de su catálogo y una línea de tiempo con cada juego
 export default function UniversesPage() {
   const universes = getUniverses();
   const available = universes.filter((u) => u.status === "available");
@@ -181,6 +180,7 @@ export default function UniversesPage() {
                           <Link
                             href={`/explorar?categoria=${category.category}&universo=${universe.id}`}
                             className={styles["universes-page__category-link"]}
+                            aria-label={`${category.value} ${category.label} de ${universe.name}`}
                           >
                             <strong>{category.value}</strong> {category.label}
                           </Link>
