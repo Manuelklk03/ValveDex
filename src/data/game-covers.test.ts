@@ -1,0 +1,17 @@
+import { describe, expect, it } from "vitest";
+import { getGameCover } from "./game-covers";
+
+describe("getGameCover", () => {
+  it("devuelve la portada de un juego que está en Steam", () => {
+    expect(getGameCover("half-life-2")?.src).toBe(
+      "/images/covers/half-life-2.webp",
+    );
+  });
+
+  it("devuelve undefined para los juegos sin portada", () => {
+    expect(getGameCover("half-life-decay")).toBeUndefined();
+    expect(getGameCover("half-life-dreamcast")).toBeUndefined();
+    expect(getGameCover("counter-strike-global-offensive")).toBeUndefined();
+    expect(getGameCover("juego-inexistente")).toBeUndefined();
+  });
+});

@@ -50,3 +50,8 @@ export const gameCovers: Record<CoverGameId, MediaAsset> = Object.fromEntries(
     ];
   }),
 ) as Record<CoverGameId, MediaAsset>;
+
+// Portada de un juego, o undefined si no tiene (Decay, Dreamcast y Global Offensive)
+export function getGameCover(gameId: string): MediaAsset | undefined {
+  return Object.entries(gameCovers).find(([id]) => id === gameId)?.[1];
+}
