@@ -117,11 +117,7 @@ export default function UniversesPage() {
                   <div className={styles["universes-page__intro-block"]}>
                     {/* El logotipo ya dice el nombre de la saga: hace de título y no se repite en texto */}
                     <h2
-                      className={
-                        logo
-                          ? styles["universes-page__name--logo"]
-                          : styles["universes-page__name"]
-                      }
+                      className={`${styles["universes-page__name"]} ${logo ? styles["universes-page__name--logo"] : ""}`}
                     >
                       {logo ? (
                         <span
@@ -129,9 +125,6 @@ export default function UniversesPage() {
                           style={
                             {
                               "--logo-width": `${logo.listWidth}rem`,
-                              ...(logo.plate && !logo.lightSrc
-                                ? { "--plate": logo.plate }
-                                : {}),
                             } as CSSProperties
                           }
                         >

@@ -204,12 +204,10 @@
   align-items: start;
 }
 
-/* Logotipo oficial de la saga (el mismo del mapa); los que no se leen sobre oscuro llevan su placa */
+/* Logotipo oficial de la saga: hace de título y se lee directamente sobre el fondo de la franja */
 .universes-page__logo {
   display: inline-grid;
   justify-self: start;
-  padding: 0.5rem 0.75rem;
-  background: var(--plate, transparent);
 }
 
 .universes-page__logo img {
