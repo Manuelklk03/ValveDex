@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Los juegos de la lista de `/universos` muestran su portada de la tienda de Steam (acreditada en `/creditos`) en lugar de una captura de ficha.
+
 - La lista de `/universos` es un índice de archivo: título «Universos de Valve», índice de sagas, riel propio por saga y año en trazo en los juegos sin imagen (antes repetían el logotipo de la saga).
 
 - Las salas del hub sin imagen usan un glifo de línea por apartado (brief en docs/assets-brief-2.md) en lugar de repetir la silueta del juego; cada sala lo recoge cuando existe su archivo.

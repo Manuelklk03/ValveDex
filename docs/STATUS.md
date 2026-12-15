@@ -462,6 +462,8 @@ pm run check (244 pruebas) y capturas a 1440 px de la lista y de /universos/half
 - _Comprobado:_ eslint y tsc; capturas a 1440 y 390 px de las franjas y a 1440 px de las tarjetas, sin errores de página ni desplazamiento horizontal. No se ha ejecutado `npm run build` ni se ha revisado el teclado completo ni el índice con lector de pantalla; sin revisión de Codex.
 - _Límites:_ el interior de cada universo (etapas como capítulos) no se ha tocado, y el logotipo de Portal sigue con su placa blanca. **Siguiente:** vista previa de apartados al enfocar una saga y el interior de universo.
 
+**Portadas de los juegos en /universos (Claude, 2026-12-15, rama `feature/game-covers`; petición de Manuel: «los iconos de los juegos podrían ser sus portadas»; decisiones: cápsulas de la tienda de Steam acreditadas, formato vertical 2:3):** 19 cápsulas de 400 × 600 px en `public/images/covers/` con `src/data/game-covers.ts` (fuente, crédito, licencia y `getGameCover`); salen en `/creditos` y las pruebas de integridad comprueban sus archivos. La línea de juegos de cada franja de `/universos` las muestra. Sin portada quedan Half-Life: Decay y Half-Life para Dreamcast (no están en Steam) y Counter-Strike: Global Offensive (Steam solo tiene la de Counter-Strike 2): usan la placa con el año. Comprobado: 324 pruebas, eslint, tsc y capturas a 1440 y 390 px sin desborde ni errores de página. Sin `npm run build` local, teclado ni Codex. Límites: son materiales © Valve (proyecto de fans); la franja de Counter-Strike se alarga por tener seis juegos; la vista de tarjetas no muestra miniaturas.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
