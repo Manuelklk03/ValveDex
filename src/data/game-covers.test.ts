@@ -14,8 +14,13 @@ describe("getGameCover", () => {
     );
   });
 
+  it("devuelve la composición de Half-Life: Decay", () => {
+    expect(getGameCover("half-life-decay")?.src).toBe(
+      "/images/covers/half-life-decay.webp",
+    );
+  });
+
   it("devuelve undefined para los juegos sin portada", () => {
-    expect(getGameCover("half-life-decay")).toBeUndefined();
     expect(getGameCover("half-life-dreamcast")).toBeUndefined();
     expect(getGameCover("juego-inexistente")).toBeUndefined();
   });

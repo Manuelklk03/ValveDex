@@ -3,7 +3,8 @@ import { games } from "./games";
 
 // Portadas de los juegos: la cápsula vertical de la tienda de Steam (400 × 600 px, WebP).
 // Counter-Strike: Global Offensive usa la portada de la Wikipedia (Steam ya muestra la de Counter-Strike 2).
-// Half-Life: Decay y Half-Life para Dreamcast no están en Steam ni tienen carátula libre: la lista usa su placa con el año.
+// Half-Life: Decay no está en Steam y no tiene carátula libre: su portada es una composición con arte promocional del juego.
+// Half-Life para Dreamcast no tiene (es un proyecto cancelado y no sale en la lista).
 const steamApps = {
   "half-life": 70,
   "half-life-opposing-force": 50,
@@ -27,7 +28,9 @@ const steamApps = {
 } as const;
 
 export type CoverGameId =
-  keyof typeof steamApps | "counter-strike-global-offensive";
+  | keyof typeof steamApps
+  | "counter-strike-global-offensive"
+  | "half-life-decay";
 
 const steamCovers: Record<keyof typeof steamApps, MediaAsset> =
   Object.fromEntries(
@@ -69,9 +72,23 @@ export const gameCovers: Record<CoverGameId, MediaAsset> = {
       "Valve y Hidden Path Entertainment, carátula del juego (marzo de 2020) usada en la Wikipedia, convertida a WebP",
     license: "Material © Valve (uso legítimo en la Wikipedia)",
   },
+  "half-life-decay": {
+    src: "/images/covers/half-life-decay.webp",
+    alt: "Portada de Half-Life: Decay",
+    width: 400,
+    height: 600,
+    source: {
+      title: "Arte promocional de Half-Life: Decay en la Combine OverWiki",
+      url: "https://combineoverwiki.net/wiki/File:Green_and_cross.jpg",
+      kind: "wiki",
+    },
+    credit:
+      "Composición de ValveDex: arte promocional previo al lanzamiento de Colette Green y Gina Cross (recortado) con el logotipo del menú de Half-Life: Decay. Decay no tiene carátula libre ni está en Steam",
+    license: "Material del juego © Valve y Gearbox Software",
+  },
 };
 
-// Portada de un juego, o undefined si no tiene (Decay y Dreamcast)
+// Portada de un juego, o undefined si no tiene (Half-Life para Dreamcast no)
 export function getGameCover(gameId: string): MediaAsset | undefined {
   return Object.entries(gameCovers).find(([id]) => id === gameId)?.[1];
 }
