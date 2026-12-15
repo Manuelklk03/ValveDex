@@ -10,9 +10,11 @@ import { dossierArt } from "@/data/dossier-art";
 import { EntryHero } from "@/features/catalog/components/entry-hero";
 import { EntryMedia } from "@/features/catalog/components/entry-media";
 import {
-  EntryStage,
-  type EntryLayer,
-} from "@/features/catalog/components/entry-stage";
+  EntryExpediente,
+  type ExpedienteSection,
+} from "@/features/catalog/components/entry-expediente";
+import { EntryFacts } from "@/features/catalog/components/entry-facts";
+import { EntryStage } from "@/features/catalog/components/entry-stage";
 import stageStyles from "@/features/catalog/components/entry-stage.module.css";
 import { EntryTile } from "@/features/catalog/components/entry-tile";
 import { GameTheme } from "@/features/games/components/game-theme";
@@ -36,7 +38,10 @@ import {
 import { getChapterLevels } from "@/features/catalog/get-levels";
 import { getRelatedEntries } from "@/features/catalog/get-related-entries";
 import { getGameYearLabel } from "@/features/games/get-game-year-label";
-import { getEntryFacts } from "@/features/catalog/get-entry-facts";
+import {
+  getEntryDifficulty,
+  getEntryFacts,
+} from "@/features/catalog/get-entry-facts";
 import { getGameSectionById } from "@/features/games/get-game-sections";
 import {
   getGameById,
@@ -280,17 +285,13 @@ export default async function EntryPage({
     );
   };
 
-  // Contenido de la ficha, una sola vez: en los juegos con mundo va en las capas del visor y, en el resto, en secciones
-  const factsBody = (
-    <dl className={stageStyles["entry-stage__facts"]}>
-      {facts.map((fact) => (
-        <div key={fact.label} className={stageStyles["entry-stage__fact"]}>
-          <dt>{fact.label}</dt>
-          <dd>{fact.value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
+  // Contenido de la ficha, una sola vez: todo va en las secciones del expediente, siempre a la vista.
+  // El daño de un arma y la salud de un enemigo se dibujan como barras por dificultad en lugar de «10 / 10 / 10»
+  const difficulty = getEntryDifficulty(entry);
+  const plainFacts = difficulty
+    ? facts.filter((fact) => !fact.label.startsWith(difficulty.label))
+    : facts;
+  const factsBody = <EntryFacts facts={plainFacts} difficulty={difficulty} />;
 
   const notesBody = entry.notes && entry.notes.length > 0 && (
     <ul className={styles["entry-page__notes"]}>
@@ -387,7 +388,7 @@ export default async function EntryPage({
       {sourcesBody}
       {imageCredits.length > 0 && (
         <>
-          <p className={stageStyles["entry-stage__subtitle"]}>Imágenes</p>
+          <h3 className={styles["entry-page__subsection-title"]}>Imágenes</h3>
           <ul className={styles["entry-page__sources"]}>
             {imageCredits.map((image) => (
               <li key={image.src}>
@@ -407,15 +408,58 @@ export default async function EntryPage({
     </>
   );
 
-  const layers: EntryLayer[] = [
-    ...(facts.length > 0
+  // Niveles de un capítulo: una fila por archivo de mapa; la fila entera es el enlace
+  const levelsBody = levels.length > 0 && (
+    <ol className={styles["entry-page__levels"]}>
+      {levels.map((level) => (
+        <li key={level.mapFile} className={styles["entry-page__level"]}>
+          <span
+            className={styles["entry-page__level-number"]}
+            aria-hidden="true"
+          >
+            {String(level.order).padStart(2, "0")}
+          </span>
+          <div className={styles["entry-page__level-body"]}>
+            <Link
+              href={`/fichas/${entry.slug}/${level.mapFile}`}
+              className={styles["entry-page__level-link"]}
+            >
+              {level.title}
+            </Link>
+            <span className={styles["entry-page__level-file"]}>
+              {level.mapFile}
+            </span>
+            {level.detail && (
+              <p className={styles["entry-page__level-summary"]}>
+                {level.detail.summary}
+              </p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+
+  // Secciones del expediente, todas a la vista: lo que la ficha sabe está en la página, no tras botones
+  const sections: ExpedienteSection[] = [
+    ...(levelsBody
+      ? [
+          {
+            id: "niveles",
+            label: "Niveles del capítulo",
+            count: levels.length,
+            content: levelsBody,
+          },
+        ]
+      : []),
+    ...(plainFacts.length > 0 || difficulty
       ? [{ id: "datos", label: "Datos", content: factsBody }]
       : []),
     ...(notesBody
       ? [
           {
             id: "desarrollo",
-            label: "Desarrollo",
+            label: "Desarrollo y curiosidades",
             count: entry.notes?.length,
             content: notesBody,
           },
@@ -423,9 +467,9 @@ export default async function EntryPage({
       : []),
     {
       id: "apariciones",
-      label: "Apariciones",
+      label: "Aparece en",
       count: gameAppearances.length,
-      content: renderAppearances(false),
+      content: appearancesBody,
     },
     ...(relatedBody
       ? [
@@ -490,7 +534,6 @@ export default async function EntryPage({
         breadcrumb={breadcrumb}
         aside={
           <EntryStage
-            layers={layers}
             category={category}
             variant={look.variant}
             plaque={
@@ -531,128 +574,20 @@ export default async function EntryPage({
     );
   };
 
-  // Secciones de siempre, solo para las fichas sin mundo (en las demás, esos datos están en las capas)
-  const renderClassicSections = (_category: EntryCategory, at?: Origin) => {
-    if (worldLookOf(at)) return null;
-
-    return (
-      <>
-        {notesBody && (
-          <section
-            className={styles["entry-page__section"]}
-            aria-labelledby="notes-title"
-          >
-            <h2
-              id="notes-title"
-              className={styles["entry-page__section-title"]}
-            >
-              Desarrollo y curiosidades
-            </h2>
-            {notesBody}
-          </section>
-        )}
-
-        <section
-          className={styles["entry-page__section"]}
-          aria-labelledby="appearances-title"
-        >
-          <h2
-            id="appearances-title"
-            className={styles["entry-page__section-title"]}
-          >
-            Aparece en
-          </h2>
-          {appearancesBody}
-        </section>
-
-        {relatedBody && (
-          <section
-            className={styles["entry-page__section"]}
-            aria-labelledby="related-title"
-          >
-            <h2
-              id="related-title"
-              className={styles["entry-page__section-title"]}
-            >
-              Relacionado
-            </h2>
-            {relatedBody}
-          </section>
-        )}
-      </>
-    );
-  };
-
-  const renderClassicSources = (_category: EntryCategory, at?: Origin) =>
-    worldLookOf(at) ? null : (
-      <section
-        className={styles["entry-page__section"]}
-        aria-labelledby="sources-title"
-      >
-        <h2 id="sources-title" className={styles["entry-page__section-title"]}>
-          Fuentes
-        </h2>
-        {sourcesBody}
-      </section>
-    );
-
-  // Toda la página va dentro del tema del juego de origen: el layout solo conoce el primer juego de la ficha
+  // Toda la página va dentro del tema del juego de origen: el layout solo conoce el primer juego de la ficha.
+  // Debajo de la cabecera, el expediente con todas las secciones a la vista y, después, las fichas vecinas
   const renderPage = (category: EntryCategory, at?: Origin) => (
     <GameTheme gameId={at?.game.id}>
       <main className={styles["entry-page"]}>
         {renderHero(category, at)}
 
         <div className={styles["entry-page__content"]}>
-          {levels.length > 0 && (
-            <section
-              className={styles["entry-page__section"]}
-              aria-labelledby="levels-title"
-            >
-              <h2
-                id="levels-title"
-                className={styles["entry-page__section-title"]}
-              >
-                Niveles del capítulo
-              </h2>
-              <ol className={styles["entry-page__levels"]}>
-                {levels.map((level) => (
-                  <li
-                    key={level.mapFile}
-                    className={styles["entry-page__level"]}
-                  >
-                    <span
-                      className={styles["entry-page__level-number"]}
-                      aria-hidden="true"
-                    >
-                      {String(level.order).padStart(2, "0")}
-                    </span>
-                    <div className={styles["entry-page__level-body"]}>
-                      <Link
-                        href={`/fichas/${entry.slug}/${level.mapFile}`}
-                        className={styles["entry-page__level-link"]}
-                      >
-                        {level.title}
-                      </Link>
-                      <span className={styles["entry-page__level-file"]}>
-                        {level.mapFile}
-                      </span>
-                      {level.detail && (
-                        <p className={styles["entry-page__level-summary"]}>
-                          {level.detail.summary}
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
-
-          {renderClassicSections(category, at)}
+          <EntryExpediente
+            sections={sections}
+            variant={worldLookOf(at)?.variant}
+          />
 
           {renderMore(category, at)}
-
-          {renderClassicSources(category, at)}
         </div>
       </main>
     </GameTheme>
