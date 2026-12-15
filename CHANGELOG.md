@@ -22,7 +22,7 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
-- Los juegos de la lista de `/universos` muestran su portada de la tienda de Steam (acreditada en `/creditos`) en lugar de una captura de ficha, las categorías de cada saga enlazan a `/explorar` ya filtrada y la lista se queda solo en vista de franjas (sin selector ni modo tarjetas).
+- Los juegos de la lista de `/universos` muestran su portada de la tienda de Steam (acreditada en `/creditos`) en lugar de una captura de ficha, las categorías de cada saga enlazan a `/explorar` ya filtrada y la lista se queda solo en vista de franjas (sin selector ni modo tarjetas); el interior de cada universo muestra una estantería de portadas por etapa y abre el dossier del juego elegido.
 
 - La lista de `/universos` es un índice de archivo: título «Universos de Valve», índice de sagas, riel propio por saga y año en trazo en los juegos sin imagen (antes repetían el logotipo de la saga).
 
