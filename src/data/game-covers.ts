@@ -2,8 +2,8 @@ import type { MediaAsset } from "@/domain/media-asset";
 import { games } from "./games";
 
 // Portadas de los juegos: la cápsula vertical de la tienda de Steam (400 × 600 px, WebP).
-// Counter-Strike: Global Offensive no tiene: su página de Steam ya muestra la portada de Counter-Strike 2.
-// Half-Life: Decay y Half-Life para Dreamcast no están en Steam: la lista usa su placa con el año.
+// Counter-Strike: Global Offensive usa la portada de la Wikipedia (Steam ya muestra la de Counter-Strike 2).
+// Half-Life: Decay y Half-Life para Dreamcast no están en Steam ni tienen carátula libre: la lista usa su placa con el año.
 const steamApps = {
   "half-life": 70,
   "half-life-opposing-force": 50,
@@ -26,32 +26,52 @@ const steamApps = {
   "counter-strike-2": 730,
 } as const;
 
-export type CoverGameId = keyof typeof steamApps;
+export type CoverGameId =
+  keyof typeof steamApps | "counter-strike-global-offensive";
 
-export const gameCovers: Record<CoverGameId, MediaAsset> = Object.fromEntries(
-  Object.entries(steamApps).map(([gameId, app]) => {
-    const game = games.find((candidate) => candidate.id === gameId);
-    const owner = game?.developer ?? "Valve";
-    return [
-      gameId,
-      {
-        src: `/images/covers/${gameId}.webp`,
-        alt: `Portada de ${game?.name ?? gameId}`,
-        width: 400,
-        height: 600,
-        source: {
-          title: `Cápsula de ${game?.name ?? gameId} en la tienda de Steam`,
-          url: `https://store.steampowered.com/app/${app}`,
-          kind: "official",
+const steamCovers: Record<keyof typeof steamApps, MediaAsset> =
+  Object.fromEntries(
+    Object.entries(steamApps).map(([gameId, app]) => {
+      const game = games.find((candidate) => candidate.id === gameId);
+      const owner = game?.developer ?? "Valve";
+      return [
+        gameId,
+        {
+          src: `/images/covers/${gameId}.webp`,
+          alt: `Portada de ${game?.name ?? gameId}`,
+          width: 400,
+          height: 600,
+          source: {
+            title: `Cápsula de ${game?.name ?? gameId} en la tienda de Steam`,
+            url: `https://store.steampowered.com/app/${app}`,
+            kind: "official",
+          },
+          credit: `${owner}, cápsula original distribuida en la tienda de Steam, reducida a 400 × 600 px y convertida a WebP`,
+          license: `Material © ${owner}`,
         },
-        credit: `${owner}, cápsula original distribuida en la tienda de Steam, reducida a 400 × 600 px y convertida a WebP`,
-        license: `Material © ${owner}`,
-      },
-    ];
-  }),
-) as Record<CoverGameId, MediaAsset>;
+      ];
+    }),
+  ) as Record<keyof typeof steamApps, MediaAsset>;
 
-// Portada de un juego, o undefined si no tiene (Decay, Dreamcast y Global Offensive)
+export const gameCovers: Record<CoverGameId, MediaAsset> = {
+  ...steamCovers,
+  "counter-strike-global-offensive": {
+    src: "/images/covers/counter-strike-global-offensive.webp",
+    alt: "Portada de Counter-Strike: Global Offensive",
+    width: 258,
+    height: 387,
+    source: {
+      title: "Carátula de Counter-Strike: Global Offensive en la Wikipedia",
+      url: "https://en.wikipedia.org/wiki/File:CSGOcoverMarch2020.jpg",
+      kind: "wiki",
+    },
+    credit:
+      "Valve y Hidden Path Entertainment, carátula del juego (marzo de 2020) usada en la Wikipedia, convertida a WebP",
+    license: "Material © Valve (uso legítimo en la Wikipedia)",
+  },
+};
+
+// Portada de un juego, o undefined si no tiene (Decay y Dreamcast)
 export function getGameCover(gameId: string): MediaAsset | undefined {
   return Object.entries(gameCovers).find(([id]) => id === gameId)?.[1];
 }

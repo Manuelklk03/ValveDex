@@ -8,10 +8,15 @@ describe("getGameCover", () => {
     );
   });
 
+  it("devuelve la carátula de la Wikipedia en Global Offensive", () => {
+    expect(getGameCover("counter-strike-global-offensive")?.source.kind).toBe(
+      "wiki",
+    );
+  });
+
   it("devuelve undefined para los juegos sin portada", () => {
     expect(getGameCover("half-life-decay")).toBeUndefined();
     expect(getGameCover("half-life-dreamcast")).toBeUndefined();
-    expect(getGameCover("counter-strike-global-offensive")).toBeUndefined();
     expect(getGameCover("juego-inexistente")).toBeUndefined();
   });
 });
