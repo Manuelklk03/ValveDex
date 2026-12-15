@@ -436,6 +436,13 @@ pm run check (244 pruebas) y capturas a 1440 px de la lista y de /universos/half
 - _Revisión de Codex:_ 1 hallazgo válido, corregido: la prueba recorría el propio registro y no habría notado un intercambio entre Half-Life 1 y Portal; ahora fija los dos pares y comprueba que el resto devuelve `undefined`. Sin más defectos en el registro, los colores, voces, entradas y apartados de la biblia ni en los enlaces. Codex no ejecutó pruebas ni navegador.
 - _Pendiente de Manuel (puerta 2):_ aprobar la biblia, el registro mínimo y el orden de extensión, y decidir si investigo los datos que piden las propuestas de composición. Propuesta de regla, sin aplicar: AGENTS.md aún dice «modo guiado»; por la instrucción expresa de Manuel para el diseño final habría que actualizarlo en una PR documental aparte.
 
+**Ficha como expediente (Claude, 2026-12-14, rama `feature/entry-expediente`; petición de Manuel: «las fichas se sobreponen, están apelotonadas, con poca información y aplanadas»; decisiones tras `grill-me`: expediente largo con plantilla por categoría; orden de bloques fichas → listas de apartado → glifos y salas → universos → Valve):**
+
+- _Qué cambia:_ `EntryStage` deja de tener pestañas y panel (eran lo que se montaba sobre el visor y el comparador HD/Original): ahora es solo el marco del visor. Debajo, `EntryExpediente` pone un índice lateral fijo (en móvil, una fila) y todas las secciones siempre visibles y numeradas (§01…): Niveles del capítulo (en los mapas), Datos, Desarrollo y curiosidades, Aparece en, Relacionado y Fuentes. Se retira la ficha «clásica» y sus secciones duplicadas.
+- _Datos:_ `EntryFacts` pinta cada dato en su casilla y, si la ficha tiene cifras por dificultad, tres barras (daño de un arma, salud de un enemigo) en lugar de «10 / 10 / 10»; la lógica es `getEntryDifficulty` (3 pruebas). «Aparece en» pasa a tarjetas por juego.
+- _Comprobado:_ 317 pruebas, tsc, eslint y Prettier; capturas a 1440 y 390 px de un arma, un personaje y un enemigo sin errores de página; las fichas de arma, personaje, enemigo, mapa con niveles y clase responden 200 con el expediente y sin restos de las pestañas. Sin `npm run build` local, sin teclado completo y sin revisión de Codex.
+- _Límites:_ la cantidad de información sigue siendo la que hay en los datos (por ejemplo, Gordon Freeman solo trae afiliación y diseño); más contenido pide investigación con fuente. Las apariciones sin resumen propio (Half-Life 1 en Gordon) salen como una tarjeta con solo el nombre. No se tocó la plantilla de fichas fuera de los universos con mundo más allá del expediente. **Siguiente:** listas de apartado (tarjetas con más información y sin óvalos vacíos).
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

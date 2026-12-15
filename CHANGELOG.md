@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- La ficha de un arma, personaje, enemigo o mapa es un expediente: sin pestañas encima del visor, con un índice lateral y todas las secciones a la vista, y con barras para el daño y la salud por dificultad.
+
 - Las composiciones propias de apartado (registro de incidentes de Half-Life 1 y panel de cámaras de Portal) se eligen en un registro (`src/data/section-presentations.ts`) en vez de comparar el juego a mano, y `docs/identity-bible.md` recoge la identidad de cada saga.
 
 - Muestra de diseño final: los mapas de Half-Life 1 son un registro de incidentes por capítulos y los de Portal, un panel de cámaras de Aperture Science.
