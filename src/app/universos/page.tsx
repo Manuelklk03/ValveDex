@@ -114,32 +114,35 @@ export default function UniversesPage() {
                       </>
                     )}
                   </p>
-                  {logo && (
-                    <span
-                      className={styles["universes-page__logo"]}
-                      style={
-                        logo.plate
-                          ? ({ "--plate": logo.plate } as CSSProperties)
-                          : undefined
-                      }
-                      aria-hidden="true"
-                    >
-                      <Image
-                        src={logo.src}
-                        alt=""
-                        width={640}
-                        height={Math.round(640 * logo.aspect)}
-                        className={
-                          logo.original
-                            ? undefined
-                            : styles["universes-page__logo-silhouette"]
-                        }
-                      />
-                    </span>
-                  )}
                   <div className={styles["universes-page__intro-block"]}>
-                    <h2 className={styles["universes-page__name"]}>
-                      {universe.name}
+                    {/* El logotipo ya dice el nombre de la saga: hace de título y no se repite en texto */}
+                    <h2
+                      className={`${styles["universes-page__name"]} ${logo ? styles["universes-page__name--logo"] : ""}`}
+                    >
+                      {logo ? (
+                        <span
+                          className={styles["universes-page__logo"]}
+                          style={
+                            {
+                              "--logo-width": `${logo.listWidth}rem`,
+                            } as CSSProperties
+                          }
+                        >
+                          <Image
+                            src={logo.lightSrc ?? logo.src}
+                            alt={universe.name}
+                            width={640}
+                            height={Math.round(640 * logo.aspect)}
+                            className={
+                              logo.original
+                                ? undefined
+                                : styles["universes-page__logo-silhouette"]
+                            }
+                          />
+                        </span>
+                      ) : (
+                        universe.name
+                      )}
                     </h2>
                     <p className={styles["universes-page__summary"]}>
                       {universe.description}

@@ -204,17 +204,15 @@
   align-items: start;
 }
 
-/* Logotipo oficial de la saga (el mismo del mapa); los que no se leen sobre oscuro llevan su placa */
+/* Logotipo oficial de la saga: hace de título y se lee directamente sobre el fondo de la franja */
 .universes-page__logo {
   display: inline-grid;
   justify-self: start;
-  padding: 0.5rem 0.75rem;
-  background: var(--plate, transparent);
 }
 
 .universes-page__logo img {
   display: block;
-  width: 9.5rem;
+  width: var(--logo-width, 9.5rem);
   max-width: 100%;
   height: auto;
 }
@@ -247,6 +245,12 @@
   letter-spacing: -0.01em;
   line-height: 0.95;
   color: var(--saga);
+}
+
+/* Título con logotipo: sin el tamaño ni el color del título de texto */
+.universes-page__name--logo {
+  margin: 0;
+  line-height: 0;
 }
 
 .universes-page__summary {

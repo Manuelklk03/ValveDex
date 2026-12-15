@@ -163,6 +163,10 @@ export const officialLogos: Record<
     scale?: number;
     // Placa de color detrás, para los logotipos que no se leen sobre el terreno
     plate?: string;
+    // Versión del logotipo pensada para fondo oscuro (la lista de universos la usa en lugar de la placa)
+    lightSrc?: string;
+    // Ancho del logotipo en la lista de universos, en rem: los muy apaisados necesitan más
+    listWidth: number;
   }
 > = {
   // Los de cada saga son neutrales: el nombre de la saga, no el de un juego concreto (el de Team Fortress es el de TF2 sin el «2»)
@@ -172,6 +176,7 @@ export const officialLogos: Record<
     original: true,
     scale: 1.7,
     plate: "#0d1016",
+    listWidth: 22,
   },
   portal: {
     src: "/images/decor/logo-portal.webp",
@@ -179,21 +184,26 @@ export const officialLogos: Record<
     original: true,
     scale: 0.75,
     plate: "#f2f5f8",
+    lightSrc: "/images/decor/logo-portal-light.webp",
+    listWidth: 12,
   },
   "team-fortress": {
     src: "/images/decor/logo-team-fortress.webp",
     aspect: 300 / 1200,
     original: true,
+    listWidth: 15,
   },
   "left-4-dead": {
     src: "/images/decor/logo-left-4-dead.webp",
     aspect: 194 / 640,
     original: true,
+    listWidth: 12.5,
   },
   "counter-strike": {
     src: "/images/decor/logo-counter-strike.webp",
     aspect: 74 / 640,
     original: false,
+    listWidth: 24,
   },
 };
 
