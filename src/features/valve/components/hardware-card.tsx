@@ -1,16 +1,7 @@
-import type {
-  ValveHardware,
-  ValveHardwareCategory,
-} from "@/domain/valve-hardware";
+import Link from "next/link";
+import type { ValveHardware } from "@/domain/valve-hardware";
+import { hardwareCategoryLabels } from "@/features/valve/hardware-category-labels";
 import styles from "./hardware-card.module.css";
-
-const categoryLabels: Record<ValveHardwareCategory, string> = {
-  controller: "Controlador",
-  streaming: "Transmisión",
-  pc: "Ordenador y SO",
-  vr: "Realidad Virtual",
-  handheld: "Portátil",
-};
 
 export function HardwareCard({ hardware }: { hardware: ValveHardware }) {
   return (
@@ -24,14 +15,19 @@ export function HardwareCard({ hardware }: { hardware: ValveHardware }) {
         <div className={styles["hardware-card__meta"]}>
           <span className={styles["hardware-card__year"]}>{hardware.year}</span>
           <span className={styles["hardware-card__category"]}>
-            {categoryLabels[hardware.category]}
+            {hardwareCategoryLabels[hardware.category]}
           </span>
         </div>
         <h2
           id={`hw-title-${hardware.id}`}
           className={styles["hardware-card__title"]}
         >
-          {hardware.name}
+          <Link
+            href={`/valve/hardware/${hardware.slug}`}
+            className={styles["hardware-card__title-link"]}
+          >
+            {hardware.name}
+          </Link>
         </h2>
         <p className={styles["hardware-card__tagline"]}>{hardware.tagline}</p>
       </header>
