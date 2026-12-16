@@ -41,10 +41,13 @@ export default async function ValveDevicePage({
   const index = devices.findIndex((item) => item.id === device.id);
   const previous = devices[index - 1];
   const next = devices[index + 1];
-  const milestones = getMilestonesMentioning(device.name, {
-    aroundYear: device.year,
-    titleOnly: true,
-  });
+  const milestones = getMilestonesMentioning(
+    device.name.replace(/\s*\(.*\)$/, ""),
+    {
+      aroundYear: device.year,
+      titleOnly: true,
+    },
+  );
 
   return (
     <main>
