@@ -8,6 +8,20 @@ describe("get-valve-links", () => {
     expect(getMilestonesMentioning("steam deck")).toEqual(withAccent);
   });
 
+  it("acota por año y por título para no mezclar productos con el mismo nombre", () => {
+    const deck = getMilestonesMentioning("Steam Controller", {
+      aroundYear: 2015,
+      titleOnly: true,
+    });
+    expect(deck.length).toBeGreaterThan(0);
+    expect(deck.every((m) => Math.abs(m.year - 2015) <= 1)).toBe(true);
+    const later = getMilestonesMentioning("Steam Controller", {
+      aroundYear: 2026,
+      titleOnly: true,
+    });
+    expect(later.every((m) => m.year >= 2025)).toBe(true);
+  });
+
   it("devuelve vacío si nadie lo nombra", () => {
     expect(getMilestonesMentioning("zzz-no-existe")).toEqual([]);
     expect(getEntryCreditsFor("zzz-no-existe")).toEqual([]);

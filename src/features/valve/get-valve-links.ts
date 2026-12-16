@@ -7,14 +7,29 @@ function normalize(text: string): string {
   return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
 
-// Hitos de la historia cuyo título o descripción nombran el término (sin tildes ni mayúsculas)
-export function getMilestonesMentioning(term: string): Milestone[] {
-  const needle = normalize(term);
-  return getValveMilestones().filter((milestone) =>
-    normalize(`${milestone.title} ${milestone.description}`).includes(needle),
-  );
-}
+type MentionOptions = {
+  // Un dispositivo solo cuenta los hitos de su época: «Steam Controller» existe en 2015 y en 2026
+  aroundYear?: number;
+  // Sin descripción: el título nombra el producto; la descripción puede citarlo de pasada
+  titleOnly?: boolean;
+};
 
+// Hitos de la historia que nombran el término (sin tildes ni mayúsculas)
+export function getMilestonesMentioning(
+  term: string,
+  { aroundYear, titleOnly = false }: MentionOptions = {},
+): Milestone[] {
+  const needle = normalize(term);
+  return getValveMilestones().filter((milestone) => {
+    if (aroundYear !== undefined && Math.abs(milestone.year - aroundYear) > 1) {
+      return false;
+    }
+    const text = titleOnly
+      ? milestone.title
+      : `${milestone.title} ${milestone.description}`;
+    return normalize(text).includes(needle);
+  });
+}
 export type EntryCredit = { entry: Entry; role: "Diseño" | "Voz" };
 
 // Fichas que acreditan a la persona como diseñadora o actriz de voz; los datos ya vienen con su fuente
