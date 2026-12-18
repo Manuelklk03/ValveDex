@@ -121,7 +121,7 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
                                   : "Persona"}
                               </span>
                               {link.label}
-                              <span aria-hidden="true"> →</span>
+                              <span aria-hidden="true">{"\u00a0"}→</span>
                             </Link>
                           </li>
                         ))}
