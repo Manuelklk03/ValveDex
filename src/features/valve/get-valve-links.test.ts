@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   getEntryCreditsFor,
   getMilestoneLinks,
+  getMilestonesForDevice,
   getMilestonesMentioning,
 } from "./get-valve-links";
 import { getValveMilestones } from "./get-valve-milestones";
@@ -71,5 +72,14 @@ describe("get-valve-links", () => {
     const hrefs = getMilestoneLinks(oled!).map((l) => l.href);
     expect(hrefs).toContain("/valve/hardware/steam-deck-oled");
     expect(hrefs).not.toContain("/valve/hardware/steam-deck");
+  });
+
+  it("la ficha de un dispositivo no recoge los hitos de su variante más específica", () => {
+    const deck = getMilestonesForDevice("steam-deck").map((m) => m.title);
+    expect(deck).toContain("Steam Deck");
+    expect(deck).not.toContain("Steam Deck OLED");
+    expect(
+      getMilestonesForDevice("steam-deck-oled").map((m) => m.title),
+    ).toEqual(["Steam Deck OLED"]);
   });
 });

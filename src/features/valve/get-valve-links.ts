@@ -99,3 +99,12 @@ export function getMilestoneLinks(milestone: Milestone): MilestoneLink[] {
 
   return [...devices, ...people];
 }
+
+// Hitos de un dispositivo: los mismos que lo enlazan desde la historia, así que un nombre más largo
+// («Steam Deck OLED») no cuenta para el más corto («Steam Deck»)
+export function getMilestonesForDevice(slug: string): Milestone[] {
+  const href = `/valve/hardware/${slug}`;
+  return getValveMilestones().filter((milestone) =>
+    getMilestoneLinks(milestone).some((link) => link.href === href),
+  );
+}

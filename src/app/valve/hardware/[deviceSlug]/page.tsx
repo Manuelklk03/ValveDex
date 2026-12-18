@@ -8,7 +8,7 @@ import {
   getValveHardware,
   getValveHardwareBySlug,
 } from "@/features/valve/get-valve-hardware";
-import { getMilestonesMentioning } from "@/features/valve/get-valve-links";
+import { getMilestonesForDevice } from "@/features/valve/get-valve-links";
 import styles from "../../valve-page.module.css";
 
 // Next 16.4 avisa en desarrollo de que `params` se lee fuera de Suspense; la página se genera entera
@@ -41,13 +41,7 @@ export default async function ValveDevicePage({
   const index = devices.findIndex((item) => item.id === device.id);
   const previous = devices[index - 1];
   const next = devices[index + 1];
-  const milestones = getMilestonesMentioning(
-    device.name.replace(/\s*\(.*\)$/, ""),
-    {
-      aroundYear: device.year,
-      titleOnly: true,
-    },
-  );
+  const milestones = getMilestonesForDevice(device.slug);
 
   return (
     <main>
