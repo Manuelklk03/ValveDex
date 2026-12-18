@@ -11,6 +11,7 @@ import { GameDossier } from "@/features/games/components/game-dossier";
 import { GameHero } from "@/features/games/components/game-hero";
 import { getDossierLook } from "@/features/games/dossier-looks";
 import { GameShelf } from "@/features/universes/components/game-shelf";
+import { engineNotes } from "@/data/engine-notes";
 import { UniverseStage } from "@/features/universes/components/universe-stage";
 import { getUniverseOverview } from "@/features/universes/get-universe-overview";
 import {
@@ -175,6 +176,7 @@ export default async function UniversePage({
             <UniverseStage
               key={stage.id}
               stage={stage}
+              engineNote={engineNotes[stage.name]}
               gameCount={stageGames.length}
               years={stageYears(stageGames) || undefined}
               number={index + 1}

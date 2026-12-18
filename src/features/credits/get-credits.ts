@@ -3,6 +3,7 @@ import { gameCovers } from "@/data/game-covers";
 import { entries } from "@/data/entries";
 import { gameLore } from "@/data/game-lore";
 import { games } from "@/data/games";
+import { engineNotes } from "@/data/engine-notes";
 import { steamEras } from "@/data/steam-eras";
 import { valveMilestones } from "@/data/valve-milestones";
 import { valvePeople } from "@/data/valve-people";
@@ -59,6 +60,9 @@ function collectSourceUses(): { source: Source; usedIn: string }[] {
     ),
     ...valveHardware.flatMap((hardware) =>
       hardware.sources.map((source) => ({ source, usedIn: hardware.name })),
+    ),
+    ...Object.entries(engineNotes).flatMap(([engine, note]) =>
+      note.sources.map((source) => ({ source, usedIn: `Motor ${engine}` })),
     ),
   ];
 }

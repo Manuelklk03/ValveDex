@@ -1,9 +1,12 @@
 import type { ReactNode } from "react";
+import type { EngineNote } from "@/domain/engine-note";
 import type { UniverseStage as UniverseStageData } from "@/domain/universe-stage";
 import styles from "./universe-stage.module.css";
 
 type UniverseStageProps = {
   stage: UniverseStageData;
+  // Nota del motor de la etapa, con su fuente
+  engineNote?: EngineNote;
   gameCount: number;
   // Años de sus juegos («1998–2001»); vacío si aún no tiene ninguno
   years?: string;
@@ -18,6 +21,7 @@ type UniverseStageProps = {
 // Etapa de un universo: su placa y sus dossiers, o un expediente cerrado si aún no tiene juegos
 export function UniverseStage({
   stage,
+  engineNote,
   gameCount,
   years,
   number,
@@ -59,6 +63,23 @@ export function UniverseStage({
         </h2>
         <p className={styles["universe-stage__subtitle"]}>{stage.subtitle}</p>
         <p className={styles["universe-stage__summary"]}>{stage.summary}</p>
+        {engineNote && (
+          <p className={styles["universe-stage__engine"]}>
+            <span className={styles["universe-stage__engine-label"]}>
+              El motor
+            </span>
+            {engineNote.text}{" "}
+            {engineNote.sources.map((source) => (
+              <a
+                key={source.url}
+                href={source.url}
+                className={styles["universe-stage__engine-source"]}
+              >
+                {source.title}
+              </a>
+            ))}
+          </p>
+        )}
         <p className={styles["universe-stage__meta"]}>
           {isAvailable
             ? `${years ? `${years} · ` : ""}${gameCount} ${gameCount === 1 ? "juego" : "juegos"}`
