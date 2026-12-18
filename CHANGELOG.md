@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Valve: cada hito de la historia enlaza con las páginas de dispositivo y de persona que nombra.
+
 - Valve: cada dispositivo de hardware tiene su página (`/valve/hardware/<dispositivo>`) y las fichas de persona muestran los hitos de la historia que las nombran y las fichas donde figuran como diseñadoras o actores de voz.
 
 - Universos: cada etapa (GoldSrc, Source y Source 2) muestra una nota «El motor» con su fuente, y esas fuentes salen en créditos.
