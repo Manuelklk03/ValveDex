@@ -472,6 +472,12 @@ pm run check (244 pruebas) y capturas a 1440 px de la lista y de /universos/half
 - _Comprobado:_ 329 pruebas, tsc, eslint y Prettier; capturas a 1440 px de `/valve/hardware/steam-deck` (3 hitos) y `/valve/personas/marc-laidlaw` (fichas de diseño) sin errores de página ni desborde. No se ha ejecutado `npm run build` local ni revisado 390 px, teclado ni lector de pantalla; sin revisión de Codex.
 - _Límites:_ el cruce es por nombre en el texto: las personas sin coincidencia (Kim Swift, Chet Faliszek, Robin Walker, Jeep Barnett…) no muestran las secciones nuevas; los hitos enlazan a `/valve/historia` sin ancla; la historia, Steam y las épocas siguen igual y las personas sin foto siguen con iniciales. **Siguiente (en orden):** «qué cambia» entre etapas con fuente y, después, glifos y salas del hub.
 
+**El motor de cada etapa (Claude, 2026-12-18, rama `feature/engine-notes`; segundo bloque de «universos por dentro», en el orden pedido por Manuel):**
+
+- _Qué cambia:_ cada etapa de la página de un universo (GoldSrc, Source, Source 2) lleva una nota «El motor» con su fuente: de qué motor viene, cuándo debutó y qué juegos lo usan (`src/data/engine-notes.ts`, tipo `EngineNote` en `src/domain/engine-note.ts`, clave: el nombre de la etapa). Salen de la introducción de los artículos de Wikipedia en inglés de GoldSrc, Source y Source 2, traducidos sin añadir nada; las tres fuentes figuran en `/creditos` («Motor GoldSrc»…). Una prueba exige nota con texto y fuentes `https` para cada etapa de `universe-stages.ts`.
+- _Comprobado:_ 327 pruebas, eslint y Prettier; capturas a 1440 px de `/universos/half-life` con la nota en las tres etapas, sin errores de página ni desborde; las páginas de Portal, Counter-Strike, Left 4 Dead y Team Fortress también la muestran y `/creditos` lista las fuentes. `tsc` solo da errores de tipos generados de `.next/dev` de otra rama. No se ha ejecutado `npm run build` local ni revisado 390 px, teclado ni lector de pantalla; sin revisión de Codex.
+- _Límites:_ las fuentes cuentan el linaje de cada motor (sucesión, fechas, juegos), no los cambios técnicos entre ellos (física, iluminación, rendimiento…): contarlos pide fuentes técnicas que no se han leído, así que no se han escrito. La nota es la misma en todos los universos que usan ese motor. **Siguiente (en orden):** glifos y salas del hub cuando Codex entregue el lote 2 (brief en `docs/assets-brief-2.md`).
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

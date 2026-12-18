@@ -427,3 +427,28 @@
   outline: 2px solid var(--foreground);
   outline-offset: 2px;
 }
+
+/* Nota del motor: rótulo en monoespaciada y la fuente al final */
+.universe-stage__engine {
+  max-width: 60ch;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.universe-stage__engine-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--stage-color);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.universe-stage__engine-source {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
