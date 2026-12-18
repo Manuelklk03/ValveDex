@@ -150,3 +150,74 @@
   font-size: 0.8125rem;
   line-height: 1.4;
 }
+
+/* Filas de hitos y fichas relacionadas */
+.valve-page__related {
+  display: grid;
+  border-top: 1px solid var(--border);
+}
+
+.valve-page__related-item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.valve-page__related-year,
+.valve-page__related-role {
+  color: var(--muted);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.valve-page__related-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+}
+
+.valve-page__related-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Especificaciones de un dispositivo */
+.valve-page__specs {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+
+.valve-page__spec {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 40rem) {
+  .valve-page__spec {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+}
+
+.valve-page__spec-label {
+  color: var(--muted);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Anterior y siguiente dispositivo */
+.valve-page__pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}

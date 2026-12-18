@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ValveHero } from "@/features/valve/components/valve-hero";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   getValvePeople,
   getValvePersonBySlug,
 } from "@/features/valve/get-valve-people";
+import {
+  getEntryCreditsFor,
+  getMilestonesMentioning,
+} from "@/features/valve/get-valve-links";
 import styles from "../../valve-page.module.css";
 
 // Next 16.4 avisa en desarrollo de que `params` se lee fuera de Suspense; la página se genera entera
@@ -39,6 +44,9 @@ export default async function ValvePersonPage({
   const person = getValvePersonBySlug(personSlug);
 
   if (!person) return notFound();
+
+  const milestones = getMilestonesMentioning(person.name);
+  const credits = getEntryCreditsFor(person.name);
 
   return (
     <main>
@@ -96,6 +104,69 @@ export default async function ValvePersonPage({
         }
       />
       <div className={styles["valve-page"]}>
+        {milestones.length > 0 && (
+          <section
+            className={styles["valve-page__section"]}
+            aria-labelledby="history-title"
+          >
+            <h2
+              id="history-title"
+              className={styles["valve-page__section-title"]}
+            >
+              En la historia de Valve
+            </h2>
+            <ul className={styles["valve-page__related"]}>
+              {milestones.map((milestone) => (
+                <li
+                  key={milestone.id}
+                  className={styles["valve-page__related-item"]}
+                >
+                  <span className={styles["valve-page__related-year"]}>
+                    {milestone.year}
+                  </span>
+                  <Link
+                    href="/valve/historia"
+                    className={styles["valve-page__related-link"]}
+                  >
+                    {milestone.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {credits.length > 0 && (
+          <section
+            className={styles["valve-page__section"]}
+            aria-labelledby="credits-title"
+          >
+            <h2
+              id="credits-title"
+              className={styles["valve-page__section-title"]}
+            >
+              Fichas donde figura
+            </h2>
+            <ul className={styles["valve-page__related"]}>
+              {credits.map(({ entry, role }) => (
+                <li
+                  key={`${entry.id}-${role}`}
+                  className={styles["valve-page__related-item"]}
+                >
+                  <span className={styles["valve-page__related-role"]}>
+                    {role}
+                  </span>
+                  <Link
+                    href={`/fichas/${entry.slug}`}
+                    className={styles["valve-page__related-link"]}
+                  >
+                    {entry.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <section
           className={styles["valve-page__section"]}
           aria-labelledby="sources-title"
