@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { Milestone } from "@/domain/milestone";
+import type { MilestoneLink } from "@/features/valve/get-valve-links";
 import {
   milestoneKindLabels,
   type MilestoneKind,
@@ -11,6 +13,8 @@ import styles from "./history-line.module.css";
 export type HistoryMilestone = Milestone & {
   kind: MilestoneKind;
   color: string;
+  // Páginas de dispositivo o de persona que el hito nombra
+  links: MilestoneLink[];
 };
 
 type HistoryLineProps = {
@@ -101,6 +105,28 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
                     <p className={styles["history-line__text"]}>
                       {milestone.description}
                     </p>
+                    {milestone.links.length > 0 && (
+                      <ul className={styles["history-line__links"]}>
+                        {milestone.links.map((link) => (
+                          <li key={link.href}>
+                            <Link
+                              href={link.href}
+                              className={styles["history-line__link"]}
+                            >
+                              <span
+                                className={styles["history-line__link-kind"]}
+                              >
+                                {link.kind === "device"
+                                  ? "Dispositivo"
+                                  : "Persona"}
+                              </span>
+                              {link.label}
+                              <span aria-hidden="true"> →</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}{" "}
                     <p className={styles["history-line__sources"]}>
                       Fuente:{" "}
                       {milestone.sources.map((source, index) => (
