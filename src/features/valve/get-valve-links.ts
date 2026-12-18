@@ -68,18 +68,27 @@ export function getMilestoneLinks(milestone: Milestone): MilestoneLink[] {
   const title = normalize(milestone.title);
   const text = normalize(`${milestone.title} ${milestone.description}`);
 
-  const devices = getValveHardware()
-    .filter(
-      (device) =>
-        Math.abs(device.year - milestone.year) <= 1 &&
-        title.includes(normalize(device.name.replace(/\s*\(.*\)$/, ""))),
-    )
+  const matched = getValveHardware()
     .map((device) => ({
+      device,
+      term: normalize(device.name.replace(/\s*\(.*\)$/, "")),
+    }))
+    .filter(({ term }) => title.includes(term))
+    .filter(({ device }) => Math.abs(device.year - milestone.year) <= 1);
+
+  // Si un nombre contiene a otro («Steam Deck OLED» y «Steam Deck»), solo cuenta el más específico
+  const devices = matched
+    .filter(
+      ({ term }) =>
+        !matched.some(
+          ({ term: other }) => other !== term && other.includes(term),
+        ),
+    )
+    .map(({ device }) => ({
       label: device.name,
       href: `/valve/hardware/${device.slug}`,
       kind: "device" as const,
     }));
-
   const people = getValvePeople()
     .filter((person) => text.includes(normalize(person.name)))
     .map((person) => ({

@@ -62,4 +62,14 @@ describe("get-valve-links", () => {
     expect(hrefs).toContain("/valve/hardware/steam-controller-2026");
     expect(hrefs).not.toContain("/valve/hardware/steam-controller");
   });
+
+  it("si un nombre contiene a otro enlaza solo con el más específico", () => {
+    const oled = getValveMilestones().find(
+      (m) => m.title === "Steam Deck OLED",
+    );
+    expect(oled).toBeDefined();
+    const hrefs = getMilestoneLinks(oled!).map((l) => l.href);
+    expect(hrefs).toContain("/valve/hardware/steam-deck-oled");
+    expect(hrefs).not.toContain("/valve/hardware/steam-deck");
+  });
 });
