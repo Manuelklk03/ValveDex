@@ -1,5 +1,7 @@
 import { getEntries } from "@/features/catalog/get-entries";
+import { getValveHardware } from "@/features/valve/get-valve-hardware";
 import { getValveMilestones } from "@/features/valve/get-valve-milestones";
+import { getValvePeople } from "@/features/valve/get-valve-people";
 import type { Entry } from "@/domain/entry";
 import type { Milestone } from "@/domain/milestone";
 
@@ -53,4 +55,38 @@ export function getEntryCreditsFor(name: string): EntryCredit[] {
   }
 
   return credits;
+}
+
+export type MilestoneLink = {
+  label: string;
+  href: string;
+  kind: "device" | "person";
+};
+
+// Páginas de Valve que un hito nombra: los dispositivos de su época (por título) y las personas (por título o texto)
+export function getMilestoneLinks(milestone: Milestone): MilestoneLink[] {
+  const title = normalize(milestone.title);
+  const text = normalize(`${milestone.title} ${milestone.description}`);
+
+  const devices = getValveHardware()
+    .filter(
+      (device) =>
+        Math.abs(device.year - milestone.year) <= 1 &&
+        title.includes(normalize(device.name.replace(/\s*\(.*\)$/, ""))),
+    )
+    .map((device) => ({
+      label: device.name,
+      href: `/valve/hardware/${device.slug}`,
+      kind: "device" as const,
+    }));
+
+  const people = getValvePeople()
+    .filter((person) => text.includes(normalize(person.name)))
+    .map((person) => ({
+      label: person.name,
+      href: `/valve/personas/${person.slug}`,
+      kind: "person" as const,
+    }));
+
+  return [...devices, ...people];
 }

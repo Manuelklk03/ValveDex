@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { getEntryCreditsFor, getMilestonesMentioning } from "./get-valve-links";
+import {
+  getEntryCreditsFor,
+  getMilestoneLinks,
+  getMilestonesMentioning,
+} from "./get-valve-links";
+import { getValveMilestones } from "./get-valve-milestones";
 
 describe("get-valve-links", () => {
   it("encuentra hitos sin importar tildes ni mayúsculas", () => {
@@ -39,5 +44,22 @@ describe("get-valve-links", () => {
         expect(["characters", "maps"]).toContain(entry.category);
       }
     }
+  });
+
+  it("enlaza cada hito con el dispositivo de su época y no con el homónimo", () => {
+    const milestones = getValveMilestones();
+    const deck = milestones.find(
+      (m) => m.title === "Presentación de Steam Deck",
+    );
+    expect(deck).toBeDefined();
+    expect(getMilestoneLinks(deck!).map((l) => l.href)).toContain(
+      "/valve/hardware/steam-deck",
+    );
+
+    const later = milestones.find((m) => m.title === "Nuevo Steam Controller");
+    expect(later).toBeDefined();
+    const hrefs = getMilestoneLinks(later!).map((l) => l.href);
+    expect(hrefs).toContain("/valve/hardware/steam-controller-2026");
+    expect(hrefs).not.toContain("/valve/hardware/steam-controller");
   });
 });
