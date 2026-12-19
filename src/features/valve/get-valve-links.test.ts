@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   getEntryCreditsFor,
+  getMilestoneGame,
   getMilestoneLinks,
   getMilestonesForDevice,
   getMilestonesMentioning,
 } from "./get-valve-links";
+import { milestoneGames } from "@/data/milestone-kinds";
 import { getValveMilestones } from "./get-valve-milestones";
 
 describe("get-valve-links", () => {
@@ -81,5 +83,45 @@ describe("get-valve-links", () => {
     expect(
       getMilestonesForDevice("steam-deck-oled").map((m) => m.title),
     ).toEqual(["Steam Deck OLED"]);
+  });
+});
+
+describe("getMilestoneGame", () => {
+  it("cada hito de juego apunta a un hito real, a un juego con portada y a su hub", () => {
+    const ids = new Set(getValveMilestones().map((milestone) => milestone.id));
+
+    for (const milestoneId of Object.keys(milestoneGames)) {
+      expect(ids.has(milestoneId), milestoneId).toBe(true);
+
+      const game = getMilestoneGame(milestoneId);
+      expect(game?.cover, milestoneId).toBeDefined();
+      expect(game?.href, milestoneId).toMatch(/^\/universos\/[^/]+\/[^/]+$/);
+    }
+  });
+
+  it("cada hito de juego lleva al hub de su propio juego", () => {
+    expect(
+      Object.fromEntries(
+        Object.keys(milestoneGames).map((id) => [
+          id,
+          getMilestoneGame(id)?.href,
+        ]),
+      ),
+    ).toEqual({
+      "half-life-release": "/universos/half-life/half-life",
+      "team-fortress-classic": "/universos/team-fortress/team-fortress-classic",
+      "counter-strike-beta": "/universos/counter-strike/counter-strike",
+      "half-life-2-release": "/universos/half-life/half-life-2",
+      "left-4-dead-release": "/universos/left-4-dead/left-4-dead",
+      "portal-2-release": "/universos/portal/portal-2",
+      "csgo-release":
+        "/universos/counter-strike/counter-strike-global-offensive",
+      "half-life-alyx": "/universos/half-life/alyx",
+      "counter-strike-2": "/universos/counter-strike/counter-strike-2",
+    });
+  });
+
+  it("un hito que no es de un solo juego no tiene portada", () => {
+    expect(getMilestoneGame("valve-founded")).toBeUndefined();
   });
 });

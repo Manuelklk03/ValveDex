@@ -51,3 +51,17 @@ export const milestoneKinds: Record<string, KindEntry> = {
   "steam-machine-2026-release": hardware,
   "steam-frame-2026-release": hardware,
 };
+
+// Hitos que son el lanzamiento de un solo juego del catálogo: su portada y su hub salen en la historia. Es una
+// lista explícita y no una búsqueda por nombre, porque «Half-Life» aparece en casi todos los hitos
+export const milestoneGames: Record<string, string> = {
+  "half-life-release": "half-life",
+  "team-fortress-classic": "team-fortress-classic",
+  "counter-strike-beta": "counter-strike",
+  "half-life-2-release": "half-life-2",
+  "left-4-dead-release": "left-4-dead",
+  "portal-2-release": "portal-2",
+  "csgo-release": "counter-strike-global-offensive",
+  "half-life-alyx": "half-life-alyx",
+  "counter-strike-2": "counter-strike-2",
+};

@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { getMilestoneKind } from "@/features/valve/get-milestone-kind";
 import { getValveMilestones } from "@/features/valve/get-valve-milestones";
-import { getMilestoneLinks } from "@/features/valve/get-valve-links";
+import {
+  getMilestoneGame,
+  getMilestoneLinks,
+} from "@/features/valve/get-valve-links";
 import { HistoryLine } from "@/features/valve/components/history-line";
 import { ValveHero } from "@/features/valve/components/valve-hero";
 
@@ -16,6 +19,7 @@ export default function ValveHistoryPage() {
     ...milestone,
     ...getMilestoneKind(milestone.id),
     links: getMilestoneLinks(milestone),
+    game: getMilestoneGame(milestone.id),
   }));
 
   return (

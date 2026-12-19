@@ -1,9 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { Milestone } from "@/domain/milestone";
-import type { MilestoneLink } from "@/features/valve/get-valve-links";
+import type {
+  MilestoneGame,
+  MilestoneLink,
+} from "@/features/valve/get-valve-links";
 import {
   milestoneKindLabels,
   type MilestoneKind,
@@ -15,6 +19,8 @@ export type HistoryMilestone = Milestone & {
   color: string;
   // Páginas de dispositivo o de persona que el hito nombra
   links: MilestoneLink[];
+  // El juego cuyo lanzamiento es el hito, con su portada y su hub
+  game?: MilestoneGame;
 };
 
 type HistoryLineProps = {
@@ -86,6 +92,22 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
                     aria-hidden="true"
                   />
                   <article className={styles["history-line__plate"]}>
+                    {milestone.game?.cover && (
+                      <Link
+                        href={milestone.game.href}
+                        className={styles["history-line__cover"]}
+                        aria-label={`Abrir ${milestone.game.name}`}
+                      >
+                        <Image
+                          src={milestone.game.cover.src}
+                          alt=""
+                          width={milestone.game.cover.width}
+                          height={milestone.game.cover.height}
+                          sizes="6rem"
+                          className={styles["history-line__cover-image"]}
+                        />
+                      </Link>
+                    )}
                     <p className={styles["history-line__kind"]}>
                       {milestoneKindLabels[milestone.kind]}
                     </p>
