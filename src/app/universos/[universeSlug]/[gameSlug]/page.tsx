@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { TeamPicker } from "@/components/ui/team-picker";
 import { dossierArt } from "@/data/dossier-art";
 import { ChapterStrip } from "@/features/games/components/chapter-strip";
 import { GameHero } from "@/features/games/components/game-hero";
@@ -23,7 +22,6 @@ import {
   getSectionPreviews,
 } from "@/features/games/get-game-overview";
 import { getGameYearLabel } from "@/features/games/get-game-year-label";
-import { getTeamLeaders } from "@/features/games/get-section-entries";
 import { getSectionGlyphs } from "@/features/games/get-section-glyphs";
 import { getSectionStatuses } from "@/features/games/get-section-statuses";
 import {
@@ -192,8 +190,6 @@ export default async function GamePage({
       )}
 
       <div className={styles["game-page__content"]}>
-        <TeamPicker leaders={getTeamLeaders(game.id)} />
-
         <StatStrip stats={stats} />
 
         {!look && (

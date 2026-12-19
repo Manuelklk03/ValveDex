@@ -5,6 +5,7 @@ import {
   leaderIds,
   mercenaryIds,
   neutralIds,
+  unselectableTeamIds,
 } from "@/data/game-teams";
 import {
   getEntries,
@@ -76,16 +77,22 @@ export function getSectionEntries(
         teamIds.includes(id),
       );
 
+      // Una ficha ligada solo a un equipo que no se elige (GRAY) sale para todos, con su grupo
+      const selectable = bound.filter((id) => !unselectableTeamIds.has(id));
+      const forEveryone = bound.length > 0 && selectable.length === 0;
+
       // Los robots y las criaturas son enemigos de todos los equipos, no personajes de ninguno
       if (entry.category === "enemies") {
         if (category !== "enemies") return [];
-        // Los ligados a un equipo (los robots de GRAY) siguen agrupados como «Robots» y solo los ven sus rivales
+        // Los robots de GRAY siguen agrupados como «Robots» y los ven RED y BLU
         if (bound.length === 0) return [plain(entry)];
 
         return [
           {
             ...plain(entry),
-            teams: teamIds.filter((id) => !bound.includes(id)),
+            teams: forEveryone
+              ? undefined
+              : teamIds.filter((id) => !bound.includes(id)),
             group: "robots",
           },
         ];
@@ -99,7 +106,12 @@ export function getSectionEntries(
       if (category !== "characters") return [];
 
       return [
-        { entry, teams: bound, isRival: false, group: getGroup(entry, true) },
+        {
+          entry,
+          teams: forEveryone ? undefined : selectable,
+          isRival: false,
+          group: getGroup(entry, true),
+        },
       ];
     })
     .sort(byGroup);

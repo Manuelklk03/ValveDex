@@ -488,6 +488,14 @@ pm run check (244 pruebas) y capturas a 1440 px de la lista y de /universos/half
 
 **Hitos de la ficha de dispositivo sin mezclar variantes (Claude, 2026-12-18, rama `fix/device-milestones`; hallazgo de la revisión automática de Codex al cerrar la sesión):** la ficha de Steam Deck seguía recogiendo el hito «Steam Deck OLED» porque su página usaba el filtro antiguo (nombre en el título y ±1 año), distinto del de los enlaces de la historia. `getMilestonesForDevice` (`src/features/valve/get-valve-links.ts`) reutiliza `getMilestoneLinks`: un dispositivo solo recoge los hitos que lo enlazan desde la historia, así que un nombre más largo no cuenta para el más corto. Comprobado: 334 pruebas (1 nueva), eslint y Prettier; en el servidor local `steam-deck` muestra 2 hitos, `steam-deck-oled` el suyo y los Steam Controller de 2015 y 2026 no se mezclan. Sin `npm run build` local ni revisión de Codex de este arreglo.
 
+**Equipos de Team Fortress sin selector en el hub (Claude, 2026-12-19, rama `feature/tf-teams-simplify`; petición de Manuel: «quitar el selector de equipos en Team Fortress… que se pueda cambiar entre rojo y azul dentro de cada apartado… GRAY dentro de Equipos, no seleccionable… en Enemigos son los mismos para RED y BLU»):**
+
+- _Qué cambia:_ el hub del juego ya no tiene el selector de equipo; RED/BLU (o T/CT en Counter-Strike) se cambian dentro del apartado que depende del equipo (Personajes u Operadores). GRAY deja de ser elegible (`unselectableTeamIds`, `getSelectableTeams` en `game-teams.ts`): sus robots y Gray Mann salen para todos, con su grupo («Robots» en Enemigos, «Líder» en Personajes), y la ficha GRAY sigue en «Equipos». Enemigos de Team Fortress 2 ya no muestra selector.
+- _Comprobado:_ 334 pruebas (la de GRAY se reescribió), eslint, Prettier y tsc; en el servidor local el hub de Team Fortress 2 no tiene «Elige equipo», Personajes tiene 2 opciones (RED y BLU) y Gray Mann, Enemigos no tiene selector y Equipos muestra GRAY. Sin `npm run build` local, sin móvil ni teclado, sin revisión de Codex.
+- _Límite:_ el cambio también quita el selector del hub de Counter-Strike (T/CT), que el resto de apartados conserva.
+
+**Pendientes pedidos por Manuel (2026-12-19), por orden de intención:** (1) historia de Valve más trabajada; (2) hardware: tarjeta entera enlazada a su ficha, fichas con fotos y especificaciones, y el carril de épocas más visible; (3) fotos y capturas en las épocas de Steam y en los hitos de Valve; (4) `/explorar` con más detalle; (5) modelos de Team Fortress Classic por importar; (6) menos assets repetidos por dossier (más assets con Codex, por ejemplo el Gordon de pie en Half-Life 1) y salas de apartado sin la misma foto de mapa; (7) más contenido: lores y fichas con poco texto. La optimización va al final, antes de la 1.0.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

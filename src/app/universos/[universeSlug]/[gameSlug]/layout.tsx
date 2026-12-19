@@ -1,5 +1,5 @@
 import { TeamScope } from "@/components/ui/team-scope";
-import { getGameTeams } from "@/data/game-teams";
+import { getSelectableTeams } from "@/data/game-teams";
 import { GameTheme } from "@/features/games/components/game-theme";
 import {
   getGameBySlug,
@@ -15,7 +15,7 @@ export default async function GameLayout({
   const universe = getUniverseBySlug(universeSlug);
 
   const game = universe ? getGameBySlug(universe.id, gameSlug) : undefined;
-  const teams = game ? getGameTeams(game.id) : [];
+  const teams = game ? getSelectableTeams(game.id) : [];
 
   return (
     <GameTheme gameId={game?.id}>

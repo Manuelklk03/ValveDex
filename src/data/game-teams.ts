@@ -53,6 +53,16 @@ export function getGameTeams(gameId: string): Team[] {
   return gameTeams[gameId] ?? [];
 }
 
+// Equipos que existen en el juego pero no se eligen en el selector: GRAY es el ejército de robots de Mann vs. Machine
+// y se ve en «Equipos»; sus fichas salen para todos
+export const unselectableTeamIds = new Set<string>(["gray"]);
+
+export function getSelectableTeams(gameId: string): Team[] {
+  return getGameTeams(gameId).filter(
+    (team) => !unselectableTeamIds.has(team.id),
+  );
+}
+
 // Equipos en los que se muestra cada ficha; una ficha que no figura aquí se ve en todos
 export const entryTeams: Record<string, string[]> = {
   // Los nueve mercenarios y los de Classic juegan en RED y BLU

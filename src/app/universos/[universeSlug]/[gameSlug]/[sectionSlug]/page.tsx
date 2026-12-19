@@ -8,7 +8,7 @@ import { dossierArt } from "@/data/dossier-art";
 import { engineerBuildings } from "@/data/team-fortress-buildings";
 import { TeamEntryCount } from "@/components/ui/team-entry-count";
 import { TeamPicker } from "@/components/ui/team-picker";
-import { getGameTeams } from "@/data/game-teams";
+import { getSelectableTeams } from "@/data/game-teams";
 import { BuildingList } from "@/features/catalog/components/building-list";
 import { EntryTile } from "@/features/catalog/components/entry-tile";
 import {
@@ -184,7 +184,7 @@ export default async function SectionPage({
     (other) => other.id !== "lore" && hasSectionContent(game.id, other),
   );
 
-  const teams = getGameTeams(game.id);
+  const teams = getSelectableTeams(game.id);
   const items = data.kind === "entries" ? data.entries : [];
   const presentation = getSectionPresentation(game.id, section.id);
   const titles = groupTitles[section.id === "enemies" ? "rival" : "own"];

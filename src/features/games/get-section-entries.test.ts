@@ -53,13 +53,24 @@ describe("getSectionEntries", () => {
     }
   });
 
-  it("GRAY no ve sus propios robots como enemigos, pero sí las criaturas sin equipo", () => {
+  it("GRAY no se elige: sus robots y Gray Mann salen para RED y BLU, sin depender del equipo", () => {
     const game = "team-fortress-2";
+    const robot = getSectionEntries(game, "enemies").find(
+      (item) => item.entry.id === "tf-enemy-scout-robot",
+    );
+    const grayMann = getSectionEntries(game, "characters").find(
+      (item) => item.entry.id === "tf-char-gray-mann",
+    );
 
-    expect(visibleFor(game, "enemies", "gray")).not.toContain(
+    expect(robot?.teams).toBeUndefined();
+    expect(grayMann?.teams).toBeUndefined();
+    expect(grayMann?.group).toBe("leader");
+    expect(visibleFor(game, "enemies", "red")).toContain(
       "tf-enemy-scout-robot",
     );
-    expect(visibleFor(game, "enemies", "gray").length).toBeGreaterThan(0);
+    expect(visibleFor(game, "enemies", "blu")).toContain(
+      "tf-enemy-scout-robot",
+    );
   });
 
   it("los robots de Team Fortress 2 siguen agrupados como robots en Enemigos", () => {

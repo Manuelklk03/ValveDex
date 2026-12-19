@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- El hub de cada juego ya no tiene selector de equipo: RED/BLU (T/CT en Counter-Strike) se eligen dentro de cada apartado. GRAY no se elige y sus robots y su líder salen para todos.
+
 - Valve: cada hito de la historia enlaza con las páginas de dispositivo y de persona que nombra.
 
 - Valve: cada dispositivo de hardware tiene su página (`/valve/hardware/<dispositivo>`) y las fichas de persona muestran los hitos de la historia que las nombran y las fichas donde figuran como diseñadoras o actores de voz.
