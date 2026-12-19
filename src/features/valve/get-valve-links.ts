@@ -2,7 +2,14 @@ import { getEntries } from "@/features/catalog/get-entries";
 import { getValveHardware } from "@/features/valve/get-valve-hardware";
 import { getValveMilestones } from "@/features/valve/get-valve-milestones";
 import { getValvePeople } from "@/features/valve/get-valve-people";
+import { milestoneGames } from "@/data/milestone-kinds";
+import { getGameCover } from "@/data/game-covers";
+import {
+  getGameById,
+  getUniverseById,
+} from "@/features/universes/get-universes";
 import type { Entry } from "@/domain/entry";
+import type { MediaAsset } from "@/domain/media-asset";
 import type { Milestone } from "@/domain/milestone";
 
 function normalize(text: string): string {
@@ -107,4 +114,26 @@ export function getMilestonesForDevice(slug: string): Milestone[] {
   return getValveMilestones().filter((milestone) =>
     getMilestoneLinks(milestone).some((link) => link.href === href),
   );
+}
+
+export type MilestoneGame = {
+  name: string;
+  href: string;
+  cover?: MediaAsset;
+};
+
+// El juego cuyo lanzamiento es el hito, con su hub y su portada; undefined si el hito no es de un solo juego
+export function getMilestoneGame(
+  milestoneId: string,
+): MilestoneGame | undefined {
+  const game = getGameById(milestoneGames[milestoneId] ?? "");
+  const universe = game ? getUniverseById(game.universeId) : undefined;
+
+  if (!game || !universe) return undefined;
+
+  return {
+    name: game.name,
+    href: `/universos/${universe.slug}/${game.slug}`,
+    cover: getGameCover(game.id),
+  };
 }
