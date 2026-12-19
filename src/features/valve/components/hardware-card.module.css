@@ -155,3 +155,33 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* La tarjeta entera es el enlace a la ficha; las fuentes quedan por encima para seguir siendo pulsables */
+.hardware-card__title-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.hardware-card__title-link:focus-visible {
+  outline: none;
+}
+
+.hardware-card:has(.hardware-card__title-link:focus-visible) {
+  outline: 3px solid var(--hw-accent);
+  outline-offset: 3px;
+}
+
+.hardware-card__sources {
+  position: relative;
+  z-index: 1;
+}
+
+.hardware-card__more {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hw-accent);
+}

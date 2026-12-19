@@ -496,6 +496,8 @@ pm run check (244 pruebas) y capturas a 1440 px de la lista y de /universos/half
 
 **Pendientes pedidos por Manuel (2026-12-19), por orden de intención:** (1) historia de Valve más trabajada; (2) hardware: tarjeta entera enlazada a su ficha, fichas con fotos y especificaciones, y el carril de épocas más visible; (3) fotos y capturas en las épocas de Steam y en los hitos de Valve; (4) `/explorar` con más detalle; (5) modelos de Team Fortress Classic por importar; (6) menos assets repetidos por dossier (más assets con Codex, por ejemplo el Gordon de pie en Half-Life 1) y salas de apartado sin la misma foto de mapa; (7) más contenido: lores y fichas con poco texto. La optimización va al final, antes de la 1.0.
 
+**Hardware: tarjeta enlazada y carril más visible (Claude, 2026-12-19, rama `feature/hardware-card-link`; aviso de Manuel: «no se puede acceder a las fichas del hardware» y «la línea de temporadas se nota muy poco»):** en `/valve/hardware` solo el título enlazaba a la ficha y nadie lo veía. Ahora la tarjeta entera es el enlace (capa `::after` del título; las fuentes quedan por encima y siguen pulsables), lleva «Ver la ficha →» y un contorno de foco de 3 px en la tarjeta. El carril cronológico sube de 1 a 3 px de línea, nodos de 17 px con anillo, años más grandes y nombres en color pleno. Comprobado: un clic en el cuerpo de la tarjeta de Steam Link llega a `/valve/hardware/steam-link`; capturas a 1440 px; eslint y Prettier. Sin móvil, teclado completo ni Codex. **Límite:** las fichas de dispositivo siguen sin fotos; necesitan imágenes con licencia (fotos libres de Wikimedia Commons con crédito) o assets de Codex: queda en los pendientes.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

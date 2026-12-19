@@ -33,6 +33,9 @@ export function HardwareCard({ hardware }: { hardware: ValveHardware }) {
       </header>
 
       <p className={styles["hardware-card__summary"]}>{hardware.summary}</p>
+      <p className={styles["hardware-card__more"]} aria-hidden="true">
+        Ver la ficha →
+      </p>
 
       {hardware.specs.length > 0 && (
         <dl className={styles["hardware-card__specs"]}>
