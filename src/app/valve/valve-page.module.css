@@ -88,7 +88,10 @@
 }
 
 .valve-page__section-title {
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  /* La columna del título mide 16rem: «Especificaciones» no cabe a más de 1.5rem */
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  hyphens: auto;
+  overflow-wrap: break-word;
   font-weight: 800;
   font-stretch: 112%;
   letter-spacing: -0.01em;
@@ -220,4 +223,32 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.valve-page__figure {
+  margin: 0 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.valve-page__figure-image {
+  width: 100%;
+  height: auto;
+  max-height: 24rem;
+  object-fit: contain;
+  background: var(--surface);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+}
+
+.valve-page__caption {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.valve-page__caption-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
