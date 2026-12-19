@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ValveHardware } from "@/domain/valve-hardware";
 import { hardwareCategoryLabels } from "@/features/valve/hardware-category-labels";
@@ -11,6 +12,21 @@ export function HardwareCard({ hardware }: { hardware: ValveHardware }) {
       className={styles["hardware-card"]}
       aria-labelledby={`hw-title-${hardware.id}`}
     >
+      {hardware.image && (
+        <figure className={styles["hardware-card__figure"]}>
+          <Image
+            src={hardware.image.src}
+            alt={hardware.image.alt}
+            width={hardware.image.width}
+            height={hardware.image.height}
+            sizes="(min-width: 64rem) 34rem, 100vw"
+            className={styles["hardware-card__image"]}
+          />
+          <figcaption className={styles["hardware-card__caption"]}>
+            {hardware.image.credit?.split(";")[0]} · {hardware.image.license}
+          </figcaption>
+        </figure>
+      )}
       <header className={styles["hardware-card__header"]}>
         <div className={styles["hardware-card__meta"]}>
           <span className={styles["hardware-card__year"]}>{hardware.year}</span>
