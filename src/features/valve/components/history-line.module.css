@@ -280,3 +280,48 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* Portada del juego cuyo lanzamiento es el hito: a la derecha de la placa, como enlace a su hub */
+.history-line__plate {
+  position: relative;
+}
+
+.history-line__plate:has(.history-line__cover) {
+  padding-right: clamp(6rem, 22%, 7.5rem);
+}
+
+.history-line__cover {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: clamp(4rem, 16%, 5rem);
+  line-height: 0;
+  border: 1px solid
+    color-mix(in srgb, var(--kind-color, var(--line-color)) 50%, transparent);
+  transition:
+    transform 0.2s var(--ease-out, ease-out),
+    border-color 0.2s ease;
+}
+
+.history-line__cover:focus-visible {
+  outline: 3px solid var(--kind-color, var(--line-color));
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .history-line__cover:hover {
+    transform: translateY(-3px);
+    border-color: var(--kind-color, var(--line-color));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history-line__cover {
+    transition: none;
+  }
+}
+
+.history-line__cover-image {
+  width: 100%;
+  height: auto;
+}
