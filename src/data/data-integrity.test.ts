@@ -42,6 +42,9 @@ const allImages = [
     label: `Portada · ${gameId}`,
     image,
   })),
+  ...valveHardware.flatMap((item) =>
+    item.image ? [{ label: item.name, image: item.image }] : [],
+  ),
   ...valvePeople.flatMap((person) =>
     person.image ? [{ label: person.name, image: person.image }] : [],
   ),

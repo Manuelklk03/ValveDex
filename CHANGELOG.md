@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Hardware de Valve: las tarjetas y fichas de dispositivo pueden llevar foto con crédito y licencia (primero el Steam Deck).
+
 - Hardware de Valve: la tarjeta entera enlaza a la ficha del dispositivo y el carril cronológico se ve más.
 
 - El hub de cada juego ya no tiene selector de equipo: RED/BLU (T/CT en Counter-Strike) se eligen dentro de cada apartado. GRAY no se elige y sus robots y su líder salen para todos.

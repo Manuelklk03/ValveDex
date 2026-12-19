@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -61,6 +62,35 @@ export default async function ValveDevicePage({
         intro={device.tagline}
       />
       <div className={styles["valve-page"]}>
+        {device.image && (
+          <figure className={styles["valve-page__figure"]}>
+            <Image
+              src={device.image.src}
+              alt={device.image.alt}
+              width={device.image.width}
+              height={device.image.height}
+              sizes="(min-width: 64rem) 60rem, 100vw"
+              priority
+              className={styles["valve-page__figure-image"]}
+            />
+            <figcaption className={styles["valve-page__caption"]}>
+              Foto: {device.image.credit?.split(";")[0]} ·{" "}
+              <a
+                href={device.image.licenseUrl}
+                className={styles["valve-page__caption-link"]}
+              >
+                {device.image.license}
+              </a>{" "}
+              ·{" "}
+              <a
+                href={device.image.source.url}
+                className={styles["valve-page__caption-link"]}
+              >
+                Wikimedia Commons
+              </a>
+            </figcaption>
+          </figure>
+        )}
         <section
           className={styles["valve-page__section"]}
           aria-labelledby="summary-title"

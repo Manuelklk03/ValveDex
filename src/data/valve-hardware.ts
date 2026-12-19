@@ -186,6 +186,20 @@ const baseHardware: ValveHardware[] = [
     name: "Steam Deck",
     year: 2022,
     category: "handheld",
+    image: {
+      src: "/images/hardware/steam-deck.webp",
+      alt: "Steam Deck vista de frente, con la pantalla apagada entre los dos sticks, los trackpads y los botones",
+      width: 1200,
+      height: 475,
+      source: {
+        title: "File:Steam Deck (front).jpg - Wikimedia Commons",
+        url: "https://commons.wikimedia.org/wiki/File:Steam_Deck_(front).jpg",
+        kind: "wiki",
+      },
+      credit: "Liam Dawe/GamingOnLinux; reducida y convertida a WebP",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
     tagline:
       "Todo el catálogo de Steam en un ordenador portátil potente y ergonómico.",
     summary:
