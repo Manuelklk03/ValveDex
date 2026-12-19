@@ -49,7 +49,7 @@
   padding: 0;
   list-style: none;
   min-width: max-content;
-  border-top: 1px solid var(--border);
+  border-top: 3px solid color-mix(in srgb, var(--foreground) 35%, transparent);
 }
 
 .hardware-page__rail-item {
@@ -62,10 +62,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
-  padding: 1rem 0.75rem 0.5rem 0;
-  color: var(--muted);
+  padding: 1.5rem 0.75rem 0.5rem 0;
+  color: var(--foreground);
   text-decoration: none;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   transition: color 0.15s ease;
 }
 
@@ -88,21 +88,25 @@
 .hardware-page__rail-link::before {
   content: "";
   position: absolute;
-  top: -5px;
+  top: -10px;
   left: 0;
-  width: 9px;
-  height: 9px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   background: var(--hw-accent);
+  border: 3px solid var(--background);
+  box-shadow: 0 0 0 2px var(--hw-accent);
 }
 
 .hardware-page__rail-year {
   font-family: var(--font-mono, monospace);
   color: var(--hw-accent);
-  font-weight: 600;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
-.hardware-page__rail-link:hover,
-.hardware-page__rail-link:focus-visible {
-  color: var(--foreground);
+.hardware-page__rail-link:hover .hardware-page__rail-name,
+.hardware-page__rail-link:focus-visible .hardware-page__rail-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
