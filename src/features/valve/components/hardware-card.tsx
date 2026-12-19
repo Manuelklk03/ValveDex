@@ -23,7 +23,20 @@ export function HardwareCard({ hardware }: { hardware: ValveHardware }) {
             className={styles["hardware-card__image"]}
           />
           <figcaption className={styles["hardware-card__caption"]}>
-            {hardware.image.credit?.split(";")[0]} · {hardware.image.license}
+            Foto: {hardware.image.credit?.split(";")[0]} ·{" "}
+            <a
+              href={hardware.image.licenseUrl}
+              className={styles["hardware-card__caption-link"]}
+            >
+              {hardware.image.license}
+            </a>{" "}
+            ·{" "}
+            <a
+              href={hardware.image.source.url}
+              className={styles["hardware-card__caption-link"]}
+            >
+              Wikimedia Commons
+            </a>
           </figcaption>
         </figure>
       )}

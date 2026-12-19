@@ -203,6 +203,14 @@
 }
 
 .hardware-card__caption {
+  position: relative;
+  z-index: 1;
   font-size: 0.75rem;
   color: var(--muted);
+}
+
+.hardware-card__caption-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
