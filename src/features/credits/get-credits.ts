@@ -101,10 +101,20 @@ export function getImageCredits(): ImageCredit[] {
     person.image ? [{ image: person.image, usedIn: person.name }] : [],
   );
 
+  const hardwareImages = valveHardware.flatMap((hardware) =>
+    hardware.image ? [{ image: hardware.image, usedIn: hardware.name }] : [],
+  );
+
   const coverImages = Object.entries(gameCovers).map(([gameId, image]) => ({
     image,
     usedIn: `Portada en la lista de universos · ${getGameName(gameId)}`,
   }));
 
-  return [...entryImages, ...personImages, ...decorImages, ...coverImages];
+  return [
+    ...entryImages,
+    ...personImages,
+    ...hardwareImages,
+    ...decorImages,
+    ...coverImages,
+  ];
 }

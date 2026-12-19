@@ -1,3 +1,4 @@
+import type { MediaAsset } from "./media-asset";
 import type { Source } from "./source";
 
 export type ValveHardwareCategory =
@@ -17,5 +18,7 @@ export type ValveHardware = {
   tagline: string;
   summary: string;
   specs: HardwareSpec[];
+  // Foto del dispositivo con licencia libre (Wikimedia Commons), si la hay
+  image?: MediaAsset;
   sources: Source[];
 };

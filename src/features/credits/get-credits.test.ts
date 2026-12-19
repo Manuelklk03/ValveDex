@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { decorImages } from "@/data/decor-images";
 import { gameCovers } from "@/data/game-covers";
+import { valveHardware } from "@/data/valve-hardware";
 import { valvePeople } from "@/data/valve-people";
 import { entries } from "@/data/entries";
 import { getImageCredits, getSourceCredits } from "./get-credits";
@@ -36,10 +37,12 @@ describe("getImageCredits", () => {
       .filter((image) => image !== undefined).length;
 
     const personCount = valvePeople.filter((person) => person.image).length;
+    const hardwareCount = valveHardware.filter((item) => item.image).length;
 
     expect(getImageCredits()).toHaveLength(
       imageCount +
         personCount +
+        hardwareCount +
         decorImages.length +
         Object.keys(gameCovers).length,
     );
