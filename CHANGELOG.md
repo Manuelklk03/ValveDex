@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Hardware de Valve: la tarjeta entera enlaza a la ficha del dispositivo y el carril cronológico se ve más.
+
 - El hub de cada juego ya no tiene selector de equipo: RED/BLU (T/CT en Counter-Strike) se eligen dentro de cada apartado. GRAY no se elige y sus robots y su líder salen para todos.
 
 - Valve: cada hito de la historia enlaza con las páginas de dispositivo y de persona que nombra.
