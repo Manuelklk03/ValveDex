@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- /explorar: las tarjetas de ficha muestran miniatura, dos datos y los juegos en los que sale.
+
 - Historia de Valve: los hitos que son el lanzamiento de un juego muestran su portada, que enlaza a su hub.
 
 - Hardware de Valve: las tarjetas y fichas de dispositivo pueden llevar foto con crédito y licencia (primero el Steam Deck).
