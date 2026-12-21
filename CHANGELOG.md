@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Glifos de línea por apartado en las salas del hub (lote 2 de assets, hecho con Codex): ya no se repite la silueta del juego en Lore, Curiosidades y Easter eggs.
+
 - Figuras de pie y emblemas en los dossiers y planos de mapa en las salas de los juegos sin captura (lote 3 de assets, hecho con Codex).
 
 - Brief de assets del lote 3 para Codex (`docs/assets-brief-3.md`): figuras de dossier y planos de mapa sin captura.

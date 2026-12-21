@@ -61,4 +61,25 @@ describe("getSectionGlyphs", () => {
       expect([meta.width, meta.height]).toEqual([1200, 800]);
     }
   });
+
+  it("hay un glifo de 1000 × 1000 por cada tipo de apartado", async () => {
+    const ids = [
+      "lore",
+      "maps",
+      "weapons",
+      "characters",
+      "enemies",
+      "trivia",
+      "easter-eggs",
+      "modes",
+      "teams",
+    ] as const;
+    const glyphs = getSectionGlyphs([...ids]);
+    expect(Object.keys(glyphs).sort()).toEqual([...ids].sort());
+    for (const id of ids) {
+      const file = path.join(process.cwd(), "public", glyphs[id]!.src);
+      const meta = await sharp(file).metadata();
+      expect([meta.width, meta.height]).toEqual([1000, 1000]);
+    }
+  });
 });
