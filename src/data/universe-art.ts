@@ -141,6 +141,42 @@ export const lineIcons = {
     width: 990,
     height: 1016,
   },
+  // Lote 3 (docs/assets-brief-3.md): una figura de pie por dossier, para no repetir la silueta
+  "shephard-standing": {
+    src: "/images/icons/shephard-standing.webp",
+    width: 677,
+    height: 1016,
+  },
+  "gordon-standing": {
+    src: "/images/icons/gordon-standing.webp",
+    width: 677,
+    height: 1016,
+  },
+  "alyx-standing": {
+    src: "/images/icons/alyx-standing.webp",
+    width: 677,
+    height: 1016,
+  },
+  "sven-coop-emblem": {
+    src: "/images/icons/sven-coop-emblem.webp",
+    width: 928,
+    height: 1016,
+  },
+  "dreamcast-emblem": {
+    src: "/images/icons/dreamcast-emblem.webp",
+    width: 1016,
+    height: 1016,
+  },
+  "dog-standing": {
+    src: "/images/icons/dog-standing.webp",
+    width: 677,
+    height: 1016,
+  },
+  "kleiner-standing": {
+    src: "/images/icons/kleiner-standing.webp",
+    width: 677,
+    height: 1016,
+  },
 } satisfies Record<string, LineIcon>;
 
 export type UniverseArt = {

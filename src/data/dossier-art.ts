@@ -21,11 +21,11 @@ export type DossierArt = {
 export const dossierArt: Record<string, DossierArt> = {
   "half-life": {
     backdrop: "/images/entries/anomalous-materials-half-life.webp",
-    icons: [lineIcons["gordon-hev"]],
+    icons: [lineIcons["gordon-standing"]],
   },
   "half-life-opposing-force": {
     backdrop: "/images/entries/of-boot-camp-half-life-opposing-force.webp",
-    icons: [lineIcons["hecu-marine"]],
+    icons: [lineIcons["shephard-standing"]],
   },
   "half-life-blue-shift": {
     backdrop:
@@ -40,14 +40,14 @@ export const dossierArt: Record<string, DossierArt> = {
   },
   "half-life-2": {
     backdrop: "/images/entries/hl2-highway-17-half-life-2.webp",
-    icons: [lineIcons["gordon-hl2"], lineIcons["c17-skull"]],
+    icons: [lineIcons["gordon-hl2"], lineIcons["kleiner-standing"]],
     model: "/models/universes/hl2-gravity-gun.glb",
     modelTilt: 0.5,
   },
   "half-life-2-episode-one": {
     backdrop:
       "/images/entries/ep1-direct-intervention-half-life-2-episode-one.webp",
-    icons: [lineIcons.citadel],
+    icons: [lineIcons["dog-standing"], lineIcons.citadel],
     model: "/models/universes/ep1-zombine.glb",
   },
   "half-life-2-episode-two": {
@@ -57,8 +57,11 @@ export const dossierArt: Record<string, DossierArt> = {
   },
   "half-life-alyx": {
     backdrop: "/images/entries/alyx-gravity-gloves-half-life-alyx.webp",
-    icons: [lineIcons["alyx-pistol"]],
+    icons: [lineIcons["alyx-standing"]],
   },
+  // Juegos sin dossier propio: el emblema de lote 3 ocupa el hueco de la silueta
+  "sven-co-op": { icons: [lineIcons["sven-coop-emblem"]] },
+  "half-life-dreamcast": { icons: [lineIcons["dreamcast-emblem"]] },
   // Team Fortress: los mercenarios pintados mitad RED, mitad BLU
   "team-fortress-classic": {
     icons: [lineIcons["team-fortress-classic"]],
