@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Brief de assets del lote 3 para Codex (`docs/assets-brief-3.md`): figuras de dossier y planos de mapa sin captura.
+
 - /explorar: las tarjetas de ficha muestran miniatura, dos datos y los juegos en los que sale.
 
 - Historia de Valve: los hitos que son el lanzamiento de un juego muestran su portada, que enlaza a su hub.
