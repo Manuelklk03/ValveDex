@@ -44,17 +44,17 @@ Figura de cuerpo entero, **de pie**, vista frontal o de tres cuartos suave, en e
 
 Para la sala «Mapas» de los juegos sin capturas propias (no instalados o sin forma de arrancarlos). Un **plano de línea** del lugar más reconocible del juego, no una captura ni un renderizado: vista cenital o en corte, como una lámina técnica.
 
-| Archivo (destino `public/images/maps/`)     | Juego                 | Plano                                                                             |
-| ------------------------------------------- | --------------------- | --------------------------------------------------------------------------------- |
-| `plan-half-life-decay.webp`                 | Decay                 | Planta del laboratorio de Materiales Anómalos con las dos salas de Gina y Colette |
-| `plan-alyx.webp`                            | Alyx                  | Corte del edificio de la Ciudad 17 con la azotea, un balcón y el sótano           |
-| `plan-team-fortress-classic.webp`           | Team Fortress Classic | Planta de una base de captura de bandera con dos fortalezas enfrentadas           |
-| `plan-left-4-dead.webp`                     | Left 4 Dead           | Planta de un refugio con puerta, ventanas tapiadas y una ruta de evacuación       |
-| `plan-counter-strike.webp`                  | Counter-Strike 1.6    | Planta cenital de un mapa de desactivación con dos zonas de bomba                 |
-| `plan-counter-strike-condition-zero.webp`   | Condition Zero        | Planta de una misión de entrenamiento con el recorrido de los bots                |
-| `plan-counter-strike-deleted-scenes.webp`   | Deleted Scenes        | Planta de una misión de campaña con objetivos numerados sin cifras                |
-| `plan-counter-strike-global-offensive.webp` | Global Offensive      | Planta cenital de un mapa de dos zonas con puntos de aparición T y CT             |
-| `plan-counter-strike-2.webp`                | Counter-Strike 2      | Misma idea con un mapa de tres pasillos, trazo más fino y más limpio              |
+| Archivo (destino `public/images/maps/`)     | Juego                 | Plano                                                                                 |
+| ------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------- |
+| `plan-half-life-decay.webp`                 | Decay                 | Planta del laboratorio de Materiales Anómalos con las dos salas de Gina y Colette     |
+| `plan-alyx.webp`                            | Alyx                  | Corte del edificio de la Ciudad 17 con la azotea, un balcón y el sótano               |
+| `plan-team-fortress-classic.webp`           | Team Fortress Classic | Planta de una base de captura de bandera con dos fortalezas enfrentadas               |
+| `plan-left-4-dead.webp`                     | Left 4 Dead           | Planta de un refugio con puerta, ventanas tapiadas y una ruta de evacuación           |
+| `plan-counter-strike.webp`                  | Counter-Strike 1.6    | Planta cenital de un mapa de desactivación con dos zonas de bomba                     |
+| `plan-counter-strike-condition-zero.webp`   | Condition Zero        | Planta de una misión de entrenamiento con el recorrido de los bots                    |
+| `plan-counter-strike-deleted-scenes.webp`   | Deleted Scenes        | Planta de una misión de campaña con tres objetivos marcados con círculos, sin números |
+| `plan-counter-strike-global-offensive.webp` | Global Offensive      | Planta cenital de un mapa de dos zonas con puntos de aparición T y CT                 |
+| `plan-counter-strike-2.webp`                | Counter-Strike 2      | Misma idea con un mapa de tres pasillos, más limpio y con menos detalle               |
 
 Los planos son **originales de ValveDex**: no copian un mapa oficial al detalle, solo su idea (dos zonas, tres pasillos). Evitar texto, cifras y logotipos.
 
@@ -62,7 +62,7 @@ Los planos son **originales de ValveDex**: no copian un mapa oficial al detalle,
 
 - Dibujo de línea de un solo trazo negro, sin relleno ni sombras ni degradados, sobre **fondo transparente** (alfa). La web lo tiñe con el color del juego (`mask-image`).
 - **WebP con alfa sin pérdida.** Figuras (3A): 1016 px de alto, ancho proporcional, hasta 200 KB. Planos (3B): 1200 × 800 px, hasta 120 KB.
-- Mismo grosor de trazo en todo el lote (unos 14 px a 1016 de alto) y mismo nivel de detalle que los iconos de `public/images/icons/`.
+- Grosor de trazo constante dentro de cada familia: unos 14 px en las figuras (1016 px de alto) y unos 11 px en los planos (800 px de alto), el mismo grosor relativo. Mismo nivel de detalle que los iconos de `public/images/icons/`.
 - Sin texto, números ni letras. Sin logotipos ni marcas de ningún juego ni de Sega.
 - Silueta reconocible a 8 rem de alto (figuras) y a 12 rem de ancho (planos).
 - Alt: vacío. Son decorativos.
@@ -83,4 +83,4 @@ Se rechaza y se vuelve a pedir cualquier pieza que:
 
 ## Entrega
 
-Una carpeta `lote-3/` con las 16 piezas y un `README` de una línea por archivo. Si alguna no sale con la calidad de los iconos actuales, que lo diga en lugar de entregarla. Al integrarlas, Claude las copia a `public/images/icons/` o `public/images/maps/` sin renombrarlas y las conecta: la figura sustituye al icono del dossier (`dossier-art.ts`) y el plano a la silueta de la sala de «Mapas» (`world-rooms.tsx`). Hasta entonces nada cambia a la vista.
+Una carpeta `lote-3/` con las 16 piezas y un `README` de una línea por archivo. Si alguna no sale con la calidad de los iconos actuales, que lo diga en lugar de entregarla. Al integrarlas, Claude crea `public/images/maps/` (aún no existe), las copia a `public/images/icons/` o `public/images/maps/` sin renombrarlas y las conecta: la figura sustituye al icono del dossier (`dossier-art.ts`) y el plano a la silueta de la sala de «Mapas» (`world-rooms.tsx`). Hasta entonces nada cambia a la vista.
