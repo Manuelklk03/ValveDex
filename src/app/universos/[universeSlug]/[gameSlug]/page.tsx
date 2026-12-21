@@ -179,6 +179,8 @@ export default async function GamePage({
           fallbackIcons={dossierArt[game.id]?.icons}
           sectionGlyphs={getSectionGlyphs(
             statuses.map(({ section }) => section.id),
+            undefined,
+            game.id,
           )}
           tone={theme.rooms}
           transition={

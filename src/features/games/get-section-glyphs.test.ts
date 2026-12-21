@@ -1,4 +1,8 @@
+import { readdirSync } from "node:fs";
+import path from "node:path";
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
+import { games } from "@/data/games";
 import { getSectionGlyphs } from "./get-section-glyphs";
 
 describe("getSectionGlyphs", () => {
@@ -19,5 +23,42 @@ describe("getSectionGlyphs", () => {
 
   it("sin archivos no devuelve ninguno", () => {
     expect(getSectionGlyphs(["lore", "maps"], () => false)).toEqual({});
+  });
+
+  it("la sala de mapas usa el plano del juego si existe", () => {
+    const glyphs = getSectionGlyphs(
+      ["maps", "lore"],
+      (file) => file.endsWith("plan-left-4-dead.webp"),
+      "left-4-dead",
+    );
+    expect(glyphs.maps).toEqual({
+      src: "/images/maps/plan-left-4-dead.webp",
+      width: 1200,
+      height: 800,
+    });
+    expect(glyphs.lore).toBeUndefined();
+  });
+
+  it("sin plano, la sala de mapas vuelve a su glifo", () => {
+    const glyphs = getSectionGlyphs(
+      ["maps"],
+      (file) => file.endsWith("section-maps.webp"),
+      "left-4-dead",
+    );
+    expect(glyphs.maps?.src).toBe("/images/glyphs/section-maps.webp");
+  });
+
+  it("cada plano de mapa pertenece a un juego y mide 1200 × 800", async () => {
+    const dir = path.join(process.cwd(), "public", "images", "maps");
+    const plans = readdirSync(dir).filter((file) => file.startsWith("plan-"));
+    expect(plans.length).toBeGreaterThan(0);
+    const ids = new Set(games.map((game) => game.id));
+    for (const file of plans) {
+      expect(ids.has(file.replace(/^plan-/, "").replace(/\.webp$/, ""))).toBe(
+        true,
+      );
+      const meta = await sharp(path.join(dir, file)).metadata();
+      expect([meta.width, meta.height]).toEqual([1200, 800]);
+    }
   });
 });
