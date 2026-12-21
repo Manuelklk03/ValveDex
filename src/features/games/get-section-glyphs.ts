@@ -6,7 +6,8 @@ import type { GameSectionId } from "@/domain/game-section";
 // Un glifo de línea por apartado (docs/assets-brief-2.md). Son cuadrados de 1000 px. Mientras Codex no entregue un
 // archivo, ese apartado no tiene glifo y la sala usa el dibujo del juego como hasta ahora.
 export const SECTION_GLYPH_SIZE = 1000;
-// Planos de mapa por juego (docs/assets-brief-3.md): 1200 × 800 px, solo para los juegos sin captura de mapa
+// Planos de mapa por juego (docs/assets-brief-3.md): 1200 × 800 px, solo para los juegos sin captura de mapa. La sala
+// los usa únicamente si no tiene miniatura propia: una captura real gana siempre al plano dibujado.
 export const MAP_PLAN_SIZE = { width: 1200, height: 800 };
 
 export function getSectionGlyphs(
