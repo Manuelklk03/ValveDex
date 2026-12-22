@@ -8,7 +8,7 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
-- Los 56 operadores también figuran en Counter-Strike: Global Offensive (apartado «Operadores») y tienen la imagen de inventario del juego.
+- Los 56 operadores de Counter-Strike 2 tienen la imagen de inventario del juego. Siguen siendo solo de Counter-Strike 2: Global Offensive conserva sus bandos y unidades de siempre.
 - Los 56 operadores de Counter-Strike 2 tienen la descripción del juego (resumida y traducida) y su colección.
 - Half-Life: Alyx gana notas de desarrollo y dos fichas (reparto de voces y reescritura de la historia), y la historia de Valve muestra fotos de época de sus oficinas en 2010 y 2016.
 

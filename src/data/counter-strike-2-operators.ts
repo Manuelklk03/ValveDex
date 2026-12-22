@@ -110,19 +110,6 @@ const agents: [key: string, name: string, faction: string][] = [
   ["tm_professional_varj", "Getaway Sally", "The Professionals"],
 ];
 
-// Los agentes salieron con las operaciones de Counter-Strike: Global Offensive, según Wikipedia: por eso figuran en
-// los dos juegos, con la misma imagen de inventario
-const wikipediaSource: Source = {
-  title: "Counter-Strike: Global Offensive - Wikipedia (inglés)",
-  url: "https://en.wikipedia.org/wiki/Counter-Strike:_Global_Offensive",
-  kind: "wiki",
-};
-const operationOf = {
-  "shattered-web": "la operación Shattered Web, de noviembre de 2019",
-  "broken-fang": "la operación Broken Fang, de diciembre de 2020",
-  riptide: "la operación Riptide, de septiembre de 2021",
-} as const;
-
 function portrait(key: string, id: string, name: string): MediaAsset {
   const [width, height] = operatorPortraits[key];
 
@@ -155,13 +142,10 @@ export const counterStrike2Operators: Entry[] = agents.map(
       details: { affiliation: `${faction} (${sideName[sideOf(key)]})` },
       summary: operatorLore[key].text,
       notes: [
-        `Pertenece a la colección «${operatorCollections[collection]}» de los archivos del juego, que salió con ${operationOf[collection]} de Counter-Strike: Global Offensive. La descripción es la que trae el propio juego, de tono desenfadado, resumida y traducida.`,
+        `Pertenece a la colección «${operatorCollections[collection]}» de los archivos del juego. La descripción es la que trae el propio juego, de tono desenfadado, resumida y traducida.`,
       ],
-      appearances: [
-        { gameId: "counter-strike-2", images },
-        { gameId: "counter-strike-global-offensive", images },
-      ],
-      sources: [source, wikipediaSource],
+      appearances: [{ gameId: "counter-strike-2", images }],
+      sources: [source],
     };
   },
 );

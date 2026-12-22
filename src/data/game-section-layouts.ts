@@ -156,7 +156,7 @@ export const gameSectionLayouts: Record<string, SectionLayoutItem[]> = {
   "left-4-dead-2": left4Dead,
   "counter-strike": counterStrike("Unidades", false),
   "counter-strike-source": counterStrike("Unidades", false),
-  "counter-strike-global-offensive": counterStrike("Operadores", false),
+  "counter-strike-global-offensive": counterStrike("Unidades", false),
   "counter-strike-2": counterStrike("Operadores", false),
   "counter-strike-condition-zero": counterStrike("Unidades", true),
   "counter-strike-condition-zero-deleted-scenes": deletedScenes,
