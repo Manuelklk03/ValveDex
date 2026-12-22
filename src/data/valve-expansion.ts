@@ -314,7 +314,7 @@ export const valveMoreMilestones: Milestone[] = [
       "En 2016 Valve firma el alquiler de nueve plantas del complejo Lincoln Square, en el centro de Bellevue, con lo que duplica el tamaño de sus oficinas.",
     image: {
       src: "/images/valve/valve-oficinas-2016.webp",
-      alt: "Zona de recepción de las oficinas de Valve con el nombre de la empresa calado en un panel y varios sofás y mesas",
+      alt: "Zona de recepción de las oficinas que Valve tenía en 2016, con el nombre de la empresa calado en un panel y varios sofás y mesas",
       width: 1200,
       height: 675,
       source: {
@@ -323,7 +323,7 @@ export const valveMoreMilestones: Milestone[] = [
         kind: "wiki",
       },
       credit:
-        "Tim Eulitz, recepción en febrero de 2016; reducida y convertida a WebP",
+        "Tim Eulitz, recepción de las oficinas de Valve en febrero de 2016, antes de la ampliación; reducida y convertida a WebP",
       license: "CC BY 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
     },
