@@ -1,11 +1,13 @@
 import type { Entry } from "@/domain/entry";
+import type { MediaAsset } from "@/domain/media-asset";
 import type { Source } from "@/domain/source";
 import {
   operatorCollections,
   operatorLore,
 } from "./counter-strike-2-operator-lore";
+import { operatorPortraits } from "./counter-strike-2-operator-portraits";
 
-// Operadores (agentes) de Counter-Strike 2. Nombre, facción, bando, colección y descripción salen de los
+// Operadores (agentes) de Counter-Strike 2 y Global Offensive. Nombre, facción, bando, colección y descripción salen de los
 // archivos del juego (`items_game.txt` y `csgo_english.txt`); la descripción, de tono desenfadado, es la
 // que trae el juego para cada agente y se resume en counter-strike-2-operator-lore.ts. Faltan los agentes sin
 // nombre localizado (unos diez).
@@ -108,24 +110,60 @@ const agents: [key: string, name: string, faction: string][] = [
   ["tm_professional_varj", "Getaway Sally", "The Professionals"],
 ];
 
+// Los agentes salieron con las operaciones de Counter-Strike: Global Offensive, según Wikipedia: por eso figuran en
+// los dos juegos, con la misma imagen de inventario
+const wikipediaSource: Source = {
+  title: "Counter-Strike: Global Offensive - Wikipedia (inglés)",
+  url: "https://en.wikipedia.org/wiki/Counter-Strike:_Global_Offensive",
+  kind: "wiki",
+};
+const operationOf = {
+  "shattered-web": "la operación Shattered Web, de noviembre de 2019",
+  "broken-fang": "la operación Broken Fang, de diciembre de 2020",
+  riptide: "la operación Riptide, de septiembre de 2021",
+} as const;
+
+function portrait(key: string, id: string, name: string): MediaAsset {
+  const [width, height] = operatorPortraits[key];
+
+  return {
+    src: `/images/entries/${id}-counter-strike-2.webp`,
+    alt: `${name}, imagen de inventario del agente`,
+    width,
+    height,
+    source,
+    credit: `Imagen de inventario del agente (customplayer_${key}) de los archivos del juego; recortada y convertida a WebP`,
+    license: "Material del juego © Valve",
+  };
+}
+
 const sideOf = (key: string): "ct" | "t" =>
   key.startsWith("ctm_") ? "ct" : "t";
 const sideName = { ct: "Antiterroristas", t: "Terroristas" } as const;
 
 export const counterStrike2Operators: Entry[] = agents.map(
-  ([key, name, faction]): Entry => ({
-    id: `cs2-agent-${key.replaceAll("_", "-")}`,
-    slug: `operador-${key.replaceAll("_", "-")}`,
-    name,
-    category: "characters",
-    details: { affiliation: `${faction} (${sideName[sideOf(key)]})` },
-    summary: operatorLore[key].text,
-    notes: [
-      `Pertenece a la colección «${operatorCollections[operatorLore[key].collection]}» de los archivos del juego. La descripción es la que trae el propio juego, de tono desenfadado, resumida y traducida.`,
-    ],
-    appearances: [{ gameId: "counter-strike-2" }],
-    sources: [source],
-  }),
+  ([key, name, faction]): Entry => {
+    const id = `cs2-agent-${key.replaceAll("_", "-")}`;
+    const { collection } = operatorLore[key];
+    const images = { original: portrait(key, id, name) };
+
+    return {
+      id,
+      slug: `operador-${key.replaceAll("_", "-")}`,
+      name,
+      category: "characters",
+      details: { affiliation: `${faction} (${sideName[sideOf(key)]})` },
+      summary: operatorLore[key].text,
+      notes: [
+        `Pertenece a la colección «${operatorCollections[collection]}» de los archivos del juego, que salió con ${operationOf[collection]} de Counter-Strike: Global Offensive. La descripción es la que trae el propio juego, de tono desenfadado, resumida y traducida.`,
+      ],
+      appearances: [
+        { gameId: "counter-strike-2", images },
+        { gameId: "counter-strike-global-offensive", images },
+      ],
+      sources: [source, wikipediaSource],
+    };
+  },
 );
 
 // Bando en el que se ve cada operador
