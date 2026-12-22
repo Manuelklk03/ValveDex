@@ -232,6 +232,49 @@ export const valveMoreMilestones: Milestone[] = [
       "Las reservas del Steam Frame se abren el 14 de septiembre con el mismo sorteo, para un lanzamiento el 18 de septiembre. Cada modelo incluye una licencia digital de Half-Life: Alyx.",
     sources: [steamFrameWiki],
   },
+  {
+    id: "steamworks-release",
+    year: 2008,
+    title: "Steamworks",
+    description:
+      "Valve publica Steamworks, una interfaz de programación gratuita con la que los desarrolladores integran en sus juegos las funciones de Steam, entre ellas la gestión de derechos digitales. Ese año varias editoras empiezan a distribuir sus juegos en la plataforma.",
+    sources: [steamWiki],
+  },
+  {
+    id: "steam-cloud",
+    year: 2008,
+    date: "Septiembre de 2008",
+    title: "Steam Cloud",
+    description:
+      "Valve añade Steam Cloud, que guarda automáticamente las partidas y otros archivos personalizados en sus servidores para poder usarlos desde cualquier equipo con el cliente de Steam. Se puede desactivar por juego y por cuenta.",
+    sources: [steamWiki],
+  },
+  {
+    id: "steam-macos-linux",
+    year: 2010,
+    title: "Steam llega a macOS y a Linux",
+    description:
+      "Steam nació para Windows. Se porta a macOS en 2010 y a Linux en 2013, lo que abre la plataforma a juegos y jugadores fuera de Windows.",
+    sources: [steamWiki],
+  },
+  {
+    id: "steam-greenlight",
+    year: 2012,
+    date: "Agosto de 2012",
+    title: "Steam Greenlight",
+    description:
+      "Valve anuncia Steam Greenlight en julio de 2012 y lo lanza el mes siguiente. Los desarrolladores envían información y versiones previas de sus juegos, los usuarios apoyan los que quieren ver en Steam y Valve incorpora los más votados.",
+    sources: [steamWiki],
+  },
+  {
+    id: "steam-direct",
+    year: 2017,
+    date: "13 de junio de 2017",
+    title: "Steam Direct",
+    description:
+      "Valve lanza Steam Direct una semana después de cerrar Greenlight. Un desarrollador o editor solo tiene que completar los formularios de identificación y de impuestos y pagar una tarifa de solicitud recuperable por cada juego; después espera treinta días antes de publicarlo.",
+    sources: [steamWiki],
+  },
 ];
 
 // Figuras clave de Valve con su aportación documentada. Sin foto.
