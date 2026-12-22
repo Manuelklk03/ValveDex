@@ -283,6 +283,52 @@ export const valveMoreMilestones: Milestone[] = [
       "Valve lanza Steam Direct una semana después de cerrar Greenlight. Un desarrollador o editor solo tiene que completar los formularios de identificación y de impuestos y pagar una tarifa de solicitud recuperable por cada juego; después espera treinta días antes de publicarlo.",
     sources: [steamWiki],
   },
+  {
+    id: "valve-office-2010",
+    year: 2010,
+    title: "Una sede más grande en Bellevue",
+    description:
+      "En 2010 las oficinas de Valve se trasladan a un local más grande dentro de Bellevue (Washington), la ciudad donde la empresa tiene su sede desde 2003.",
+    image: {
+      src: "/images/valve/valve-oficinas-2010.webp",
+      alt: "Vestíbulo de las oficinas de Valve con el nombre de la empresa calado en un panel, sofás marrones y una mesa baja con libros",
+      width: 1200,
+      height: 900,
+      source: {
+        title: "File:Valve Lobby 2010.jpg - Wikimedia Commons",
+        url: "https://commons.wikimedia.org/wiki/File:Valve_Lobby_2010.jpg",
+        kind: "wiki",
+      },
+      credit:
+        "Tim Eulitz, vestíbulo en abril de 2011; reducida y convertida a WebP",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    },
+    sources: [valveWiki],
+  },
+  {
+    id: "valve-lincoln-square",
+    year: 2016,
+    title: "Valve duplica sus oficinas",
+    description:
+      "En 2016 Valve firma el alquiler de nueve plantas del complejo Lincoln Square, en el centro de Bellevue, con lo que duplica el tamaño de sus oficinas.",
+    image: {
+      src: "/images/valve/valve-oficinas-2016.webp",
+      alt: "Zona de recepción de las oficinas que Valve tenía en 2016, con el nombre de la empresa calado en un panel y varios sofás y mesas",
+      width: 1200,
+      height: 675,
+      source: {
+        title: "File:Valve Lobby 2016.jpg - Wikimedia Commons",
+        url: "https://commons.wikimedia.org/wiki/File:Valve_Lobby_2016.jpg",
+        kind: "wiki",
+      },
+      credit:
+        "Tim Eulitz, recepción de las oficinas de Valve en febrero de 2016, antes de la ampliación; reducida y convertida a WebP",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+    },
+    sources: [valveWiki],
+  },
 ];
 
 // Figuras clave de Valve con su aportación documentada. Sin foto.

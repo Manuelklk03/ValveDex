@@ -24,6 +24,8 @@ export const milestoneKinds: Record<string, KindEntry> = {
   "counter-strike-valve": company,
   "sierra-agreement": company,
   "steam-launch": { kind: "platform" },
+  "valve-office-2010": company,
+  "valve-lincoln-square": company,
   "steamworks-release": { kind: "platform" },
   "steam-cloud": { kind: "platform" },
   "steam-macos": { kind: "platform" },

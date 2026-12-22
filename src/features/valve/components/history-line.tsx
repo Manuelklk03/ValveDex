@@ -108,6 +108,24 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
                         />
                       </Link>
                     )}
+                    {milestone.image && (
+                      <figure className={styles["history-line__photo"]}>
+                        <Image
+                          src={milestone.image.src}
+                          alt={milestone.image.alt}
+                          width={milestone.image.width}
+                          height={milestone.image.height}
+                          sizes="(min-width: 56rem) 28rem, 90vw"
+                          className={styles["history-line__photo-image"]}
+                        />
+                        <figcaption
+                          className={styles["history-line__photo-credit"]}
+                        >
+                          Foto: {milestone.image.credit} ·{" "}
+                          {milestone.image.license}
+                        </figcaption>
+                      </figure>
+                    )}
                     <p className={styles["history-line__kind"]}>
                       {milestoneKindLabels[milestone.kind]}
                     </p>

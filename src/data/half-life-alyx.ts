@@ -397,6 +397,9 @@ export const alyxEnemies: Entry[] = [
     category: "enemies",
     details: { origin: "Xen" },
     summary: "Criatura de Half-Life 2 que reaparece en Half-Life: Alyx.",
+    notes: [
+      "En realidad virtual el jugador se mueve a velocidades realistas y las hormigas león, tan rápidas, lo habrían desbordado: Valve redujo su velocidad y añadió la posibilidad de dispararles las patas para frenarlas.",
+    ],
     appearances: hlaAppearances,
     sources: [wikipediaSource],
   },
@@ -411,6 +414,9 @@ export const alyxCharacters: Entry[] = [
     details: { affiliation: "Resistencia", voiceActor: "Rhys Darby" },
     summary:
       "Inventor de la Resistencia que guía a Alyx por radio durante la aventura y le proporciona los guantes de gravedad.",
+    notes: [
+      "Rhys Darby, que le pone la voz, aportó los toques de humor del personaje.",
+    ],
     appearances: hlaAppearances,
     sources: [wiki("Russell", "Russell"), wikipediaSource],
   },
@@ -439,6 +445,9 @@ export const alyxCharacters: Entry[] = [
     },
     summary:
       "Superviviente que Alyx encuentra en la destilería. Le explica cómo moverse con Jeff.",
+    notes: [
+      "Rich Sommer, su actor, también pone la voz del dron de Russell y la de los soldados Combine.",
+    ],
     appearances: hlaAppearances,
     sources: [wiki("Larry", "Larry"), wikipediaSource],
   },
@@ -453,6 +462,9 @@ export const alyxCharacters: Entry[] = [
     },
     summary:
       "Vortigaunt aislado en la zona de cuarentena que ayuda a Alyx. Se presenta con una lesión cerebral.",
+    notes: [
+      "Tony Todd, que vuelve a dar voz a los vortigaunts de la serie, interpreta a Gary.",
+    ],
     appearances: hlaAppearances,
     sources: [wiki("Gary", "Gary"), wikipediaSource],
   },
@@ -498,6 +510,35 @@ export const alyxExtras: Entry[] = [
     ],
     appearances: hlaAppearances,
     sources: [wikipediaSource, wiki("Half-Life:_Alyx", "Half-Life: Alyx")],
+  },
+  {
+    id: "alyx-voice-cast",
+    slug: "hla-reparto",
+    name: "Reparto de voces",
+    category: "trivia",
+    summary:
+      "Merle Dandridge grabó a Alyx en las primeras sesiones, en marzo de 2019, pero las pruebas de juego indicaron que hacía falta una voz más joven y en septiembre de 2019 se contrató a Ozioma Akagha, que evitó cualquier tono de irritación: «no quieres en tu cabeza a alguien que suene molesto contigo».",
+    notes: [
+      "James Moses Black interpreta a Eli, papel que había hecho Robert Guillaume antes de morir en 2017.",
+      "Mike Shapiro, el G-Man, grabó sus líneas en una sola toma de 20 minutos, con retoques en 2019.",
+      "Tony Todd vuelve como voz de los vortigaunts y Ellen McLain como la de las emisiones de los Combine.",
+    ],
+    appearances: hlaAppearances,
+    sources: [wikipediaSource],
+  },
+  {
+    id: "alyx-story-rewrite",
+    slug: "hla-reescritura",
+    name: "La historia, reescrita",
+    category: "trivia",
+    summary:
+      "Valve contrató a Rob Yescombe, que trabajó en el juego en 2017 y 2018 con una narrativa más oscura que la de los Half-Life anteriores. En la prueba interna de 2018 la historia fue lo peor valorado de cualquier juego de Valve, y el estudio volvió a reunir a Erik Wolpaw y Jay Pinkerton para reescribir el argumento y los diálogos sin tocar la jugabilidad.",
+    notes: [
+      "El nuevo equipo de guion, con Jake Rodkin y Sean Vanaman, señaló dos problemas: al ser una precuela se sabía que los personajes sobrevivirían y la historia no influía en el conjunto de Half-Life, algo que no querían que fuera un relato cerrado en sí mismo.",
+      "Marc Laidlaw, retirado en 2016, desmintió haber asesorado al equipo.",
+    ],
+    appearances: hlaAppearances,
+    sources: [wikipediaSource],
   },
   {
     id: "alyx-movement-options",
