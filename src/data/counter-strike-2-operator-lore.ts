@@ -1,7 +1,7 @@
 // Descripción de cada operador de Counter-Strike 2 y colección a la que pertenece. Los textos están
 // resumidos y traducidos de las descripciones que trae el propio juego (`resource/csgo_english.txt`, clave
 // `CSGO_Customplayer_<agente>_Desc`) y la colección sale de `scripts/items/items_game.txt`; solo se pueden
-// comprobar con el juego instalado. Son textos de humor de Valve: no son historia canónica de la serie.
+// comprobar con el juego instalado. Son descripciones oficiales del juego, de tono desenfadado.
 
 export type OperatorLore = { collection: Collection; text: string };
 
@@ -147,7 +147,7 @@ export const operatorLore: Record<string, OperatorLore> = {
   ),
   // Operation Riptide
   ctm_diver_varianta: rt(
-    "Con un reflejo de buceo de mamífero excepcional, la comandante Fernandez puede ralentizar su ritmo cardíaco hasta niveles indetectables y moverse entre oscuridad, hielo y sistemas de defensa submarinos. Su apodo, «Goggles» (gafas), viene de una bala que casi le da en el ojo izquierdo. Es una de las dos buceadoras de combate de élite de los SEAL a las que se ha concedido la Cruz de la Armada.",
+    "Con un reflejo de buceo de mamífero excepcional, la comandante Fernandez puede ralentizar su ritmo cardíaco hasta niveles indetectables y moverse entre oscuridad, hielo y sistemas de defensa submarinos. Su apodo, «Goggles» (gafas), viene de una bala que habría dado en su ojo izquierdo de no ser porque «Wet Sox» le recordó llevar el equipo completo. Es una de las dos buceadoras de combate de élite de los SEAL a las que se ha concedido la Cruz de la Armada.",
   ),
   ctm_diver_variantb: rt(
     "Primero en cubierta y último en abandonarla, el comandante Frank Baroud es SEAL de tercera generación y el segundo buceador de combate en recibir la Cruz de la Armada (la primera fue «Goggles»). Es el hombre para los conflictos submarinos y terrestres más complicados, como cuando desactivó varios explosivos en una red de cuevas inundadas bajo una embajada estadounidense.",
