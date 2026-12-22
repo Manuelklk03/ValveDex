@@ -326,10 +326,13 @@ export default async function EntryPage({
             </p>
           )}
 
-          {/* La imagen de la primera aparición ya está en la cabecera */}
-          {withMedia && index > 0 && (
-            <EntryMedia appearance={appearance} entryName={entry.name} />
-          )}
+          {/* La imagen de la primera aparición ya está en la cabecera, y tampoco se repite la que comparten dos juegos */}
+          {withMedia &&
+            index > 0 &&
+            appearance.images?.original?.src !==
+              gameAppearances[0].appearance.images?.original?.src && (
+              <EntryMedia appearance={appearance} entryName={entry.name} />
+            )}
         </li>
       ))}
     </ul>
