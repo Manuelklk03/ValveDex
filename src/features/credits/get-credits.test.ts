@@ -29,13 +29,21 @@ describe("getSourceCredits", () => {
 
 describe("getImageCredits", () => {
   it("incluye las imágenes de las fichas, las decorativas y las portadas", () => {
-    const imageCount = entries
-      .flatMap((entry) => entry.appearances)
-      .flatMap((appearance) => [
-        appearance.images?.original,
-        appearance.images?.hd,
-      ])
-      .filter((image) => image !== undefined).length;
+    // Una imagen compartida por varios juegos de una ficha se acredita una vez
+    const imageCount = entries.reduce(
+      (total, entry) =>
+        total +
+        new Set(
+          entry.appearances
+            .flatMap((appearance) => [
+              appearance.images?.original,
+              appearance.images?.hd,
+            ])
+            .filter((image) => image !== undefined)
+            .map((image) => image.src),
+        ).size,
+      0,
+    );
 
     const personCount = valvePeople.filter((person) => person.image).length;
     const hardwareCount = valveHardware.filter((item) => item.image).length;

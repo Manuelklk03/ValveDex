@@ -275,8 +275,17 @@ describe("imágenes", () => {
     }
   });
 
-  it("no se repiten", () => {
-    expect(findDuplicates(allImages.map(({ image }) => image.src))).toEqual([]);
+  it("no se repiten entre fichas distintas", () => {
+    // Una misma imagen puede servir a dos juegos de la misma ficha (los operadores de CS2 y Global Offensive)
+    const unique = new Set(
+      allImages.map(
+        ({ label, image }) => `${label.split(" / ")[0]}|${image.src}`,
+      ),
+    );
+
+    expect(findDuplicates([...unique].map((key) => key.split("|")[1]))).toEqual(
+      [],
+    );
   });
 
   it("los modelos 3D existen en public/", () => {

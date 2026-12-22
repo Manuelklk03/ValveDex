@@ -86,16 +86,27 @@ export function getSourceCredits(): SourceCredit[] {
 }
 
 export function getImageCredits(): ImageCredit[] {
-  const entryImages = entries.flatMap((entry) =>
-    entry.appearances.flatMap((appearance) =>
-      [appearance.images?.original, appearance.images?.hd]
-        .filter((image) => image !== undefined)
-        .map((image) => ({
-          image,
-          usedIn: `${entry.name} · ${getGameName(appearance.gameId)}`,
-        })),
-    ),
-  );
+  // Una imagen que sirve a varios juegos de la misma ficha (los operadores de Counter-Strike 2 y Global Offensive)
+  // se acredita una sola vez, con todos sus juegos
+  const entryImages = entries.flatMap((entry) => {
+    const bySrc = new Map<string, { image: MediaAsset; games: string[] }>();
+    for (const appearance of entry.appearances) {
+      for (const image of [
+        appearance.images?.original,
+        appearance.images?.hd,
+      ]) {
+        if (!image) continue;
+        const item = bySrc.get(image.src) ?? { image, games: [] };
+        item.games.push(getGameName(appearance.gameId));
+        bySrc.set(image.src, item);
+      }
+    }
+
+    return [...bySrc.values()].map(({ image, games }) => ({
+      image,
+      usedIn: `${entry.name} · ${games.join(", ")}`,
+    }));
+  });
 
   const personImages = valvePeople.flatMap((person) =>
     person.image ? [{ image: person.image, usedIn: person.name }] : [],

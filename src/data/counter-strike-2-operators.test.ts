@@ -33,14 +33,45 @@ describe("operadores de Counter-Strike 2", () => {
     }
   });
 
-  it("no aparecen en los demás juegos de Counter-Strike", () => {
-    const other = getSectionEntries(
+  it("salen en Global Offensive con el mismo bando y no en los demás juegos de Counter-Strike", () => {
+    const goSection = getSectionEntries(
       "counter-strike-global-offensive",
       "characters",
     );
 
     for (const operator of counterStrike2Operators) {
-      expect(other.some(({ entry }) => entry.id === operator.id)).toBe(false);
+      const found = goSection.find(({ entry }) => entry.id === operator.id);
+      expect(found?.teams, operator.id).toEqual(
+        counterStrike2OperatorTeams[operator.id],
+      );
+    }
+
+    for (const gameId of [
+      "counter-strike",
+      "counter-strike-source",
+      "counter-strike-condition-zero",
+    ]) {
+      const other = getSectionEntries(gameId, "characters");
+
+      for (const operator of counterStrike2Operators) {
+        expect(
+          other.some(({ entry }) => entry.id === operator.id),
+          `${operator.id} en ${gameId}`,
+        ).toBe(false);
+      }
+    }
+  });
+
+  it("cada operador tiene su imagen de inventario, igual en los dos juegos", () => {
+    for (const operator of counterStrike2Operators) {
+      const [cs2, go] = operator.appearances;
+
+      expect(cs2.images?.original?.src, operator.id).toBe(
+        `/images/entries/${operator.id}-counter-strike-2.webp`,
+      );
+      expect(go.images?.original?.src, operator.id).toBe(
+        cs2.images?.original?.src,
+      );
     }
   });
 
