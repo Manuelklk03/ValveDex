@@ -250,11 +250,19 @@ export const valveMoreMilestones: Milestone[] = [
     sources: [steamWiki],
   },
   {
-    id: "steam-macos-linux",
+    id: "steam-macos",
     year: 2010,
-    title: "Steam llega a macOS y a Linux",
+    title: "Steam llega a macOS",
     description:
-      "Steam nació para Windows. Se porta a macOS en 2010 y a Linux en 2013, lo que abre la plataforma a juegos y jugadores fuera de Windows.",
+      "Steam se desarrolló al principio solo para Windows. Se porta a macOS en 2010.",
+    sources: [steamWiki],
+  },
+  {
+    id: "steam-linux",
+    year: 2013,
+    title: "Steam llega a Linux",
+    description:
+      "Tres años después de su versión para macOS, Steam se porta a Linux en 2013.",
     sources: [steamWiki],
   },
   {

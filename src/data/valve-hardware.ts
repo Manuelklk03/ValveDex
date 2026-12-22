@@ -114,7 +114,7 @@ const baseHardware: ValveHardware[] = [
     category: "pc",
     image: {
       src: "/images/hardware/steam-machines.webp",
-      alt: "Un miniordenador Gigabyte compatible con Steam Machines junto a un Steam Controller y unos auriculares",
+      alt: "Una Steam Machine de Gigabyte junto a un prototipo de Steam Controller y unos auriculares",
       width: 1200,
       height: 672,
       source: {
@@ -287,7 +287,7 @@ const baseHardware: ValveHardware[] = [
     category: "handheld",
     image: {
       src: "/images/hardware/steam-deck-oled.webp",
-      alt: "Steam Deck OLED de frente con la pantalla encendida mostrando la biblioteca de Steam",
+      alt: "Steam Deck OLED de frente con la pantalla encendida mostrando el inicio de Steam Deck",
       width: 1200,
       height: 554,
       source: {
