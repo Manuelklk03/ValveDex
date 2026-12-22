@@ -87,6 +87,7 @@ import { portalEntries } from "./portal-expansion";
 import { counterStrikeConditionZeroEntries } from "./counter-strike-condition-zero";
 import { expansionAppearances } from "./expansion-appearances";
 import { withSourceCaptures } from "./source-captures";
+import { withTfcCaptures } from "./tfc-captures";
 import { withWikiScreenshots } from "./wiki-screenshots";
 import { withChapterCaptures } from "./chapter-captures";
 
@@ -253,10 +254,12 @@ export const entries: Entry[] = baseEntries.map((entry) => {
 
   return withChapterCaptures(
     withWikiScreenshots(
-      withSourceCaptures(
-        extra
-          ? { ...entry, appearances: [...entry.appearances, ...extra] }
-          : entry,
+      withTfcCaptures(
+        withSourceCaptures(
+          extra
+            ? { ...entry, appearances: [...entry.appearances, ...extra] }
+            : entry,
+        ),
       ),
     ),
   );
