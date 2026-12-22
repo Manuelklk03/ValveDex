@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Los lores de Team Fortress Classic y 2, Left 4 Dead y 2 se amplían con fuentes de Wikipedia, y Sven Co-op y Half-Life para Dreamcast reciben el suyo.
+
 - Glifos de línea por apartado en las salas del hub (lote 2 de assets, hecho con Codex): ya no se repite la silueta del juego en Lore, Curiosidades y Easter eggs.
 
 - Figuras de pie y emblemas en los dossiers y planos de mapa en las salas de los juegos sin captura (lote 3 de assets, hecho con Codex).
