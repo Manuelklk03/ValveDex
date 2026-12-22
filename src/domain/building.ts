@@ -1,3 +1,4 @@
+import type { MediaAsset } from "./media-asset";
 import type { Source } from "./source";
 
 // Una cifra de un nivel de construcción (salud, coste, daño…), con su unidad ya escrita en el valor
@@ -17,5 +18,7 @@ export type Building = {
   // Juegos en los que existe (con sus propias cifras si difieren, en los niveles)
   gameId: string;
   levels: BuildingLevel[];
+  // Render propio del modelo del juego, si lo hay
+  image?: MediaAsset;
   sources: Source[];
 };

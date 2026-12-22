@@ -1,0 +1,222 @@
+import type { Entry } from "@/domain/entry";
+import type { MediaAsset } from "@/domain/media-asset";
+
+// Imágenes propias de los modelos de Team Fortress Classic: cada modelo (carpeta tfc/models del juego, motor
+// GoldSrc) se convierte a .glb con scripts/mdl-to-glb.mjs en su pose de referencia y se fotografía con la misma
+// cámara y luz que el visor 3D, sobre fondo transparente. Las armas usan el modelo que lleva el jugador (p_).
+// Los colores son los de la textura por defecto del modelo, que en el juego se tiñe según el equipo.
+
+type TfcCapture = {
+  entryId: string;
+  // Ruta del modelo dentro de tfc/models, sin extensión
+  model: string;
+  subject: string;
+  width: number;
+  height: number;
+  // Con modelo 3D para girarlo en la ficha
+  model3d?: boolean;
+};
+
+const gameId = "team-fortress-classic";
+
+const captures: TfcCapture[] = [
+  {
+    entryId: "tfc-class-scout",
+    model: "player/scout/scout",
+    subject: "Scout",
+    width: 373,
+    height: 820,
+  },
+  {
+    entryId: "tfc-class-soldier",
+    model: "player/soldier/soldier",
+    subject: "Soldier",
+    width: 412,
+    height: 788,
+  },
+  {
+    entryId: "tfc-class-sniper",
+    model: "player/sniper/sniper",
+    subject: "Sniper",
+    width: 462,
+    height: 789,
+  },
+  {
+    entryId: "tfc-class-demoman",
+    model: "player/demo/demo",
+    subject: "Demoman",
+    width: 396,
+    height: 811,
+  },
+  {
+    entryId: "tfc-class-medic",
+    model: "player/medic/medic",
+    subject: "Medic",
+    width: 399,
+    height: 810,
+  },
+  {
+    entryId: "tfc-class-heavy",
+    model: "player/hvyweapon/hvyweapon",
+    subject: "Heavy Weapons Guy",
+    width: 381,
+    height: 808,
+  },
+  {
+    entryId: "tfc-class-pyro",
+    model: "player/pyro/pyro",
+    subject: "Pyro",
+    width: 385,
+    height: 812,
+  },
+  {
+    entryId: "tfc-class-spy",
+    model: "player/spy/spy",
+    subject: "Spy",
+    width: 441,
+    height: 802,
+  },
+  {
+    entryId: "tfc-class-engineer",
+    model: "player/engineer/engineer",
+    subject: "Engineer",
+    width: 376,
+    height: 813,
+  },
+  {
+    entryId: "tfc-class-civilian",
+    model: "player/civilian/civilian",
+    subject: "Civilian",
+    width: 293,
+    height: 825,
+  },
+  {
+    entryId: "tfc-building-sentry-gun",
+    model: "sentry3",
+    subject: "Sentry Gun de nivel 3",
+    width: 640,
+    height: 605,
+  },
+  {
+    entryId: "tfc-building-dispenser",
+    model: "dispenser",
+    subject: "Dispenser",
+    width: 427,
+    height: 863,
+  },
+  {
+    entryId: "tfc-building-teleporter",
+    model: "teleporter",
+    subject: "Teleporter",
+    width: 674,
+    height: 272,
+  },
+  {
+    entryId: "tfc-weapon-rocket-launcher",
+    model: "p_rpg",
+    subject: "Lanzacohetes",
+    width: 552,
+    height: 137,
+    model3d: true,
+  },
+  {
+    entryId: "tfc-weapon-assault-cannon",
+    model: "p_mini",
+    subject: "Cañón de asalto",
+    width: 539,
+    height: 180,
+    model3d: true,
+  },
+  {
+    entryId: "tfc-weapon-sniper-rifle",
+    model: "p_sniper",
+    subject: "Rifle de francotirador",
+    width: 606,
+    height: 144,
+    model3d: true,
+  },
+  {
+    entryId: "tfc-weapon-flamethrower",
+    model: "p_egon",
+    subject: "Lanzallamas",
+    width: 493,
+    height: 327,
+    model3d: true,
+  },
+  {
+    entryId: "tfc-weapon-grenade-launcher",
+    model: "p_glauncher",
+    subject: "Lanzagranadas",
+    width: 609,
+    height: 241,
+    model3d: true,
+  },
+  {
+    entryId: "tfc-weapon-super-nailgun",
+    model: "p_snailgun",
+    subject: "Super Nailgun",
+    width: 590,
+    height: 238,
+    model3d: true,
+  },
+  {
+    entryId: "tfc-weapon-knife",
+    model: "p_knife",
+    subject: "Cuchillo",
+    width: 584,
+    height: 150,
+    model3d: true,
+  },
+  {
+    entryId: "tfc-weapon-wrench",
+    model: "p_spanner",
+    subject: "Llave inglesa",
+    width: 517,
+    height: 175,
+    model3d: true,
+  },
+];
+
+function toImages(capture: TfcCapture) {
+  const { entryId, model, subject, width, height, model3d } = capture;
+  const base = `/images/entries/${entryId}-${gameId}`;
+  const original: MediaAsset = {
+    src: `${base}.webp`,
+    alt: `${subject}, modelo de Team Fortress Classic`,
+    width,
+    height,
+    source: {
+      title: "Team Fortress Classic en Steam (archivos del juego)",
+      url: "https://store.steampowered.com/app/20/Team_Fortress_Classic/",
+      kind: "official",
+    },
+    credit: `Render propio del modelo tfc/models/${model}.mdl${model3d ? " · también como modelo 3D (.glb) convertido del mismo archivo" : ""}`,
+    license: "Material del juego © Valve",
+  };
+  return {
+    original,
+    ...(model3d && {
+      models: { original: `/models/entries/${entryId}-${gameId}.glb` },
+    }),
+  };
+}
+
+// Render de una construcción (no son fichas, pero comparten captura): lo usa la lista de construcciones del Engineer
+export function getTfcRender(entryId: string): MediaAsset | undefined {
+  const capture = captures.find((c) => c.entryId === entryId);
+  return capture ? toImages(capture).original : undefined;
+}
+
+// Pone el render propio en la aparición de Team Fortress Classic de la ficha que corresponde
+export function withTfcCaptures(entry: Entry): Entry {
+  const capture = captures.find((c) => c.entryId === entry.id);
+  if (!capture) return entry;
+  return {
+    ...entry,
+    appearances: entry.appearances.map((appearance) =>
+      appearance.gameId === gameId
+        ? { ...appearance, images: toImages(capture) }
+        : appearance,
+    ),
+  };
+}

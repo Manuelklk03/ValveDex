@@ -1,3 +1,4 @@
+import { getTfcRender } from "./tfc-captures";
 import type { Building } from "@/domain/building";
 import type { Source } from "@/domain/source";
 
@@ -173,6 +174,7 @@ export const engineerBuildings: Building[] = [
   },
   {
     id: "tfc-building-sentry-gun",
+    image: getTfcRender("tfc-building-sentry-gun"),
     name: "Sentry Gun",
     summary:
       "Torreta automática del Engineer de Team Fortress Classic. Barre un arco de 90 grados y solo dispara en la dirección en que apunta; el Engineer puede girarla.",
@@ -206,6 +208,7 @@ export const engineerBuildings: Building[] = [
   },
   {
     id: "tfc-building-dispenser",
+    image: getTfcRender("tfc-building-dispenser"),
     name: "Dispenser",
     summary:
       "Dispensador que repone la munición y la armadura de los aliados que se acercan. Un jugador enemigo también puede usarlo, y el Engineer recibe un aviso.",
@@ -230,6 +233,7 @@ export const engineerBuildings: Building[] = [
   },
   {
     id: "tfc-building-teleporter",
+    image: getTfcRender("tfc-building-teleporter"),
     name: "Teletransportador",
     summary:
       "Pareja de edificios, entrada y salida, para llevar a los compañeros al frente o a zonas apartadas. No funciona si falta uno de los dos extremos.",
