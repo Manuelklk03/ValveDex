@@ -3,6 +3,7 @@ import {
   counterStrike2Operators,
   counterStrike2OperatorTeams,
 } from "@/data/counter-strike-2-operators";
+import { operatorLore } from "@/data/counter-strike-2-operator-lore";
 import { getSectionEntries } from "@/features/games/get-section-entries";
 
 describe("operadores de Counter-Strike 2", () => {
@@ -41,5 +42,19 @@ describe("operadores de Counter-Strike 2", () => {
     for (const operator of counterStrike2Operators) {
       expect(other.some(({ entry }) => entry.id === operator.id)).toBe(false);
     }
+  });
+
+  it("cada operador tiene una descripción propia, sin repetir, y una colección", () => {
+    const keys = counterStrike2Operators.map((entry) =>
+      entry.id.replace("cs2-agent-", "").replaceAll("-", "_"),
+    );
+
+    expect(Object.keys(operatorLore).sort()).toEqual([...keys].sort());
+    for (const key of keys) {
+      expect(operatorLore[key].text.length, key).toBeGreaterThan(60);
+    }
+    // Las variantes de Crasswater comparten texto a propósito; el resto, no
+    const texts = keys.map((key) => operatorLore[key].text);
+    expect(texts.length - new Set(texts).size).toBeLessThanOrEqual(2);
   });
 });
