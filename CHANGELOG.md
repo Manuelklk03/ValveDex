@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Cuatro modos de Team Fortress 2 (Puntos de control, Rey de la colina, Carga y Arena) con más detalle.
+
 - La historia de Valve suma cinco hitos de Steam y el hardware, cuatro fotos con licencia libre.
 
 - Las clases, edificios y 8 armas de Team Fortress Classic tienen render propio (las armas, también modelo 3D).
