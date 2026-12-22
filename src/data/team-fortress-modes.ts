@@ -40,19 +40,19 @@ const tf2Modes: Entry[] = [
     "control-points",
     "puntos-de-control",
     "Puntos de control",
-    "Ambos equipos pelean por los mismos puntos repartidos por el mapa. Gana quien tenga todos, en variantes de tres o de cinco puntos.",
+    "Ambos equipos pelean por los mismos puntos repartidos por el mapa. Gana quien tenga todos, en variantes de tres o de cinco puntos. La partida está cronometrada; empieza con solo el punto central disponible y, al capturarlo, cada equipo puede atacar los puntos del rival en orden.",
   ),
   mode(
     "king-of-the-hill",
     "rey-de-la-colina",
     "Rey de la colina",
-    "Hay un único punto central. Gana el primer equipo que lo mantenga capturado durante 180 segundos acumulados.",
+    "Hay un único punto central. Gana el primer equipo que lo mantenga capturado durante 180 segundos acumulados, no necesariamente seguidos. Si el rival lo recupera, el reloj del primero se detiene y empieza o se reanuda el del otro; se puede recapturar tantas veces como haga falta.",
   ),
   mode(
     "payload",
     "carga",
     "Carga",
-    "BLU empuja un carro explosivo por una vía hasta la base de RED mientras RED lo frena. Cada punto de control de la vía añade tiempo.",
+    "BLU empuja un carro explosivo por una vía hasta la base de RED mientras RED lo frena. Cada punto de control de la vía añade tiempo. Más jugadores de BLU junto al carro lo hacen avanzar más deprisa, y si nadie lo empuja durante un rato retrocede hasta el último punto alcanzado.",
   ),
   mode(
     "payload-race",
@@ -64,7 +64,7 @@ const tf2Modes: Entry[] = [
     "arena",
     "arena",
     "Arena",
-    "Sin reapariciones: cada ronda se gana eliminando al equipo contrario o capturando el punto de control, que se abre pasado un tiempo.",
+    "Sin reapariciones: cada ronda se gana eliminando al equipo contrario o capturando el punto de control, que se abre pasado un tiempo. Hoy no está disponible en las partidas emparejadas, pero sigue accesible en servidores de la comunidad.",
   ),
   mode(
     "mann-vs-machine",
