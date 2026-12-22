@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Building } from "@/domain/building";
 import styles from "./building-list.module.css";
 
@@ -19,6 +20,21 @@ export function BuildingList({ buildings }: BuildingListProps) {
       <ul className={styles["building-list__items"]}>
         {buildings.map((building) => (
           <li key={building.id} className={styles["building-list__item"]}>
+            {building.image && (
+              <figure className={styles["building-list__figure"]}>
+                <Image
+                  src={building.image.src}
+                  alt={building.image.alt}
+                  width={building.image.width}
+                  height={building.image.height}
+                  sizes="160px"
+                  className={styles["building-list__image"]}
+                />
+                <figcaption className={styles["building-list__credit"]}>
+                  {building.image.credit} · {building.image.license}
+                </figcaption>
+              </figure>
+            )}
             <h3 className={styles["building-list__name"]}>{building.name}</h3>
             <p className={styles["building-list__summary"]}>
               {building.summary}

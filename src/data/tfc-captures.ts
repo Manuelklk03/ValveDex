@@ -201,6 +201,12 @@ function toImages(capture: TfcCapture) {
   };
 }
 
+// Render de una construcción (no son fichas, pero comparten captura): lo usa la lista de construcciones del Engineer
+export function getTfcRender(entryId: string): MediaAsset | undefined {
+  const capture = captures.find((c) => c.entryId === entryId);
+  return capture ? toImages(capture).original : undefined;
+}
+
 // Pone el render propio en la aparición de Team Fortress Classic de la ficha que corresponde
 export function withTfcCaptures(entry: Entry): Entry {
   const capture = captures.find((c) => c.entryId === entry.id);
