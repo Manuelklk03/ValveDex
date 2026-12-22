@@ -8,6 +8,7 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Los 56 operadores de Counter-Strike 2 tienen la descripción del juego (resumida y traducida) y su colección.
 - Half-Life: Alyx gana notas de desarrollo y dos fichas (reparto de voces y reescritura de la historia), y la historia de Valve muestra fotos de época de sus oficinas en 2010 y 2016.
 
 ## [0.8.0] — 2026-12-22
