@@ -101,6 +101,12 @@ export function getImageCredits(): ImageCredit[] {
     person.image ? [{ image: person.image, usedIn: person.name }] : [],
   );
 
+  const milestoneImages = valveMilestones.flatMap((milestone) =>
+    milestone.image
+      ? [{ image: milestone.image, usedIn: milestone.title }]
+      : [],
+  );
+
   const hardwareImages = valveHardware.flatMap((hardware) =>
     hardware.image ? [{ image: hardware.image, usedIn: hardware.name }] : [],
   );
@@ -114,6 +120,7 @@ export function getImageCredits(): ImageCredit[] {
     ...entryImages,
     ...personImages,
     ...hardwareImages,
+    ...milestoneImages,
     ...decorImages,
     ...coverImages,
   ];

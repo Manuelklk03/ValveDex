@@ -325,3 +325,22 @@
   width: 100%;
   height: auto;
 }
+
+.history-line__photo {
+  margin: 0 0 1rem;
+}
+
+.history-line__photo-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 14rem;
+  object-fit: cover;
+}
+
+.history-line__photo-credit {
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--muted);
+}

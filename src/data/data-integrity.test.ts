@@ -48,6 +48,9 @@ const allImages = [
   ...valvePeople.flatMap((person) =>
     person.image ? [{ label: person.name, image: person.image }] : [],
   ),
+  ...valveMilestones.flatMap((milestone) =>
+    milestone.image ? [{ label: milestone.title, image: milestone.image }] : [],
+  ),
 ];
 
 describe("universos", () => {

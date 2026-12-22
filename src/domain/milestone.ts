@@ -1,3 +1,4 @@
+import type { MediaAsset } from "./media-asset";
 import type { Source } from "./source";
 
 export type Milestone = {
@@ -7,5 +8,7 @@ export type Milestone = {
   date?: string;
   title: string;
   description: string;
+  // Foto de época con licencia libre, si la hay
+  image?: MediaAsset;
   sources: Source[];
 };
