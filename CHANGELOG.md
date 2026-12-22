@@ -1,18 +1,4 @@
-- Apartado «Modos» de Left 4 Dead y Left 4 Dead 2 con seis fichas (Campaña, Versus, Supervivencia, Scavenge, Realismo y Mutaciones) y personajes neutrales (Saxton Hale, la Administradora y Miss Pauling) en su propio grupo de Team Fortress 2.
-- Apartados propios por juego (`src/data/game-section-layouts.ts`): Team Fortress con Equipos, Clases, Modos y Enemigos (solo robots y jefes; los mercenarios ya no son enemigos), Counter-Strike con Bandos, Unidades (Operadores en CS2) y Modos, y Left 4 Dead con Supervivientes, Infectados, Campañas y Modos. Los apartados nuevos «Modos» y «Equipos» aún no tienen fichas.
-- Salas del hub sin imagen ni modelo (Counter-Strike y los apartados vacíos de Team Fortress 2) muestran el dibujo de línea del juego teñido con el color de la sala, y cada sala elige una pieza distinta (el Engineer en «Enemigos» en vez de repetir al Demoman).
-
 # Changelog
-
-- `/explorar` con buscador y filtros por categoría y universo, resultados con miniatura y estado en la URL (`?q=`, `?categoria=`, `?universo=`); sin filtros se ven las filas por categoría de siempre.
-
-- Steam con filtro por función (tienda, comunidad, cliente y servicios, streaming y hardware) sobre las tres épocas; las épocas sin hechos del tipo elegido se ocultan.
-
-- Historia de Valve con color por tipo de hito (juego, Steam, hardware, empresa; los juegos de una saga toman su acento) y filtro por tipo.
-
-- Gente de Valve como pared de credenciales: retrato o silueta con iniciales, área y código de registro, con filtro por área (dirección, guion, diseño, sonido, programación).
-
-- Hardware de Valve con carril cronológico y acento de color por tipo de dispositivo (controlador, transmisión, PC, realidad virtual, portátil).
 
 Este archivo recoge cambios relevantes completados. Las tareas futuras se encuentran en el [roadmap](docs/roadmap.md).
 
@@ -20,60 +6,47 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ## Sin publicar
 
+## [0.8.0] — 2026-12-22
+
 ### Cambiado
 
+- Apartado «Modos» de Left 4 Dead y Left 4 Dead 2 con seis fichas (Campaña, Versus, Supervivencia, Scavenge, Realismo y Mutaciones) y personajes neutrales (Saxton Hale, la Administradora y Miss Pauling) en su propio grupo de Team Fortress 2.
+- Apartados propios por juego (`src/data/game-section-layouts.ts`): Team Fortress con Equipos, Clases, Modos y Enemigos (solo robots y jefes; los mercenarios ya no son enemigos), Counter-Strike con Bandos, Unidades (Operadores en CS2) y Modos, y Left 4 Dead con Supervivientes, Infectados, Campañas y Modos. Los apartados nuevos «Modos» y «Equipos» aún no tienen fichas.
+- Salas del hub sin imagen ni modelo (Counter-Strike y los apartados vacíos de Team Fortress 2) muestran el dibujo de línea del juego teñido con el color de la sala, y cada sala elige una pieza distinta (el Engineer en «Enemigos» en vez de repetir al Demoman).
+- `/explorar` con buscador y filtros por categoría y universo, resultados con miniatura y estado en la URL (`?q=`, `?categoria=`, `?universo=`); sin filtros se ven las filas por categoría de siempre.
+- Steam con filtro por función (tienda, comunidad, cliente y servicios, streaming y hardware) sobre las tres épocas; las épocas sin hechos del tipo elegido se ocultan.
+- Historia de Valve con color por tipo de hito (juego, Steam, hardware, empresa; los juegos de una saga toman su acento) y filtro por tipo.
+- Gente de Valve como pared de credenciales: retrato o silueta con iniciales, área y código de registro, con filtro por área (dirección, guion, diseño, sonido, programación).
+- Hardware de Valve con carril cronológico y acento de color por tipo de dispositivo (controlador, transmisión, PC, realidad virtual, portátil).
 - Cuatro modos de Team Fortress 2 (Puntos de control, Rey de la colina, Carga y Arena) con más detalle.
-
 - La historia de Valve suma cinco hitos de Steam y el hardware, cuatro fotos con licencia libre.
-
 - Las clases, edificios y 8 armas de Team Fortress Classic tienen render propio (las armas, también modelo 3D).
-
 - Los lores de Team Fortress Classic y 2, Left 4 Dead y 2 se amplían con fuentes de Wikipedia, y Sven Co-op y Half-Life para Dreamcast reciben el suyo.
-
 - Glifos de línea por apartado en las salas del hub (lote 2 de assets, hecho con Codex): ya no se repite la silueta del juego en Lore, Curiosidades y Easter eggs.
-
 - Figuras de pie y emblemas en los dossiers y planos de mapa en las salas de los juegos sin captura (lote 3 de assets, hecho con Codex).
-
 - Brief de assets del lote 3 para Codex (`docs/assets-brief-3.md`): figuras de dossier y planos de mapa sin captura.
-
 - /explorar: las tarjetas de ficha muestran miniatura, dos datos y los juegos en los que sale.
-
 - Historia de Valve: los hitos que son el lanzamiento de un juego muestran su portada, que enlaza a su hub.
-
 - Hardware de Valve: las tarjetas y fichas de dispositivo pueden llevar foto con crédito y licencia (primero el Steam Deck).
-
 - Hardware de Valve: la tarjeta entera enlaza a la ficha del dispositivo y el carril cronológico se ve más.
-
 - El hub de cada juego ya no tiene selector de equipo: RED/BLU (T/CT en Counter-Strike) se eligen dentro de cada apartado. GRAY no se elige y sus robots y su líder salen para todos.
-
 - Valve: cada hito de la historia enlaza con las páginas de dispositivo y de persona que nombra.
-
 - Valve: cada dispositivo de hardware tiene su página (`/valve/hardware/<dispositivo>`) y las fichas de persona muestran los hitos de la historia que las nombran y las fichas donde figuran como diseñadoras o actores de voz.
-
 - Universos: cada etapa (GoldSrc, Source y Source 2) muestra una nota «El motor» con su fuente, y esas fuentes salen en créditos.
-
 - En la lista de `/universos` el logotipo de cada saga hace de título (sin repetir el nombre en texto), el de Portal pierde su fondo blanco y el de Counter-Strike se ve más grande.
-
 - Los juegos de la lista de `/universos` muestran su portada de la tienda de Steam (acreditada en `/creditos`) en lugar de una captura de ficha, las categorías de cada saga enlazan a `/explorar` ya filtrada y la lista se queda solo en vista de franjas (sin selector ni modo tarjetas); el interior de cada universo muestra una estantería de portadas por etapa y abre el dossier del juego elegido, con las etapas numeradas como capítulos y enlaces entre ellas.
-
 - La lista de `/universos` es un índice de archivo: título «Universos de Valve», índice de sagas, riel propio por saga y año en trazo en los juegos sin imagen (antes repetían el logotipo de la saga).
-
 - Las salas del hub sin imagen usan un glifo de línea por apartado (brief en docs/assets-brief-2.md) en lugar de repetir la silueta del juego; cada sala lo recoge cuando existe su archivo.
 - Las tarjetas de las listas de apartado enseñan hasta tres datos, más resumen y «Abrir ficha», y las fichas sin imagen llevan una placa con sus iniciales en lugar de un hueco vacío.
 - La ficha de un arma, personaje, enemigo o mapa es un expediente: sin pestañas encima del visor, con un índice lateral y todas las secciones a la vista, y con barras para el daño y la salud por dificultad.
-
 - Las composiciones propias de apartado (registro de incidentes de Half-Life 1 y panel de cámaras de Portal) se eligen en un registro (`src/data/section-presentations.ts`) en vez de comparar el juego a mano, y `docs/identity-bible.md` recoge la identidad de cada saga.
-
 - Muestra de diseño final: los mapas de Half-Life 1 son un registro de incidentes por capítulos y los de Portal, un panel de cámaras de Aperture Science.
-
 - Corregido: las migas de pan, «Volver al mapa» y los enlaces del texto de la cabecera de mundo (hub del juego, fichas y lore) no se podían pulsar porque la cabecera dejaba pasar el clic a una capa que no existe ahí.
 - Créditos y fuentes ya no se desplaza en horizontal en móvil: las URL largas se parten dentro de su columna.
 - El lore de cada juego gana una ficha al margen (año, desarrollo, motor y enlaces a sus otros apartados); en pantallas estrechas pasa debajo del texto.
 - Las fichas de modos, equipos, bandos y operadores sin imagen muestran el dibujo de línea de su juego, teñido con el acento, en la tarjeta del apartado y en la ficha (antes quedaba un hueco vacío o «Sin imagen todavía»).
 - El selector de equipo solo sale en las páginas de apartado con fichas ligadas a un equipo (personajes y enemigos); deja de verse en el lore, los mapas y las armas.
-
 - Revisión de Codex del contenido de Half-Life: menos spoilers y soluciones de puzles en los resúmenes (Decay, Blast Pit, Power Up, Lambda Core, Trampas de arena), Barney fuera de Episode Two (solo sale en el comentario del desarrollador), y fuente de `skill.cfg` marcada como de la comunidad.
-
 - Deleted Scenes se presenta como campaña de un jugador: misiones, armas y equipo, escuadra y facciones, amenazas, curiosidades y easter eggs, sin bandos ni modos de partida (Condition Zero no cambia).
 
 ## [0.7.0] — 2026-12-11
