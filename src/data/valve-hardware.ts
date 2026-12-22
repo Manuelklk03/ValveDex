@@ -8,6 +8,21 @@ const baseHardware: ValveHardware[] = [
     name: "Steam Controller",
     year: 2015,
     category: "controller",
+    image: {
+      src: "/images/hardware/steam-controller.webp",
+      alt: "Steam Controller original visto desde arriba, con los dos trackpads circulares y el stick central",
+      width: 1200,
+      height: 675,
+      source: {
+        title:
+          "File:Steam_controller,_front._(22623957899).jpg - Wikimedia Commons",
+        url: "https://commons.wikimedia.org/wiki/File:Steam_controller,_front._(22623957899).jpg",
+        kind: "wiki",
+      },
+      credit: "Yixiao Wen; reducida y convertida a WebP",
+      license: "CC BY-SA 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+    },
     tagline:
       "El mando diseñado para jugar a todo el catálogo de Steam sin ratón ni teclado.",
     summary:
@@ -49,6 +64,20 @@ const baseHardware: ValveHardware[] = [
     name: "Steam Link",
     year: 2015,
     category: "streaming",
+    image: {
+      src: "/images/hardware/steam-link.webp",
+      alt: "Steam Link, una caja negra cuadrada con el logotipo de Steam, junto a una moneda para ver su tamaño",
+      width: 1200,
+      height: 900,
+      source: {
+        title: "File:Steam_Link.jpg - Wikimedia Commons",
+        url: "https://commons.wikimedia.org/wiki/File:Steam_Link.jpg",
+        kind: "wiki",
+      },
+      credit: "Toben; reducida y convertida a WebP",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
     tagline:
       "Dispositivo de transmisión local de baja latencia para jugar al PC en el salón.",
     summary:
@@ -83,6 +112,21 @@ const baseHardware: ValveHardware[] = [
     name: "Steam Machines",
     year: 2015,
     category: "pc",
+    image: {
+      src: "/images/hardware/steam-machines.webp",
+      alt: "Una Steam Machine de Gigabyte junto a un prototipo de Steam Controller y unos auriculares",
+      width: 1200,
+      height: 672,
+      source: {
+        title:
+          "File:Steam_Machine_from_Gigabyte_and_Steam_Controller.jpg - Wikimedia Commons",
+        url: "https://commons.wikimedia.org/wiki/File:Steam_Machine_from_Gigabyte_and_Steam_Controller.jpg",
+        kind: "wiki",
+      },
+      credit: "Sergey Galyonkin; reducida y convertida a WebP",
+      license: "CC BY-SA 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+    },
     tagline:
       "La iniciativa de ordenadores de salón basados en Linux y SteamOS.",
     summary:
@@ -241,6 +285,20 @@ const baseHardware: ValveHardware[] = [
     name: "Steam Deck OLED",
     year: 2023,
     category: "handheld",
+    image: {
+      src: "/images/hardware/steam-deck-oled.webp",
+      alt: "Steam Deck OLED de frente con la pantalla encendida mostrando el inicio de Steam Deck",
+      width: 1200,
+      height: 554,
+      source: {
+        title: "File:Steam_Deck_OLED_framsida_hemskärm.jpg - Wikimedia Commons",
+        url: "https://commons.wikimedia.org/wiki/File:Steam_Deck_OLED_framsida_hemsk%C3%A4rm.jpg",
+        kind: "wiki",
+      },
+      credit: "SparklesTrainNerd; reducida y convertida a WebP",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
     tagline: "Pantalla OLED HDR, mayor autonomía y conectividad Wi-Fi 6E.",
     summary:
       "Presentado en noviembre de 2023 como una profunda revisión del modelo original. Incorpora un panel OLED HDR de 7,4 pulgadas a 90 Hz con negros puros, APU de 6 nm más eficiente, batería de 50 Wh, Wi-Fi 6E y peso ligeramente reducido.",
