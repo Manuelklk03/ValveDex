@@ -1,9 +1,14 @@
 import type { Entry } from "@/domain/entry";
 import type { Source } from "@/domain/source";
+import {
+  operatorCollections,
+  operatorLore,
+} from "./counter-strike-2-operator-lore";
 
-// Operadores (agentes) de Counter-Strike 2. Nombre, facción y bando salen de los archivos del juego
-// (`items_game.txt` y `csgo_english.txt`); el juego no trae historia de cada agente, así que las fichas
-// no cuentan más de lo que dicen esos archivos. Faltan los agentes sin nombre localizado (unos diez).
+// Operadores (agentes) de Counter-Strike 2. Nombre, facción, bando, colección y descripción salen de los
+// archivos del juego (`items_game.txt` y `csgo_english.txt`); la descripción, de tono desenfadado, es la
+// que trae el juego para cada agente y se resume en counter-strike-2-operator-lore.ts. Faltan los agentes sin
+// nombre localizado (unos diez).
 const source: Source = {
   title:
     "Counter-Strike 2, archivos del juego instalado (scripts/items/items_game.txt y resource/csgo_english.txt; solo se pueden comprobar con el juego instalado)",
@@ -114,7 +119,10 @@ export const counterStrike2Operators: Entry[] = agents.map(
     name,
     category: "characters",
     details: { affiliation: `${faction} (${sideName[sideOf(key)]})` },
-    summary: `Agente de la facción ${faction} del bando de los ${sideName[sideOf(key)]} en Counter-Strike 2. Nombre y facción salen de los archivos del juego.`,
+    summary: operatorLore[key].text,
+    notes: [
+      `Pertenece a la colección «${operatorCollections[operatorLore[key].collection]}» de los archivos del juego. La descripción es la que trae el propio juego, de tono desenfadado, resumida y traducida.`,
+    ],
     appearances: [{ gameId: "counter-strike-2" }],
     sources: [source],
   }),
