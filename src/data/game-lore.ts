@@ -427,4 +427,43 @@ export const gameLore: GameLore[] = [
       },
     ],
   },
+  {
+    gameId: "sven-co-op",
+    paragraphs: [
+      {
+        text: "Sven Co-op es una variante cooperativa de Half-Life: los jugadores completan niveles juntos en servidores en línea contra criaturas y enemigos controlados por el ordenador. Usa el motor GoldSrc y mejora la inteligencia artificial de enemigos y aliados respecto al juego original.",
+      },
+      {
+        text: "Salió como mod el 19 de enero de 1999, unos tres meses después de Half-Life, de la mano de Daniel «Sven Viking» Fearon, que dio al mod su apodo. Al principio solo generaba enemigos en un mapa para jugar en grupo; después atrajo a diseñadores de niveles que crearon mapas con objetivos, y más tarde logró jugar en cooperativo toda la campaña de Half-Life y sus dos expansiones.",
+      },
+      {
+        text: "El proyecto lo dirige desde hace años David «Sniper» McDermott. En 2013 Valve, dueña de los derechos de la saga, permitió al equipo publicarlo como juego independiente en Steam y distribuir los mapas y recursos de Half-Life; esa versión 5.0 salió en enero de 2016.",
+      },
+    ],
+    sources: [
+      {
+        title: "Sven Co-op - Wikipedia (inglés)",
+        url: "https://en.wikipedia.org/wiki/Sven_Co-op",
+        kind: "wiki",
+      },
+    ],
+  },
+  {
+    gameId: "half-life-dreamcast",
+    paragraphs: [
+      {
+        text: "Captivation Digital Laboratories y Gearbox Software desarrollaron una versión de Half-Life para Dreamcast, con modelos de personaje y texturas nuevos y una expansión exclusiva, Blue Shift.",
+      },
+      {
+        text: "Tras la decisión de Sega de abandonar la Dreamcast en marzo de 2001 y la cancelación de varios juegos de terceros, Sierra canceló el port pocas semanas antes de su salida, prevista para junio de 2001, alegando «condiciones de mercado cambiantes». Blue Shift se adaptó entonces a Windows.",
+      },
+    ],
+    sources: [
+      {
+        title: "Half-Life (video game) - Wikipedia (inglés)",
+        url: "https://en.wikipedia.org/wiki/Half-Life_(video_game)",
+        kind: "wiki",
+      },
+    ],
+  },
 ];
