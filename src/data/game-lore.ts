@@ -306,6 +306,12 @@ export const gameLore: GameLore[] = [
       {
         text: "Los equipos compiten por objetivos como capturar la bandera del rival o defender un punto. El trasfondo de las compañías RED y BLU y de la guerra de los hermanos Mann pertenece a Team Fortress 2.",
       },
+      {
+        text: "Salió en abril de 1999 como mod de Half-Life, con Sierra Studios como editora. Valve contrató a los creadores del mod original para desarrollarlo, y cada servidor admite hasta 32 jugadores. Entre sus escenarios figuran capturar la bandera, el control de territorios y la escolta de un jugador VIP.",
+      },
+      {
+        text: "En 2000, Valve publicó una versión independiente, Team Fortress 1.5, con modelos de personaje y mapas nuevos. Team Fortress 2 llegó en 2007.",
+      },
     ],
     sources: [
       {
@@ -329,13 +335,25 @@ export const gameLore: GameLore[] = [
     gameId: "team-fortress-2",
     paragraphs: [
       {
-        text: "En 1968, las Guerras de las Tierras Sombrías entre los hermanos gemelos Redmond y Blutarch Mann alcanzan su apogeo. Ambos contratan a equipos idénticos de nueve mercenarios excéntricos para arrebatarse mutuas parcelas de tierra estéril en Nuevo México.",
+        text: "En 1968, las Guerras de la Grava (Gravel Wars) entre los hermanos gemelos Redmond y Blutarch Mann alcanzan su apogeo. Ambos contratan a equipos idénticos de nueve mercenarios excéntricos para arrebatarse mutuas parcelas de tierra estéril en Nuevo México.",
       },
       {
         text: "El conflicto es supervisado en secreto por la enigmática Administradora y financiado a través del conglomerado industrial Mann Co., presidido por Saxton Hale, que abastece de armamento absurdo y munición a ambos bandos para prolongar indefinidamente la guerra.",
       },
+      {
+        text: "Team Fortress 2 es ante todo un juego multijugador abierto y no tiene campaña con historia: el relato de Mann Co. se cuenta en el propio juego y en material adicional. En la mayoría de los modos, dos equipos, RED (Reliable Excavation and Demolition) y BLU (Builders League United), compiten por un objetivo, y cada jugador elige una de las nueve clases.",
+      },
+      {
+        text: "Con el tiempo aparece un tercer contendiente, Gray Mann, que mata a sus dos hermanos y obliga a Saxton Hale a volver a contratar a los mercenarios para defender Mann Co. del ejército de robots de Gray en el modo cooperativo Mann vs. Machine.",
+        spoiler: true,
+      },
     ],
     sources: [
+      {
+        title: "Team Fortress 2 - Wikipedia (inglés)",
+        url: "https://en.wikipedia.org/wiki/Team_Fortress_2",
+        kind: "wiki",
+      },
       {
         title: "Storyline - Official TF2 Wiki",
         url: "https://wiki.teamfortress.com/wiki/Storyline",
@@ -347,13 +365,28 @@ export const gameLore: GameLore[] = [
     gameId: "left-4-dead",
     paragraphs: [
       {
-        text: "Aproximadamente tres semanas después del brote inicial de la «Gripe Verde» en Pensilvania, la civilización ha colapsado. El patógeno, un virus similar a la rabia con mutaciones fulminantes, transforma a los humanos infectados en criaturas violentas e hiperactivas.",
+        text: "Pocas semanas después del brote inicial de la «Gripe Verde» en Pensilvania, la civilización ha colapsado. El patógeno, un virus similar a la rabia con mutaciones fulminantes, transforma a los humanos infectados en criaturas violentas e hiperactivas.",
       },
       {
         text: "Cuatro supervivientes inmunes al contagio —Bill, un veterano de Vietnam; Zoey, una estudiante universitaria; Louis, un oficinista júnior; y Francis, un motero rebelde— deben cooperar a través de ciudades devastadas y zonas rurales para alcanzar las zonas de evacuación militar de CEDA.",
       },
+      {
+        text: "Las cuatro campañas originales se dividen en cinco niveles unidos por refugios, donde los supervivientes se curan, se rearman y reviven a los caídos; el último nivel de cada una consiste en resistir una oleada hasta que llega el rescate. En todos los modos, una inteligencia artificial llamada el Director controla el ritmo de cada nivel y la aparición de objetos.",
+      },
+      {
+        text: "El juego nació de Terror Strike, un mod que Turtle Rock Studios creó para Counter-Strike: Condition Zero: cuatro jugadores terroristas plantaban una bomba y la defendían de oleadas interminables de antiterroristas. En septiembre de 2009 se añadió Crash Course, una campaña corta de dos niveles ambientada entre «No Mercy» y «Death Toll».",
+      },
+      {
+        text: "En «No Mercy», los supervivientes llegan a la azotea del hospital Mercy y los recoge un helicóptero cuyo piloto resulta estar infectado; Zoey se ve obligada a matarlo y la aeronave se estrella en una zona industrial a las afueras de la ciudad.",
+        spoiler: true,
+      },
     ],
     sources: [
+      {
+        title: "Left 4 Dead - Wikipedia (inglés)",
+        url: "https://en.wikipedia.org/wiki/Left_4_Dead",
+        kind: "wiki",
+      },
       {
         title: "Left 4 Dead - Left 4 Dead Wiki",
         url: "https://left4dead.fandom.com/wiki/Left_4_Dead",
@@ -370,8 +403,23 @@ export const gameLore: GameLore[] = [
       {
         text: "Cuatro nuevos supervivientes inmunes —Coach, un entrenador de instituto; Ellis, un joven mecánico; Nick, un ludópata cínico; y Rochelle, una productora de televisión— se unen en Savannah (Georgia) y atraviesan Luisiana hasta Nueva Orleans en busca de una última oportunidad de rescate militar.",
       },
+      {
+        text: "Aunque se concibió como continuación del primero, Valve decidió crear un reparto nuevo porque cambiaba el escenario: el Sur profundo. Las cinco campañas forman un arco que empieza en Savannah (Georgia) y termina en Nueva Orleans (Luisiana), con refugios intermedios donde descansar hasta llegar a cada punto de extracción.",
+      },
+      {
+        text: "Además de los cuatro supervivientes, aparecen dos secundarios: Whitaker, un armero, y Virgil, un capitán de barco cajún que solo se oye en las tres últimas campañas.",
+      },
+      {
+        text: "La campaña «The Passing» transcurre entre «Dead Center» y «Dark Carnival», después de los hechos de «The Sacrifice»: en el puente de Rayford, los supervivientes de la secuela se encuentran con Francis, Louis y Zoey, los del primer juego.",
+        spoiler: true,
+      },
     ],
     sources: [
+      {
+        title: "Left 4 Dead 2 - Wikipedia (inglés)",
+        url: "https://en.wikipedia.org/wiki/Left_4_Dead_2",
+        kind: "wiki",
+      },
       {
         title: "Left 4 Dead 2 - Left 4 Dead Wiki",
         url: "https://left4dead.fandom.com/wiki/Left_4_Dead_2",
