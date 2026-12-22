@@ -22,6 +22,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Las clases, edificios y 8 armas de Team Fortress Classic tienen render propio (las armas, también modelo 3D).
+
 - Los lores de Team Fortress Classic y 2, Left 4 Dead y 2 se amplían con fuentes de Wikipedia, y Sven Co-op y Half-Life para Dreamcast reciben el suyo.
 
 - Glifos de línea por apartado en las salas del hub (lote 2 de assets, hecho con Codex): ya no se repite la silueta del juego en Lore, Curiosidades y Easter eggs.
