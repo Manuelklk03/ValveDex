@@ -530,6 +530,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Pendiente de la auditoría (pedido por Manuel, 2026-12-23), por orden:** equipos de Team Fortress sin apartado de clases (página de equipo con sus mercenarios RED o BLU y cambio de equipo dentro de la ficha); historia de Valve (otra forma de navegarla e hitos interactivos al pasar el ratón); épocas de Steam; fotos oficiales del hardware; ficha de persona de Valve; y decidir qué sustituye al mapa 3D de universos.
 
+**Equipos de Team Fortress como páginas (Claude, 2026-12-23, rama `feature/tf-team-pages`; petición de Manuel):** los dos Team Fortress pierden el apartado «Clases» (su URL redirige a «Equipos»). La ficha de RED, BLU y GRAY es la página del equipo: líder, clases con los colores de ese equipo, neutrales y robots (GRAY), con las construcciones del Engineer. La ficha de cada mercenario tiene los botones RED/BLU bajo la imagen (`?equipo=` dice con cuál se llega). Las nueve clases de Classic tienen su render azul (`mdl-to-glb.mjs` gana `TEAM`, teñido como `goldsrc-anim-to-glb.mjs`). Se corrigen los tamaños BLU de TF2, que habían quedado antiguos. Comprobado: 349 pruebas, tsc, eslint, prettier y capturas a 1440 px (equipo BLU, Heavy y Scout de Classic, cambio de color y redirección) sin errores ni desborde. **Límites:** el civil de Classic no tiene versión azul; el visor 3D y las tarjetas «Más de Clases» siguen en rojo; sin móvil, teclado ni `npm run build` local.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
