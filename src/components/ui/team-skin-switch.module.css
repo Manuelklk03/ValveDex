@@ -1,0 +1,26 @@
+.team-skin {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  justify-items: center;
+}
+
+.team-skin__options {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.team-skin__option {
+  min-width: 5rem;
+  padding: 0.375rem 1rem;
+  border: 2px solid var(--team-accent);
+  background: #1b1916;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.team-skin__option[aria-pressed="true"] {
+  background: var(--team-accent);
+  color: #111;
+}

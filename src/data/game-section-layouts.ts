@@ -21,13 +21,9 @@ const teamFortress = (includeEnemies: boolean): SectionLayoutItem[] => [
   {
     id: "teams",
     name: "Equipos",
-    description: "RED, BLU y los demás bandos del conflicto.",
+    description: "Elige equipo y conoce sus clases y personajes.",
   },
-  {
-    id: "characters",
-    name: "Clases",
-    description: "Las clases de mercenario y los personajes del juego.",
-  },
+  // Sin apartado de clases: cada mercenario y personaje sale en la página de su equipo
   {
     id: "weapons",
     name: "Armas",

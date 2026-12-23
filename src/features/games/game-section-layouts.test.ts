@@ -22,6 +22,9 @@ describe("apartados por juego", () => {
       ] as const) {
         if (getEntriesByGameAndCategory(game.id, category).length === 0)
           continue;
+        // Los personajes de Team Fortress salen en la página de su equipo (get-team-roster)
+        if (category === "characters" && game.id.startsWith("team-fortress"))
+          continue;
         expect(ids.has(category), `${game.id}: ${category}`).toBe(true);
       }
     }
