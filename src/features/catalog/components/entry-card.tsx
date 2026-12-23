@@ -15,6 +15,11 @@ export function EntryCard({ entry }: EntryCardProps) {
   const thumbnail = entry.appearances
     .map((appearance) => getEntryThumbnail(entry, appearance.gameId))
     .find((image) => image !== undefined);
+  const initials = entry.name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word.charAt(0).toUpperCase())
+    .join("");
   const facts = getTileFacts(entry, 2);
   const gameNames = entry.appearances.flatMap((appearance) => {
     const game = getGameById(appearance.gameId);
@@ -27,8 +32,9 @@ export function EntryCard({ entry }: EntryCardProps) {
     <article
       className={`${styles["entry-card"]} ${styles[`entry-card--${entry.category}`]}`}
     >
-      {thumbnail && (
-        <div className={styles["entry-card__media"]}>
+      {/* El recuadro está siempre: así todas las tarjetas de una fila miden lo mismo */}
+      <div className={styles["entry-card__media"]}>
+        {thumbnail ? (
           <Image
             src={thumbnail.src}
             alt=""
@@ -37,8 +43,12 @@ export function EntryCard({ entry }: EntryCardProps) {
             sizes="18rem"
             className={styles["entry-card__image"]}
           />
-        </div>
-      )}
+        ) : (
+          <span className={styles["entry-card__initials"]} aria-hidden="true">
+            {initials}
+          </span>
+        )}
+      </div>
       <h3 className={styles["entry-card__title"]}>
         <Link
           href={`/fichas/${entry.slug}`}

@@ -97,7 +97,6 @@ const F = {
   portalGun: {
     url: "/models/universes/portal-gun.glb",
     size: 0.34,
-    tilt: -Math.PI / 2,
     max: true,
   },
   witch: { url: "/models/universes/l4d-witch.glb", size: 0.5 },
