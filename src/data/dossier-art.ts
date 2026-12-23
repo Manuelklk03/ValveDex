@@ -95,9 +95,7 @@ export const dossierArt: Record<string, DossierArt> = {
     icons: [lineIcons["portal-gun"], lineIcons["companion-cube"]],
     tint: "linear-gradient(90deg, #ff9d1f 50%, #3aa8ff 50%)",
     iconsOpacity: 0.4,
-    // El dispositivo viene de pie: tumbado gira como una pieza de museo
     model: "/models/universes/portal-gun.glb",
-    modelTilt: -Math.PI / 2,
   },
   "portal-2": {
     icons: [lineIcons.glados, lineIcons.wheatley],
