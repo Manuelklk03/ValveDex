@@ -59,7 +59,7 @@ function Picker({
           return (
             <li key={item.id} className={styles["class-picker__item"]}>
               <Link
-                href={item.href}
+                href={`${item.href}&equipo=${team.id}`}
                 className={styles["class-picker__link"]}
                 aria-label={item.name}
                 {...elevator}

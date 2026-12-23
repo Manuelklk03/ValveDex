@@ -177,6 +177,40 @@ const captures: TfcCapture[] = [
   },
 ];
 
+// Las clases tienen además su versión azul, teñida con el conversor (TEAM=#3062d7); la original es la roja
+const bluSizes: Record<string, { width: number; height: number }> = {
+  "tfc-class-scout": { width: 376, height: 820 },
+  "tfc-class-soldier": { width: 396, height: 788 },
+  "tfc-class-sniper": { width: 452, height: 789 },
+  "tfc-class-demoman": { width: 388, height: 811 },
+  "tfc-class-medic": { width: 390, height: 810 },
+  "tfc-class-heavy": { width: 368, height: 808 },
+  "tfc-class-pyro": { width: 377, height: 812 },
+  "tfc-class-spy": { width: 436, height: 802 },
+  "tfc-class-engineer": { width: 374, height: 813 },
+};
+
+function toTeamImages(capture: TfcCapture) {
+  const images = toImages(capture);
+  const size = bluSizes[capture.entryId];
+  if (!size) return images;
+
+  return {
+    ...images,
+    teams: {
+      blu: {
+        ...images.original,
+        src: images.original.src.replace(
+          `${capture.entryId}-`,
+          `${capture.entryId}-blu-`,
+        ),
+        alt: `${capture.subject} del equipo azul, modelo de Team Fortress Classic`,
+        ...size,
+      },
+    },
+  };
+}
+
 function toImages(capture: TfcCapture) {
   const { entryId, model, subject, width, height, model3d } = capture;
   const base = `/images/entries/${entryId}-${gameId}`;
@@ -215,7 +249,7 @@ export function withTfcCaptures(entry: Entry): Entry {
     ...entry,
     appearances: entry.appearances.map((appearance) =>
       appearance.gameId === gameId
-        ? { ...appearance, images: toImages(capture) }
+        ? { ...appearance, images: toTeamImages(capture) }
         : appearance,
     ),
   };

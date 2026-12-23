@@ -17,6 +17,12 @@ const nextConfig: NextConfig = {
   // Fichas que cambiaron de dirección: la antigua sigue llevando a su contenido
   async redirects() {
     return [
+      // Team Fortress ya no tiene apartado de clases: se llega a ellas desde cada equipo
+      {
+        source: "/universos/team-fortress/:game/personajes",
+        destination: "/universos/team-fortress/:game/equipos",
+        permanent: true,
+      },
       {
         // La ficha conjunta se dividió en cuatro clases de marines aliados (cierre de R3)
         source: "/fichas/ingenieros-y-medicos-hecu",

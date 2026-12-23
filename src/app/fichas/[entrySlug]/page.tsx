@@ -5,6 +5,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { OriginSwitch } from "@/components/ui/origin-switch";
+import { TeamSkinSwitch } from "@/components/ui/team-skin-switch";
+import { getSelectableTeams } from "@/data/game-teams";
+import { TeamRoster } from "@/features/catalog/components/team-roster";
+import {
+  getTeamIdOfEntry,
+  getTeamRoster,
+} from "@/features/games/get-team-roster";
+import type { EntryAppearance } from "@/domain/entry";
 import type { Entry, EntryCategory } from "@/domain/entry";
 import { dossierArt } from "@/data/dossier-art";
 import { EntryHero } from "@/features/catalog/components/entry-hero";
@@ -128,7 +136,10 @@ export default async function EntryPage({
     const firstGamePath = first
       ? `/universos/${first.universe.slug}/${first.game.slug}`
       : undefined;
-    const origin = getGameSectionById(category, first?.game.id);
+    // En Team Fortress no hay apartado de clases: la ruta de un personaje pasa por «Equipos»
+    const origin =
+      getGameSectionById(category, first?.game.id) ??
+      getGameSectionById("teams", first?.game.id);
 
     return (
       <Breadcrumb
@@ -200,7 +211,7 @@ export default async function EntryPage({
         aria-labelledby="more-title"
       >
         <h2 id="more-title" className={styles["entry-page__section-title"]}>
-          Más de {origin?.name ?? "este apartado"} en {first.game.name}
+          Más de {origin?.name ?? "Clases"} en {first.game.name}
         </h2>
         <ul className={styles["entry-page__more"]}>
           {siblings.others.map((other) => (
@@ -270,7 +281,7 @@ export default async function EntryPage({
     if (!first || origins.length <= 1) return render(entry.category, first);
 
     const ownSection =
-      getGameSectionById(entry.category, first.game.id)?.slug ?? "";
+      getGameSectionById(entry.category, first.game.id)?.slug ?? entry.category;
 
     return (
       <OriginSwitch
@@ -492,6 +503,40 @@ export default async function EntryPage({
     },
   ];
 
+  // Imagen de la cabecera; si el personaje tiene color por equipo, con el cambio RED/BLU
+  const heroMedia = (
+    appearance: EntryAppearance,
+    gameId: string,
+    props: { start3d?: boolean; hideCredit?: boolean },
+  ) => {
+    const teamImages = appearance.images?.teams;
+    const media = (shown: EntryAppearance) => (
+      <EntryMedia appearance={shown} entryName={entry.name} hero {...props} />
+    );
+    if (!teamImages) return media(appearance);
+
+    const teams = getSelectableTeams(gameId);
+
+    return (
+      <TeamSkinSwitch
+        teams={teams}
+        variants={Object.fromEntries(
+          teams.map((team) => {
+            const image = teamImages[team.id];
+            return [
+              team.id,
+              media(
+                image
+                  ? { ...appearance, images: { original: image } }
+                  : appearance,
+              ),
+            ];
+          }),
+        )}
+      />
+    );
+  };
+
   // Cabecera: en un juego de Half-Life, el mundo del juego con el visor 3D protagonista y las capas alrededor;
   // en el resto, la cabecera de siempre
   const renderHero = (category: EntryCategory, at?: Origin) => {
@@ -510,13 +555,9 @@ export default async function EntryPage({
           specs={[{ label: "Registro", value: entry.id }, ...facts]}
           breadcrumb={breadcrumb}
           media={
-            first?.appearance.images ? (
-              <EntryMedia
-                appearance={first.appearance}
-                entryName={entry.name}
-                hero
-              />
-            ) : undefined
+            first?.appearance.images
+              ? heroMedia(first.appearance, first.game.id, {})
+              : undefined
           }
         />
       );
@@ -546,13 +587,10 @@ export default async function EntryPage({
             }
           >
             {at.appearance.images ? (
-              <EntryMedia
-                appearance={at.appearance}
-                entryName={entry.name}
-                start3d
-                hideCredit
-                hero
-              />
+              heroMedia(at.appearance, at.game.id, {
+                start3d: true,
+                hideCredit: true,
+              })
             ) : (category === "characters" ||
                 category === "modes" ||
                 category === "teams") &&
@@ -579,6 +617,25 @@ export default async function EntryPage({
 
   // Toda la página va dentro del tema del juego de origen: el layout solo conoce el primer juego de la ficha.
   // Debajo de la cabecera, el expediente con todas las secciones a la vista y, después, las fichas vecinas
+  // La ficha de un equipo es su página: sus clases y personajes van los primeros
+  const teamId = getTeamIdOfEntry(entry.id);
+  const sectionsFor = (at?: Origin): ExpedienteSection[] => {
+    if (!teamId || !at) return sections;
+
+    const members = getTeamRoster(at.game.id, teamId);
+    if (members.length === 0) return sections;
+
+    return [
+      {
+        id: "miembros",
+        label: "Clases y personajes",
+        count: members.length,
+        content: <TeamRoster items={members} teamId={teamId} game={at.game} />,
+      },
+      ...sections,
+    ];
+  };
+
   const renderPage = (category: EntryCategory, at?: Origin) => (
     <GameTheme gameId={at?.game.id}>
       <main className={styles["entry-page"]}>
@@ -586,7 +643,7 @@ export default async function EntryPage({
 
         <div className={styles["entry-page__content"]}>
           <EntryExpediente
-            sections={sections}
+            sections={sectionsFor(at)}
             variant={worldLookOf(at)?.variant}
           />
 
