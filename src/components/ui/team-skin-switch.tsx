@@ -46,7 +46,10 @@ function Switch({
 }
 
 function FromUrl(props: TeamSkinSwitchProps) {
-  return <Switch {...props} initial={useSearchParams().get("equipo")} />;
+  const team = useSearchParams().get("equipo");
+
+  // La clave descarta la elección anterior si se llega con otro enlace
+  return <Switch key={team} {...props} initial={team} />;
 }
 
 // El mismo mercenario en RED o en BLU: la URL (`?equipo=…`) dice con cuál se llega y los botones lo cambian
