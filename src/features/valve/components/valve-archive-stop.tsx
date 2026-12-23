@@ -1,0 +1,317 @@
+"use client";
+
+import { useFrame, type ThreeEvent } from "@react-three/fiber";
+import { useTexture } from "@react-three/drei";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import * as THREE from "three";
+import { StopLight } from "./valve-light-pool";
+
+export type ArchiveGame = {
+  id: string;
+  name: string;
+  year: string;
+  href: string;
+  cover?: string;
+};
+
+export type ArchiveSaga = {
+  id: string;
+  slug: string;
+  name: string;
+  accent: string;
+  // Alto entre ancho del logotipo; `original: false` es un logotipo negro que se pinta en claro
+  logo?: { src: string; aspect: number; original: boolean };
+  games: ArchiveGame[];
+};
+
+const WIDTH = 3.2;
+const DRAWER = 0.82;
+const DEPTH = 1.5;
+const PULL = 1.5;
+// Las portadas pueden sobresalir un poco del mueble: con ocho juegos, dentro quedarían diminutas
+const COVER_SPAN = 3.6;
+const STEEL = "#39414b";
+const STEEL_DARK = "#232a33";
+
+type Vec3 = [number, number, number];
+
+function Panel({
+  size,
+  position,
+  color = STEEL,
+}: {
+  size: Vec3;
+  position: Vec3;
+  color?: string;
+}) {
+  return (
+    <mesh position={position}>
+      <boxGeometry args={size} />
+      <meshStandardMaterial color={color} metalness={0.55} roughness={0.5} />
+    </mesh>
+  );
+}
+
+// Tarjetero del cajón: el nombre de la saga escrito en una cartulina con la pestaña de su color
+function makePlate(name: string, accent: string) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 96;
+  const g = canvas.getContext("2d")!;
+  g.fillStyle = "#e9e1cd";
+  g.fillRect(0, 0, 512, 96);
+  g.fillStyle = accent;
+  g.fillRect(0, 0, 22, 96);
+  g.fillStyle = "#1b1916";
+  g.font = "700 40px system-ui, sans-serif";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(name.toUpperCase(), 267, 50, 450);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+// Portada de pie dentro del cajón abierto; sube al abrirlo y crece al pasar el puntero
+function Cover({
+  src,
+  width,
+  x,
+  reduced,
+  onPick,
+}: {
+  src: string;
+  width: number;
+  x: number;
+  reduced: boolean;
+  onPick: () => void;
+}) {
+  const texture = useTexture(src, (loaded) => {
+    loaded.colorSpace = THREE.SRGBColorSpace;
+  });
+  const mesh = useRef<THREE.Mesh>(null);
+  const [hover, setHover] = useState(false);
+  const height = width * 1.5;
+  const rest = DRAWER / 2 + height / 2 + 0.08;
+
+  useFrame((_, delta) => {
+    if (!mesh.current) return;
+    const k = reduced ? 1 : 1 - Math.exp(-8 * delta);
+    mesh.current.position.y += (rest - mesh.current.position.y) * k;
+    const scale = hover ? 1.14 : 1;
+    mesh.current.scale.setScalar(
+      mesh.current.scale.x + (scale - mesh.current.scale.x) * k,
+    );
+  });
+
+  return (
+    <mesh
+      ref={mesh}
+      position={[x, reduced ? rest : 0, hover ? 0.05 : -0.1]}
+      onClick={(event: ThreeEvent<MouseEvent>) => {
+        event.stopPropagation();
+        onPick();
+      }}
+      onPointerOver={(event) => {
+        event.stopPropagation();
+        setHover(true);
+      }}
+      onPointerOut={() => setHover(false)}
+    >
+      <planeGeometry args={[width, height]} />
+      <meshBasicMaterial map={texture} toneMapped={false} />
+    </mesh>
+  );
+}
+
+function coverWidth(count: number) {
+  return Math.min(0.7, COVER_SPAN / Math.max(count, 1) - 0.05);
+}
+
+function Drawer({
+  saga,
+  y,
+  open,
+  reduced,
+  onToggle,
+  onGame,
+}: {
+  saga: ArchiveSaga;
+  y: number;
+  open: boolean;
+  reduced: boolean;
+  onToggle: () => void;
+  onGame: (id: string) => void;
+}) {
+  const group = useRef<THREE.Group>(null);
+  const [hover, setHover] = useState(false);
+  const plate = useMemo(() => makePlate(saga.name, saga.accent), [saga]);
+  useEffect(() => () => plate.dispose(), [plate]);
+
+  useFrame((_, delta) => {
+    if (!group.current) return;
+    const goal = open ? PULL : hover ? 0.14 : 0;
+    const k = reduced ? 1 : 1 - Math.exp(-7 * delta);
+    group.current.position.z += (goal - group.current.position.z) * k;
+  });
+
+  const covers = saga.games.filter((game) => game.cover);
+  const width = coverWidth(covers.length);
+
+  return (
+    <group position={[0, y, 0]}>
+      <group ref={group}>
+        <group
+          onClick={(event: ThreeEvent<MouseEvent>) => {
+            event.stopPropagation();
+            onToggle();
+          }}
+          onPointerOver={() => setHover(true)}
+          onPointerOut={() => setHover(false)}
+        >
+          <Panel
+            size={[WIDTH - 0.08, DRAWER - 0.06, 0.1]}
+            position={[0, 0, 0]}
+            color={open ? "#20262e" : hover ? "#4b5663" : STEEL}
+          />
+          {open && saga.logo ? (
+            <Suspense fallback={null}>
+              <Logo logo={saga.logo} />
+            </Suspense>
+          ) : (
+            <mesh position={[0, 0.12, 0.061]}>
+              <planeGeometry args={[1.5, 0.28]} />
+              <meshBasicMaterial map={plate} toneMapped={false} />
+            </mesh>
+          )}
+          {/* Tirador */}
+          <Panel
+            size={[0.7, 0.07, 0.07]}
+            position={[0, -0.2, 0.13]}
+            color="#c3c9d1"
+          />
+        </group>
+        {/* Bandeja: fondo y costados, a la vista al sacar el cajón */}
+        <Panel
+          size={[WIDTH - 0.2, 0.04, DEPTH]}
+          position={[0, -DRAWER / 2 + 0.08, -DEPTH / 2]}
+          color={STEEL_DARK}
+        />
+        {[-1, 1].map((side) => (
+          <Panel
+            key={side}
+            size={[0.04, DRAWER - 0.2, DEPTH]}
+            position={[side * (WIDTH / 2 - 0.1), -0.02, -DEPTH / 2]}
+            color={STEEL_DARK}
+          />
+        ))}
+        {open && (
+          <Suspense fallback={null}>
+            {covers.map((game, i) => (
+              <Cover
+                key={game.id}
+                src={game.cover!}
+                width={width}
+                x={(i - (covers.length - 1) / 2) * (width + 0.05)}
+                reduced={reduced}
+                onPick={() => onGame(game.id)}
+              />
+            ))}
+          </Suspense>
+        )}
+      </group>
+    </group>
+  );
+}
+
+// El logotipo de la saga, en el frente del cajón abierto en lugar del tarjetero
+function Logo({ logo }: { logo: NonNullable<ArchiveSaga["logo"]> }) {
+  const texture = useTexture(logo.src);
+  const map = useMemo(() => {
+    const image = texture.image as HTMLImageElement;
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const g = canvas.getContext("2d")!;
+    g.drawImage(image, 0, 0);
+    if (!logo.original) {
+      g.globalCompositeOperation = "source-in";
+      g.fillStyle = "#f3efe6";
+      g.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    const next = new THREE.CanvasTexture(canvas);
+    next.colorSpace = THREE.SRGBColorSpace;
+    return next;
+  }, [texture, logo.original]);
+  useEffect(() => () => map.dispose(), [map]);
+
+  const width = Math.min(2.2, 0.42 / logo.aspect);
+
+  return (
+    <mesh position={[0, 0.12, 0.062]}>
+      <planeGeometry args={[width, width * logo.aspect]} />
+      <meshBasicMaterial map={map} transparent toneMapped={false} />
+    </mesh>
+  );
+}
+
+// Última parada de la portada: un archivero con un cajón por saga. El cajón elegido sale con las portadas de sus juegos
+export function ArchiveStop({
+  sagas,
+  portrait,
+  reduced,
+  focus,
+  onFocus,
+  onGame,
+}: {
+  sagas: ArchiveSaga[];
+  portrait: boolean;
+  reduced: boolean;
+  focus: string | null;
+  onFocus: (slug: string | null) => void;
+  onGame: (id: string) => void;
+}) {
+  const height = sagas.length * DRAWER;
+  const active = sagas.find((saga) => saga.slug === focus);
+
+  return (
+    <group position={[0, portrait ? 1.1 : -0.5, 0]} scale={portrait ? 0.6 : 1}>
+      <StopLight
+        position={[1.5, 2, 3]}
+        color={active?.accent ?? "#f3efe6"}
+        intensity={18}
+        distance={12}
+      />
+      <Panel
+        size={[WIDTH + 0.2, height + 0.2, 0.1]}
+        position={[0, 0, -DEPTH - 0.05]}
+        color={STEEL_DARK}
+      />
+      {[-1, 1].map((side) => (
+        <Panel
+          key={side}
+          size={[0.1, height + 0.2, DEPTH]}
+          position={[side * (WIDTH / 2 + 0.05), 0, -DEPTH / 2]}
+        />
+      ))}
+      {[-1, 1].map((side) => (
+        <Panel
+          key={side}
+          size={[WIDTH + 0.2, 0.1, DEPTH + 0.1]}
+          position={[0, side * (height / 2 + 0.05), -DEPTH / 2]}
+        />
+      ))}
+      {sagas.map((saga, i) => (
+        <Drawer
+          key={saga.id}
+          saga={saga}
+          y={((sagas.length - 1) / 2 - i) * DRAWER}
+          open={saga.slug === focus}
+          reduced={reduced}
+          onToggle={() => onFocus(saga.slug === focus ? null : saga.slug)}
+          onGame={onGame}
+        />
+      ))}
+    </group>
+  );
+}

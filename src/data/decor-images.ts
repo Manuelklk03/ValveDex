@@ -3,7 +3,7 @@ import type { MediaAsset } from "@/domain/media-asset";
 // Imágenes decorativas de la interfaz: no pertenecen a ninguna ficha, pero se acreditan en /creditos
 export const decorImages: { image: MediaAsset; usedIn: string }[] = [
   {
-    usedIn: "Mapa de universos de la portada · logotipo de Team Fortress",
+    usedIn: "Archivero de universos de la portada · logotipo de Team Fortress",
     image: {
       src: "/images/decor/logo-team-fortress.webp",
       alt: "Logotipo de Team Fortress",
@@ -26,7 +26,7 @@ export const decorImages: { image: MediaAsset; usedIn: string }[] = [
       ["left-4-dead", "Left 4 Dead", 500, 640, 194],
     ] as const
   ).map(([id, name, app, width, height]) => ({
-    usedIn: `Mapa de universos de la portada · logotipo de ${name}`,
+    usedIn: `Archivero de universos de la portada · logotipo de ${name}`,
     image: {
       src: `/images/decor/logo-${id}.webp`,
       alt: `Logotipo de ${name}`,
@@ -61,7 +61,7 @@ export const decorImages: { image: MediaAsset; usedIn: string }[] = [
     },
   },
   {
-    usedIn: "Mapa de universos de la portada · logotipo de Counter-Strike",
+    usedIn: "Archivero de universos de la portada · logotipo de Counter-Strike",
     image: {
       src: "/images/decor/logo-counter-strike.webp",
       alt: "Logotipo de Counter-Strike",

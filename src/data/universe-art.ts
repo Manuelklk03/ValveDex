@@ -187,7 +187,7 @@ export type UniverseArt = {
   modelTilt?: number;
 };
 
-// Logotipos oficiales que el mapa de universos usa en lugar del emblema dibujado (alto entre ancho; `original`: se pinta con
+// Logotipos oficiales que la lista de universos y el archivero usan en lugar del emblema dibujado (alto entre ancho; `original`: se pinta con
 // sus colores, y si no, como silueta clara porque el logotipo es negro)
 export const officialLogos: Record<
   string,
@@ -195,11 +195,7 @@ export const officialLogos: Record<
     src: string;
     aspect: number;
     original: boolean;
-    // Ancho respecto al tamaño base del mapa (los logotipos muy apaisados necesitan más)
-    scale?: number;
-    // Placa de color detrás, para los logotipos que no se leen sobre el terreno
-    plate?: string;
-    // Versión del logotipo pensada para fondo oscuro (la lista de universos la usa en lugar de la placa)
+    // Versión del logotipo pensada para fondo oscuro (lo usan la lista de universos y el archivero)
     lightSrc?: string;
     // Ancho del logotipo en la lista de universos, en rem: los muy apaisados necesitan más
     listWidth: number;
@@ -210,16 +206,12 @@ export const officialLogos: Record<
     src: "/images/decor/logo-half-life.webp",
     aspect: 48 / 632,
     original: true,
-    scale: 1.7,
-    plate: "#0d1016",
     listWidth: 22,
   },
   portal: {
     src: "/images/decor/logo-portal.webp",
     aspect: 209 / 640,
     original: true,
-    scale: 0.75,
-    plate: "#f2f5f8",
     lightSrc: "/images/decor/logo-portal-light.webp",
     listWidth: 12,
   },
