@@ -2,6 +2,7 @@
 // cuerpo por defecto y primera piel. Las texturas salen de <nombre>t.mdl si el modelo no las incluye.
 // Uso: node scripts/mdl-to-glb.mjs <modelo.mdl> <salida.glb> [secuencia] [cuerpos] [piel]
 // Con [secuencia] (por ejemplo idle1) la pose sale de esa secuencia en vez de la primera ("-" = la primera).
+// TEAM="#rrggbb" tiñe las texturas «remapN_a_b_c» con el color de un equipo, como goldsrc-anim-to-glb.mjs.
 // Con [cuerpos] (por ejemplo 0,3,1,2) se elige el submodelo de cada parte (cabeza, torso, arma…) en orden.
 import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
@@ -233,22 +234,25 @@ function addAccessor(array, type, componentType, target, minMax) {
   accessors.push(accessor);
   return accessors.length - 1;
 }
+const teamColor =
+  process.env.TEAM &&
+  [1, 3, 5].map((o) => parseInt(process.env.TEAM.slice(o, o + 2), 16));
 for (const [texIndex, g] of groups) {
-  const { width, height, index, flags } = textures[texIndex];
+  const { name, width, height, index, flags } = textures[texIndex];
+  const range = /^remap\d+_(\d+)_(\d+)_(\d+)/i.exec(name);
   const masked = (flags & 0x40) !== 0;
   const palette = index + width * height;
   const rgba = Buffer.alloc(width * height * 4);
   for (let px = 0; px < width * height; px++) {
     const c = tex[index + px];
-    rgba.set(
-      [
-        tex[palette + c * 3],
-        tex[palette + c * 3 + 1],
-        tex[palette + c * 3 + 2],
-        masked && c === 255 ? 0 : 255,
-      ],
-      px * 4,
-    );
+    let rgb = [0, 1, 2].map((k) => tex[palette + c * 3 + k]);
+    if (teamColor && range && c >= Number(range[1]) && c <= Number(range[3])) {
+      // Se conserva el brillo de la paleta original y se tiñe con el color del equipo
+      const luma = (0.3 * rgb[0] + 0.59 * rgb[1] + 0.11 * rgb[2]) / 255;
+      const k = Math.min(1.25, 0.25 + luma * 1.3);
+      rgb = teamColor.map((v) => Math.min(255, v * k));
+    }
+    rgba.set([...rgb, masked && c === 255 ? 0 : 255], px * 4);
   }
   const png = await sharp(rgba, { raw: { width, height, channels: 4 } })
     .png()
