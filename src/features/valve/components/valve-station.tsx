@@ -167,6 +167,8 @@ export function ValveStation({
   useEffect(() => {
     const url = new URL(window.location.href);
     if (focus) url.searchParams.set("universo", focus);
+    // «archivo» no es una saga: se conserva para que el enlace siga valiendo al recargar
+    else if (url.searchParams.get("universo") === "archivo") return;
     else if (!pendingSlug.current) url.searchParams.delete("universo");
     else return;
     window.history.replaceState(window.history.state, "", url);
