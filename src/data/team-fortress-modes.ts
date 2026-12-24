@@ -70,7 +70,7 @@ const tf2Modes: Entry[] = [
     "mann-vs-machine",
     "mann-vs-machine",
     "Mann vs. Machine",
-    "Modo cooperativo: un equipo de jugadores defiende una base contra oleadas de robots del equipo GRAY, y mejora a sus mercenarios con el dinero que sueltan los robots derrotados.",
+    "Modo cooperativo: un equipo de jugadores defiende una base contra oleadas de robots de Gray Mann, y mejora a sus mercenarios con el dinero que sueltan los robots derrotados.",
   ),
   mode(
     "mannpower",
@@ -146,15 +146,15 @@ const tf2Teams: Entry[] = [
   {
     id: "tf-team-gray",
     slug: "equipo-gray",
-    name: "GRAY",
+    name: "Robots",
     category: "teams",
     summary:
-      "El equipo de Gray Mann: los robots que los jugadores combaten en el modo cooperativo Mann vs. Machine.",
+      "El ejército de Gray Mann: los robots que los jugadores combaten en el modo cooperativo Mann vs. Machine.",
     appearances: [
       {
         gameId: "team-fortress-2",
         summary:
-          "El equipo de los robots de Gray Mann, rival de los jugadores en el modo cooperativo Mann vs. Machine. Los jugadores no pueden elegirlo.",
+          "Los robots de Gray Mann, rivales de los jugadores en el modo cooperativo Mann vs. Machine. Los jugadores no pueden elegirlos.",
       },
     ],
     sources: [tf2],

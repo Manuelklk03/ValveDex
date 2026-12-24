@@ -29,6 +29,7 @@ import {
   worldStyle,
 } from "@/features/theme/resolve-theme";
 import { getGameLore } from "@/features/games/get-game-lore";
+import { getSectionGlyphs } from "@/features/games/get-section-glyphs";
 import { getSectionPresentation } from "@/features/games/get-section-presentation";
 import { getGameYearLabel } from "@/features/games/get-game-year-label";
 import {
@@ -300,6 +301,11 @@ export default async function SectionPage({
       {look && bannerSectionId ? (
         <SectionBanner
           sectionId={bannerSectionId}
+          glyph={
+            getSectionGlyphs([section.id], undefined, undefined, universe.id)[
+              section.id
+            ]
+          }
           title={section.name}
           summary={section.description}
           label={game.name}

@@ -142,19 +142,9 @@ export const lineIcons = {
     height: 1016,
   },
   // Lote 3 (docs/assets-brief-3.md): una figura de pie por dossier, para no repetir la silueta
-  "shephard-standing": {
-    src: "/images/icons/shephard-standing.webp",
-    width: 677,
-    height: 1016,
-  },
-  "gordon-standing": {
-    src: "/images/icons/gordon-standing.webp",
-    width: 677,
-    height: 1016,
-  },
   "alyx-standing": {
     src: "/images/icons/alyx-standing.webp",
-    width: 677,
+    width: 903,
     height: 1016,
   },
   "sven-coop-emblem": {
@@ -169,11 +159,6 @@ export const lineIcons = {
   },
   "dog-standing": {
     src: "/images/icons/dog-standing.webp",
-    width: 677,
-    height: 1016,
-  },
-  "kleiner-standing": {
-    src: "/images/icons/kleiner-standing.webp",
     width: 677,
     height: 1016,
   },

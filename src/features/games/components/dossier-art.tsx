@@ -218,6 +218,7 @@ export function DossierArt({
               src={art.model}
               tilt={art.modelTilt}
               roll={art.modelRoll}
+              sway={art.modelSway}
               active={active && !reduceMotion}
               onReady={handleReady}
             />

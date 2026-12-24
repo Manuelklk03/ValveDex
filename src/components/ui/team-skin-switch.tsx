@@ -31,7 +31,7 @@ function Switch({
   if (!options) return variants[current.id];
 
   return (
-    <div className={styles["team-skin"]}>
+    <div className={styles["team-skin"]} data-team-tint={current.id}>
       {variants[current.id]}
       <div
         className={styles["team-skin__options"]}

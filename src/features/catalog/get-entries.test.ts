@@ -174,7 +174,7 @@ describe("orden de los equipos", () => {
     const names = (gameId: string) =>
       getEntriesByGameAndCategory(gameId, "teams").map((entry) => entry.name);
 
-    expect(names("team-fortress-2")).toEqual(["RED", "BLU", "GRAY"]);
+    expect(names("team-fortress-2")).toEqual(["RED", "BLU", "Robots"]);
     expect(names("counter-strike")).toEqual(["Terroristas", "Antiterroristas"]);
   });
 });

@@ -48,7 +48,7 @@ function createParticles(
 }
 
 // Ambiente vivo del universo: partículas con profundidad que se apartan del puntero, reaccionan al scroll y un
-// halo de luz que sigue al ratón. Con «reducir movimiento» o puntero táctil se dibuja un solo fotograma, quieto.
+// las partículas se apartan del ratón. Con «reducir movimiento» o puntero táctil se dibuja un solo fotograma, quieto.
 export function AtmosphereCanvas({ atmosphere }: { atmosphere: Atmosphere }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -64,7 +64,7 @@ export function AtmosphereCanvas({ atmosphere }: { atmosphere: Atmosphere }) {
     let width = 0;
     let height = 0;
     let particles: Particle[] = [];
-    const pointer = { x: -1000, y: -1000, active: false, glow: 0 };
+    const pointer = { x: -1000, y: -1000, active: false };
     let scrollDelta = 0;
     let lastScroll = window.scrollY;
     let frame = 0;
@@ -81,33 +81,6 @@ export function AtmosphereCanvas({ atmosphere }: { atmosphere: Atmosphere }) {
 
     const draw = (time: number, dt: number) => {
       context.clearRect(0, 0, width, height);
-
-      // Halo del puntero: aparece al moverlo y se apaga solo
-      pointer.glow +=
-        ((pointer.active ? 1 : 0) - pointer.glow) * Math.min(1, dt * 4);
-      if (pointer.glow > 0.02) {
-        const radius = 340;
-        const gradient = context.createRadialGradient(
-          pointer.x,
-          pointer.y,
-          0,
-          pointer.x,
-          pointer.y,
-          radius,
-        );
-        gradient.addColorStop(
-          0,
-          `rgba(${atmosphere.glow},${0.24 * pointer.glow})`,
-        );
-        gradient.addColorStop(1, `rgba(${atmosphere.glow},0)`);
-        context.fillStyle = gradient;
-        context.fillRect(
-          pointer.x - radius,
-          pointer.y - radius,
-          radius * 2,
-          radius * 2,
-        );
-      }
 
       const scroll = scrollDelta;
       scrollDelta = 0;

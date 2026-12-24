@@ -19,6 +19,6 @@ export type AtmosphereLayer = {
 // Ambiente de un universo: capas de partículas y la luz que sigue al ratón
 export type Atmosphere = {
   layers: AtmosphereLayer[];
-  // Color «r,g,b» del halo que acompaña al puntero
+  // Color «r,g,b» de la saga
   glow: string;
 };
