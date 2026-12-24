@@ -207,3 +207,9 @@ html {
     url("/cursors/valve-link.svg") 16 16,
     pointer;
 }
+
+/* Con el cursor animado activo (GameCursor) no se ve ningún cursor del sistema dentro de la página */
+html.has-game-cursor,
+html.has-game-cursor * {
+  cursor: none !important;
+}
