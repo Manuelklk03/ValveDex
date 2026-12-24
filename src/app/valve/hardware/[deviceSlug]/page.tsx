@@ -86,7 +86,9 @@ export default async function ValveDevicePage({
                 href={device.image.source.url}
                 className={styles["valve-page__caption-link"]}
               >
-                Wikimedia Commons
+                {device.image.source.kind === "official"
+                  ? "Tienda de Steam"
+                  : "Wikimedia Commons"}
               </a>
             </figcaption>
           </figure>

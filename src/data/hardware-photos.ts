@@ -69,14 +69,14 @@ export const officialHardwarePhotos: Record<string, MediaAsset> = {
     "steam-machine-2026",
     4165910,
     "Steam Machine de 2026, un cubo negro visto en esquina",
-    1180,
-    1080,
+    1200,
+    675,
   ),
   "steam-frame": official(
     "steam-frame",
     4165890,
     "Visor Steam Frame entre sus dos mandos, con el logotipo del producto",
-    460,
-    215,
+    1200,
+    675,
   ),
 };

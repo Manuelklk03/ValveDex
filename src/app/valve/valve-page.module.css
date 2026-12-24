@@ -234,11 +234,10 @@
 
 .valve-page__figure-image {
   width: 100%;
+  max-width: 42rem;
   height: auto;
-  max-height: 24rem;
-  object-fit: contain;
-  background: var(--surface);
-  padding: 1.5rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   border: 1px solid var(--border);
 }
 

@@ -54,7 +54,7 @@ const baseHardware: ValveHardware[] = [
       src: "/images/hardware/steam-link.webp",
       alt: "Steam Link, una caja negra cuadrada con el logotipo de Steam, junto a una moneda para ver su tamaño",
       width: 1200,
-      height: 900,
+      height: 675,
       source: {
         title: "File:Steam_Link.jpg - Wikimedia Commons",
         url: "https://commons.wikimedia.org/wiki/File:Steam_Link.jpg",
@@ -102,7 +102,7 @@ const baseHardware: ValveHardware[] = [
       src: "/images/hardware/steam-machines.webp",
       alt: "Una Steam Machine de Gigabyte junto a un prototipo de Steam Controller y unos auriculares",
       width: 1200,
-      height: 672,
+      height: 675,
       source: {
         title:
           "File:Steam_Machine_from_Gigabyte_and_Steam_Controller.jpg - Wikimedia Commons",
@@ -261,7 +261,7 @@ const baseHardware: ValveHardware[] = [
       src: "/images/hardware/steam-deck-oled.webp",
       alt: "Steam Deck OLED de frente con la pantalla encendida mostrando el inicio de Steam Deck",
       width: 1200,
-      height: 554,
+      height: 675,
       source: {
         title: "File:Steam_Deck_OLED_framsida_hemskärm.jpg - Wikimedia Commons",
         url: "https://commons.wikimedia.org/wiki/File:Steam_Deck_OLED_framsida_hemsk%C3%A4rm.jpg",
