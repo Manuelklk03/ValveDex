@@ -205,6 +205,37 @@ export default async function EntryPage({
         })
       : undefined;
 
+    // En un mercenario, las vecinas salen con el color del equipo que diga la URL
+    const teams = getEntryAppearance(entry, first.game.id)?.images?.teams
+      ? getSelectableTeams(first.game.id)
+      : [];
+    const list = (teamId?: string) => (
+      <ul className={styles["entry-page__more"]}>
+        {siblings.others.map((other) => {
+          const images = getEntryAppearance(other, first.game.id)?.images;
+          const teamImage = teamId ? images?.teams?.[teamId] : undefined;
+          const href = hrefOf(other);
+
+          return (
+            <EntryTile
+              key={other.id}
+              href={
+                teamId
+                  ? `${href}${href.includes("?") ? "&" : "?"}equipo=${teamId}`
+                  : href
+              }
+              name={other.name}
+              summary={getEntrySummaryForGame(other, first.game.id)}
+              image={teamImage ?? getEntryThumbnail(other, first.game.id)}
+              isCapture={other.category === "maps"}
+              model={images?.models?.original}
+              facts={getEntryFacts(other).slice(0, 2)}
+              world={Boolean(moreLook)}
+            />
+          );
+        })}
+      </ul>
+    );
     const more = (
       <section
         className={styles["entry-page__section"]}
@@ -213,24 +244,17 @@ export default async function EntryPage({
         <h2 id="more-title" className={styles["entry-page__section-title"]}>
           Más de {origin?.name ?? "Clases"} en {first.game.name}
         </h2>
-        <ul className={styles["entry-page__more"]}>
-          {siblings.others.map((other) => (
-            <EntryTile
-              key={other.id}
-              href={hrefOf(other)}
-              name={other.name}
-              summary={getEntrySummaryForGame(other, first.game.id)}
-              image={getEntryThumbnail(other, first.game.id)}
-              isCapture={other.category === "maps"}
-              model={
-                getEntryAppearance(other, first.game.id)?.images?.models
-                  ?.original
-              }
-              facts={getEntryFacts(other).slice(0, 2)}
-              world={Boolean(moreLook)}
-            />
-          ))}
-        </ul>
+        {teams.length > 0 ? (
+          <TeamSkinSwitch
+            options={false}
+            teams={teams}
+            variants={Object.fromEntries(
+              teams.map((team) => [team.id, list(team.id)]),
+            )}
+          />
+        ) : (
+          list()
+        )}
         <nav
           className={styles["entry-page__pager"]}
           aria-label="Fichas anterior y siguiente"
