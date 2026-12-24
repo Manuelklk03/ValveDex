@@ -21,6 +21,8 @@ type ModelSpinnerProps = {
   roll?: number;
   // Vueltas por segundo
   speed?: number;
+  // En vez de dar la vuelta, oscila este ángulo (radianes) a cada lado de su pose: hay piezas que de frente no se entienden
+  sway?: number;
   // Se llama una vez cuando el modelo ya está cargado y encuadrado
   onReady?: () => void;
 };
@@ -31,6 +33,7 @@ function Spinning({
   tilt = 0,
   roll = 0,
   speed = 0.14,
+  sway,
   onReady,
 }: ModelSpinnerProps) {
   const spin = useRef<Group>(null);
@@ -59,7 +62,9 @@ function Spinning({
 
   useFrame((state, delta) => {
     if (!active || !spin.current) return;
-    spin.current.rotation.y += delta * speed * Math.PI * 2;
+    spin.current.rotation.y = sway
+      ? Math.sin(state.clock.elapsedTime * speed * Math.PI * 2) * sway
+      : spin.current.rotation.y + delta * speed * Math.PI * 2;
     // Respira un poco arriba y abajo, para que no parezca un plato giratorio
     spin.current.position.y = Math.sin(state.clock.elapsedTime * 1.6) * 0.03;
   });

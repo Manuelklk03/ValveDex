@@ -83,3 +83,85 @@ body {
 body:has([data-world-home]) > footer {
   display: none;
 }
+
+/* Cursor propio de cada universo (con el del sistema de reserva). El segundo es el de enlaces y botones */
+[data-universe="counter-strike"] {
+  cursor:
+    url("/cursors/counter-strike.svg") 16 16,
+    auto;
+}
+
+[data-universe="counter-strike"] :is(a, button, summary, label) {
+  cursor:
+    url("/cursors/counter-strike-link.svg") 16 16,
+    pointer;
+}
+
+[data-universe="half-life"] {
+  cursor:
+    url("/cursors/half-life.svg") 16 16,
+    auto;
+}
+
+[data-universe="half-life"] :is(a, button, summary, label) {
+  cursor:
+    url("/cursors/half-life-link.svg") 16 16,
+    pointer;
+}
+
+[data-universe="left-4-dead"] {
+  cursor:
+    url("/cursors/left-4-dead.svg") 16 16,
+    auto;
+}
+
+[data-universe="left-4-dead"] :is(a, button, summary, label) {
+  cursor:
+    url("/cursors/left-4-dead-link.svg") 16 16,
+    pointer;
+}
+
+[data-universe="portal"] {
+  cursor:
+    url("/cursors/portal.svg") 16 16,
+    auto;
+}
+
+[data-universe="portal"] :is(a, button, summary, label) {
+  cursor:
+    url("/cursors/portal-link.svg") 16 16,
+    pointer;
+}
+
+[data-universe="team-fortress"] {
+  cursor:
+    url("/cursors/team-fortress.svg") 16 16,
+    auto;
+}
+
+[data-universe="team-fortress"] :is(a, button, summary, label) {
+  cursor:
+    url("/cursors/team-fortress-link.svg") 16 16,
+    pointer;
+}
+
+/* Color del equipo elegido en Team Fortress: tiñe la página sin estorbar los clics */
+body:has([data-team-tint]) [data-universe]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  /* La fusión «color» cambia el tono sin tocar la luminosidad: el contraste del texto no varía */
+  mix-blend-mode: color;
+  opacity: 0.42;
+  background: var(--team-tint);
+}
+
+body:has([data-team-tint="red"]) {
+  --team-tint: #d8362b;
+}
+
+body:has([data-team-tint="blu"]) {
+  --team-tint: #2f6fe0;
+}

@@ -46,7 +46,12 @@ export function UniverseTheme({ universeId, children }: UniverseThemeProps) {
     : undefined;
 
   return (
-    <div className={className} style={style} data-chrome-theme>
+    <div
+      className={className}
+      style={style}
+      data-chrome-theme
+      data-universe={universeId}
+    >
       {palette && (
         // Con el HTML ya van los colores de la cabecera y el pie: sin primer pintado con la paleta de Valve
         <style>{`:root{--chrome-background:${palette.background};--chrome-foreground:${palette.foreground};--chrome-surface:${palette.surface};--chrome-border:${palette.border};--chrome-muted:${palette.muted};--chrome-accent:${palette.accent}}`}</style>
