@@ -10,6 +10,8 @@ export type DossierArt = {
   modelTilt?: number;
   // Giro sobre X para los modelos que vienen tumbados (π/2 los pone de pie)
   modelRoll?: number;
+  // Oscilación en lugar de giro completo, en radianes
+  modelSway?: number;
   // Color del icono si no debe ser el del dossier (valor de `background`, admite degradados)
   tint?: string;
   // Alto de la caja de iconos en pantallas anchas, si debe ser menor que el de serie (valor CSS)
@@ -21,11 +23,11 @@ export type DossierArt = {
 export const dossierArt: Record<string, DossierArt> = {
   "half-life": {
     backdrop: "/images/entries/anomalous-materials-half-life.webp",
-    icons: [lineIcons["gordon-standing"]],
+    icons: [lineIcons["gordon-hev"]],
   },
   "half-life-opposing-force": {
     backdrop: "/images/entries/of-boot-camp-half-life-opposing-force.webp",
-    icons: [lineIcons["shephard-standing"]],
+    icons: [lineIcons["hecu-marine"]],
   },
   "half-life-blue-shift": {
     backdrop:
@@ -40,7 +42,7 @@ export const dossierArt: Record<string, DossierArt> = {
   },
   "half-life-2": {
     backdrop: "/images/entries/hl2-highway-17-half-life-2.webp",
-    icons: [lineIcons["gordon-hl2"], lineIcons["kleiner-standing"]],
+    icons: [lineIcons["gordon-hl2"], lineIcons["c17-skull"]],
     model: "/models/universes/hl2-gravity-gun.glb",
     modelTilt: 0.5,
   },
@@ -96,6 +98,7 @@ export const dossierArt: Record<string, DossierArt> = {
     tint: "linear-gradient(90deg, #ff9d1f 50%, #3aa8ff 50%)",
     iconsOpacity: 0.4,
     model: "/models/universes/portal-gun.glb",
+    modelSway: 0.6,
   },
   "portal-2": {
     icons: [lineIcons.glados, lineIcons.wheatley],
