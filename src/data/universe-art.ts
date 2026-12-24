@@ -152,6 +152,7 @@ export const lineIcons = {
     width: 480,
     height: 720,
   },
+  "l4d-tank": { src: "/images/icons/l4d-tank.webp", width: 791, height: 720 },
   "tf2-duo": { src: "/images/icons/tf2-duo.webp", width: 857, height: 720 },
   "sven-coop-emblem": {
     src: "/images/icons/sven-coop-emblem.webp",

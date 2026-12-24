@@ -81,7 +81,7 @@ export const dossierArt: Record<string, DossierArt> = {
   },
   // Left 4 Dead: la Witch al activar el dossier; el Jockey en la segunda parte. Texturas a 512 px
   "left-4-dead": {
-    icons: [lineIcons["left-4-dead"]],
+    icons: [lineIcons["l4d-tank"]],
     tint: "#e9e2d0",
     iconsOpacity: 0.8,
     model: "/models/universes/l4d-witch.glb",
@@ -94,7 +94,7 @@ export const dossierArt: Record<string, DossierArt> = {
   },
   // Portal: el dispositivo de portales en naranja y azul; en Portal 2, GLaDOS y Wheatley en azul
   portal: {
-    icons: [lineIcons["portal-gun"], lineIcons["companion-cube"]],
+    icons: [lineIcons["companion-cube"]],
     tint: "linear-gradient(90deg, #b85a00 50%, #0f62b8 50%)",
     iconsOpacity: 0.85,
     model: "/models/universes/portal-gun.glb",
