@@ -8,6 +8,7 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Cursor animado propio en toda la web, con el símbolo de cada saga.
 - Glifos propios por saga y apartado, Alyx nueva, archivero más fácil de usar, cursor por saga, fondo por equipo en Team Fortress y equipo «Robots» en lugar de GRAY.
 
 ## [0.9.0] — 2026-12-24
