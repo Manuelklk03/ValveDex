@@ -95,34 +95,34 @@ export const lineIcons = {
   },
   "team-fortress-classic": {
     src: "/images/icons/team-fortress-classic.webp",
-    width: 1016,
-    height: 937,
+    width: 1012,
+    height: 720,
   },
   // Emblemas de saga: marca de un trazo para tarjetas, menú y buscador (aún sin usar)
   "emblem-half-life": {
     src: "/images/icons/emblem-half-life.webp",
-    width: 1008,
-    height: 1016,
+    width: 720,
+    height: 720,
   },
   "emblem-portal": {
     src: "/images/icons/emblem-portal.webp",
-    width: 1016,
-    height: 837,
+    width: 720,
+    height: 720,
   },
   "emblem-team-fortress": {
     src: "/images/icons/emblem-team-fortress.webp",
-    width: 1010,
-    height: 1016,
+    width: 720,
+    height: 720,
   },
   "emblem-left-4-dead": {
     src: "/images/icons/emblem-left-4-dead.webp",
-    width: 1014,
-    height: 988,
+    width: 720,
+    height: 720,
   },
   "emblem-counter-strike": {
     src: "/images/icons/emblem-counter-strike.webp",
-    width: 866,
-    height: 1016,
+    width: 720,
+    height: 720,
   },
   "portal-gun": {
     src: "/images/icons/portal-gun.webp",
@@ -144,9 +144,15 @@ export const lineIcons = {
   // Lote 3 (docs/assets-brief-3.md): una figura de pie por dossier, para no repetir la silueta
   "alyx-standing": {
     src: "/images/icons/alyx-standing.webp",
-    width: 903,
-    height: 1016,
+    width: 261,
+    height: 720,
   },
+  "gordon-standing": {
+    src: "/images/icons/gordon-standing.webp",
+    width: 480,
+    height: 720,
+  },
+  "tf2-duo": { src: "/images/icons/tf2-duo.webp", width: 857, height: 720 },
   "sven-coop-emblem": {
     src: "/images/icons/sven-coop-emblem.webp",
     width: 928,
@@ -159,8 +165,8 @@ export const lineIcons = {
   },
   "dog-standing": {
     src: "/images/icons/dog-standing.webp",
-    width: 677,
-    height: 1016,
+    width: 725,
+    height: 720,
   },
 } satisfies Record<string, LineIcon>;
 

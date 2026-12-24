@@ -23,7 +23,7 @@ export type DossierArt = {
 export const dossierArt: Record<string, DossierArt> = {
   "half-life": {
     backdrop: "/images/entries/anomalous-materials-half-life.webp",
-    icons: [lineIcons["gordon-hev"]],
+    icons: [lineIcons["gordon-standing"]],
   },
   "half-life-opposing-force": {
     backdrop: "/images/entries/of-boot-camp-half-life-opposing-force.webp",
@@ -49,7 +49,7 @@ export const dossierArt: Record<string, DossierArt> = {
   "half-life-2-episode-one": {
     backdrop:
       "/images/entries/ep1-direct-intervention-half-life-2-episode-one.webp",
-    icons: [lineIcons["dog-standing"], lineIcons.citadel],
+    icons: [lineIcons["dog-standing"]],
     model: "/models/universes/ep1-zombine.glb",
   },
   "half-life-2-episode-two": {
@@ -67,36 +67,36 @@ export const dossierArt: Record<string, DossierArt> = {
   // Team Fortress: los mercenarios pintados mitad RED, mitad BLU
   "team-fortress-classic": {
     icons: [lineIcons["team-fortress-classic"]],
-    tint: "linear-gradient(90deg, #c83838 50%, #2b58a6 50%)",
-    iconsOpacity: 0.42,
+    tint: "linear-gradient(90deg, #ff6a5c 50%, #6ea2ff 50%)",
+    iconsOpacity: 0.95,
     // El título «Team Fortress Classic» es largo: un icono más pequeño cabe en el hueco sin pisarlo
-    iconsHeight: "9rem",
+    iconsHeight: "13rem",
   },
   "team-fortress-2": {
-    icons: [lineIcons["tf2-mercenaries"]],
-    tint: "linear-gradient(115deg, #d14841 50%, #2d6bd2 50%)",
-    iconsOpacity: 0.42,
+    icons: [lineIcons["tf2-duo"]],
+    tint: "linear-gradient(115deg, #a02a22 50%, #1f4a94 50%)",
+    iconsOpacity: 0.9,
     model: "/models/universes/tf2-heavy.glb",
     modelRoll: Math.PI / 2,
   },
   // Left 4 Dead: la Witch al activar el dossier; el Jockey en la segunda parte. Texturas a 512 px
   "left-4-dead": {
     icons: [lineIcons["left-4-dead"]],
-    tint: "#9c2a1d",
-    iconsOpacity: 0.5,
+    tint: "#e9e2d0",
+    iconsOpacity: 0.8,
     model: "/models/universes/l4d-witch.glb",
   },
   "left-4-dead-2": {
     icons: [lineIcons["left-4-dead-2"]],
-    tint: "#7a4a16",
-    iconsOpacity: 0.5,
+    tint: "#f0c46a",
+    iconsOpacity: 0.85,
     model: "/models/universes/l4d2-jockey.glb",
   },
   // Portal: el dispositivo de portales en naranja y azul; en Portal 2, GLaDOS y Wheatley en azul
   portal: {
     icons: [lineIcons["portal-gun"], lineIcons["companion-cube"]],
-    tint: "linear-gradient(90deg, #ff9d1f 50%, #3aa8ff 50%)",
-    iconsOpacity: 0.4,
+    tint: "linear-gradient(90deg, #b85a00 50%, #0f62b8 50%)",
+    iconsOpacity: 0.85,
     model: "/models/universes/portal-gun.glb",
     modelSway: 0.6,
   },
