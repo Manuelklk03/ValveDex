@@ -538,6 +538,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Épocas de Steam como ventanas del cliente (Claude, 2026-12-24, rama `feature/steam-eras-redesign`; punto de la auditoría):** cada época pasa de una cuadrícula de tarjetas a una ventana con la piel de su cliente: lista de hechos (al lado en escritorio, carril horizontal en móvil) y ficha del elegido. Se elige con ratón (120 ms), clic, foco o flechas, Inicio y Fin. El filtro y el índice comparten estado en `SteamEras` y se borra `SteamMotion`. Comprobado: tipos, eslint y Playwright a 1440 y 390 px (ratón y filtro) sin errores ni desborde. **Límites:** la ficha deja hueco en los hechos cortos; sin capturas de época, móvil real ni lector de pantalla.
 
+**Fotos oficiales de hardware (Claude, 2026-12-24, rama `feature/hardware-official-photos`; punto de la auditoría):** Steam Controller (2015 y 2026), Valve Index y sus mandos, Steam Deck y su base, Steam Machine (2026) y Steam Frame usan las imágenes de su ficha en la tienda de Steam (`src/data/hardware-photos.ts`), acreditadas como material promocional © Valve. Steam Link, Steam Machines (2015) y Steam Deck OLED conservan su foto libre; HTC Vive sigue sin foto. Comprobado: 349 pruebas, tipos, eslint y captura a 1440 px. **Límites:** no son material con licencia libre (proyecto de fans); la del Frame mide 460 px de ancho; sin móvil.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
