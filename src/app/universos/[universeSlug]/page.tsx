@@ -132,7 +132,7 @@ export default async function UniversePage({
           className={styles["universe-page__map-link"]}
         >
           <span aria-hidden="true">← </span>
-          Volver al mapa
+          Volver al archivero
         </Link>
         {stages.length > 0 && (
           <nav

@@ -17,22 +17,17 @@ import {
 } from "react";
 import { PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
-import { Stars, makeGlowTexture } from "@/components/ui/space-parts";
+import { Stars } from "@/components/ui/space-parts";
 import { ValveCorridor } from "./valve-corridor";
 import { HardwareStop } from "./valve-hardware-stop";
 import { LightPool } from "./valve-light-pool";
 import { PeopleStop, type StationPerson } from "./valve-people-stop";
 import { HistoryScroll, type HistoryLine } from "./valve-history-scroll";
-import {
-  SagasStop,
-  mapFocus,
-  mapLayout,
-  type SagaWorldData,
-} from "./valve-sagas-stop";
+import { ArchiveStop, type ArchiveSaga } from "./valve-archive-stop";
 import { SteamStop } from "./valve-steam-stop";
 import { ValveWall } from "./valve-wall";
 
-export type StationSaga = SagaWorldData;
+export type StationSaga = ArchiveSaga & { emblem: string };
 
 type SceneProps = {
   sagas: StationSaga[];
@@ -57,14 +52,14 @@ type SceneProps = {
   steamPicked: MutableRefObject<number>;
   onSteamAuto: (index: number) => void;
   onSteamPick: (index: number) => void;
-  // Abre el universo de una saga
-  onSaga: (slug: string) => void;
-  // Universo al que apunta la cámara de la mesa-mapa (null: se ve entera)
+  // Abre el juego de una portada del archivero
+  onGame: (id: string) => void;
+  // Saga con el cajón del archivero abierto (null: todos cerrados)
   focus: string | null;
   onFocus: (slug: string | null) => void;
 };
 
-// Paradas del viaje: 0 pared con la válvula, 1 Historia, 2 Personal, 3 Hardware, 4 Steam y 5 las sagas
+// Paradas del viaje: 0 pared con la válvula, 1 Historia, 2 Personal, 3 Hardware, 4 Steam y 5 el archivero de sagas
 const STOP_COUNT = 6;
 const GAP = 15;
 // Las salas están en un pasillo que arranca a la izquierda de la pared de la portada: desplazamiento en x desde la parada 1
@@ -72,10 +67,9 @@ const SHIFT = -14;
 
 function stopPosition(index: number, portrait: boolean) {
   return new THREE.Vector3(
-    (portrait ? 0 : index === 5 ? 4.3 : 2.4) + (index >= 1 ? SHIFT : 0),
+    (portrait ? 0 : 2.4) + (index >= 1 ? SHIFT : 0),
     portrait ? 1 : Math.sin(index * 1.9) * 0.3,
-    // La mesa de los universos está lejos del pasillo: se llega a ella con un largo zoom desde Steam y no choca con nada
-    -index * GAP - (index === 5 ? 130 : 0),
+    -index * GAP,
   );
 }
 
@@ -121,12 +115,9 @@ function Rig({
   entering,
   reduced,
   onNear,
-  onMap,
 }: Pick<SceneProps, "target" | "entering" | "reduced"> & {
   onNear: (stop: number) => void;
-  onMap: (visible: boolean) => void;
 }) {
-  const mapOn = useRef(false);
   const size = useThree((state) => state.size);
   const portrait = size.width / size.height < 1;
   const current = useRef(0);
@@ -189,47 +180,10 @@ function Rig({
     );
     look.set(lookX(i) + (lookX(next) - lookX(i)) * eased, focus.y, focus.z);
 
-    // Al llegar a la parada de los universos la cámara sube sobre la mesa-mapa y mira hacia abajo; con un territorio
-    // activo se acerca a él
-    const mapK =
-      c > 4 ? Math.min(c - 4, 1) ** 2 * (3 - 2 * Math.min(c - 4, 1)) : 0;
-    mapFocus.k +=
-      (mapFocus.target - mapFocus.k) * (reduced ? 1 : 1 - Math.exp(-4 * delta));
-    if (mapK > 0) {
-      const layout = mapLayout(portrait);
-      const p5 = stopPosition(5, portrait);
-      const fk = mapFocus.k * mapK;
-      const lx = p5.x + layout.look[0] + (mapFocus.x - layout.look[0]) * fk;
-      const lz = p5.z + layout.look[2] + (mapFocus.z - layout.look[2]) * fk;
-      camPos.set(
-        camPos.x + (lx + px * 0.5 - camPos.x) * mapK,
-        camPos.y + (p5.y + layout.height * (1 - 0.72 * fk) - camPos.y) * mapK,
-        camPos.z + (lz + layout.back * (1 - 0.6 * fk) - camPos.z) * mapK,
-      );
-      look.set(
-        look.x + (lx - look.x) * mapK,
-        look.y + (p5.y + layout.look[1] - look.y) * mapK,
-        look.z + (lz - look.z) * mapK,
-      );
-    }
     camera.position.copy(camPos);
     camera.lookAt(look);
     camera.fov = 48 + lift * 34;
     camera.updateProjectionMatrix();
-    // Sobre la mesa la niebla del pasillo no debe apagar el mapa
-    const fog = state.scene.fog as THREE.Fog | null;
-    if (fog) {
-      fog.near = 24 + mapK * 260;
-      fog.far = 80 + mapK * 500;
-    }
-
-    // El mapa (el objeto más pesado) solo se dibuja cuando la cámara ya sube hacia él
-    const seeMap = c > 4.02;
-    if (seeMap !== mapOn.current) {
-      mapOn.current = seeMap;
-      onMap(seeMap);
-    }
-
     // Qué paradas se dibujan lo decide la posición real de la cámara, no el destino del scroll
     const here = Math.round(current.current);
     if (here !== near.current) {
@@ -331,17 +285,13 @@ function Scene({
   steamPicked,
   onSteamAuto,
   onSteamPick,
-  onSaga,
+  onGame,
   focus,
   onFocus,
 }: SceneProps) {
   const size = useThree((state) => state.size);
   const portrait = size.width / size.height < 1;
-  const glow = useMemo(() => makeGlowTexture(), []);
   const [near, setNear] = useState(0);
-  const [mapOn, setMapOn] = useState(false);
-
-  useEffect(() => () => glow.dispose(), [glow]);
 
   const at = (stop: number) => stopPosition(stop, portrait);
   const show = (stop: number) => Math.abs(stop - near) <= 1;
@@ -360,7 +310,6 @@ function Scene({
         entering={entering}
         reduced={reduced}
         onNear={setNear}
-        onMap={setMapOn}
       />
       <ValveCorridor reduced={reduced} />
 
@@ -432,18 +381,17 @@ function Scene({
       <Staged
         position={at(5)}
         mount={Math.abs(5 - near) <= 2}
-        reveal={show(5) && mapOn}
+        reveal={show(5)}
         delay={1000}
       >
         <Hit stop={5} onSelect={onSelect}>
-          <SagasStop
+          <ArchiveStop
             sagas={sagas}
-            glow={glow}
             portrait={portrait}
             reduced={reduced}
             focus={focus}
             onFocus={onFocus}
-            onOpen={onSaga}
+            onGame={onGame}
           />
         </Hit>
       </Staged>
@@ -451,7 +399,7 @@ function Scene({
   );
 }
 
-// Escena 3D de la portada: la estación de Valve, con sus salas en línea y las sagas al fondo
+// Escena 3D de la portada: la estación de Valve, con sus salas en línea y el archivero de sagas al fondo
 export default function ValveStationScene(props: SceneProps) {
   // Resolución adaptativa: si los fotogramas bajan de lo razonable, se renderiza a 1×; si se recuperan, se vuelve a 1,5×
   const [dpr, setDpr] = useState(1.5);

@@ -8,7 +8,7 @@ export type BreadcrumbItem = {
 
 type BreadcrumbProps = {
   items: BreadcrumbItem[];
-  // Si se da, añade «Volver al mapa» al final de la ruta (la cámara llega a la zona de esa saga)
+  // Si se da, añade «Volver al archivero» al final de la ruta (la portada abre el cajón de esa saga)
   mapHref?: string;
 };
 
@@ -43,7 +43,7 @@ export function Breadcrumb({ items, mapHref }: BreadcrumbProps) {
       {mapHref && (
         <Link href={mapHref} className={styles["breadcrumb__map"]}>
           <span aria-hidden="true">← </span>
-          Volver al mapa
+          Volver al archivero
         </Link>
       )}
     </nav>

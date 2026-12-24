@@ -70,7 +70,7 @@ const roomEntry: Record<ValveRoom["id"], DossierTransition> = {
   people: "gate",
 };
 
-// Orden de los universos en el mapa: las flechas saltan entre vecinos según este orden
+// Orden de los cajones: las flechas saltan entre vecinos según este orden
 const UNIVERSE_ORDER = [
   "half-life",
   "portal",
@@ -90,7 +90,7 @@ const accents = [
 ];
 
 // La portada es la entrada del espacio de ValveDex: una estación de Valve con sus cuatro salas en línea y, al fondo, las
-// sagas. El scroll mueve la cámara de parada en parada; cada sala se puede pulsar o abrir con su botón, y entrar a una
+// sagas, en un archivero. El scroll mueve la cámara de parada en parada; cada sala se puede pulsar o abrir con su botón, y entrar a una
 // sala o a una saga lanza la cámara hacia ella mientras se cierra la entrada animada
 export function ValveStation({
   eras,
@@ -103,7 +103,7 @@ export function ValveStation({
 }: ValveStationProps) {
   const router = useRouter();
   const [steamEra, setSteamEra] = useState(0);
-  // Universo elegido en la mesa-mapa (el selector o un toque en el mapa): la cámara se acerca a su escena
+  // Saga con el cajón abierto (con su botón o pulsando el cajón)
   const [focus, setFocus] = useState<string | null>(null);
   const steamPicked = useRef(0);
   const pickEra = useCallback((index: number) => {
@@ -126,7 +126,7 @@ export function ValveStation({
     ];
   }, [universes]);
   const lastStop = stopCount - 1;
-  // Universo pedido por la URL (?universo=): se aplica al llegar a la parada del mapa
+  // Universo pedido por la URL (?universo=): se aplica al llegar a la parada del archivero
   const pendingSlug = useRef<string | null>(null);
   const stepFocus = useCallback(
     (direction: 1 | -1) =>
@@ -140,18 +140,18 @@ export function ValveStation({
 
   useEffect(() => {
     const slug = new URLSearchParams(window.location.search).get("universo");
-    if (slug === "mapa") {
-      // Solo el mapa entero, sin elegir ningún universo
+    if (slug === "archivo") {
+      // Solo el archivero, sin abrir ningún cajón
       goTo(lastStop);
     } else if (slug && slugs.includes(slug)) {
       pendingSlug.current = slug;
       goTo(lastStop);
     }
-    // Solo al montar: leer la URL y viajar hasta el mapa
+    // Solo al montar: leer la URL y viajar hasta el archivero
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Al llegar al mapa se aplica el universo de la URL; al salir de la parada se vuelve al mapa entero
+  // Al llegar al archivero se abre el cajón de la URL; al salir de la parada se cierra
   useEffect(() => {
     if (active === lastStop) {
       if (pendingSlug.current) {
@@ -167,12 +167,14 @@ export function ValveStation({
   useEffect(() => {
     const url = new URL(window.location.href);
     if (focus) url.searchParams.set("universo", focus);
+    // «archivo» no es una saga: se conserva para que el enlace siga valiendo al recargar
+    else if (url.searchParams.get("universo") === "archivo") return;
     else if (!pendingSlug.current) url.searchParams.delete("universo");
     else return;
     window.history.replaceState(window.history.state, "", url);
   }, [focus]);
 
-  // Con un universo elegido, las flechas saltan al vecino y Escape vuelve al mapa entero. Va en captura para que las
+  // Con un universo elegido, las flechas saltan al vecino y Escape cierra el cajón. Va en captura para que las
   // flechas no muevan además la parada
   useEffect(() => {
     if (!focus || active !== lastStop) return;
@@ -307,8 +309,8 @@ export function ValveStation({
               steamPicked={steamPicked}
               onSteamAuto={setSteamEra}
               onSteamPick={pickEra}
-              onSaga={(slug) =>
-                document.getElementById(`station-saga-${slug}`)?.click()
+              onGame={(id) =>
+                document.getElementById(`station-game-${id}`)?.click()
               }
               focus={focus}
               onFocus={setFocus}
@@ -456,14 +458,11 @@ export function ValveStation({
             )}
             {active === stopCount - 1 && (
               <>
-                <p className={styles["station__kicker"]}>
-                  Fuera de la estación
-                </p>
+                <p className={styles["station__kicker"]}>Archivo de sagas</p>
                 <h2 className={styles["station__title"]}>Universos de Valve</h2>
                 <p className={styles["station__summary"]}>
                   Half-Life, Portal, Team Fortress, Left 4 Dead y
-                  Counter-Strike: cada saga es un mundo con sus juegos,
-                  personajes y mapas.
+                  Counter-Strike: abre un cajón para ver sus juegos.
                 </p>
                 <div
                   className={styles["station__sagas"]}
@@ -506,16 +505,39 @@ export function ValveStation({
                         className={styles["station__sagas-reset"]}
                         onClick={() => setFocus(null)}
                       >
-                        Ver el mapa entero (Esc)
+                        Cerrar el cajón (Esc)
                       </button>
                     </>
                   )}
                 </div>
                 <p className={styles["station__sr"]} role="status">
                   {universes.find((universe) => universe.slug === focus)
-                    ? `Mapa centrado en ${universes.find((universe) => universe.slug === focus)?.name}`
-                    : "Mapa completo"}
+                    ? `Cajón de ${universes.find((universe) => universe.slug === focus)?.name} abierto`
+                    : "Archivero cerrado"}
                 </p>
+                {universes.map((universe) => (
+                  <ul
+                    key={universe.id}
+                    className={styles["station__games"]}
+                    aria-label={`Juegos de ${universe.name}`}
+                    hidden={focus !== universe.slug}
+                  >
+                    {universe.games.map((game) => (
+                      <li key={game.id}>
+                        <Link
+                          id={`station-game-${game.id}`}
+                          href={game.href}
+                          data-elevator={universe.entry}
+                          data-elevator-title={game.name}
+                          data-elevator-label="Juego"
+                          onClick={startEntering}
+                        >
+                          {game.name} <small>{game.year}</small>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ))}
                 {universes.map((universe) => (
                   <Link
                     key={universe.id}
@@ -574,7 +596,7 @@ export function ValveStation({
               className={styles["station__button"]}
               onClick={startEntering}
             >
-              Ver el mapa de universos
+              Ver todos los universos
               <span aria-hidden="true">→</span>
             </Link>
           )}

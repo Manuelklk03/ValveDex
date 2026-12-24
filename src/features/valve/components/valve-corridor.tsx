@@ -25,7 +25,7 @@ const FLOOR_Y = -4.4;
 const CEILING_Y = 5.4;
 const START_Z = WALL_Z; // donde empieza el lado del bloque
 // El pasillo acaba antes de la parada de los universos: esa parada queda «fuera de la estación», en el espacio abierto
-const END_Z = -66;
+const END_Z = -84;
 const LENGTH = START_Z - END_Z;
 const PIPE_X = CORNER_X - 0.25;
 const PIPE_HEIGHTS = [2.6, -2.5];
@@ -117,7 +117,7 @@ export function ValveCorridor({ reduced }: CorridorProps) {
     }
   });
 
-  const lamps = Array.from({ length: 5 }, (_, i) => START_Z - 10 - i * 12);
+  const lamps = Array.from({ length: 6 }, (_, i) => START_Z - 10 - i * 12);
   const centerZ = (START_Z + END_Z) / 2;
 
   return (

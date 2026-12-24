@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: "Todas las sagas de Valve y los juegos que las forman.",
 };
 
-// Lista de sagas para quien prefiere no usar el mapa 3D (o no puede: móvil flojo, lector de pantalla). El mapa vive en la
+// Lista de sagas para quien prefiere no usar el archivero 3D (o no puede: móvil flojo, lector de pantalla). El archivero vive en la
 // portada. Cada saga lleva sus cifras, la composición de su catálogo y una línea de tiempo con cada juego
 export default function UniversesPage() {
   const universes = getUniverses();
@@ -28,13 +28,13 @@ export default function UniversesPage() {
         <h1 className={styles["universes-page__title"]}>Universos de Valve</h1>
         <p className={styles["universes-page__intro"]}>
           Cada saga es un mundo con sus juegos, personajes y mapas. Entra en una
-          desde la lista o míralas todas en el mapa.
+          desde la lista o míralas todas en el archivero.
         </p>
         <Link
-          href="/?universo=mapa"
+          href="/?universo=archivo"
           className={styles["universes-page__map-link"]}
         >
-          Ver el mapa de universos
+          Abrir el archivero
           <span aria-hidden="true"> →</span>
         </Link>
         <nav
@@ -257,7 +257,7 @@ export default function UniversesPage() {
                         href={`/?universo=${universe.slug}`}
                         className={styles["universes-page__on-map"]}
                       >
-                        Ver en el mapa
+                        Ver en el archivero
                       </Link>
                     </p>
                   </>

@@ -8,6 +8,7 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Portada: el mapa de universos se sustituye por un archivero con un cajón por saga; se retiran las escenas 3D y sus modelos.
 - Team Fortress: el apartado «Clases» desaparece; cada equipo tiene su página con sus clases en sus colores, y la ficha de un mercenario cambia entre RED y BLU.
 - Corregidos: pistola de portales al revés, ángulos de las armas de Team Fortress 2, ojos negros de sus mercenarios y alturas de las tarjetas de `/explorar`.
 - Los 56 operadores de Counter-Strike 2 tienen la imagen de inventario del juego. Siguen siendo solo de Counter-Strike 2: Global Offensive conserva sus bandos y unidades de siempre.
