@@ -100,7 +100,10 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
             type="button"
             aria-pressed={filter === option}
             className={styles["history-line__filter"]}
-            onClick={() => setFilter(option)}
+            onClick={() => {
+              window.clearTimeout(timer.current);
+              setFilter(option);
+            }}
           >
             {option === "all" ? "Todos" : milestoneKindLabels[option]}
           </button>
@@ -267,8 +270,10 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
         <button type="button" onClick={() => move(index - 1)}>
           ← Anterior
         </button>
-        <span>
+        {/* Anuncia el hito nuevo a quien lo cambia con estos botones */}
+        <span aria-live="polite">
           {index + 1} de {visible.length}
+          <span className="sr-only">: {active.title}</span>
         </span>
         <button type="button" onClick={() => move(index + 1)}>
           Siguiente →
