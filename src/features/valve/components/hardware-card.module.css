@@ -196,10 +196,8 @@
 .hardware-card__image {
   width: 100%;
   height: auto;
-  max-height: 16rem;
-  object-fit: contain;
-  background: color-mix(in srgb, var(--hw-accent) 10%, var(--background));
-  padding: 1rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 .hardware-card__caption {
