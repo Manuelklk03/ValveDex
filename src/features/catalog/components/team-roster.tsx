@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { getSelectableTeams } from "@/data/game-teams";
 import { engineerBuildings } from "@/data/team-fortress-buildings";
 import {
   getEntryAppearance,
@@ -33,7 +35,24 @@ export function TeamRoster({ items, teamId, game }: TeamRosterProps) {
   const groups = [...new Set(items.map((item) => item.group))];
 
   return (
-    <div className={styles["team-roster"]}>
+    <div className={styles["team-roster"]} data-team-tint={teamId}>
+      {/* Cambio de equipo sin volver atrás: cada equipo es su página */}
+      <nav
+        className={styles["team-roster__switch"]}
+        aria-label="Cambiar de equipo"
+      >
+        {getSelectableTeams(game.id).map((team) => (
+          <Link
+            key={team.id}
+            href={`/fichas/equipo-${team.id}?juego=${game.slug}`}
+            className={styles["team-roster__team"]}
+            style={{ borderColor: team.accent }}
+            aria-current={team.id === teamId ? "page" : undefined}
+          >
+            {team.name}
+          </Link>
+        ))}
+      </nav>
       {groups.map((group) => (
         <section key={group}>
           <h3 className={styles["team-roster__title"]}>{groupNames[group]}</h3>

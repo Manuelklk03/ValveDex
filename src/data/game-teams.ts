@@ -19,7 +19,7 @@ const redBlu: Team[] = [
 
 const gray: Team = {
   id: "gray",
-  name: "GRAY",
+  name: "Robots",
   accent: "#b4bdc7",
   summary: "El ejército de robots de Gray Mann (Mann vs. Machine)",
 };
