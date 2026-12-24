@@ -17,3 +17,7 @@ npm-debug.log*
 Dockerfile
 docker-compose.yml
 .dockerignore
+# Estado de herramientas en cualquier carpeta (también dentro de public)
+**/.omc
+**/receipts
+**/review-receipts
