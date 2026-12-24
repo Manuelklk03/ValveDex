@@ -1,0 +1,205 @@
+/* La caja mide 0 y se coloca en el punto exacto del puntero; el dibujo se centra sobre él */
+.game-cursor {
+  --cursor-color: #d8362b;
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.game-cursor[data-visible] {
+  opacity: 1;
+}
+
+.game-cursor[data-theme="half-life"] {
+  --cursor-color: #ff9b21;
+}
+.game-cursor[data-theme="counter-strike"] {
+  --cursor-color: #5dfc6b;
+}
+.game-cursor[data-theme="portal"] {
+  --cursor-color: #3fa9f5;
+}
+.game-cursor[data-theme="team-fortress"] {
+  --cursor-color: #f4e6c3;
+}
+.game-cursor[data-theme="left-4-dead"] {
+  --cursor-color: #e8e4d8;
+}
+
+.game-cursor__icon {
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  max-width: none;
+  transition:
+    scale 120ms ease-out,
+    opacity 120ms ease-out;
+}
+
+/* Sobre algo pulsable: crece y hace el gesto de su saga */
+.game-cursor[data-state="link"] .game-cursor__icon {
+  scale: 1.2;
+}
+.game-cursor[data-theme="valve"][data-state="link"] .game-cursor__icon,
+.game-cursor[data-theme="team-fortress"][data-state="link"] .game-cursor__icon {
+  animation: cursor-spin 1.6s linear infinite;
+}
+.game-cursor[data-theme="half-life"][data-state="link"] .game-cursor__icon {
+  animation: cursor-charge 0.9s ease-in-out infinite;
+}
+.game-cursor[data-theme="counter-strike"][data-state="link"]
+  .game-cursor__icon {
+  animation: cursor-recoil 0.6s ease-out infinite;
+}
+.game-cursor[data-theme="portal"][data-state="link"] .game-cursor__icon {
+  animation: cursor-tumble 1.4s ease-in-out infinite;
+}
+.game-cursor[data-theme="left-4-dead"][data-state="link"] .game-cursor__icon {
+  animation: cursor-beat 0.9s ease-in-out infinite;
+}
+
+/* Deslizadores: flechas a los lados, que se cierran al agarrar */
+.game-cursor[data-state="grab"]::before,
+.game-cursor[data-state="grab"]::after {
+  position: absolute;
+  top: -11px;
+  color: var(--cursor-color);
+  font: 700 18px/22px sans-serif;
+  text-shadow:
+    0 0 2px #000,
+    0 0 3px #000;
+  transition: translate 120ms ease-out;
+}
+.game-cursor[data-state="grab"]::before {
+  content: "‹";
+  right: 20px;
+}
+.game-cursor[data-state="grab"]::after {
+  content: "›";
+  left: 20px;
+}
+.game-cursor[data-state="grab"][data-down]::before {
+  translate: 6px;
+}
+.game-cursor[data-state="grab"][data-down]::after {
+  translate: -6px;
+}
+
+/* Campos de texto: barra del color de la saga que parpadea, con el icono pequeño al lado */
+.game-cursor[data-state="text"]::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: -1px;
+  width: 2px;
+  height: 22px;
+  background: var(--cursor-color);
+  box-shadow: 0 0 0 1px #000;
+  animation: cursor-blink 1s steps(2, start) infinite;
+}
+.game-cursor[data-state="text"] .game-cursor__icon {
+  translate: 14px 14px;
+  scale: 0.55;
+}
+
+/* Desactivado: apagado, tachado y negando */
+.game-cursor[data-state="disabled"] .game-cursor__icon {
+  opacity: 0.45;
+  animation: cursor-shake 0.5s ease-in-out infinite;
+}
+.game-cursor[data-state="disabled"]::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -15px;
+  width: 30px;
+  height: 4px;
+  rotate: -45deg;
+  background: #ff3b30;
+  box-shadow: 0 0 0 1px #000;
+}
+
+/* Clic: el icono se hunde y sale una onda */
+.game-cursor[data-down] .game-cursor__icon {
+  scale: 0.8;
+}
+.game-cursor[data-down]:not([data-state="grab"])::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--cursor-color);
+  border-radius: 50%;
+  animation: cursor-ripple 0.45s ease-out forwards;
+}
+
+@keyframes cursor-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes cursor-charge {
+  50% {
+    filter: drop-shadow(0 0 6px var(--cursor-color));
+  }
+}
+@keyframes cursor-recoil {
+  30% {
+    scale: 1.5;
+  }
+}
+@keyframes cursor-tumble {
+  50% {
+    rotate: 90deg;
+  }
+}
+@keyframes cursor-beat {
+  20% {
+    scale: 1.4;
+  }
+  40% {
+    scale: 1.15;
+  }
+}
+@keyframes cursor-blink {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes cursor-shake {
+  25% {
+    translate: -3px;
+  }
+  75% {
+    translate: 3px;
+  }
+}
+@keyframes cursor-ripple {
+  from {
+    scale: 0.4;
+    opacity: 1;
+  }
+  to {
+    scale: 1.3;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-cursor *,
+  .game-cursor::before,
+  .game-cursor::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
