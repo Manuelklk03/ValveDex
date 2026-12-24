@@ -18,7 +18,6 @@ export function GameCursor() {
     }
     let frame = 0;
     let target: Element | null = null;
-    let dialog: Element | null = null;
 
     // Qué dibujo y qué animación tocan; va en un fotograma aparte para leer lo que la escena 3D acaba de escribir
     function paint() {
@@ -38,18 +37,12 @@ export function GameCursor() {
       if (image.getAttribute("src") !== src) image.setAttribute("src", src);
       cursor.dataset.theme = theme;
       cursor.dataset.state = state;
-
-      // Un diálogo modal va en la capa superior: hay que volver a abrir el cursor para que quede por encima
-      const open = document.querySelector("dialog[open]");
-      if (open !== dialog) {
-        dialog = open;
-        cursor.hidePopover();
-        cursor.showPopover();
-      }
     }
 
     function handleMove(event: PointerEvent) {
-      if (!cursor || event.pointerType === "touch") return;
+      if (!cursor) return;
+      // Con el dedo no hay puntero que dibujar (equipos con ratón y pantalla táctil)
+      if (event.pointerType === "touch") return handleLeave();
       cursor.style.translate = `${event.clientX}px ${event.clientY}px`;
       cursor.dataset.visible = "true";
       target = event.target instanceof Element ? event.target : null;
@@ -67,6 +60,21 @@ export function GameCursor() {
       if (cursor) delete cursor.dataset.visible;
     }
 
+    // Un diálogo modal se abre en la capa superior, a veces solo con el teclado: hay que volver a abrir el cursor
+    // para que quede por encima
+    const dialogs = new MutationObserver((changes) => {
+      if (
+        changes.some((change) => change.target instanceof HTMLDialogElement)
+      ) {
+        cursor.hidePopover();
+        cursor.showPopover();
+      }
+    });
+    dialogs.observe(document.body, {
+      subtree: true,
+      attributeFilter: ["open"],
+    });
+
     cursor.showPopover();
     document.documentElement.classList.add("has-game-cursor");
     const options = { capture: true, passive: true };
@@ -78,6 +86,8 @@ export function GameCursor() {
     document.documentElement.addEventListener("pointerleave", handleLeave);
     return () => {
       cancelAnimationFrame(frame);
+      dialogs.disconnect();
+      cursor.hidePopover();
       document.documentElement.classList.remove("has-game-cursor");
       window.removeEventListener("pointermove", handleMove, options);
       window.removeEventListener("pointerdown", handleDown, options);
