@@ -6,6 +6,8 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ## Sin publicar
 
+## [0.9.0] — 2026-12-24
+
 ### Cambiado
 
 - Los iconos de línea pesan casi la mitad.
