@@ -8,6 +8,7 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- Las épocas de Steam son ventanas del cliente con la lista de hechos y la ficha del elegido.
 - Historia de Valve: regla de años con un nodo por hito; la ficha se abre al pasar el ratón o con las flechas.
 - Portada: el mapa de universos se sustituye por un archivero con un cajón por saga; se retiran las escenas 3D y sus modelos.
 - Team Fortress: el apartado «Clases» desaparece; cada equipo tiene su página con sus clases en sus colores, y la ficha de un mercenario cambia entre RED y BLU.

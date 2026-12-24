@@ -536,6 +536,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Historia de Valve con otra navegación (Claude, 2026-12-24, rama `feature/history-navigation`; punto de la auditoría):** la lista vertical por décadas se sustituye por una regla horizontal de años con un nodo por hito (color por tipo) y la ficha del elegido debajo. Se elige al pasar el ratón (con 120 ms de espera), al pulsar, con el foco o con flechas, Inicio y Fin; quedan los filtros y hay botones anterior y siguiente. Todas las fichas van en el HTML (`hidden`). Comprobado: tipos, eslint y Playwright a 1440 y 390 px (ratón, tecla Fin y Siguiente) sin errores ni desborde. **Límites:** sin JavaScript solo se ve el primer hito; sin móvil real ni lector de pantalla.
 
+**Épocas de Steam como ventanas del cliente (Claude, 2026-12-24, rama `feature/steam-eras-redesign`; punto de la auditoría):** cada época pasa de una cuadrícula de tarjetas a una ventana con la piel de su cliente: lista de hechos (al lado en escritorio, carril horizontal en móvil) y ficha del elegido. Se elige con ratón (120 ms), clic, foco o flechas, Inicio y Fin. El filtro y el índice comparten estado en `SteamEras` y se borra `SteamMotion`. Comprobado: tipos, eslint y Playwright a 1440 y 390 px (ratón y filtro) sin errores ni desborde. **Límites:** la ficha deja hueco en los hechos cortos; sin capturas de época, móvil real ni lector de pantalla.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
