@@ -23,18 +23,26 @@ function SteamWindow({ era, events }: { era: SteamEra; events: SteamEvent[] }) {
   const tabs = useRef(new Map<string, HTMLButtonElement>());
   const active = events.find((e) => e.id === picked) ?? events[0];
 
+  // Elegir a propósito anula el hover que aún esté esperando
+  const select = (id: string) => {
+    window.clearTimeout(timer.current);
+    setPicked(id);
+  };
+
   const onKeyDown = (event: KeyboardEvent) => {
     const index = events.indexOf(active);
     const to = {
       ArrowDown: index + 1,
+      ArrowRight: index + 1,
       ArrowUp: index - 1,
+      ArrowLeft: index - 1,
       Home: 0,
       End: events.length - 1,
     }[event.key];
     if (to === undefined) return;
     event.preventDefault();
     const next = events[(to + events.length) % events.length];
-    setPicked(next.id);
+    select(next.id);
     tabs.current.get(next.id)?.focus();
   };
 
@@ -48,7 +56,6 @@ function SteamWindow({ era, events }: { era: SteamEra; events: SteamEvent[] }) {
         <div
           className={styles["steam-window__list"]}
           role="tablist"
-          aria-orientation="vertical"
           aria-label={`Hechos de ${era.name}`}
           onKeyDown={onKeyDown}
         >
@@ -66,8 +73,8 @@ function SteamWindow({ era, events }: { era: SteamEra; events: SteamEvent[] }) {
               aria-controls={`panel-${event.id}`}
               tabIndex={event === active ? 0 : -1}
               className={styles["steam-window__item"]}
-              onClick={() => setPicked(event.id)}
-              onFocus={() => setPicked(event.id)}
+              onClick={() => select(event.id)}
+              onFocus={() => select(event.id)}
               onPointerEnter={(pointer) => {
                 if (pointer.pointerType !== "mouse") return;
                 window.clearTimeout(timer.current);
