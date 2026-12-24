@@ -165,3 +165,32 @@ body:has([data-team-tint="red"]) {
 body:has([data-team-tint="blu"]) {
   --team-tint: #2f6fe0;
 }
+
+/* En Team Fortress, el emblema toma el color del equipo que se está viendo */
+body:has([data-team-tint="red"]) [data-universe="team-fortress"] {
+  cursor:
+    url("/cursors/team-fortress-red.svg") 16 16,
+    auto;
+}
+
+body:has([data-team-tint="red"])
+  [data-universe="team-fortress"]
+  :is(a, button, summary, label) {
+  cursor:
+    url("/cursors/team-fortress-red-link.svg") 16 16,
+    pointer;
+}
+
+body:has([data-team-tint="blu"]) [data-universe="team-fortress"] {
+  cursor:
+    url("/cursors/team-fortress-blu.svg") 16 16,
+    auto;
+}
+
+body:has([data-team-tint="blu"])
+  [data-universe="team-fortress"]
+  :is(a, button, summary, label) {
+  cursor:
+    url("/cursors/team-fortress-blu-link.svg") 16 16,
+    pointer;
+}
