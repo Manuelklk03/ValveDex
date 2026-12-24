@@ -82,7 +82,6 @@ export function GameCursor() {
     window.addEventListener("pointerdown", handleDown, options);
     window.addEventListener("pointerup", handleUp, options);
     window.addEventListener("pointercancel", handleUp, options);
-    window.addEventListener("click", handleMove, options);
     document.documentElement.addEventListener("pointerleave", handleLeave);
     return () => {
       cancelAnimationFrame(frame);
@@ -93,7 +92,6 @@ export function GameCursor() {
       window.removeEventListener("pointerdown", handleDown, options);
       window.removeEventListener("pointerup", handleUp, options);
       window.removeEventListener("pointercancel", handleUp, options);
-      window.removeEventListener("click", handleMove, options);
       document.documentElement.removeEventListener("pointerleave", handleLeave);
     };
   }, []);
