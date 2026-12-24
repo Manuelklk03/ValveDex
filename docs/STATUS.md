@@ -544,6 +544,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Color de equipo en toda la ficha y barrido a 390 px y con teclado (Claude, 2026-12-24, rama `fix/team-more-tiles`):** en un mercenario, los botones RED y BLU escriben `?equipo=` en la URL y cambian a la vez la imagen grande, las tarjetas «Más de Clases» y sus enlaces. Barrido con Playwright en el servidor de desarrollo: 28 rutas a 390 px sin desbordes, errores ni imágenes sin `alt` (salvo el 404 esperado); 17 rutas con Tab a 1440 px sin controles sin foco visible; los controles de menos de 24 px cumplen la excepción de espaciado de WCAG 2.2. **Límites:** es emulación en Chromium, no un móvil real; sin lector de pantalla; el civil de Team Fortress Classic sigue sin versión azul.
 
+**Peso de los iconos y `.dockerignore` (Claude, 2026-12-24, rama `chore/asset-weight`):** los 38 iconos de línea (máscaras CSS, sin `next/image`) pasan a 720 px como máximo, de 4,22 a 2,24 MB; captura a 1440 px al doble de densidad sin pérdida visible. `.dockerignore` excluye `.omc` y `receipts` en cualquier carpeta: los plugins los crean dentro de `public/` y una imagen construida en local los habría incluido (no están en Git). Sin revisión de Codex.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
