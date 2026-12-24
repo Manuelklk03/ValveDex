@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { bannerVoices, defaultBannerVoice } from "@/data/section-banner-voices";
 import type { BannerSection } from "@/data/section-banner-voices";
+import type { LineIcon } from "@/data/universe-art";
 import type { BannerTone } from "@/domain/theme";
 import type { MediaAsset } from "@/domain/media-asset";
 import styles from "./section-banner.module.css";
@@ -18,6 +19,8 @@ type SectionBannerProps = {
   breadcrumb: ReactNode;
   // Imágenes reales del apartado, ya elegidas y en orden; solo adornan (las fichas están debajo)
   previews: MediaAsset[];
+  // Dibujo de línea del apartado en esta saga
+  glyph?: LineIcon;
   // Oscuro o claro (paneles blancos de Aperture en Portal): lo decide el tema del juego
   tone?: BannerTone;
   // Variante del dossier del juego: su vocabulario, su material y su detalle propios
@@ -59,6 +62,7 @@ export function SectionBanner({
   count,
   breadcrumb,
   previews,
+  glyph,
   tone = "dark",
   variant,
 }: SectionBannerProps) {
@@ -94,6 +98,12 @@ export function SectionBanner({
         </div>
 
         <div className={styles["section-banner__stage"]} aria-hidden="true">
+          {glyph && (
+            <span
+              className={styles["section-banner__glyph"]}
+              style={{ maskImage: `url(${glyph.src})` }}
+            />
+          )}
           <span className={styles["section-banner__sign"]}>{room.sign}</span>
           <ul className={styles["section-banner__pieces"]}>
             {shown.map((image, index) => (

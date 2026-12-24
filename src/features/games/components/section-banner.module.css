@@ -715,3 +715,15 @@
     opacity: 0.6;
   }
 }
+
+.section-banner__glyph {
+  display: block;
+  width: 7rem;
+  aspect-ratio: 1;
+  margin: 0 auto 0.75rem;
+  background: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  opacity: 0.85;
+}

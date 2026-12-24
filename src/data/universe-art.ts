@@ -144,7 +144,7 @@ export const lineIcons = {
   // Lote 3 (docs/assets-brief-3.md): una figura de pie por dossier, para no repetir la silueta
   "alyx-standing": {
     src: "/images/icons/alyx-standing.webp",
-    width: 677,
+    width: 903,
     height: 1016,
   },
   "sven-coop-emblem": {

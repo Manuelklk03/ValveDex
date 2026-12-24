@@ -181,6 +181,7 @@ export default async function GamePage({
             statuses.map(({ section }) => section.id),
             undefined,
             game.id,
+            universe.id,
           )}
           tone={theme.rooms}
           transition={

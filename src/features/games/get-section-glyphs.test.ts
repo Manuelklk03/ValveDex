@@ -21,6 +21,21 @@ describe("getSectionGlyphs", () => {
     });
   });
 
+  it("el glifo de la saga gana al genérico", () => {
+    const glyphs = getSectionGlyphs(
+      ["lore", "maps"],
+      (file) => file.endsWith("portal-lore.webp") || file.includes("section-"),
+      undefined,
+      "portal",
+    );
+    expect(glyphs.lore).toEqual({
+      src: "/images/glyphs/portal-lore.webp",
+      width: 720,
+      height: 720,
+    });
+    expect(glyphs.maps?.src).toBe("/images/glyphs/section-maps.webp");
+  });
+
   it("sin archivos no devuelve ninguno", () => {
     expect(getSectionGlyphs(["lore", "maps"], () => false)).toEqual({});
   });
@@ -80,6 +95,16 @@ describe("getSectionGlyphs", () => {
       const file = path.join(process.cwd(), "public", glyphs[id]!.src);
       const meta = await sharp(file).metadata();
       expect([meta.width, meta.height]).toEqual([1000, 1000]);
+    }
+  });
+
+  it("cada saga tiene un glifo propio de 720 × 720 por apartado", async () => {
+    const dir = path.join(process.cwd(), "public", "images", "glyphs");
+    const own = readdirSync(dir).filter((file) => !file.startsWith("section-"));
+    expect(own).toHaveLength(45);
+    for (const file of own) {
+      const meta = await sharp(path.join(dir, file)).metadata();
+      expect([meta.width, meta.height]).toEqual([720, 720]);
     }
   });
 });
