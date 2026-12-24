@@ -209,32 +209,59 @@ export default async function EntryPage({
     const teams = getEntryAppearance(entry, first.game.id)?.images?.teams
       ? getSelectableTeams(first.game.id)
       : [];
+    const hrefFor = (other: Entry, teamId?: string) => {
+      const href = hrefOf(other);
+      if (!teamId) return href;
+      return `${href}${href.includes("?") ? "&" : "?"}equipo=${teamId}`;
+    };
     const list = (teamId?: string) => (
-      <ul className={styles["entry-page__more"]}>
-        {siblings.others.map((other) => {
-          const images = getEntryAppearance(other, first.game.id)?.images;
-          const teamImage = teamId ? images?.teams?.[teamId] : undefined;
-          const href = hrefOf(other);
+      <>
+        <ul className={styles["entry-page__more"]}>
+          {siblings.others.map((other) => {
+            const images = getEntryAppearance(other, first.game.id)?.images;
+            const teamImage = teamId ? images?.teams?.[teamId] : undefined;
 
-          return (
-            <EntryTile
-              key={other.id}
-              href={
-                teamId
-                  ? `${href}${href.includes("?") ? "&" : "?"}equipo=${teamId}`
-                  : href
-              }
-              name={other.name}
-              summary={getEntrySummaryForGame(other, first.game.id)}
-              image={teamImage ?? getEntryThumbnail(other, first.game.id)}
-              isCapture={other.category === "maps"}
-              model={images?.models?.original}
-              facts={getEntryFacts(other).slice(0, 2)}
-              world={Boolean(moreLook)}
-            />
-          );
-        })}
-      </ul>
+            return (
+              <EntryTile
+                key={other.id}
+                href={hrefFor(other, teamId)}
+                name={other.name}
+                summary={getEntrySummaryForGame(other, first.game.id)}
+                image={teamImage ?? getEntryThumbnail(other, first.game.id)}
+                isCapture={other.category === "maps"}
+                model={images?.models?.original}
+                facts={getEntryFacts(other).slice(0, 2)}
+                world={Boolean(moreLook)}
+              />
+            );
+          })}
+        </ul>
+        <nav
+          className={styles["entry-page__pager"]}
+          aria-label="Fichas anterior y siguiente"
+        >
+          {siblings.previous ? (
+            <Link
+              href={hrefFor(siblings.previous, teamId)}
+              className={styles["entry-page__pager-link"]}
+              rel="prev"
+            >
+              <span aria-hidden="true">←</span> {siblings.previous.name}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {siblings.next && (
+            <Link
+              href={hrefFor(siblings.next, teamId)}
+              className={styles["entry-page__pager-link"]}
+              rel="next"
+            >
+              {siblings.next.name} <span aria-hidden="true">→</span>
+            </Link>
+          )}
+        </nav>
+      </>
     );
     const more = (
       <section
@@ -255,31 +282,6 @@ export default async function EntryPage({
         ) : (
           list()
         )}
-        <nav
-          className={styles["entry-page__pager"]}
-          aria-label="Fichas anterior y siguiente"
-        >
-          {siblings.previous ? (
-            <Link
-              href={hrefOf(siblings.previous)}
-              className={styles["entry-page__pager-link"]}
-              rel="prev"
-            >
-              <span aria-hidden="true">←</span> {siblings.previous.name}
-            </Link>
-          ) : (
-            <span />
-          )}
-          {siblings.next && (
-            <Link
-              href={hrefOf(siblings.next)}
-              className={styles["entry-page__pager-link"]}
-              rel="next"
-            >
-              {siblings.next.name} <span aria-hidden="true">→</span>
-            </Link>
-          )}
-        </nav>
       </section>
     );
 
