@@ -1,13 +1,11 @@
-/* Historia de Valve como línea de producción vertical. Fondo siempre oscuro con texto claro: el contraste no depende
-   del tema de la página */
+/* Historia de Valve: regla de años con un nodo por hito y la ficha del elegido. Fondo siempre oscuro con texto claro:
+   el contraste no depende del tema de la página */
 .history-line {
   --line-ink: #f3efe6;
   --line-muted: #c7c0b2;
   --line-color: #f39a2e;
   --line-bg: #14110d;
-  position: relative;
-  isolation: isolate;
-  padding: clamp(2.5rem, 6vw, 4.5rem) 1rem clamp(4rem, 8vw, 6rem);
+  padding: clamp(2rem, 5vw, 3.5rem) 1rem clamp(3rem, 7vw, 5rem);
   background:
     repeating-linear-gradient(
       -45deg,
@@ -18,195 +16,9 @@
   color: var(--line-ink);
 }
 
-/* La tubería: una línea de fondo y, encima, el fluido que la llena al bajar por la página */
-.history-line__pipe {
-  position: absolute;
-  inset-block: 0;
-  left: 1.5rem;
-  z-index: -1;
-  width: 6px;
-  background: rgb(243 154 46 / 0.2);
-}
-
-.history-line__pipe::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--line-color);
-  transform-origin: top;
-}
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .history-line__pipe::after {
-      animation: history-fill linear both;
-      animation-timeline: view();
-      animation-range: cover 15% cover 85%;
-    }
-  }
-}
-
-@keyframes history-fill {
-  from {
-    transform: scaleY(0);
-  }
-}
-
-.history-line__eras,
-.history-line__stations {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.history-line__eras {
-  gap: clamp(2.5rem, 6vw, 4rem);
-  max-width: 64rem;
-  margin: 0 auto;
-}
-
-/* Década: queda a la vista mientras se recorren sus estaciones */
-.history-line__decade {
-  position: sticky;
-  top: 5.5rem;
-  z-index: 2;
-  width: fit-content;
-  margin: 0 0 1.5rem 3rem;
-  padding: 0.25rem 0.875rem;
-  background: var(--line-color);
-  color: #14110d;
-  font-family: var(--font-plex-mono), monospace;
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.history-line__stations {
-  gap: 1.5rem;
-}
-
-.history-line__station {
-  position: relative;
-  padding-left: 3rem;
-}
-
-/* Válvula: el nodo de cada estación sobre la tubería */
-.history-line__valve {
-  position: absolute;
-  top: 1.25rem;
-  left: -0.0625rem;
-  width: 1.125rem;
-  height: 1.125rem;
-  border: 3px solid var(--kind-color, var(--line-color));
-  border-radius: 50%;
-  background: var(--kind-color, var(--line-bg));
-}
-
-.history-line__plate {
-  display: grid;
-  gap: 0.5rem;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid
-    color-mix(in srgb, var(--kind-color, var(--line-color)) 40%, transparent);
-  border-top: 3px solid var(--kind-color, var(--line-color));
-  background: rgb(255 255 255 / 0.04);
-}
-
-.history-line__when {
-  margin: 0;
-  color: var(--kind-color, var(--line-color));
-  font-family: var(--font-plex-mono), monospace;
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-}
-
-.history-line__title {
-  margin: 0;
-  font-size: clamp(1.25rem, 2.5vw, 1.625rem);
-  line-height: 1.2;
-}
-
-.history-line__text {
-  margin: 0;
-  color: var(--line-muted);
-  line-height: 1.65;
-}
-
-.history-line__sources {
-  margin: 0;
-  color: var(--line-muted);
-  font-size: 0.8125rem;
-}
-
-.history-line__source-link {
-  color: var(--line-ink);
-  text-decoration: underline;
-}
-
-.history-line__source-link:focus-visible {
-  outline: 3px solid var(--line-color);
-  outline-offset: 2px;
-}
-
-/* En escritorio la tubería pasa al centro y las estaciones alternan de lado */
-@media (min-width: 56rem) {
-  .history-line__pipe {
-    left: 50%;
-    translate: -50% 0;
-  }
-
-  .history-line__decade {
-    margin-inline: auto;
-  }
-
-  .history-line__station {
-    width: 50%;
-    padding: 0 2.5rem 0 0;
-  }
-
-  .history-line__station:nth-child(even) {
-    margin-left: 50%;
-    padding: 0 0 0 2.5rem;
-  }
-
-  .history-line__valve {
-    left: auto;
-    right: -0.5625rem;
-  }
-
-  .history-line__station:nth-child(even) .history-line__valve {
-    right: auto;
-    left: -0.5625rem;
-  }
-}
-
-/* Las estaciones aparecen al llegar a ellas (solo con scroll-driven animations y sin «reducir movimiento») */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .history-line__plate {
-      animation: history-plate-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-  }
-}
-
-@keyframes history-plate-in {
-  from {
-    opacity: 0;
-    translate: 0 1.75rem;
-  }
-}
-
-/* Tipo del hito y filtros */
-.history-line__kind {
-  margin: 0;
-  color: var(--kind-color, var(--line-color));
-  font-family: var(--font-plex-mono), monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+.history-line > * {
+  max-width: 72rem;
+  margin-inline: auto;
 }
 
 .history-line__filters {
@@ -214,12 +26,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  max-width: 64rem;
-  margin: 0 auto 2rem;
-  padding-left: 3rem;
+  margin-bottom: 1.5rem;
 }
 
-.history-line__filter {
+.history-line__filter,
+.history-line__steps button {
   padding: 0.375rem 0.875rem;
   border: 1px solid rgb(243 154 46 / 0.35);
   background: transparent;
@@ -235,7 +46,12 @@
   color: #14110d;
 }
 
-.history-line__filter:focus-visible {
+.history-line__filter:focus-visible,
+.history-line__steps button:focus-visible,
+.history-line__node:focus-visible,
+.history-line__link:focus-visible,
+.history-line__source-link:focus-visible,
+.history-line__cover:focus-visible {
   outline: 3px solid var(--line-color);
   outline-offset: 2px;
 }
@@ -247,13 +63,172 @@
   font-size: 0.8125rem;
 }
 
-@media (min-width: 56rem) {
-  .history-line__filters {
-    padding-left: 0;
+/* La regla: columnas por año sobre una tubería; en pantallas estrechas se desliza */
+.history-line__ruler {
+  display: flex;
+  align-items: flex-end;
+  overflow-x: auto;
+  padding: 0.875rem 0.375rem 0.75rem;
+  scrollbar-width: thin;
+}
+
+.history-line__year {
+  flex: 1 0 2.25rem;
+  display: grid;
+  justify-items: center;
+}
+
+.history-line__nodes {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.375rem;
+  align-items: center;
+  width: 100%;
+  min-height: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 6px solid rgb(243 154 46 / 0.3);
+}
+
+.history-line__node {
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 3px solid var(--kind-color);
+  border-radius: 50%;
+  background: var(--line-bg);
+  cursor: pointer;
+  transition:
+    scale 0.15s ease-out,
+    background-color 0.15s ease-out;
+}
+
+.history-line__node[aria-selected="true"] {
+  scale: 1.45;
+  background: var(--kind-color);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .history-line__node:hover {
+    scale: 1.45;
   }
 }
 
-/* Enlaces a las páginas de dispositivo y de persona que nombra el hito */
+.history-line__year-label {
+  margin-top: 0.5rem;
+  color: var(--line-muted);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+}
+
+/* La ficha del hito elegido */
+.history-line__plate {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid color-mix(in srgb, var(--kind-color) 40%, transparent);
+  border-top: 4px solid var(--kind-color);
+  background: rgb(255 255 255 / 0.04);
+  animation: history-in 0.25s ease-out;
+}
+
+.history-line__plate[hidden] {
+  display: none;
+}
+
+@keyframes history-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+.history-line__media {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+
+.history-line__numeral {
+  color: transparent;
+  font-size: clamp(4rem, 12vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  -webkit-text-stroke: 2px var(--kind-color);
+}
+
+.history-line__cover {
+  width: min(14rem, 40vw);
+  line-height: 0;
+  border: 1px solid color-mix(in srgb, var(--kind-color) 50%, transparent);
+  transition: transform 0.2s var(--ease-out, ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .history-line__cover:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.history-line__cover-image {
+  width: 100%;
+  height: auto;
+}
+
+.history-line__photo {
+  margin: 0;
+  width: 100%;
+}
+
+.history-line__photo-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 20rem;
+  object-fit: cover;
+}
+
+.history-line__photo-credit {
+  margin-top: 0.35rem;
+  color: var(--line-muted);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.history-line__body {
+  display: grid;
+  gap: 0.625rem;
+  align-content: center;
+}
+
+.history-line__kind,
+.history-line__when {
+  margin: 0;
+  color: var(--kind-color);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+}
+
+.history-line__kind {
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.history-line__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.history-line__text {
+  margin: 0;
+  color: var(--line-muted);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
 .history-line__links {
   display: flex;
   flex-wrap: wrap;
@@ -281,66 +256,42 @@
   text-transform: uppercase;
 }
 
-/* Portada del juego cuyo lanzamiento es el hito: a la derecha de la placa, como enlace a su hub */
-.history-line__plate {
-  position: relative;
+.history-line__sources {
+  margin: 0;
+  color: var(--line-muted);
+  font-size: 0.8125rem;
 }
 
-.history-line__plate:has(.history-line__cover) {
-  padding-right: clamp(6rem, 22%, 7.5rem);
+.history-line__source-link {
+  color: var(--line-ink);
+  text-decoration: underline;
 }
 
-.history-line__cover {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  width: clamp(4rem, 16%, 5rem);
-  line-height: 0;
-  border: 1px solid
-    color-mix(in srgb, var(--kind-color, var(--line-color)) 50%, transparent);
-  transition:
-    transform 0.2s var(--ease-out, ease-out),
-    border-color 0.2s ease;
+.history-line__steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--line-muted);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.8125rem;
 }
 
-.history-line__cover:focus-visible {
-  outline: 3px solid var(--kind-color, var(--line-color));
-  outline-offset: 3px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .history-line__cover:hover {
-    transform: translateY(-3px);
-    border-color: var(--kind-color, var(--line-color));
+@media (min-width: 56rem) {
+  .history-line__plate {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    min-height: 24rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .history-line__plate {
+    animation: none;
+  }
+
+  .history-line__node,
   .history-line__cover {
     transition: none;
   }
-}
-
-.history-line__cover-image {
-  width: 100%;
-  height: auto;
-}
-
-.history-line__photo {
-  margin: 0 0 1rem;
-}
-
-.history-line__photo-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 14rem;
-  object-fit: cover;
-}
-
-.history-line__photo-credit {
-  margin-top: 0.35rem;
-  font-size: 0.7rem;
-  line-height: 1.4;
-  color: var(--muted);
 }

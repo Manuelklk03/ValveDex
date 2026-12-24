@@ -2,7 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import {
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from "react";
 import type { Milestone } from "@/domain/milestone";
 import type {
   MilestoneGame,
@@ -29,27 +34,58 @@ type HistoryLineProps = {
 
 type Filter = MilestoneKind | "all";
 
-// Agrupa los hitos por década, en orden cronológico
-function groupByDecade(milestones: HistoryMilestone[]) {
-  const eras = new Map<number, HistoryMilestone[]>();
+// Espera antes de abrir al pasar el ratón: cruzar otros nodos de camino a la ficha no cambia la selección
+const HOVER_DELAY = 120;
 
-  for (const milestone of [...milestones].sort((a, b) => a.year - b.year)) {
-    const decade = Math.floor(milestone.year / 10) * 10;
-    eras.set(decade, [...(eras.get(decade) ?? []), milestone]);
-  }
-
-  return [...eras.entries()].map(([decade, items]) => ({ decade, items }));
+// Las fechas completas ya llevan el año: no se repite
+function when({ year, date }: HistoryMilestone) {
+  return date?.includes(String(year))
+    ? date
+    : [year, date].filter(Boolean).join(" · ");
 }
 
-// La historia de Valve como una línea de producción vertical: una tubería que se llena al bajar, una estación por
-// hito y una cabecera de década que se queda a la vista mientras se recorre
+// La historia de Valve como una tubería horizontal: una columna por año, un nodo por hito y, debajo, la ficha del
+// hito elegido. Se elige al pasar el ratón, al pulsar, con el foco o con las flechas
 export function HistoryLine({ milestones }: HistoryLineProps) {
   const [filter, setFilter] = useState<Filter>("all");
+  const [picked, setPicked] = useState("");
+  const timer = useRef<number>(undefined);
+  const nodes = useRef(new Map<string, HTMLButtonElement>());
+
+  const sorted = [...milestones].sort((a, b) => a.year - b.year);
   const kinds = (Object.keys(milestoneKindLabels) as MilestoneKind[]).filter(
-    (kind) => milestones.some((m) => m.kind === kind),
+    (kind) => sorted.some((m) => m.kind === kind),
   );
   const visible =
-    filter === "all" ? milestones : milestones.filter((m) => m.kind === filter);
+    filter === "all" ? sorted : sorted.filter((m) => m.kind === filter);
+  const active = visible.find((m) => m.id === picked) ?? visible[0];
+  const index = visible.indexOf(active);
+  // Todos los años, también los que no tienen hitos con el filtro puesto, para que la regla no salte
+  const first = sorted[0]?.year ?? 0;
+  const years = Array.from(
+    { length: (sorted.at(-1)?.year ?? first) - first + 1 },
+    (_, i) => first + i,
+  );
+
+  const move = (to: number, focus = false) => {
+    const next = visible[(to + visible.length) % visible.length];
+    setPicked(next.id);
+    const node = nodes.current.get(next.id);
+    node?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (focus) node?.focus();
+  };
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    const to = {
+      ArrowRight: index + 1,
+      ArrowLeft: index - 1,
+      Home: 0,
+      End: visible.length - 1,
+    }[event.key];
+    if (to === undefined) return;
+    event.preventDefault();
+    move(to, true);
+  };
 
   return (
     <div className={styles["history-line"]}>
@@ -64,7 +100,10 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
             type="button"
             aria-pressed={filter === option}
             className={styles["history-line__filter"]}
-            onClick={() => setFilter(option)}
+            onClick={() => {
+              window.clearTimeout(timer.current);
+              setFilter(option);
+            }}
           >
             {option === "all" ? "Todos" : milestoneKindLabels[option]}
           </button>
@@ -73,121 +112,173 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
           {visible.length} {visible.length === 1 ? "hito" : "hitos"}
         </span>
       </div>
-      <div className={styles["history-line__pipe"]} aria-hidden="true" />
-      <ol className={styles["history-line__eras"]}>
-        {groupByDecade(visible).map(({ decade, items }) => (
-          <li key={decade}>
-            <h2 className={styles["history-line__decade"]}>{decade}s</h2>
-            <ol className={styles["history-line__stations"]}>
-              {items.map((milestone) => (
-                <li
-                  key={milestone.id}
-                  className={styles["history-line__station"]}
-                  style={
-                    { "--kind-color": milestone.color } as React.CSSProperties
-                  }
-                >
-                  <span
-                    className={styles["history-line__valve"]}
-                    aria-hidden="true"
+
+      <div
+        className={styles["history-line__ruler"]}
+        role="tablist"
+        aria-label="Hitos por año. Usa las flechas para recorrerlos"
+        onKeyDown={onKeyDown}
+      >
+        {years.map((year) => (
+          <div
+            key={year}
+            role="presentation"
+            className={styles["history-line__year"]}
+          >
+            <div role="presentation" className={styles["history-line__nodes"]}>
+              {visible
+                .filter((m) => m.year === year)
+                .map((milestone) => (
+                  <button
+                    key={milestone.id}
+                    ref={(node) => {
+                      if (node) nodes.current.set(milestone.id, node);
+                      else nodes.current.delete(milestone.id);
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`tab-${milestone.id}`}
+                    aria-selected={milestone === active}
+                    aria-controls={`hito-${milestone.id}`}
+                    aria-label={`${year}: ${milestone.title}`}
+                    tabIndex={milestone === active ? 0 : -1}
+                    title={milestone.title}
+                    className={styles["history-line__node"]}
+                    style={{ "--kind-color": milestone.color } as CSSProperties}
+                    onClick={() => setPicked(milestone.id)}
+                    onFocus={() => setPicked(milestone.id)}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType !== "mouse") return;
+                      window.clearTimeout(timer.current);
+                      timer.current = window.setTimeout(
+                        () => setPicked(milestone.id),
+                        HOVER_DELAY,
+                      );
+                    }}
+                    onPointerLeave={() => window.clearTimeout(timer.current)}
                   />
-                  <article className={styles["history-line__plate"]}>
-                    {milestone.game?.cover && (
-                      <Link
-                        href={milestone.game.href}
-                        className={styles["history-line__cover"]}
-                        aria-label={`Abrir ${milestone.game.name}`}
-                      >
-                        <Image
-                          src={milestone.game.cover.src}
-                          alt=""
-                          width={milestone.game.cover.width}
-                          height={milestone.game.cover.height}
-                          sizes="6rem"
-                          className={styles["history-line__cover-image"]}
-                        />
-                      </Link>
-                    )}
-                    {milestone.image && (
-                      <figure className={styles["history-line__photo"]}>
-                        <Image
-                          src={milestone.image.src}
-                          alt={milestone.image.alt}
-                          width={milestone.image.width}
-                          height={milestone.image.height}
-                          sizes="(min-width: 56rem) 28rem, 90vw"
-                          className={styles["history-line__photo-image"]}
-                        />
-                        <figcaption
-                          className={styles["history-line__photo-credit"]}
-                        >
-                          Foto: {milestone.image.credit} ·{" "}
-                          {milestone.image.license}
-                        </figcaption>
-                      </figure>
-                    )}
-                    <p className={styles["history-line__kind"]}>
-                      {milestoneKindLabels[milestone.kind]}
-                    </p>
-                    <p className={styles["history-line__when"]}>
-                      <time dateTime={String(milestone.year)}>
-                        {/* Las fechas completas ya llevan el año: no se repite */}
-                        {milestone.date?.includes(String(milestone.year))
-                          ? milestone.date
-                          : [milestone.year, milestone.date]
-                              .filter(Boolean)
-                              .join(" · ")}
-                      </time>
-                    </p>
-                    <h3 className={styles["history-line__title"]}>
-                      {milestone.title}
-                    </h3>
-                    <p className={styles["history-line__text"]}>
-                      {milestone.description}
-                    </p>
-                    {milestone.links.length > 0 && (
-                      <ul className={styles["history-line__links"]}>
-                        {milestone.links.map((link) => (
-                          <li key={link.href}>
-                            <Link
-                              href={link.href}
-                              className={styles["history-line__link"]}
-                            >
-                              <span
-                                className={styles["history-line__link-kind"]}
-                              >
-                                {link.kind === "device"
-                                  ? "Dispositivo"
-                                  : "Persona"}
-                              </span>
-                              {link.label}
-                              <span aria-hidden="true">{"\u00a0"}→</span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    )}{" "}
-                    <p className={styles["history-line__sources"]}>
-                      Fuente:{" "}
-                      {milestone.sources.map((source, index) => (
-                        <span key={source.url}>
-                          {index > 0 && ", "}
-                          <a
-                            href={source.url}
-                            className={styles["history-line__source-link"]}
-                          >
-                            {source.title}
-                          </a>
-                        </span>
-                      ))}
-                    </p>
-                  </article>
-                </li>
-              ))}
-            </ol>
-          </li>
+                ))}
+            </div>
+            <span
+              className={styles["history-line__year-label"]}
+              aria-hidden="true"
+            >
+              {`’${String(year).slice(2)}`}
+            </span>
+          </div>
         ))}
-      </ol>
+      </div>
+
+      {visible.map((milestone) => (
+        <article
+          key={milestone.id}
+          id={`hito-${milestone.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${milestone.id}`}
+          hidden={milestone !== active}
+          className={styles["history-line__plate"]}
+          style={{ "--kind-color": milestone.color } as CSSProperties}
+        >
+          <div className={styles["history-line__media"]}>
+            {milestone.image ? (
+              <figure className={styles["history-line__photo"]}>
+                <Image
+                  src={milestone.image.src}
+                  alt={milestone.image.alt}
+                  width={milestone.image.width}
+                  height={milestone.image.height}
+                  sizes="(min-width: 56rem) 28rem, 90vw"
+                  className={styles["history-line__photo-image"]}
+                />
+                <figcaption className={styles["history-line__photo-credit"]}>
+                  Foto: {milestone.image.credit} · {milestone.image.license}
+                </figcaption>
+              </figure>
+            ) : milestone.game?.cover ? (
+              <Link
+                href={milestone.game.href}
+                className={styles["history-line__cover"]}
+                aria-label={`Abrir ${milestone.game.name}`}
+              >
+                <Image
+                  src={milestone.game.cover.src}
+                  alt=""
+                  width={milestone.game.cover.width}
+                  height={milestone.game.cover.height}
+                  sizes="14rem"
+                  className={styles["history-line__cover-image"]}
+                />
+              </Link>
+            ) : (
+              <span
+                className={styles["history-line__numeral"]}
+                aria-hidden="true"
+              >
+                {milestone.year}
+              </span>
+            )}
+          </div>
+
+          <div className={styles["history-line__body"]}>
+            <p className={styles["history-line__kind"]}>
+              {milestoneKindLabels[milestone.kind]}
+            </p>
+            <p className={styles["history-line__when"]}>
+              <time dateTime={String(milestone.year)}>{when(milestone)}</time>
+            </p>
+            <h2 className={styles["history-line__title"]}>{milestone.title}</h2>
+            <p className={styles["history-line__text"]}>
+              {milestone.description}
+            </p>
+            {milestone.links.length > 0 && (
+              <ul className={styles["history-line__links"]}>
+                {milestone.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className={styles["history-line__link"]}
+                    >
+                      <span className={styles["history-line__link-kind"]}>
+                        {link.kind === "device" ? "Dispositivo" : "Persona"}
+                      </span>
+                      {link.label}
+                      <span aria-hidden="true">{"\u00a0"}→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className={styles["history-line__sources"]}>
+              Fuente:{" "}
+              {milestone.sources.map((source, i) => (
+                <span key={source.url}>
+                  {i > 0 && ", "}
+                  <a
+                    href={source.url}
+                    className={styles["history-line__source-link"]}
+                  >
+                    {source.title}
+                  </a>
+                </span>
+              ))}
+            </p>
+          </div>
+        </article>
+      ))}
+
+      <div className={styles["history-line__steps"]}>
+        <button type="button" onClick={() => move(index - 1)}>
+          ← Anterior
+        </button>
+        {/* Anuncia el hito nuevo a quien lo cambia con estos botones */}
+        <span aria-live="polite">
+          {index + 1} de {visible.length}
+          <span className="sr-only">: {active.title}</span>
+        </span>
+        <button type="button" onClick={() => move(index + 1)}>
+          Siguiente →
+        </button>
+      </div>
     </div>
   );
 }
