@@ -7,7 +7,7 @@ const dir = path.join(process.cwd(), "public", "cursors");
 describe("cursores", () => {
   it("cada cursor dibuja algo y el de enlace se distingue del normal", () => {
     const files = readdirSync(dir);
-    expect(files).toHaveLength(14);
+    expect(files).toHaveLength(16);
     for (const file of files.filter((name) => !name.endsWith("-link.svg"))) {
       const base = readFileSync(path.join(dir, file), "utf8");
       const link = readFileSync(

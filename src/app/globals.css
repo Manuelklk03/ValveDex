@@ -194,3 +194,16 @@ body:has([data-team-tint="blu"])
     url("/cursors/team-fortress-blu-link.svg") 16 16,
     pointer;
 }
+
+/* Fuera de los universos, el cursor es la válvula */
+html {
+  cursor:
+    url("/cursors/valve.svg") 16 16,
+    auto;
+}
+
+:is(a, button, summary, label) {
+  cursor:
+    url("/cursors/valve-link.svg") 16 16,
+    pointer;
+}
