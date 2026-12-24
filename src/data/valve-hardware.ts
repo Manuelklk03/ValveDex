@@ -1,3 +1,4 @@
+import { officialHardwarePhotos } from "./hardware-photos";
 import { valveMoreHardware } from "./valve-expansion";
 import type { ValveHardware } from "@/domain/valve-hardware";
 
@@ -8,21 +9,6 @@ const baseHardware: ValveHardware[] = [
     name: "Steam Controller",
     year: 2015,
     category: "controller",
-    image: {
-      src: "/images/hardware/steam-controller.webp",
-      alt: "Steam Controller original visto desde arriba, con los dos trackpads circulares y el stick central",
-      width: 1200,
-      height: 675,
-      source: {
-        title:
-          "File:Steam_controller,_front._(22623957899).jpg - Wikimedia Commons",
-        url: "https://commons.wikimedia.org/wiki/File:Steam_controller,_front._(22623957899).jpg",
-        kind: "wiki",
-      },
-      credit: "Yixiao Wen; reducida y convertida a WebP",
-      license: "CC BY-SA 2.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
-    },
     tagline:
       "El mando diseñado para jugar a todo el catálogo de Steam sin ratón ni teclado.",
     summary:
@@ -230,20 +216,6 @@ const baseHardware: ValveHardware[] = [
     name: "Steam Deck",
     year: 2022,
     category: "handheld",
-    image: {
-      src: "/images/hardware/steam-deck.webp",
-      alt: "Steam Deck vista de frente, con la pantalla apagada entre los dos sticks, los trackpads y los botones",
-      width: 1200,
-      height: 475,
-      source: {
-        title: "File:Steam Deck (front).jpg - Wikimedia Commons",
-        url: "https://commons.wikimedia.org/wiki/File:Steam_Deck_(front).jpg",
-        kind: "wiki",
-      },
-      credit: "Liam Dawe/GamingOnLinux; reducida y convertida a WebP",
-      license: "CC BY-SA 4.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-    },
     tagline:
       "Todo el catálogo de Steam en un ordenador portátil potente y ergonómico.",
     summary:
@@ -331,7 +303,11 @@ const baseHardware: ValveHardware[] = [
   },
 ];
 
+// Donde hay imagen oficial de Valve, manda sobre la que trajera el dispositivo
 export const valveHardware: ValveHardware[] = [
   ...baseHardware,
   ...valveMoreHardware,
-];
+].map((device) => ({
+  ...device,
+  image: officialHardwarePhotos[device.id] ?? device.image,
+}));

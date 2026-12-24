@@ -35,7 +35,9 @@ export function HardwareCard({ hardware }: { hardware: ValveHardware }) {
               href={hardware.image.source.url}
               className={styles["hardware-card__caption-link"]}
             >
-              Wikimedia Commons
+              {hardware.image.source.kind === "official"
+                ? "Tienda de Steam"
+                : "Wikimedia Commons"}
             </a>
           </figcaption>
         </figure>
