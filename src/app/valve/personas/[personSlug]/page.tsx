@@ -180,9 +180,9 @@ export default async function ValvePersonPage({
             </h2>
             {roles.map((group) => (
               <div key={group.role} className={styles["valve-page__credits"]}>
-                <h3 className={styles["valve-page__credits-role"]}>
+                <p className={styles["valve-page__credits-role"]}>
                   {group.role} · {group.entries.length}
-                </h3>
+                </p>
                 <div className={styles["valve-page__cards"]}>
                   {group.entries.map((entry) => (
                     <EntryCard key={entry.id} entry={entry} />
