@@ -5,6 +5,7 @@ import { useTexture } from "@react-three/drei";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { StopLight } from "./valve-light-pool";
+import { Bolts, type Bolt } from "./valve-parts";
 
 export type ArchiveGame = {
   id: string;
@@ -27,7 +28,9 @@ export type ArchiveSaga = {
 const WIDTH = 3.2;
 const DRAWER = 0.82;
 const DEPTH = 1.5;
-const PULL = 1.5;
+const PULL = 0.65;
+// Hueco que abren los cajones de debajo del abierto, para que se puedan seguir pulsando
+const GAP = 0.22;
 // Las portadas pueden sobresalir un poco del mueble: con ocho juegos, dentro quedarían diminutas
 const COVER_SPAN = 3.6;
 const STEEL = "#39414b";
@@ -105,25 +108,30 @@ function Cover({
   });
 
   return (
-    <mesh
-      ref={mesh}
-      position={[x, reduced ? rest : 0, hover ? 0.05 : -0.1]}
-      onClick={(event: ThreeEvent<MouseEvent>) => {
-        event.stopPropagation();
-        onPick();
-      }}
-      onPointerOver={(event) => {
-        event.stopPropagation();
-        setHover(true);
-      }}
-      onPointerOut={() => setHover(false)}
-    >
-      <planeGeometry args={[width, height]} />
-      <meshBasicMaterial map={texture} toneMapped={false} />
-    </mesh>
+    <>
+      {/* Zona sensible fija: la portada crece y sube, pero lo que se pulsa no se mueve */}
+      <mesh
+        position={[x, rest, 0.06]}
+        onClick={(event: ThreeEvent<MouseEvent>) => {
+          event.stopPropagation();
+          onPick();
+        }}
+        onPointerOver={(event) => {
+          event.stopPropagation();
+          setHover(true);
+        }}
+        onPointerOut={() => setHover(false)}
+      >
+        <planeGeometry args={[width, height]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+      <mesh ref={mesh} position={[x, reduced ? rest : 0, -0.1]}>
+        <planeGeometry args={[width, height]} />
+        <meshBasicMaterial map={texture} toneMapped={false} />
+      </mesh>
+    </>
   );
 }
-
 function coverWidth(count: number) {
   return Math.min(0.7, COVER_SPAN / Math.max(count, 1) - 0.05);
 }
@@ -132,6 +140,7 @@ function Drawer({
   saga,
   y,
   open,
+  shifted,
   reduced,
   onToggle,
   onGame,
@@ -139,11 +148,13 @@ function Drawer({
   saga: ArchiveSaga;
   y: number;
   open: boolean;
+  shifted: boolean;
   reduced: boolean;
   onToggle: () => void;
   onGame: (id: string) => void;
 }) {
   const group = useRef<THREE.Group>(null);
+  const speed = useRef(0);
   const [hover, setHover] = useState(false);
   const plate = useMemo(() => makePlate(saga.name, saga.accent), [saga]);
   useEffect(() => () => plate.dispose(), [plate]);
@@ -151,8 +162,17 @@ function Drawer({
   useFrame((_, delta) => {
     if (!group.current) return;
     const goal = open ? PULL : hover ? 0.14 : 0;
-    const k = reduced ? 1 : 1 - Math.exp(-7 * delta);
-    group.current.position.z += (goal - group.current.position.z) * k;
+    const { position } = group.current;
+    const fall = shifted ? -GAP : 0;
+    if (reduced) {
+      position.set(0, fall, goal);
+      return;
+    }
+    // Muelle poco amortiguado: el cajón se pasa un pelo al salir y asienta, como sobre guías
+    const dt = Math.min(delta, 1 / 30);
+    speed.current += ((goal - position.z) * 120 - speed.current * 16) * dt;
+    position.z += speed.current * dt;
+    position.y += (fall - position.y) * (1 - Math.exp(-10 * dt));
   });
 
   const covers = saga.games.filter((game) => game.cover);
@@ -273,6 +293,20 @@ export function ArchiveStop({
 }) {
   const height = sagas.length * DRAWER;
   const active = sagas.find((saga) => saga.slug === focus);
+  const openIndex = active ? sagas.indexOf(active) : sagas.length;
+  const top = height / 2 + 0.05;
+  const bottom = -top - GAP;
+  // Remaches en las esquinas de los costados, como los de la pared del pasillo
+  const bolts = useMemo<Bolt[]>(
+    () =>
+      [-1, 1].flatMap((side) =>
+        [top, (top + bottom) / 2, bottom].map((boltY) => ({
+          axis: "z" as const,
+          p: [side * (WIDTH / 2 + 0.05), boltY, 0.02] as Vec3,
+        })),
+      ),
+    [top, bottom],
+  );
 
   return (
     <group position={[0, portrait ? 1.1 : -0.5, 0]} scale={portrait ? 0.6 : 1}>
@@ -283,30 +317,43 @@ export function ArchiveStop({
         distance={12}
       />
       <Panel
-        size={[WIDTH + 0.2, height + 0.2, 0.1]}
-        position={[0, 0, -DEPTH - 0.05]}
+        size={[WIDTH + 0.2, height + 0.2 + GAP, 0.1]}
+        position={[0, -GAP / 2, -DEPTH - 0.05]}
         color={STEEL_DARK}
       />
       {[-1, 1].map((side) => (
         <Panel
           key={side}
-          size={[0.1, height + 0.2, DEPTH]}
-          position={[side * (WIDTH / 2 + 0.05), 0, -DEPTH / 2]}
+          size={[0.1, height + 0.2 + GAP, DEPTH]}
+          position={[side * (WIDTH / 2 + 0.05), -GAP / 2, -DEPTH / 2]}
         />
       ))}
-      {[-1, 1].map((side) => (
+      {[top, bottom].map((edge) => (
         <Panel
-          key={side}
-          size={[WIDTH + 0.2, 0.1, DEPTH + 0.1]}
-          position={[0, side * (height / 2 + 0.05), -DEPTH / 2]}
+          key={edge}
+          size={[WIDTH + 0.36, 0.12, DEPTH + 0.16]}
+          position={[0, edge, -DEPTH / 2]}
         />
       ))}
+      {/* Zócalo y franja de peligro, para que el mueble se apoye en el pasillo */}
+      <Panel
+        size={[WIDTH, 0.3, DEPTH - 0.1]}
+        position={[0, bottom - 0.2, -DEPTH / 2]}
+        color="#15191e"
+      />
+      <Panel
+        size={[WIDTH + 0.36, 0.05, 0.04]}
+        position={[0, bottom, 0.1]}
+        color="#c8952f"
+      />
+      <Bolts bolts={bolts} />
       {sagas.map((saga, i) => (
         <Drawer
           key={saga.id}
           saga={saga}
           y={((sagas.length - 1) / 2 - i) * DRAWER}
           open={saga.slug === focus}
+          shifted={i > openIndex}
           reduced={reduced}
           onToggle={() => onFocus(saga.slug === focus ? null : saga.slug)}
           onGame={onGame}
