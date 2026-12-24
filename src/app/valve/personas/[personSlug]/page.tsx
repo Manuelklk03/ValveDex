@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ValveHero } from "@/features/valve/components/valve-hero";
+import { EntryCard } from "@/features/catalog/components/entry-card";
+import {
+  getPersonArea,
+  personAreaLabels,
+} from "@/features/valve/get-person-area";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -47,6 +52,16 @@ export default async function ValvePersonPage({
 
   const milestones = getMilestonesMentioning(person.name);
   const credits = getEntryCreditsFor(person.name);
+  const roles = (["Diseño", "Voz"] as const)
+    .map((role) => ({
+      role,
+      entries: credits.filter((c) => c.role === role).map((c) => c.entry),
+    }))
+    .filter((group) => group.entries.length > 0);
+  const people = getValvePeople();
+  const index = people.findIndex((p) => p.slug === person.slug);
+  const neighbour = (step: number) =>
+    people[(index + step + people.length) % people.length];
 
   return (
     <main>
@@ -61,11 +76,11 @@ export default async function ValvePersonPage({
             ]}
           />
         }
-        eyebrow={person.role}
+        eyebrow={`${person.role} · ${personAreaLabels[getPersonArea(person)]}`}
         title={person.name}
         intro={person.summary}
         media={
-          person.image && (
+          person.image ? (
             <figure className={styles["valve-page__portrait"]}>
               <Image
                 src={person.image.src}
@@ -100,6 +115,17 @@ export default async function ValvePersonPage({
                 )}
               </figcaption>
             </figure>
+          ) : (
+            <span
+              className={styles["valve-page__silhouette"]}
+              aria-hidden="true"
+            >
+              {person.name
+                .split(" ")
+                .slice(0, 2)
+                .map((word) => word[0])
+                .join("")}
+            </span>
           )
         }
       />
@@ -124,12 +150,17 @@ export default async function ValvePersonPage({
                   <span className={styles["valve-page__related-year"]}>
                     {milestone.year}
                   </span>
-                  <Link
-                    href="/valve/historia"
-                    className={styles["valve-page__related-link"]}
-                  >
-                    {milestone.title}
-                  </Link>
+                  <div>
+                    <Link
+                      href="/valve/historia"
+                      className={styles["valve-page__related-link"]}
+                    >
+                      {milestone.title}
+                    </Link>
+                    <p className={styles["valve-page__related-text"]}>
+                      {milestone.description}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -147,24 +178,18 @@ export default async function ValvePersonPage({
             >
               Fichas donde figura
             </h2>
-            <ul className={styles["valve-page__related"]}>
-              {credits.map(({ entry, role }) => (
-                <li
-                  key={`${entry.id}-${role}`}
-                  className={styles["valve-page__related-item"]}
-                >
-                  <span className={styles["valve-page__related-role"]}>
-                    {role}
-                  </span>
-                  <Link
-                    href={`/fichas/${entry.slug}`}
-                    className={styles["valve-page__related-link"]}
-                  >
-                    {entry.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {roles.map((group) => (
+              <div key={group.role} className={styles["valve-page__credits"]}>
+                <p className={styles["valve-page__credits-role"]}>
+                  {group.role} · {group.entries.length}
+                </p>
+                <div className={styles["valve-page__cards"]}>
+                  {group.entries.map((entry) => (
+                    <EntryCard key={entry.id} entry={entry} />
+                  ))}
+                </div>
+              </div>
+            ))}
           </section>
         )}
         <section
@@ -190,6 +215,20 @@ export default async function ValvePersonPage({
             ))}
           </ul>
         </section>
+        <nav
+          aria-label="Otras personas"
+          className={styles["valve-page__pager"]}
+        >
+          {[neighbour(-1), neighbour(1)].map((other, i) => (
+            <Link
+              key={i}
+              href={`/valve/personas/${other.slug}`}
+              className={styles["valve-page__source-link"]}
+            >
+              {i === 0 ? `← ${other.name}` : `${other.name} →`}
+            </Link>
+          ))}
+        </nav>
       </div>
     </main>
   );

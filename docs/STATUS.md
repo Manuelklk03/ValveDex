@@ -540,6 +540,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Fotos oficiales de hardware (Claude, 2026-12-24, rama `feature/hardware-official-photos`; punto de la auditoría):** Steam Controller (2015 y 2026), Valve Index y sus mandos, Steam Deck y su base, Steam Machine (2026) y Steam Frame usan las imágenes de su ficha en la tienda de Steam (`src/data/hardware-photos.ts`), acreditadas como material promocional © Valve. Steam Link, Steam Machines (2015) y Steam Deck OLED conservan su foto libre; HTC Vive sigue sin foto. Comprobado: 349 pruebas, tipos, eslint y captura a 1440 px. **Límites:** no son material con licencia libre (proyecto de fans); la del Frame mide 460 px de ancho; sin móvil.
 
+**Ficha de persona de Valve (Claude, 2026-12-24, rama `feature/person-dossier`; último punto de la auditoría):** la cabecera lleva retrato o iniciales, cargo y área; los hitos muestran su texto, las fichas donde figura son tarjetas con miniatura agrupadas por Diseño y Voz, y al pie se pasa a la persona anterior o siguiente. Comprobado: tipos, eslint y capturas a 1440 y 390 px sin desborde ni errores. **Límites:** las personas sin coincidencia en los datos siguen con poco contenido; sin móvil real ni lector de pantalla. Con esto está hecha la auditoría del 2026-12-23.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

@@ -8,6 +8,7 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ### Cambiado
 
+- La ficha de persona de Valve muestra retrato, área, hitos con texto, fichas en tarjetas y paso entre personas.
 - El hardware de Valve usa las imágenes oficiales de la tienda de Steam.
 - Las épocas de Steam son ventanas del cliente con la lista de hechos y la ficha del elegido.
 - Historia de Valve: regla de años con un nodo por hito; la ficha se abre al pasar el ratón o con las flechas.
