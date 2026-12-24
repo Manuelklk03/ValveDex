@@ -548,6 +548,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Peso de los iconos y `.dockerignore` (Claude, 2026-12-24, rama `chore/asset-weight`):** los 38 iconos de línea (máscaras CSS, sin `next/image`) pasan a 720 px como máximo, de 4,22 a 2,24 MB; captura a 1440 px al doble de densidad sin pérdida visible. `.dockerignore` excluye `.omc` y `receipts` en cualquier carpeta: los plugins los crean dentro de `public/` y una imagen construida en local los habría incluido (no están en Git). Sin revisión de Codex.
 
+**Auditoría de la 0.9.0 (Claude, 2026-12-25, rama `fix/audit-v1-pass`; petición de Manuel):** (1) Figuras: Alyx nueva con el guante gravitatorio; Half-Life vuelve al Gordon con lambda, Opposing Force al marine con máscara de gas y Half-Life 2 a la calavera de la Ciudad 17. (2) 45 glifos nuevos de Codex, uno por saga y apartado, en las salas del hub y en la cabecera del apartado ([assets-brief-4.md](assets-brief-4.md)). (3) Archivero: las portadas ya no tiemblan, el cajón abierto deja hueco para pulsar el de debajo, sale con muelle y el mueble tiene zócalo, franja y remaches. (4) El dispositivo de Portal del dossier oscila en vez de dar la vuelta entera. (5) Team Fortress: cambio de equipo dentro de la página, fondo teñido de rojo o azul y GRAY pasa a llamarse Robots. (6) Cursor propio en cada saga y sin halo tras el puntero. Comprobado: 351 pruebas, tipos, eslint y capturas a 1440 px. **Límites:** sin móvil real, teclado, lector de pantalla ni `npm run build` local; en las pantallas táctiles no hay cursor. Falta la ampliación de textos y datos antes de la 1.0.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
