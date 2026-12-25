@@ -941,6 +941,22 @@ const captures: SourceCapture[] = [
     height: 930,
   },
   {
+    entryId: "cs-char-arctic-avengers",
+    gameId: "counter-strike-source",
+    folder: "cstrike",
+    model: "player/t_arctic",
+    width: 374,
+    height: 930,
+  },
+  {
+    entryId: "cs-char-guerrilla",
+    gameId: "counter-strike-source",
+    folder: "cstrike",
+    model: "player/t_guerilla",
+    width: 397,
+    height: 930,
+  },
+  {
     entryId: "cs-char-phoenix-connexion",
     gameId: "counter-strike-source",
     folder: "cstrike",

@@ -40,6 +40,7 @@ describe("getImageCredits", () => {
             .flatMap((appearance) => [
               appearance.images?.original,
               appearance.images?.hd,
+              ...(appearance.images?.variants ?? []),
             ])
             .filter((image) => image !== undefined)
             .map((image) => image.src),

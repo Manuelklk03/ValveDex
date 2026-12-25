@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { ModelSwitch } from "@/components/ui/model-switch";
 import { OriginSwitch } from "@/components/ui/origin-switch";
 import { TeamSkinSwitch } from "@/components/ui/team-skin-switch";
 import { getSelectableTeams } from "@/data/game-teams";
@@ -636,6 +637,18 @@ export default async function EntryPage({
     const media = (shown: EntryAppearance) => (
       <EntryMedia appearance={shown} entryName={entry.name} hero {...props} />
     );
+    const variants = appearance.images?.variants;
+    if (variants) {
+      return (
+        <ModelSwitch
+          models={variants.map((image) => (
+            <div key={image.src}>
+              {media({ ...appearance, images: { original: image } })}
+            </div>
+          ))}
+        />
+      );
+    }
     if (!teamImages) return media(appearance);
 
     const teams = getSelectableTeams(gameId);
