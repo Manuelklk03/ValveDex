@@ -1,41 +1,35 @@
-﻿.valve-nav {
-  border-top: 1px solid rgb(255 255 255 / 0.12);
-  background: rgb(0 0 0 / 0.35);
-}
-
+/* Pestañas de carpeta: la de la sala abierta se funde con la hoja */
 .valve-nav__list {
   display: flex;
+  gap: 0.25rem;
   overflow-x: auto;
   width: min(100% - 2rem, var(--content-width));
   margin: 0 auto;
-  padding: 0;
+  padding: 0.25rem 0 0;
   list-style: none;
   scrollbar-width: none;
 }
 
 .valve-nav__link {
   display: block;
-  padding: 0.875rem 1.25rem;
-  border-bottom: 3px solid transparent;
-  color: var(--muted);
+  padding: 0.625rem 1.5rem 0.5rem;
+  border-radius: 0.625rem 0.625rem 0 0;
+  background: #b89b61;
+  color: #221c15;
   font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-.valve-nav__link:hover {
-  color: var(--foreground);
-}
-
 .valve-nav__link[aria-current="page"] {
-  border-bottom-color: var(--valve-red);
-  color: var(--foreground);
+  background: #c2491d;
+  color: #fff;
 }
 
 .valve-nav__link:focus-visible {
-  outline: 3px solid var(--valve-red);
+  outline: 3px solid #ffd27a;
   outline-offset: -3px;
 }

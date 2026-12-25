@@ -133,6 +133,38 @@ function SteamWindow({ era, events }: { era: SteamEra; events: SteamEvent[] }) {
   );
 }
 
+// Lo que rodea a la ventana en cada cliente (solo decorado): menú y barra de estado de su época
+const chrome = {
+  origins: {
+    top: ["Juegos", "Monitor", "Amigos", "Ajustes"],
+    bottom: ["Actualizando Steam…", "100 %"],
+  },
+  platform: {
+    top: ["Tienda", "Biblioteca", "Comunidad", "Perfil"],
+    bottom: ["+ Añadir un juego", "Lista de amigos"],
+  },
+  unified: {
+    top: ["Biblioteca", "Tienda", "Descargas"],
+    bottom: ["Ⓐ Seleccionar", "Ⓑ Atrás", "☰ Menú"],
+  },
+} as const;
+
+function Chrome({
+  items,
+  className,
+}: {
+  items: readonly string[];
+  className: string;
+}) {
+  return (
+    <p className={styles[className]} aria-hidden="true">
+      {items.map((item) => (
+        <span key={item}>{item}</span>
+      ))}
+    </p>
+  );
+}
+
 // Filtro por función, índice de épocas y una ventana por época. Las épocas sin hechos del tipo elegido no salen
 export function SteamEras({ eras }: { eras: SteamEra[] }) {
   const [filter, setFilter] = useState<SteamFilter>("all");
@@ -177,13 +209,21 @@ export function SteamEras({ eras }: { eras: SteamEra[] }) {
         </nav>
       </div>
 
-      {shown.map(({ era, events }) => (
+      {shown.map(({ era, events }, index) => (
         <section
           key={era.id}
           id={era.id}
           className={`${styles["steam-page__era"]} ${styles[`steam-page__era--${era.id}`]}`}
           aria-labelledby={`era-title-${era.id}`}
         >
+          {index > 0 && (
+            <p className={styles["steam-page__update"]} aria-hidden="true">
+              <span>
+                Actualizando el cliente: {shown[index - 1].era.yearFrom} →{" "}
+                {era.yearFrom}
+              </span>
+            </p>
+          )}
           <div className={styles["steam-page__era-inner"]}>
             <header className={styles["steam-page__era-header"]}>
               <p className={styles["steam-page__era-years"]}>{period(era)}</p>
@@ -194,8 +234,30 @@ export function SteamEras({ eras }: { eras: SteamEra[] }) {
                 {era.name}
               </h2>
               <p className={styles["steam-page__era-summary"]}>{era.summary}</p>
+              <ul className={styles["steam-page__tally"]}>
+                {Object.entries(steamEventKindLabels).map(([kind, label]) => {
+                  const total = events.filter(
+                    (e) => steamEventKinds[e.id] === kind,
+                  ).length;
+                  return total ? (
+                    <li key={kind}>
+                      <strong>{total}</strong> {label}
+                    </li>
+                  ) : null;
+                })}
+              </ul>
             </header>
-            <SteamWindow era={era} events={events} />
+            <div className={styles["steam-page__frame"]}>
+              <Chrome
+                className="steam-page__frame-top"
+                items={chrome[era.id as keyof typeof chrome].top}
+              />
+              <SteamWindow era={era} events={events} />
+              <Chrome
+                className="steam-page__frame-bottom"
+                items={chrome[era.id as keyof typeof chrome].bottom}
+              />
+            </div>
           </div>
         </section>
       ))}
