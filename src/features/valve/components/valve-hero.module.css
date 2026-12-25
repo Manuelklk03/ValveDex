@@ -151,3 +151,10 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
+
+/* El sello queda bajo el texto, sin pisarlo */
+@media (max-width: 56rem) {
+  .valve-hero__sheet {
+    padding-bottom: 4.5rem;
+  }
+}
