@@ -25,7 +25,11 @@ function findDuplicates(values: string[]): string[] {
 
 const entryImages = entries.flatMap((entry) =>
   entry.appearances.flatMap((appearance) =>
-    [appearance.images?.original, appearance.images?.hd]
+    [
+      appearance.images?.original,
+      appearance.images?.hd,
+      ...(appearance.images?.variants?.slice(1) ?? []),
+    ]
       .filter((image) => image !== undefined)
       .map((image) => ({
         label: `${entry.id} / ${appearance.gameId}`,

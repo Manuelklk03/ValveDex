@@ -593,6 +593,7 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 11. Las cabeceras de apartado de los dosieres repiten la imagen de «Mapas» (lore, curiosidades) y enemigos y personajes no tienen fondo.
 12. Revisar todas las armas importadas: varias salen apoyadas en el suelo o mal encuadradas; el barnacle de Opposing Force no se ve bien y el dibujo de dentro de las armas lo tapa una línea.
 13. Counter-Strike: faltan Arctic Avengers y Guerrilla en todos los juegos; los rehenes con selector de modelos.
+14. Valve por dentro (no la intro 3D): mejorar el índice de `/valve`, la historia (más detalle en el selector de épocas, diseño más profesional y otro fondo en lugar de los negros con cintas), personas y sus fichas, y hardware (fotos que faltan, página y fichas).
 
 ## Siguiente paso
 

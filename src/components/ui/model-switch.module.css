@@ -1,0 +1,30 @@
+﻿.model-switch {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  justify-items: center;
+}
+
+.model-switch__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  background: #1b1916;
+  color: #fff;
+  font-weight: 700;
+}
+
+.model-switch__controls button {
+  min-width: 2rem;
+  min-height: 2rem;
+  border: 1px solid #fff6;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.model-switch__controls input {
+  width: 6rem;
+  accent-color: var(--accent);
+}

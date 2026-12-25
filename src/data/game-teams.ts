@@ -100,6 +100,8 @@ export const entryTeams: Record<string, string[]> = {
   // Counter-Strike: cada unidad con su bando
   "cs-char-phoenix-connexion": ["t"],
   "cs-char-elite-crew": ["t"],
+  "cs-char-arctic-avengers": ["t"],
+  "cs-char-guerrilla": ["t"],
   "cs-char-seal-team-6": ["ct"],
   "cs-char-gign": ["ct"],
   "cs-char-gsg9": ["ct"],

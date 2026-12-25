@@ -1,0 +1,42 @@
+﻿"use client";
+
+import { useState, type ReactNode } from "react";
+import styles from "./model-switch.module.css";
+
+// Varios modelos de la misma ficha: se enseña uno y se pasa a los otros con las flechas o el deslizador
+export function ModelSwitch({ models }: { models: ReactNode[] }) {
+  const [index, setIndex] = useState(0);
+  const last = models.length - 1;
+  const step = (by: number) =>
+    setIndex((current) => (current + by + models.length) % models.length);
+
+  return (
+    <div className={styles["model-switch"]}>
+      {models[index]}
+      <div
+        className={styles["model-switch__controls"]}
+        role="group"
+        aria-label="Cambiar de modelo"
+      >
+        <button type="button" onClick={() => step(-1)} aria-label="Anterior">
+          ←
+        </button>
+        <input
+          type="range"
+          min={0}
+          max={last}
+          value={index}
+          onChange={(event) => setIndex(Number(event.target.value))}
+          aria-label="Modelo"
+          aria-valuetext={`Modelo ${index + 1} de ${models.length}`}
+        />
+        <button type="button" onClick={() => step(1)} aria-label="Siguiente">
+          →
+        </button>
+        <output>
+          {index + 1} / {models.length}
+        </output>
+      </div>
+    </div>
+  );
+}

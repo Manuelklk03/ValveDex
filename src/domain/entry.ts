@@ -12,6 +12,8 @@ export type EntryImages = {
   models?: { original: string; hd?: string };
   // Variantes por equipo (RED/BLU): el mismo modelo con la piel de ese equipo
   teams?: Record<string, MediaAsset>;
+  // Varios modelos de lo mismo (rehenes, infectados comunes) para pasar de uno a otro
+  variants?: MediaAsset[];
 };
 
 export type EntryAppearance = {

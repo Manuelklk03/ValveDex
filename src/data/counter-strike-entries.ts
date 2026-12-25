@@ -931,6 +931,44 @@ const characters: Entry[] = [
     sources: [csWiki("Phoenix_Connexion", "Phoenix Connexion")],
   },
   {
+    id: "cs-char-arctic-avengers",
+    slug: "personaje-arctic-avengers",
+    name: "Arctic Avengers",
+    category: "characters",
+    details: { affiliation: "Terroristas (Suecia)" },
+    summary:
+      "Facción terrorista sueca que, según la descripción del propio juego, se fundó en 1977 y es conocida por el atentado contra la embajada de Canadá en 1990. Se distingue por el uniforme de camuflaje blanco y el pasamontañas.",
+    notes: ["La historia de cada facción es ficción del juego."],
+    appearances: a("cs", "css"),
+    sources: [
+      {
+        title:
+          "Counter-Strike en Steam (textos del juego: cstrike_english.txt)",
+        url: "https://store.steampowered.com/app/10/CounterStrike/",
+        kind: "official",
+      },
+    ],
+  },
+  {
+    id: "cs-char-guerrilla",
+    slug: "personaje-guerrilla",
+    name: "Guerilla Warfare",
+    category: "characters",
+    details: { affiliation: "Terroristas (Oriente Medio)" },
+    summary:
+      "Facción terrorista fundada en Oriente Medio que, según la descripción del propio juego, tiene fama de despiadada y mostró su rechazo al modo de vida estadounidense con un atentado en 1982. Lleva camuflaje, chaleco y una cinta roja en la cabeza.",
+    notes: ["La historia de cada facción es ficción del juego."],
+    appearances: a("cs", "css"),
+    sources: [
+      {
+        title:
+          "Counter-Strike en Steam (textos del juego: cstrike_english.txt)",
+        url: "https://store.steampowered.com/app/10/CounterStrike/",
+        kind: "official",
+      },
+    ],
+  },
+  {
     id: "cs-char-elite-crew",
     slug: "personaje-elite-crew",
     name: "Elite Crew",

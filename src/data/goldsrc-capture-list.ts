@@ -7,6 +7,8 @@ export const goldsrcCaptures: [string, string, number, number][] = [
   ["barnacle", "half-life", 323, 670],
   ["barney-calhoun", "half-life", 302, 804],
   ["colt-python", "half-life", 759, 391],
+  ["cs-char-arctic-avengers", "counter-strike", 499, 930],
+  ["cs-char-guerrilla", "counter-strike", 432, 930],
   ["cs-char-elite-crew", "counter-strike-condition-zero", 285, 642],
   ["cs-char-elite-crew", "counter-strike", 485, 930],
   ["cs-char-gign", "counter-strike-condition-zero", 261, 656],
