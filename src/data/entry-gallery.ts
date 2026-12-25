@@ -251,14 +251,6 @@ export const galleryShots: Shot[] = [
   ),
   storeShot(
     "10",
-    "10-09",
-    1280,
-    1024,
-    "El fusil M4 en primera persona, con el equipo por delante.",
-    ["cs-weapon-m4a1s"],
-  ),
-  storeShot(
-    "10",
     "10-10",
     1280,
     772,
@@ -437,8 +429,8 @@ export const galleryShots: Shot[] = [
     ["hl2-gravity-gun"],
   ),
   storeShot(
-    "220",
-    "220-18",
+    "420",
+    "420-03",
     1280,
     800,
     "Un strider dispara por encima de un hunter en el bosque.",
