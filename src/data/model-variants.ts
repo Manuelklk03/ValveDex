@@ -1,4 +1,4 @@
-﻿import type { Entry } from "@/domain/entry";
+import type { Entry } from "@/domain/entry";
 import type { MediaAsset } from "@/domain/media-asset";
 
 // Fichas que no son un solo modelo sino varios: [ficha, juego, nombre del juego, tienda, tamaños]
@@ -27,6 +27,101 @@ const variants: [string, string, string, string, [number, number][]][] = [
   ],
 ];
 
+// Imágenes de los infectados de Left 4 Dead. Con varias, se pasan de una a otra
+type Kind = "render" | "capture";
+
+const infected: [string, string, Kind, [string, number, number][]][] = [
+  [
+    "l4d-common-infected",
+    "left-4-dead",
+    "render",
+    [
+      ["l4d-common-infected-left-4-dead-v1", 434, 930],
+      ["l4d-common-infected-left-4-dead-v2", 515, 930],
+      ["l4d-common-infected-left-4-dead-v3", 444, 930],
+      ["l4d-common-infected-left-4-dead-v4", 598, 930],
+    ],
+  ],
+  [
+    "l4d-common-infected",
+    "left-4-dead-2",
+    "capture",
+    [
+      ["l4d-common-infected-left-4-dead-2-v1", 450, 756],
+      ["l4d-common-infected-left-4-dead-2-v2", 540, 792],
+    ],
+  ],
+  [
+    "l4d2-clown-infected",
+    "left-4-dead-2",
+    "capture",
+    [["l4d2-clown-infected-left-4-dead-2", 531, 846]],
+  ],
+  [
+    "l4d2-worker-infected",
+    "left-4-dead-2",
+    "capture",
+    [["l4d2-worker-infected-left-4-dead-2", 504, 792]],
+  ],
+  [
+    "l4d-infected-horde",
+    "left-4-dead",
+    "capture",
+    [["l4d-infected-horde-left-4-dead", 710, 620]],
+  ],
+  [
+    "l4d-infected-horde",
+    "left-4-dead-2",
+    "capture",
+    [["l4d-infected-horde-left-4-dead-2", 1280, 800]],
+  ],
+];
+
+const credits: Record<Kind, (label: string) => string> = {
+  render: (label) => `Render propio del modelo del juego (${label})`,
+  capture: (label) => `Captura oficial de ${label} en Steam`,
+};
+
+const urls: Record<string, [string, string]> = {
+  "left-4-dead": [
+    "Left 4 Dead",
+    "https://store.steampowered.com/app/500/Left_4_Dead/",
+  ],
+  "left-4-dead-2": [
+    "Left 4 Dead 2",
+    "https://store.steampowered.com/app/550/Left_4_Dead_2/",
+  ],
+};
+
+function infectedImages(entry: Entry, gameId: string) {
+  const found = infected.find(
+    ([id, game]) => id === entry.id && game === gameId,
+  );
+  if (!found) return undefined;
+  const [, , kind, files] = found;
+  const [label, url] = urls[gameId];
+  const images: MediaAsset[] = files.map(([file, width, height], index) => ({
+    src: `/images/entries/${file}.webp`,
+    alt:
+      files.length > 1
+        ? `${entry.name}, modelo ${index + 1} de ${files.length} en ${label}`
+        : `${entry.name} en ${label}`,
+    width,
+    height,
+    source: {
+      title: `${label} en Steam`,
+      url,
+      kind: "official",
+    },
+    credit: credits[kind](label),
+    license: "Material del juego © Valve",
+  }));
+  return {
+    original: images[0],
+    ...(images.length > 1 && { variants: images }),
+  };
+}
+
 export function withModelVariants(entry: Entry): Entry {
   return {
     ...entry,
@@ -34,7 +129,10 @@ export function withModelVariants(entry: Entry): Entry {
       const found = variants.find(
         ([id, gameId]) => id === entry.id && gameId === appearance.gameId,
       );
-      if (!found) return appearance;
+      if (!found) {
+        const images = infectedImages(entry, appearance.gameId);
+        return images ? { ...appearance, images } : appearance;
+      }
       const [id, gameId, label, url, sizes] = found;
       const images: MediaAsset[] = sizes.map(([width, height], index) => ({
         src: `/images/entries/${id}-${gameId}-v${index + 1}.webp`,

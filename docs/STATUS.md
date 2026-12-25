@@ -578,6 +578,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Counter-Strike 1.6 original, imágenes repetidas, vídeos y poses de Left 4 Dead (Claude, 2026-12-25, rama `fix/cs16-original-renders`):** los 30 renders de 1.6 se rehacen con el juego sin el mod de skins (varias armas se enderezan girando la imagen). La cabecera de una ficha usa la imagen del juego desde el que se llega y «Aparece en» ya no la repite; los bandos tienen modelo en Counter-Strike: Source. Los vídeos de cada juego van justo bajo la cabecera. Boomer, Charger, Hunter, Smoker, Tank y Witch se hornean en una pose de sus animaciones. Comprobado: 359 pruebas, tipos, eslint y capturas a 1440 px. Sin móvil, `npm run build` local ni Codex. **Pendiente:** el resto de personajes en poses del juego y con su arma, mejor imagen y galería de la Administradora, y rehacer Condition Zero cuando se reinstale (la carpeta `czero` no está).
 
+**Infectados comunes y horda (Claude, 2026-12-25, rama `feature/l4d-commons`):** el infectado común tiene selector de modelos (4 renders en Left 4 Dead; 2 recortes de captura oficial en la secuela), el payaso y el obrero usan recortes de captura y la horda, capturas oficiales. **CEDA, antidisturbios, hombres de barro, Jimmy Gibbs Jr. y superviviente caído siguen sin imagen:** los infectados de Left 4 Dead 2 se colorean con paletas y el render salía mal (colores inventados), así que se retiraron.
+
 **Pendientes pedidos por Manuel (2026-12-25), antes de la 1.0:**
 
 1. Ningún personaje de pie y tieso: pose de su juego y con su arma si la sujeta, en las imágenes y en los modelos 3D de los dosieres (incluye todos los infectados de Left 4 Dead).
