@@ -1,149 +1,90 @@
+﻿/* Hardware: fichas de inventario con la foto revelada y la referencia mecanografiada */
 .hardware-card {
-  --hw-accent: var(--accent);
   position: relative;
-  scroll-margin-top: 6rem;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: clamp(1.25rem, 2.5vw, 2rem);
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-/* Acento por tipo de dispositivo: el mismo color que su punto en el carril cronológico */
-.hardware-card[data-category="controller"] {
-  --hw-accent: #f0a04b;
-}
-.hardware-card[data-category="streaming"] {
-  --hw-accent: #4fd1c5;
-}
-.hardware-card[data-category="pc"] {
-  --hw-accent: #9ab0ff;
-}
-.hardware-card[data-category="vr"] {
-  --hw-accent: #c792ea;
-}
-.hardware-card[data-category="handheld"] {
-  --hw-accent: #5ab0ff;
+  gap: 0.875rem;
+  padding: 1.25rem;
+  background: var(--paper-high);
+  box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.45);
+  color: var(--ink);
+  counter-increment: inventory;
 }
 
 .hardware-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: var(--hw-accent);
+  content: "REF. HW-" counter(inventory, decimal-leading-zero);
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
 }
 
-.hardware-card:hover,
-.hardware-card:target {
-  border-color: var(--hw-accent);
+.hardware-card__figure {
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.25rem;
+  background: #fff;
+  box-shadow: 0 0.25rem 0.75rem rgb(40 25 10 / 0.25);
+  rotate: -1.2deg;
+}
+
+.hardware-card:nth-child(even) .hardware-card__figure {
+  rotate: 1.2deg;
+}
+
+.hardware-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.hardware-card__caption {
+  position: relative;
+  z-index: 1;
+  padding-top: 0.25rem;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.625rem;
+  line-height: 1.5;
+}
+
+.hardware-card__caption-link {
+  color: var(--ink);
+  text-decoration: underline;
 }
 
 .hardware-card__header {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  display: grid;
+  gap: 0.375rem;
 }
 
 .hardware-card__meta {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
+  font-family: var(--font-plex-mono), monospace;
   font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.hardware-card__year {
-  color: var(--hw-accent);
-  font-family: var(--font-mono, monospace);
+  font-weight: 700;
 }
 
 .hardware-card__category {
-  color: var(--hw-accent);
-  background: rgba(255, 255, 255, 0.05);
-  padding: 0.125rem 0.5rem;
-  border-radius: 2px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.125rem 0.625rem;
+  border: 2px solid var(--stamp);
+  color: var(--stamp);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  rotate: -3deg;
 }
 
 .hardware-card__title {
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  font-weight: 700;
-  color: var(--foreground);
   margin: 0;
-  line-height: 1.2;
-}
-
-.hardware-card__tagline {
-  color: var(--muted);
-  font-size: 0.9375rem;
-  font-style: italic;
-  margin: 0;
-  line-height: 1.4;
-}
-
-.hardware-card__summary {
-  color: var(--foreground);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.hardware-card__specs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.75rem;
-  margin: 0;
-  padding: 1rem;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid var(--border);
-}
-
-.hardware-card__spec {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.hardware-card__spec-label {
-  font-size: 0.75rem;
-  color: var(--muted);
+  font-size: 1.75rem;
+  font-stretch: 75%;
+  line-height: 1.05;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 600;
-}
-
-.hardware-card__spec-value {
-  font-size: 0.875rem;
-  color: var(--foreground);
-  margin: 0;
-  line-height: 1.4;
-}
-
-.hardware-card__sources {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 0.8125rem;
-}
-
-.hardware-card__source-link {
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.15s ease;
-}
-
-.hardware-card__source-link:hover {
-  color: var(--accent);
 }
 
 .hardware-card__title-link {
@@ -151,12 +92,6 @@
   text-decoration: none;
 }
 
-.hardware-card__title-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* La tarjeta entera es el enlace a la ficha; las fuentes quedan por encima para seguir siendo pulsables */
 .hardware-card__title-link::after {
   content: "";
   position: absolute;
@@ -164,80 +99,32 @@
 }
 
 .hardware-card__title-link:focus-visible {
-  outline: none;
+  outline: 3px solid var(--stamp);
+  outline-offset: 2px;
 }
 
-.hardware-card:has(.hardware-card__title-link:focus-visible) {
-  outline: 3px solid var(--hw-accent);
-  outline-offset: 3px;
-}
-
-.hardware-card__sources {
-  position: relative;
-  z-index: 1;
-}
-
+.hardware-card__tagline,
 .hardware-card__more {
   margin: 0;
+  font-family: var(--font-plex-mono), monospace;
   font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--hw-accent);
-}
-
-.hardware-card__figure {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-}
-
-.hardware-card__image {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.hardware-card__caption {
-  position: relative;
-  z-index: 1;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
-.hardware-card__caption-link {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* Galería: la foto manda y la tarjeta entera abre la ficha */
-.hardware-card__image {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  transition: scale 0.35s var(--ease-out, ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hardware-card:hover .hardware-card__image {
-    scale: 1.04;
-  }
-}
-
-.hardware-card__figure {
-  overflow: hidden;
+  line-height: 1.7;
 }
 
 .hardware-card__more {
   margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border);
+  color: var(--stamp);
+  font-weight: 700;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hardware-card__image {
-    transition: none;
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hardware-card {
+    transition: translate 0.2s ease-out;
+  }
+
+  .hardware-card:hover {
+    translate: 0 -0.5rem;
   }
 }
