@@ -582,6 +582,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Poses de Half-Life 2 y Portal y fondos por apartado (Claude, 2026-12-25, ramas `feature/hl2-portal-poses` y `feature/section-backdrops`):** Half-Life 2, sus episodios y los robots de Portal 2 salen en pose y con su arma; Atlas y P-body con ojo (azul y naranja); Wheatley y GLaDOS con captura oficial. Cada apartado de un juego tiene una foto de cabecera distinta (`get-section-backdrops.ts`). Hechos los pendientes 5 y 11 y parte del 1 y el 4; faltan Team Fortress Classic, Half-Life, la Chell de Portal 1, los modelos 3D de los dosieres y Cave Johnson.
 
+**Valve por dentro, poses, retratos y armas por clase (Claude, 2026-12-25, ramas `feature/valve-inside-redesign` a `feature/class-weapons`):** salas de Valve rediseñadas con barra entre salas, hardware en galería y foto del HTC Vive; Half-Life en poses (marine, torreta y tentáculo corregidos); Cave Johnson, Caroline y CEDA con imagen; los cinco personajes 3D de los dosieres en pose; las clases de Team Fortress 2 y sus armas se enlazan según `items_game.txt`. **Pendiente:** antidisturbios, hombres de barro, Jimmy Gibbs Jr. y superviviente caído sin imagen; Team Fortress Classic, Opposing Force y Blue Shift sin poses nuevas (no instalados); la Chell de Portal 1; mejor imagen de la Administradora; armas y comportamiento de los personajes de otros juegos; ampliar datos con fuentes; correo de `/colaborar`.
+
 **Pendientes pedidos por Manuel (2026-12-25), antes de la 1.0:**
 
 1. Ningún personaje de pie y tieso: pose de su juego y con su arma si la sujeta, en las imágenes y en los modelos 3D de los dosieres (incluye todos los infectados de Left 4 Dead).
