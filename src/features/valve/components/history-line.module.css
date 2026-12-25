@@ -1,24 +1,7 @@
-/* Historia de Valve: regla de años con un nodo por hito y la ficha del elegido. Fondo siempre oscuro con texto claro:
-   el contraste no depende del tema de la página */
+﻿/* Historia como expediente: fichero de años arriba y la hoja del hito elegido debajo */
 .history-line {
-  --line-ink: #f3efe6;
-  --line-muted: #c7c0b2;
-  --line-color: #f39a2e;
-  --line-bg: #14110d;
-  padding: clamp(2rem, 5vw, 3.5rem) 1rem clamp(3rem, 7vw, 5rem);
-  background:
-    radial-gradient(
-      60rem 30rem at 50% 0%,
-      rgb(243 154 46 / 0.09),
-      transparent 70%
-    ),
-    linear-gradient(180deg, #17130e, var(--line-bg) 40%, #0d0b09);
-  color: var(--line-ink);
-}
-
-.history-line > * {
-  max-width: 72rem;
-  margin-inline: auto;
+  width: min(100% - 2rem, var(--content-width));
+  margin: 0 auto;
 }
 
 .history-line__filters {
@@ -26,49 +9,57 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--manila);
+  border-radius: 0.5rem 0.5rem 0 0;
 }
 
 .history-line__filter,
-.history-line__steps button {
-  padding: 0.375rem 0.875rem;
-  border: 1px solid rgb(243 154 46 / 0.35);
-  background: transparent;
-  color: var(--line-muted);
-  font: inherit;
-  font-size: 0.875rem;
+.history-line__steps button,
+.history-line__same-year button {
+  border: 1px solid var(--ink);
+  background: var(--paper-high);
+  color: var(--ink);
+  font-family: var(--font-plex-mono), monospace;
   cursor: pointer;
 }
 
+.history-line__filter {
+  padding: 0.375rem 0.875rem;
+  font-size: 0.8125rem;
+}
+
 .history-line__filter[aria-pressed="true"] {
-  background: var(--line-color);
-  border-color: var(--line-color);
-  color: #14110d;
+  background: var(--ink);
+  color: var(--paper-high);
 }
 
 .history-line__filter:focus-visible,
 .history-line__steps button:focus-visible,
+.history-line__same-year button:focus-visible,
 .history-line__node:focus-visible,
 .history-line__link:focus-visible,
 .history-line__source-link:focus-visible,
 .history-line__cover:focus-visible {
-  outline: 3px solid var(--line-color);
+  outline: 3px solid var(--stamp);
   outline-offset: 2px;
 }
 
 .history-line__count {
   margin-left: auto;
-  color: var(--line-muted);
   font-family: var(--font-plex-mono), monospace;
   font-size: 0.8125rem;
+  font-weight: 700;
 }
 
-/* La regla: columnas por año sobre una tubería; en pantallas estrechas se desliza */
+/* Fichero: un separador de cartulina por año y una chincheta por hito */
 .history-line__ruler {
   display: flex;
   align-items: flex-end;
   overflow-x: auto;
-  padding: 0.875rem 0.375rem 0.75rem;
+  padding: 1rem 1.25rem 0;
+  background: var(--paper);
+  border-bottom: 3px double var(--ink);
   scrollbar-width: thin;
 }
 
@@ -81,93 +72,120 @@
 .history-line__nodes {
   display: flex;
   flex-direction: column-reverse;
-  gap: 0.375rem;
   align-items: center;
-  width: 100%;
-  min-height: 2rem;
+  gap: 0.375rem;
+  min-height: 3rem;
   padding-bottom: 0.5rem;
-  border-bottom: 6px solid rgb(243 154 46 / 0.3);
 }
 
 .history-line__node {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.125rem;
+  height: 1.125rem;
   padding: 0;
-  border: 3px solid var(--kind-color);
+  border: 2px solid var(--ink);
   border-radius: 50%;
-  background: var(--line-bg);
+  background: var(--paper-high);
+  box-shadow: 1px 2px 0 rgb(40 25 10 / 0.3);
   cursor: pointer;
-  transition:
-    scale 0.15s ease-out,
-    background-color 0.15s ease-out;
+  transition: scale 0.15s ease-out;
 }
 
 .history-line__node[aria-selected="true"] {
-  scale: 1.45;
-  background: var(--kind-color);
+  border-color: #5c130f;
+  background: var(--stamp);
+  scale: 1.5;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .history-line__node:hover {
-    scale: 1.45;
+    scale: 1.5;
   }
 }
 
 .history-line__year-label {
-  margin-top: 0.5rem;
-  color: var(--line-muted);
+  align-self: stretch;
+  padding: 0.375rem 0;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 0.375rem 0.375rem 0 0;
+  background: var(--paper-high);
   font-family: var(--font-plex-mono), monospace;
   font-size: 0.75rem;
+  text-align: center;
 }
 
-/* La ficha del hito elegido */
+/* La hoja del hito: margen de anillas, foto clipada y sello */
 .history-line__plate {
   display: grid;
-  gap: 1.5rem;
-  margin-top: 1.25rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px solid color-mix(in srgb, var(--kind-color) 40%, transparent);
-  border-top: 4px solid var(--kind-color);
-  background: rgb(255 255 255 / 0.04);
-  animation: history-in 0.25s ease-out;
+  gap: 2.5rem;
+  padding: 2.5rem clamp(1.25rem, 4vw, 3rem) 3rem 4rem;
+  background:
+    radial-gradient(circle at 1.75rem 3rem, #241a12 0.5rem, transparent 0.55rem)
+      0 0 / 100% 9rem repeat-y,
+    linear-gradient(
+      90deg,
+      transparent 3.25rem,
+      rgb(143 35 28 / 0.35) 3.25rem calc(3.25rem + 2px),
+      transparent calc(3.25rem + 2px)
+    ),
+    var(--paper-high);
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5);
+  transform-origin: top center;
+  animation: history-sheet 0.35s ease-out;
 }
 
 .history-line__plate[hidden] {
   display: none;
 }
 
-@keyframes history-in {
+@keyframes history-sheet {
   from {
     opacity: 0;
-    translate: 0 0.75rem;
+    transform: perspective(70rem) rotateX(-14deg);
   }
 }
 
 .history-line__media {
   display: grid;
-  align-content: center;
+  align-content: start;
   justify-items: center;
 }
 
-.history-line__numeral {
-  color: transparent;
-  font-size: clamp(4rem, 12vw, 7rem);
-  font-weight: 800;
-  line-height: 1;
-  -webkit-text-stroke: 2px var(--kind-color);
+.history-line__photo,
+.history-line__cover {
+  position: relative;
+  margin: 0;
+  padding: 0.75rem;
+  background: #fff;
+  box-shadow: 0 0.75rem 1.5rem rgb(40 25 10 / 0.3);
+  rotate: -2deg;
+}
+
+.history-line__photo::before,
+.history-line__cover::before {
+  content: "";
+  position: absolute;
+  top: -1.25rem;
+  right: 1.5rem;
+  z-index: 1;
+  width: 1rem;
+  height: 3.25rem;
+  border: 3px solid #7d8289;
+  border-radius: 999px;
+}
+
+.history-line__photo-image,
+.history-line__picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 24rem;
+  object-fit: cover;
 }
 
 .history-line__cover {
-  width: min(14rem, 40vw);
+  width: min(17rem, 60vw);
   line-height: 0;
-  border: 1px solid color-mix(in srgb, var(--kind-color) 50%, transparent);
-  transition: transform 0.2s var(--ease-out, ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .history-line__cover:hover {
-    transform: translateY(-4px);
-  }
 }
 
 .history-line__cover-image {
@@ -175,154 +193,102 @@
   height: auto;
 }
 
-.history-line__photo {
-  margin: 0;
-  width: 100%;
-}
-
-.history-line__photo-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 20rem;
-  object-fit: cover;
-}
-
 .history-line__photo-credit {
-  margin-top: 0.35rem;
-  color: var(--line-muted);
-  font-size: 0.7rem;
-  line-height: 1.4;
+  max-width: 24rem;
+  padding-top: 0.5rem;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+.history-line__numeral {
+  padding: 1rem 2rem;
+  border: 4px solid var(--stamp);
+  color: var(--stamp);
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.75;
+  rotate: -7deg;
 }
 
 .history-line__body {
   display: grid;
-  gap: 0.625rem;
-  align-content: center;
-}
-
-.history-line__kind,
-.history-line__when {
-  margin: 0;
-  color: var(--kind-color);
-  font-family: var(--font-plex-mono), monospace;
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
+  gap: 1rem;
+  align-content: start;
 }
 
 .history-line__kind {
-  font-size: 0.6875rem;
+  justify-self: start;
+  margin: 0;
+  padding: 0.125rem 0.75rem;
+  border: 2px solid var(--stamp);
+  color: var(--stamp);
+  font-size: 0.75rem;
+  font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  rotate: -3deg;
+}
+
+.history-line__when {
+  margin: 0;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .history-line__title {
   margin: 0;
-  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
-  line-height: 1.15;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-stretch: 75%;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .history-line__text {
   margin: 0;
-  color: var(--line-muted);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 1rem;
+  line-height: 1.9;
 }
 
 .history-line__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Referencias cruzadas: fichas de cartulina */
 .history-line__link {
-  color: var(--line-ink);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--kind-color);
-  text-underline-offset: 4px;
+  display: grid;
+  padding: 0.5rem 0.875rem;
+  background: var(--manila);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .history-line__link-kind {
-  margin-right: 0.5rem;
-  color: var(--kind-color);
   font-family: var(--font-plex-mono), monospace;
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.history-line__sources {
-  margin: 0;
-  color: var(--line-muted);
-  font-size: 0.8125rem;
-}
-
-.history-line__source-link {
-  color: var(--line-ink);
-  text-decoration: underline;
-}
-
-.history-line__steps {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1rem;
-  color: var(--line-muted);
-  font-family: var(--font-plex-mono), monospace;
-  font-size: 0.8125rem;
-}
-
-@media (min-width: 56rem) {
-  .history-line__plate {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    min-height: 24rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .history-line__plate {
-    animation: none;
-  }
-
-  .history-line__node,
-  .history-line__cover {
-    transition: none;
-  }
-}
-
-/* Ficha más amplia: imagen a la izquierda sobre un halo del color del tipo de hito */
-.history-line__media {
-  min-height: 14rem;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--kind-color) 18%, transparent),
-    transparent
-  );
-}
-
-.history-line__picture {
-  width: 100%;
-  height: auto;
-  max-height: 22rem;
-  object-fit: contain;
 }
 
 .history-line__same-year {
   padding-top: 0.75rem;
-  border-top: 1px solid rgb(255 255 255 / 0.12);
+  border-top: 1px dashed var(--border);
 }
 
 .history-line__same-year h3 {
   margin: 0 0 0.5rem;
-  color: var(--line-muted);
   font-family: var(--font-plex-mono), monospace;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
@@ -338,27 +304,30 @@
 
 .history-line__same-year button {
   padding: 0.375rem 0.75rem;
-  border: 0;
-  border-left: 3px solid var(--kind-color);
-  background: rgb(255 255 255 / 0.06);
-  color: var(--line-ink);
-  font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   text-align: left;
-  cursor: pointer;
 }
 
-.history-line__same-year button:hover {
-  background: rgb(255 255 255 / 0.12);
+.history-line__sources {
+  margin: 0;
+  font-size: 0.8125rem;
 }
 
-.history-line__same-year button:focus-visible {
-  outline: 3px solid var(--kind-color);
-  outline-offset: 2px;
+.history-line__source-link {
+  color: var(--ink);
+  text-decoration: underline;
 }
 
+/* Pasar hoja */
 .history-line__steps {
+  display: flex;
   align-items: stretch;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  color: #ebe2cd;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.8125rem;
 }
 
 .history-line__steps button {
@@ -366,6 +335,7 @@
   flex: 0 1 20rem;
   gap: 0.25rem;
   padding: 0.75rem 1rem;
+  background: var(--manila);
   text-align: left;
 }
 
@@ -374,8 +344,8 @@
 }
 
 .history-line__steps small {
-  color: var(--line-ink);
   font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .history-line__steps > span {
@@ -384,6 +354,17 @@
 
 @media (min-width: 56rem) {
   .history-line__plate {
-    min-height: 28rem;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    min-height: 32rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history-line__plate {
+    animation: none;
+  }
+
+  .history-line__node {
+    transition: none;
   }
 }

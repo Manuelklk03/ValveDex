@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import archive from "@/features/valve/components/archive.module.css";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { getMilestoneKind } from "@/features/valve/get-milestone-kind";
 import { getValveHardware } from "@/features/valve/get-valve-hardware";
@@ -45,7 +46,7 @@ export default function ValveHistoryPage() {
   });
 
   return (
-    <main>
+    <main className={archive.archive}>
       <ValveHero
         breadcrumb={
           <Breadcrumb

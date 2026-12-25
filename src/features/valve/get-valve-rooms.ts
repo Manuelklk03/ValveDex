@@ -1,7 +1,5 @@
 import { getGameCover } from "@/data/game-covers";
-import type { MediaAsset } from "@/domain/media-asset";
 import { getSteamEras } from "./get-steam-eras";
-import { getMilestoneGame } from "./get-valve-links";
 import { getValveHardware } from "./get-valve-hardware";
 import { getValveMilestones } from "./get-valve-milestones";
 import { getValvePeople } from "./get-valve-people";
@@ -9,62 +7,73 @@ import type { ValveRoom } from "./components/valve-rooms";
 
 // Las cuatro salas de Valve con sus recuentos reales: las usan /valve y la portada
 export function getValveRooms(): ValveRoom[] {
-  // Cuatro fotos reales por sala para el índice
-  const four = (images: (MediaAsset | undefined)[]) =>
-    images.flatMap((image) => (image ? [image] : [])).slice(0, 4);
+  const milestones = getValveMilestones();
+  // Cuatro lanzamientos que marcan la cronología
+  const shots = (
+    [
+      ["half-life", 1998],
+      ["half-life-2", 2004],
+      ["portal", 2007],
+      ["half-life-alyx", 2020],
+    ] as const
+  ).map(([gameId, year]) => ({ year, image: getGameCover(gameId)! }));
+  const people = getValvePeople();
+  const badges = people
+    .flatMap(({ name, role, image }) => (image ? [{ name, role, image }] : []))
+    .slice(0, 3);
+  const device = getValveHardware().find((item) => item.id === "valve-index");
 
   return [
     {
       id: "history",
-      kicker: "Sala 01 · Línea de producción",
+      kicker: "Sala 01",
       title: "Historia",
       summary:
         "De los antiguos empleados de Microsoft a Half-Life, Steam y Steam Deck: los hitos de la empresa, año a año, con su fuente.",
-      meta: `${getValveMilestones().length} hitos`,
+      meta: `${milestones.length} hitos`,
       href: "/valve/historia",
-      photos: four(
-        getValveMilestones().map(
-          (milestone) =>
-            milestone.image ?? getMilestoneGame(milestone.id)?.cover,
-        ),
-      ),
+      visual: { kind: "timeline", shots },
     },
     {
       id: "people",
-      kicker: "Sala 02 · Credenciales",
+      kicker: "Sala 02",
       title: "Gente",
       summary:
         "Fundadores, guionistas y diseñadores: las personas clave de Valve y lo que hicieron.",
-      meta: `${getValvePeople().length} personas`,
+      meta: `${people.length} personas`,
       href: "/valve/personas",
-      photos: four(getValvePeople().map((person) => person.image)),
+      visual: {
+        kind: "badges",
+        people: badges,
+        more: people.length - badges.length,
+      },
     },
     {
       id: "hardware",
-      kicker: "Sala 03 · Laboratorio",
+      kicker: "Sala 03",
       title: "Hardware",
       summary:
         "Mandos, realidad virtual y ordenadores portátiles: los dispositivos que Valve ha diseñado, con su ficha técnica.",
       meta: `${getValveHardware().length} dispositivos`,
       href: "/valve/hardware",
-      photos: four([...getValveHardware()].reverse().map((item) => item.image)),
+      visual: { kind: "device", image: device!.image! },
     },
     {
       id: "steam",
-      kicker: "Sala 04 · La plataforma",
+      kicker: "Sala 04",
       title: "Steam",
       summary:
         "Cómo una herramienta de actualizaciones se convirtió en la mayor tienda de juegos de PC, en sus tres épocas.",
       meta: `${getSteamEras().length} épocas`,
       href: "/valve/steam",
-      photos: four(
-        [
-          "counter-strike-2",
-          "half-life-alyx",
-          "portal-2",
-          "team-fortress-2",
-        ].map((id) => getGameCover(id)),
-      ),
+      visual: {
+        kind: "steam",
+        eras: getSteamEras().map((era) => ({
+          id: era.id,
+          name: era.name,
+          years: `${era.yearFrom}–${era.yearTo ?? "hoy"}`,
+        })),
+      },
     },
   ];
 }
