@@ -1,5 +1,5 @@
 import { ammoBoxes } from "@/data/ammo";
-import { entryGallery } from "@/data/entry-gallery";
+import { galleryShots } from "@/data/entry-gallery";
 import { decorImages } from "@/data/decor-images";
 import { gameCovers } from "@/data/game-covers";
 import { entries } from "@/data/entries";
@@ -129,13 +129,12 @@ export function getImageCredits(): ImageCredit[] {
     usedIn: `Portada en la lista de universos · ${getGameName(gameId)}`,
   }));
 
-  const galleryImages = Object.entries(entryGallery).flatMap(([id, shots]) =>
-    shots.map(({ image }) => ({
-      image,
-      usedIn: `En el juego · ${entries.find((e) => e.id === id)?.name ?? id}`,
-    })),
-  );
-
+  const galleryImages = galleryShots.map(({ image, ids }) => ({
+    image,
+    usedIn: `En el juego · ${ids
+      .map((id) => entries.find((e) => e.id === id)?.name ?? id)
+      .join(", ")}`,
+  }));
   const ammoImages = Object.values(ammoBoxes).map(({ name, image }) => ({
     image,
     usedIn: `Munición · ${name}`,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ammoBoxes } from "@/data/ammo";
-import { entryGallery } from "@/data/entry-gallery";
+import { galleryShots } from "@/data/entry-gallery";
 import { decorImages } from "@/data/decor-images";
 import { gameCovers } from "@/data/game-covers";
 import { valveHardware } from "@/data/valve-hardware";
@@ -58,7 +58,7 @@ describe("getImageCredits", () => {
         milestoneCount +
         decorImages.length +
         Object.keys(ammoBoxes).length +
-        Object.values(entryGallery).flat().length +
+        galleryShots.length +
         Object.keys(gameCovers).length,
     );
   });

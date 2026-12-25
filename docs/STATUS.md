@@ -564,6 +564,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Sección «En el juego» en las fichas, prueba de tres (Claude, 2026-12-25, rama `feature/ingame-gallery`; petición de Manuel):** capturas con pie debajo del modelo en el soldado Combine, la escopeta y la Autopista 17 (`src/data/entry-gallery.ts`, acreditadas en `/creditos`). Personajes y armas usan capturas oficiales de la tienda de Steam; del juego (abierto con permiso de Manuel) solo las vistas del mapa y el arma en la mano. **Decisión de Manuel:** no colocar personajes en sitios donde el juego no los pone; para personajes no hace falta capturar dentro del juego. Comprobado: 357 pruebas y las tres fichas en el navegador. **Límites:** el soldado tiene una sola captura; sin clips animados, sin 390 px ni móvil.
 
+**Galería «En el juego» extendida (Claude, 2026-12-25, misma rama `feature/ingame-gallery`):** 89 imágenes en 84 fichas, casi todas capturas oficiales de la tienda de Steam de 16 juegos, asignadas a mano solo donde se identifica el personaje, arma o mapa; cada archivo se guarda una vez aunque lo compartan varias fichas (`public/images/gallery`, 7,5 MB) y `/creditos` las acredita. **Límites:** la mayoría de fichas sigue sin galería (no hay captura oficial que las muestre); faltan vistas de mapas dentro del juego (requieren usar la pantalla de Manuel) y los clips animados.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
