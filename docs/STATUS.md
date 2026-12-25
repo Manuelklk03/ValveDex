@@ -554,6 +554,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Segunda pasada de arte (Claude, 2026-12-25, rama `fix/assets-audit`; auditoría de Manuel):** Alyx, Dog, el dúo de Team Fortress 2 y los tres mercenarios de Classic rehechos con las capturas y modelos del juego como referencia ([assets-brief-5.md](assets-brief-5.md)); Gordon de pie con la lambda en Half-Life 1; emblemas del menú con los símbolos de cada saga; más contraste en Portal, Team Fortress y Left 4 Dead. Regla de Manuel: los personajes no se inventan y un mismo dibujo no se repite entre la cabecera y su dosier. El dosier de Left 4 Dead pasa a tener un Tank (Manuel pidió cambiarlo) y el de Portal deja solo el cubo; una prueba impide repetir el dibujo de la cabecera. **Sin revisar:** móvil.
 
+**Tercera pasada (Claude, 2026-12-25, rama `fix/audit-third`; auditoría de Manuel):** Dog con su cabeza; iconos oficiales de Portal y Counter-Strike en el menú; los objetos 3D de la portada aparecen con un salto. El «cursor doble» era el servidor de desarrollo sirviendo una hoja de estilos antigua tras cambiar de rama: reiniciado borrando `.next\dev`, sin cambio de código. **Sin revisar:** la animación a ojo en una GPU real ni en móvil.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
