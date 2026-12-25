@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ChromeScroll } from "@/components/ui/chrome-scroll";
+import { CoverDive } from "@/components/ui/cover-dive";
 import { GameCursor } from "@/components/ui/game-cursor";
 import { MainNav } from "@/features/navigation/components/main-nav";
 import { SearchPalette } from "@/features/search/components/search-palette";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <SiteFooter />
         <GameCursor />
+        <CoverDive />
       </body>
     </html>
   );

@@ -578,6 +578,22 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Counter-Strike 1.6 original, imágenes repetidas, vídeos y poses de Left 4 Dead (Claude, 2026-12-25, rama `fix/cs16-original-renders`):** los 30 renders de 1.6 se rehacen con el juego sin el mod de skins (varias armas se enderezan girando la imagen). La cabecera de una ficha usa la imagen del juego desde el que se llega y «Aparece en» ya no la repite; los bandos tienen modelo en Counter-Strike: Source. Los vídeos de cada juego van justo bajo la cabecera. Boomer, Charger, Hunter, Smoker, Tank y Witch se hornean en una pose de sus animaciones. Comprobado: 359 pruebas, tipos, eslint y capturas a 1440 px. Sin móvil, `npm run build` local ni Codex. **Pendiente:** el resto de personajes en poses del juego y con su arma, mejor imagen y galería de la Administradora, y rehacer Condition Zero cuando se reinstale (la carpeta `czero` no está).
 
+**Pendientes pedidos por Manuel (2026-12-25), antes de la 1.0:**
+
+1. Ningún personaje de pie y tieso: pose de su juego y con su arma si la sujeta, en las imágenes y en los modelos 3D de los dosieres (incluye todos los infectados de Left 4 Dead).
+2. Infectado común de Left 4 Dead 1 y 2 con varios modelos (hombre, mujer…) y un selector para cambiar; foto de la horda (de internet, con fuente).
+3. Fichas de los infectados comunes poco comunes de Left 4 Dead 2 (CEDA, payaso, hombres de barro, obreros con casco, antidisturbios, Jimmy Gibbs Jr., superviviente caído).
+4. Modelos o fotos de Wheatley, GLaDOS, Cave Johnson y el resto de personajes de Portal y del dueño de Aperture.
+5. Atlas y P-body sin su ojo (azul y verde), como pasaba con Wheatley.
+6. Ningún apartado ni hueco en «Próximamente», y ampliar datos de todos los juegos con fuentes.
+7. Mejor imagen de la Administradora y galería de fotos abajo.
+8. Fichas de personaje con las armas que usan y el comportamiento de los NPC, con fuente.
+9. Fallos de GoldSrc: marine HECU mirando al suelo, tentáculo tieso, torretas al revés y modelos sin importar.
+10. Animación de entrada al juego desde el archivero (hecha, rama `feature/character-poses`).
+11. Las cabeceras de apartado de los dosieres repiten la imagen de «Mapas» (lore, curiosidades) y enemigos y personajes no tienen fondo.
+12. Revisar todas las armas importadas: varias salen apoyadas en el suelo o mal encuadradas; el barnacle de Opposing Force no se ve bien y el dibujo de dentro de las armas lo tapa una línea.
+13. Counter-Strike: faltan Arctic Avengers y Guerrilla en todos los juegos; los rehenes con selector de modelos.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
