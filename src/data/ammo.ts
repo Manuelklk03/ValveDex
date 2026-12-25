@@ -36,7 +36,7 @@ function box(
 }
 
 export const ammoBoxes = {
-  "9mm": box("9mm", "Cargador de 9 mm", 1, 559, 331),
+  "9mm": box("9mm", "Cargador de 9 mm de la pistola", 1, 559, 331),
   "9mm-box": box("9mm-box", "Caja grande de 9 mm", 1, 478, 455),
   "357": box("357", "Caja de .357", 1, 390, 470),
   "9mm-ar": box("9mm-ar", "Cargador de 9 mm del MP5", 1, 577, 270),
@@ -109,10 +109,9 @@ const l4dWeapons = [
 // Cajas que recoge cada arma en el juego. Se asigna por ficha y no por el texto de «Munición», que es ambiguo.
 // Las armas que no usan caja (las que se lanzan o se recargan solas) no figuran
 export const weaponAmmo: Record<string, (keyof typeof ammoBoxes)[]> = {
-  // La pistola y el MP5 comparten la munición de 9 mm: cualquiera de las tres sirve para las dos
-  "glock-17": ["9mm", "9mm-ar", "9mm-box"],
+  "glock-17": ["9mm", "9mm-box"],
   "colt-python": ["357"],
-  mp5: ["9mm", "9mm-ar", "9mm-box", "ar-grenade"],
+  mp5: ["9mm-ar", "9mm-box", "ar-grenade"],
   "spas-12": ["buckshot"],
   crossbow: ["bolts"],
   rpg: ["rocket"],
@@ -131,4 +130,10 @@ export const weaponAmmo: Record<string, (keyof typeof ammoBoxes)[]> = {
   "hl2-rpg": ["hl2-rocket"],
   ...Object.fromEntries(tfWeapons.map((id) => [id, [...tfPacks]])),
   ...Object.fromEntries(l4dWeapons.map((id) => [id, ["l4d-pile" as const]])),
+};
+
+// La pistola y el MP5 comparten la munición de 9 mm: el cargador del otro también sirve, pero no es el suyo
+export const weaponAmmoAlso: Record<string, (keyof typeof ammoBoxes)[]> = {
+  "glock-17": ["9mm-ar"],
+  mp5: ["9mm"],
 };

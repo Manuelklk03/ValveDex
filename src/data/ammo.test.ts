@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ammoBoxes, weaponAmmo } from "./ammo";
+import { ammoBoxes, weaponAmmo, weaponAmmoAlso } from "./ammo";
 import { entries } from "./entries";
 
 describe("munición", () => {
@@ -14,7 +14,7 @@ describe("munición", () => {
     const weapons = new Set(
       entries.filter((e) => e.category === "weapons").map((e) => e.id),
     );
-    for (const id of Object.keys(weaponAmmo)) {
+    for (const id of Object.keys({ ...weaponAmmo, ...weaponAmmoAlso })) {
       expect(weapons.has(id), id).toBe(true);
     }
   });

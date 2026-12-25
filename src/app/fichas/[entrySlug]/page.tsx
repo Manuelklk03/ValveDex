@@ -15,7 +15,7 @@ import {
 import type { EntryAppearance } from "@/domain/entry";
 import type { Entry, EntryCategory } from "@/domain/entry";
 import Image from "next/image";
-import { ammoBoxes, weaponAmmo } from "@/data/ammo";
+import { ammoBoxes, weaponAmmo, weaponAmmoAlso } from "@/data/ammo";
 import { dossierArt } from "@/data/dossier-art";
 import { EntryHero } from "@/features/catalog/components/entry-hero";
 import { EntryMedia } from "@/features/catalog/components/entry-media";
@@ -482,10 +482,14 @@ export default async function EntryPage({
     </ol>
   );
 
-  const ammo = (weaponAmmo[entry.id] ?? []).map((key) => ammoBoxes[key]);
+  // Primero la munición propia del arma; después, la de otra que también sirve
+  const ammo = [
+    ...(weaponAmmo[entry.id] ?? []).map((key) => ({ key, also: false })),
+    ...(weaponAmmoAlso[entry.id] ?? []).map((key) => ({ key, also: true })),
+  ].map(({ key, also }) => ({ ...ammoBoxes[key], also }));
   const ammoBody = (
     <ul className={styles["entry-page__ammo"]}>
-      {ammo.map(({ name, image }) => (
+      {ammo.map(({ name, image, also }) => (
         <li key={image.src} className={styles["entry-page__ammo-box"]}>
           <Image
             src={image.src}
@@ -495,7 +499,14 @@ export default async function EntryPage({
             sizes="14rem"
             className={styles["entry-page__ammo-image"]}
           />
-          <span>{name}</span>
+          <span>
+            {name}
+            {also && (
+              <small className={styles["entry-page__ammo-note"]}>
+                También sirve
+              </small>
+            )}
+          </span>
         </li>
       ))}
     </ul>

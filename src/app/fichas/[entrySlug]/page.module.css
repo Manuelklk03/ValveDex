@@ -235,3 +235,8 @@
   height: 10rem;
   object-fit: contain;
 }
+
+.entry-page__ammo-note {
+  display: block;
+  color: var(--muted);
+}
