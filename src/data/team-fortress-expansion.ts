@@ -1,6 +1,37 @@
 import type { Entry } from "@/domain/entry";
 import type { Source } from "@/domain/source";
 
+// Retratos recortados de los cómics que Valve publica en la web de Team Fortress 2
+function comicPortrait(
+  file: string,
+  name: string,
+  width: number,
+  height: number,
+  [path, comic]: readonly [string, string],
+): Entry["appearances"] {
+  return [
+    {
+      gameId: "team-fortress-2",
+      images: {
+        original: {
+          src: `/images/gallery/comics/${file}.webp`,
+          alt: `${name} en el cómic ${comic}`,
+          width,
+          height,
+          source: {
+            title: `${comic}, cómic de Team Fortress 2`,
+            url: `https://www.teamfortress.com/${path}/`,
+            kind: "official",
+          },
+          credit: `Viñeta del cómic ${comic}`,
+          license: "Material del juego © Valve",
+        },
+      },
+    },
+  ];
+}
+
+const bloodBrothers = ["bloodbrothers", "Blood Brothers"] as const;
 function tfWiki(page: string, title: string): Source {
   return {
     title: `${title} - Official TF2 Wiki`,
@@ -1098,7 +1129,10 @@ export const teamFortressMoreCharacters: Entry[] = [
     notes: [
       "Ellen McLain, su actriz de voz, es también la voz de GLaDOS en Portal y está casada con John Patrick Lowrie, la voz del Sniper.",
     ],
-    appearances: tf2,
+    appearances: comicPortrait("administrator", "La Administradora", 372, 466, [
+      "tf04_blood_in_the_water",
+      "Blood in the Water",
+    ]),
     sources: [
       tfWiki("Administrator", "Administrator"),
       tfWiki("Non-player_characters", "Non-player characters"),
@@ -1115,7 +1149,10 @@ export const teamFortressMoreCharacters: Entry[] = [
     },
     summary:
       "Flo Pauling, conocida por todos como Miss Pauling, es la leal asistente de la Administradora. Se ocupa de informes de antecedentes, pedidos y entregas, canales de comunicación y asesinatos.",
-    appearances: tf2,
+    appearances: comicPortrait("miss-pauling", "Miss Pauling", 388, 640, [
+      "tf01_ring_of_fired",
+      "Ring of Fired",
+    ]),
     sources: [tfWiki("Miss_Pauling", "Miss Pauling")],
   },
   {
@@ -1140,7 +1177,13 @@ export const teamFortressMoreCharacters: Entry[] = [
     details: { affiliation: "Propietario de RED" },
     summary:
       "Uno de los tres hijos trillizos de Zepheniah Mann y dueño de RED. Mantuvo toda su vida una disputa con su hermano Blutarch por las tierras que les dejó su padre y contrató un equipo de nueve mercenarios para derrotarlo.",
-    appearances: tf2,
+    appearances: comicPortrait(
+      "mann-redmond",
+      "Redmond Mann",
+      204,
+      312,
+      bloodBrothers,
+    ),
     sources: [tfWiki("Non-player_characters", "Non-player characters")],
   },
   {
@@ -1151,7 +1194,13 @@ export const teamFortressMoreCharacters: Entry[] = [
     details: { affiliation: "Propietario de BLU" },
     summary:
       "Uno de los tres hijos trillizos de Zepheniah Mann y dueño de BLU. Mantuvo toda su vida una disputa con su hermano Redmond por las tierras que les dejó su padre y contrató un equipo de nueve mercenarios para derrotarlo.",
-    appearances: tf2,
+    appearances: comicPortrait(
+      "mann-blutarch",
+      "Blutarch Mann",
+      202,
+      274,
+      bloodBrothers,
+    ),
     sources: [tfWiki("Non-player_characters", "Non-player characters")],
   },
   {
@@ -1162,7 +1211,13 @@ export const teamFortressMoreCharacters: Entry[] = [
     details: { affiliation: "Gray Gravel Company" },
     summary:
       "Tercer hijo de Zepheniah Mann y el más pequeño y más inteligente de los tres hermanos. Un águila salvaje se lo llevó de bebé y lo crio; más tarde regresó a la civilización y fundó la Gray Gravel Company.",
-    appearances: tf2,
+    appearances: comicPortrait(
+      "mann-gray",
+      "Gray Mann",
+      238,
+      400,
+      bloodBrothers,
+    ),
     sources: [tfWiki("Non-player_characters", "Non-player characters")],
   },
 ];

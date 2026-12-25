@@ -83,7 +83,7 @@ const dossierLooks: Record<string, DossierLook> = {
   },
   "team-fortress-2": {
     variant: "team-fortress-2",
-    label: "Dossier de mercenari · Mann Co.",
+    label: "Dossier de mercenario · Mann Co.",
     stamp: "Saxton Hale",
     edge: "Badlands · Granary · 2Fort · Gold Rush",
   },
