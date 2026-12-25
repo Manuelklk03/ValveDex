@@ -221,3 +221,54 @@
     opacity: 0.6;
   }
 }
+
+/* Fotos reales de la sala, escalonadas en el lado libre; sustituyen al protagonismo del número */
+.valve-room__photos {
+  position: absolute;
+  inset-block: 0;
+  right: max(1rem, calc((100% - 72rem) / 2));
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.valve-room:nth-child(even) .valve-room__photos {
+  right: auto;
+  left: max(1rem, calc((100% - 72rem) / 2));
+}
+
+.valve-room__photo {
+  width: 8.5rem;
+  height: 12rem;
+  border: 1px solid color-mix(in srgb, var(--room-color) 55%, transparent);
+  object-fit: cover;
+  transition: translate 0.3s var(--ease-out, ease-out);
+}
+
+.valve-room__photo:nth-child(odd) {
+  margin-top: -2.5rem;
+}
+
+.valve-room__photo:nth-child(even) {
+  margin-top: 2.5rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .valve-room:hover .valve-room__photo {
+    translate: 0 -0.5rem;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .valve-room__photos {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valve-room__photo {
+    transition: none;
+  }
+}

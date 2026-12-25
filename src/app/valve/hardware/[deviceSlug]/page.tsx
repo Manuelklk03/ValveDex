@@ -60,39 +60,42 @@ export default async function ValveDevicePage({
         eyebrow={`${hardwareCategoryLabels[device.category]} · ${device.year}`}
         title={device.name}
         intro={device.tagline}
+        wide
+        media={
+          device.image && (
+            <figure className={styles["valve-page__figure"]}>
+              <Image
+                src={device.image.src}
+                alt={device.image.alt}
+                width={device.image.width}
+                height={device.image.height}
+                sizes="(min-width: 56rem) 34rem, 100vw"
+                priority
+                className={styles["valve-page__figure-image"]}
+              />
+              <figcaption className={styles["valve-page__caption"]}>
+                Foto: {device.image.credit?.split(";")[0]} ·{" "}
+                <a
+                  href={device.image.licenseUrl}
+                  className={styles["valve-page__caption-link"]}
+                >
+                  {device.image.license}
+                </a>{" "}
+                ·{" "}
+                <a
+                  href={device.image.source.url}
+                  className={styles["valve-page__caption-link"]}
+                >
+                  {device.image.source.kind === "official"
+                    ? "Tienda de Steam"
+                    : "Wikimedia Commons"}
+                </a>
+              </figcaption>
+            </figure>
+          )
+        }
       />
       <div className={styles["valve-page"]}>
-        {device.image && (
-          <figure className={styles["valve-page__figure"]}>
-            <Image
-              src={device.image.src}
-              alt={device.image.alt}
-              width={device.image.width}
-              height={device.image.height}
-              sizes="(min-width: 64rem) 60rem, 100vw"
-              priority
-              className={styles["valve-page__figure-image"]}
-            />
-            <figcaption className={styles["valve-page__caption"]}>
-              Foto: {device.image.credit?.split(";")[0]} ·{" "}
-              <a
-                href={device.image.licenseUrl}
-                className={styles["valve-page__caption-link"]}
-              >
-                {device.image.license}
-              </a>{" "}
-              ·{" "}
-              <a
-                href={device.image.source.url}
-                className={styles["valve-page__caption-link"]}
-              >
-                {device.image.source.kind === "official"
-                  ? "Tienda de Steam"
-                  : "Wikimedia Commons"}
-              </a>
-            </figcaption>
-          </figure>
-        )}
         <section
           className={styles["valve-page__section"]}
           aria-labelledby="summary-title"

@@ -160,6 +160,20 @@ const baseHardware: ValveHardware[] = [
         value: "Lighthouse 1.0 con estaciones base láser",
       },
     ],
+    image: {
+      src: "/images/hardware/htc-vive.webp",
+      alt: "Visor HTC Vive visto de frente",
+      width: 1200,
+      height: 615,
+      source: {
+        title: "HTC Vive Headset Front View, Wikimedia Commons",
+        url: "https://commons.wikimedia.org/wiki/File:HTC_Vive_Headset_Front_View.jpg",
+        kind: "community",
+      },
+      credit: "Cullen Steber; reducida y convertida a WebP",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
     sources: [
       {
         title: "HTC Vive - Wikipedia",

@@ -176,3 +176,26 @@
       box-shadow 0.2s ease;
   }
 }
+
+/* Retrato a todo el ancho de la credencial */
+.people-wall__portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-position: top;
+}
+
+.people-wall__portrait--silhouette {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px) 0 0 / 100%
+      1rem,
+    radial-gradient(
+      closest-side at 50% 40%,
+      color-mix(in srgb, var(--valve-red) 22%, transparent),
+      transparent
+    ),
+    var(--surface);
+  font-size: 4.5rem;
+}

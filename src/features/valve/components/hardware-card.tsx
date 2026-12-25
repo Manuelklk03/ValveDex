@@ -63,42 +63,9 @@ export function HardwareCard({ hardware }: { hardware: ValveHardware }) {
         <p className={styles["hardware-card__tagline"]}>{hardware.tagline}</p>
       </header>
 
-      <p className={styles["hardware-card__summary"]}>{hardware.summary}</p>
       <p className={styles["hardware-card__more"]} aria-hidden="true">
         Ver la ficha →
       </p>
-
-      {hardware.specs.length > 0 && (
-        <dl className={styles["hardware-card__specs"]}>
-          {hardware.specs.map((spec) => (
-            <div key={spec.label} className={styles["hardware-card__spec"]}>
-              <dt className={styles["hardware-card__spec-label"]}>
-                {spec.label}
-              </dt>
-              <dd className={styles["hardware-card__spec-value"]}>
-                {spec.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )}
-
-      {hardware.sources.length > 0 && (
-        <footer className={styles["hardware-card__sources"]}>
-          <span className={styles["hardware-card__spec-label"]}>Fuentes:</span>
-          {hardware.sources.map((source) => (
-            <a
-              key={source.url}
-              href={source.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles["hardware-card__source-link"]}
-            >
-              {source.title}
-            </a>
-          ))}
-        </footer>
-      )}
     </article>
   );
 }
