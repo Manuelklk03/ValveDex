@@ -27,10 +27,22 @@ const variants: [string, string, string, string, [number, number][]][] = [
   ],
 ];
 
-// Imágenes de los infectados de Left 4 Dead. Con varias, se pasan de una a otra
+// Renders sueltos y capturas oficiales que no salen de un solo modelo. Con varias, se pasan de una a otra
 type Kind = "render" | "capture";
 
-const infected: [string, string, Kind, [string, number, number][]][] = [
+const listed: [string, string, Kind, [string, number, number][]][] = [
+  [
+    "portal-character-wheatley",
+    "portal-2",
+    "capture",
+    [["portal-character-wheatley-portal-2", 998, 1080]],
+  ],
+  [
+    "portal-character-glados",
+    "portal-2",
+    "capture",
+    [["portal-character-glados-portal-2", 653, 670]],
+  ],
   [
     "l4d-common-infected",
     "left-4-dead",
@@ -83,6 +95,7 @@ const credits: Record<Kind, (label: string) => string> = {
 };
 
 const urls: Record<string, [string, string]> = {
+  "portal-2": ["Portal 2", "https://store.steampowered.com/app/620/Portal_2/"],
   "left-4-dead": [
     "Left 4 Dead",
     "https://store.steampowered.com/app/500/Left_4_Dead/",
@@ -93,10 +106,8 @@ const urls: Record<string, [string, string]> = {
   ],
 };
 
-function infectedImages(entry: Entry, gameId: string) {
-  const found = infected.find(
-    ([id, game]) => id === entry.id && game === gameId,
-  );
+function listedImages(entry: Entry, gameId: string) {
+  const found = listed.find(([id, game]) => id === entry.id && game === gameId);
   if (!found) return undefined;
   const [, , kind, files] = found;
   const [label, url] = urls[gameId];
@@ -130,7 +141,7 @@ export function withModelVariants(entry: Entry): Entry {
         ([id, gameId]) => id === entry.id && gameId === appearance.gameId,
       );
       if (!found) {
-        const images = infectedImages(entry, appearance.gameId);
+        const images = listedImages(entry, appearance.gameId);
         return images ? { ...appearance, images } : appearance;
       }
       const [id, gameId, label, url, sizes] = found;
