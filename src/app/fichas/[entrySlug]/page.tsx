@@ -385,8 +385,14 @@ export default async function EntryPage({
                 </p>
               )}
 
+              {/* Su versión en ese juego se ve arriba: aquí una imagen repetía al personaje y estiraba las tarjetas */}
               {isNew && (
-                <EntryMedia appearance={appearance} entryName={entry.name} />
+                <Link
+                  href={`?juego=${game.slug}`}
+                  className={styles["entry-page__game-link"]}
+                >
+                  Ver su modelo en este juego ↑
+                </Link>
               )}
             </li>
           );
