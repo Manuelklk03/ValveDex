@@ -174,6 +174,17 @@ export default async function GamePage({
         </GameHero>
       )}
 
+      {/* Justo bajo la cabecera: al final de la página pasan desapercibidos */}
+      {trailers.length + youtube.length > 0 && (
+        <section
+          className={styles["game-page__videos"]}
+          aria-labelledby="videos"
+        >
+          <h2 id="videos">Vídeos</h2>
+          <VideoList trailers={trailers} youtube={youtube} />
+        </section>
+      )}
+
       {look && (
         <WorldRooms
           gameName={game.name}
@@ -283,15 +294,6 @@ export default async function GamePage({
           </section>
         )}
       </div>
-      {trailers.length + youtube.length > 0 && (
-        <section
-          className={styles["game-page__videos"]}
-          aria-labelledby="videos"
-        >
-          <h2 id="videos">Vídeos</h2>
-          <VideoList trailers={trailers} youtube={youtube} />
-        </section>
-      )}
     </main>
   );
 }

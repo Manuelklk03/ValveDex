@@ -345,42 +345,56 @@ export default async function EntryPage({
     </ul>
   );
 
-  // Con mundo, el visor ya enseña la imagen del juego de origen: la lista no repite imágenes
-  const renderAppearances = (withMedia: boolean) => (
-    <ul className={styles["entry-page__games"]}>
-      {gameAppearances.map(({ appearance, game, universe }, index) => (
-        <li key={game.id} className={styles["entry-page__game"]}>
-          <div>
-            <Link
-              href={`/universos/${universe.slug}/${game.slug}`}
-              className={styles["entry-page__game-link"]}
-            >
-              {game.name}
-            </Link>{" "}
-            <span className={styles["entry-page__game-year"]}>
-              ({getGameYearLabel(game)})
-            </span>
-          </div>
+  const heroOf = (at?: Origin) => (at?.appearance.images ? at : first);
 
-          {appearance.summary && (
-            <p className={styles["entry-page__game-summary"]}>
-              {appearance.summary}
-            </p>
-          )}
+  // La lista no repite imágenes: ni la que ya enseña la cabecera (la del juego desde el que se llega) ni la que
+  // comparten dos juegos
+  const renderAppearances = (at?: Origin) => {
+    const shown = heroOf(at);
+    const seen = new Set(
+      [
+        shown?.appearance.images?.hd?.src,
+        shown?.appearance.images?.original?.src,
+      ].filter(Boolean),
+    );
 
-          {/* La imagen de la primera aparición ya está en la cabecera, y tampoco se repite la que comparten dos juegos */}
-          {withMedia &&
-            index > 0 &&
-            appearance.images?.original?.src !==
-              gameAppearances[0].appearance.images?.original?.src && (
-              <EntryMedia appearance={appearance} entryName={entry.name} />
-            )}
-        </li>
-      ))}
-    </ul>
-  );
-  const appearancesBody = renderAppearances(true);
+    return (
+      <ul className={styles["entry-page__games"]}>
+        {gameAppearances.map(({ appearance, game, universe }) => {
+          const src = appearance.images?.original?.src;
+          const isNew = src !== undefined && !seen.has(src);
+          if (isNew) seen.add(src);
 
+          return (
+            <li key={game.id} className={styles["entry-page__game"]}>
+              <div>
+                <Link
+                  href={`/universos/${universe.slug}/${game.slug}`}
+                  className={styles["entry-page__game-link"]}
+                >
+                  {game.name}
+                </Link>{" "}
+                <span className={styles["entry-page__game-year"]}>
+                  ({getGameYearLabel(game)})
+                </span>
+              </div>
+
+              {appearance.summary && (
+                <p className={styles["entry-page__game-summary"]}>
+                  {appearance.summary}
+                </p>
+              )}
+
+              {isNew && (
+                <EntryMedia appearance={appearance} entryName={entry.name} />
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    );
+  };
+  const appearancesBody = byOrigin((_category, at) => renderAppearances(at));
   const relatedBody = relatedEntries.length > 0 && (
     <ul className={styles["entry-page__related"]}>
       {relatedEntries.map(({ label, entry: related }) => (
@@ -647,6 +661,9 @@ export default async function EntryPage({
     const breadcrumb = renderBreadcrumb(category, at);
 
     if (!look || !at) {
+      // La imagen es la del juego desde el que se llega; si no tiene, la del primero
+      const shown = heroOf(at);
+
       return (
         <EntryHero
           name={entry.name}
@@ -658,8 +675,8 @@ export default async function EntryPage({
           specs={[{ label: "Registro", value: entry.id }, ...facts]}
           breadcrumb={breadcrumb}
           media={
-            first?.appearance.images
-              ? heroMedia(first.appearance, first.game.id, {})
+            shown?.appearance.images
+              ? heroMedia(shown.appearance, shown.game.id, {})
               : undefined
           }
         />

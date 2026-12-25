@@ -576,6 +576,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Logotipos de equipo y retratos de cómic (Claude, 2026-12-25, rama `feature/tf-official-logos`):** RED, BLU y los robots usan los logotipos del juego (escudos de PASS Time y logotipo de Mann vs. Machine) y el glifo de Enemigos es un robot de MvM. La Administradora, Miss Pauling, Redmond, Blutarch y Gray Mann tienen retrato recortado de los cómics oficiales (Blood in the Water, Ring of Fired y Blood Brothers), acreditado en `/creditos`. Se corrige la errata «mercenari» del rótulo de las fichas. Comprobado: 359 pruebas, tipos, eslint y capturas a 1440 px de dos fichas. Sin móvil real ni revisión de Codex.
 
+**Counter-Strike 1.6 original, imágenes repetidas, vídeos y poses de Left 4 Dead (Claude, 2026-12-25, rama `fix/cs16-original-renders`):** los 30 renders de 1.6 se rehacen con el juego sin el mod de skins (varias armas se enderezan girando la imagen). La cabecera de una ficha usa la imagen del juego desde el que se llega y «Aparece en» ya no la repite; los bandos tienen modelo en Counter-Strike: Source. Los vídeos de cada juego van justo bajo la cabecera. Boomer, Charger, Hunter, Smoker, Tank y Witch se hornean en una pose de sus animaciones. Comprobado: 359 pruebas, tipos, eslint y capturas a 1440 px. Sin móvil, `npm run build` local ni Codex. **Pendiente:** el resto de personajes en poses del juego y con su arma, mejor imagen y galería de la Administradora, y rehacer Condition Zero cuando se reinstale (la carpeta `czero` no está).
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
