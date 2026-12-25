@@ -657,7 +657,9 @@ const textureName = (i) => {
   return cstr(mdl, o + i32(mdl, o));
 };
 const cdTextures = Array.from({ length: i32(mdl, 212) }, (_, c) =>
-  cstr(mdl, i32(mdl, i32(mdl, 216) + c * 4)).replace(/[\\/]+/g, "/"),
+  cstr(mdl, i32(mdl, i32(mdl, 216) + c * 4))
+    .replace(/[\\/]+/g, "/")
+    .replace(/^\//, ""),
 );
 function parseVmt(text, depth = 0) {
   const clean = text.replace(/\/\/.*$/gm, "");

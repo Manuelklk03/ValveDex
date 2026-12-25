@@ -1,3 +1,4 @@
+import { ammoBoxes } from "@/data/ammo";
 import { decorImages } from "@/data/decor-images";
 import { gameCovers } from "@/data/game-covers";
 import { entries } from "@/data/entries";
@@ -127,8 +128,14 @@ export function getImageCredits(): ImageCredit[] {
     usedIn: `Portada en la lista de universos · ${getGameName(gameId)}`,
   }));
 
+  const ammoImages = Object.values(ammoBoxes).map(({ name, image }) => ({
+    image,
+    usedIn: `Munición · ${name}`,
+  }));
+
   return [
     ...entryImages,
+    ...ammoImages,
     ...personImages,
     ...hardwareImages,
     ...milestoneImages,

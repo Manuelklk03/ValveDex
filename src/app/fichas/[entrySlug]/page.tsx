@@ -14,6 +14,8 @@ import {
 } from "@/features/games/get-team-roster";
 import type { EntryAppearance } from "@/domain/entry";
 import type { Entry, EntryCategory } from "@/domain/entry";
+import Image from "next/image";
+import { ammoBoxes, weaponAmmo, weaponAmmoAlso } from "@/data/ammo";
 import { dossierArt } from "@/data/dossier-art";
 import { EntryHero } from "@/features/catalog/components/entry-hero";
 import { EntryMedia } from "@/features/catalog/components/entry-media";
@@ -480,6 +482,36 @@ export default async function EntryPage({
     </ol>
   );
 
+  // Primero la munición propia del arma; después, la de otra que también sirve
+  const ammo = [
+    ...(weaponAmmo[entry.id] ?? []).map((key) => ({ key, also: false })),
+    ...(weaponAmmoAlso[entry.id] ?? []).map((key) => ({ key, also: true })),
+  ].map(({ key, also }) => ({ ...ammoBoxes[key], also }));
+  const ammoBody = (
+    <ul className={styles["entry-page__ammo"]}>
+      {ammo.map(({ name, image, also }) => (
+        <li key={image.src} className={styles["entry-page__ammo-box"]}>
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            sizes="14rem"
+            className={styles["entry-page__ammo-image"]}
+          />
+          <span>
+            {name}
+            {also && (
+              <small className={styles["entry-page__ammo-note"]}>
+                También sirve
+              </small>
+            )}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+
   // Secciones del expediente, todas a la vista: lo que la ficha sabe está en la página, no tras botones
   const sections: ExpedienteSection[] = [
     ...(levelsBody
@@ -491,6 +523,9 @@ export default async function EntryPage({
             content: levelsBody,
           },
         ]
+      : []),
+    ...(ammo.length > 0
+      ? [{ id: "municion", label: "Munición", content: ammoBody }]
       : []),
     ...(plainFacts.length > 0 || difficulty
       ? [{ id: "datos", label: "Datos", content: factsBody }]
