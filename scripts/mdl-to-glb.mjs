@@ -158,7 +158,10 @@ for (let p = 0; p < i32(mdl, 204); p++) {
   for (let m = 0; m < i32(mdl, model + 72); m++) {
     const mesh = i32(mdl, model + 76) + m * 20;
     const texIndex = skinRefs[i32(mdl, mesh + 8)];
-    const { width, height } = textures[texIndex];
+    const { width, height, flags } = textures[texIndex];
+    // Cromado: el motor no usa las coordenadas guardadas; las calcula según hacia dónde mira cada cara.
+    // Aquí se fijan para el punto de vista de frente, que es el de los renders
+    const chrome = (flags & 0x02) !== 0;
     if (!groups.has(texIndex))
       groups.set(texIndex, { pos: [], nrm: [], uv: [], idx: [] });
     const g = groups.get(texIndex);
@@ -181,7 +184,10 @@ for (let p = 0; p < i32(mdl, 204); p++) {
         const [nx, ny, nz] = norms[ni];
         g.pos.push(x, z, -y);
         g.nrm.push(nx, nz, -ny);
-        g.uv.push(s / width, t / height);
+        if (chrome) {
+          const size = Math.hypot(nx, ny, nz) || 1;
+          g.uv.push(0.5 + (0.5 * ny) / size, 0.5 - (0.5 * nz) / size);
+        } else g.uv.push(s / width, t / height);
         strip.push(g.pos.length / 3 - 1);
       }
       for (let k = 2; k < n; k++) {
