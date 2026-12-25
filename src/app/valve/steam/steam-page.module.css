@@ -425,3 +425,192 @@
   outline: 3px solid var(--era-accent);
   outline-offset: 3px;
 }
+
+/* ── La página entera como el cliente de Steam ── */
+.steam-page {
+  background: #171a21;
+  color: #c7d5e0;
+  --foreground: #e8eef3;
+  --muted: #8f98a0;
+  --border: #32404f;
+  --background: #171a21;
+  --accent: #66c0f4;
+}
+
+.steam-page__client {
+  background: #171a21;
+  border-bottom: 1px solid #32404f;
+}
+
+.steam-page__menu {
+  display: flex;
+  gap: 1.25rem;
+  width: min(100% - 2rem, var(--content-width));
+  margin: 0 auto;
+  padding: 0.625rem 0;
+  color: #8f98a0;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+}
+
+.steam-page__client nav a {
+  border-radius: 3px 3px 0 0;
+  background: #1b2838;
+  color: #c7d5e0;
+}
+
+.steam-page__client nav a[aria-current="page"] {
+  background: #66c0f4;
+  color: #0e141b;
+}
+
+.steam-page__intro {
+  max-width: none;
+  padding-inline: max(1rem, (100% - var(--content-width)) / 2);
+  background:
+    radial-gradient(60rem 30rem at 80% 0, rgb(102 192 244 / 0.28), transparent),
+    linear-gradient(180deg, #1b2838, #171a21);
+}
+
+.steam-page__title {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  color: #fff;
+  font-size: clamp(3rem, 11vw, 8rem);
+}
+
+.steam-page__title svg {
+  width: 0.85em;
+  fill: currentColor;
+}
+
+/* Salto entre épocas: la barra de actualización del cliente */
+.steam-page__update {
+  display: grid;
+  gap: 0.625rem;
+  width: min(100%, 32rem);
+  margin: 0 auto 4rem;
+  color: var(--era-muted);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.steam-page__update::after {
+  content: "";
+  height: 0.75rem;
+  border: 1px solid var(--era-border);
+  border-radius: var(--event-radius);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--era-accent) 0 0.5rem,
+    transparent 0.5rem 0.75rem
+  );
+}
+
+.steam-page__era {
+  position: relative;
+  border-top: 0.5rem solid var(--era-accent);
+}
+
+.steam-page__era-header {
+  position: relative;
+}
+
+.steam-page__tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.steam-page__tally li {
+  padding: 0.5rem 0.875rem;
+  border: var(--event-border);
+  border-radius: var(--event-radius);
+  background: var(--era-bg-deep);
+  font-size: 0.8125rem;
+}
+
+.steam-page__tally strong {
+  color: var(--era-accent);
+  font-size: 1.25rem;
+}
+
+.steam-page__frame {
+  box-shadow: 0 2rem 4rem rgb(0 0 0 / 0.45);
+}
+
+.steam-page__frame .steam-window {
+  border-radius: 0;
+}
+
+.steam-page__frame-top,
+.steam-page__frame-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0.625rem 1rem;
+  background: var(--era-bg-deep);
+  font-size: 0.8125rem;
+}
+
+/* 2002: ventana gris verdosa con biseles y barra de progreso */
+.steam-page__era--origins .steam-page__frame {
+  padding: 0.375rem;
+  border: 3px outset var(--era-border);
+  background: var(--era-bg);
+}
+
+.steam-page__era--origins .steam-page__frame-top span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.steam-page__era--origins .steam-page__frame-bottom {
+  justify-content: space-between;
+  border: 2px inset var(--era-border);
+  background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--era-accent) 35%, transparent),
+      transparent 90%
+    )
+    var(--era-bg-deep);
+}
+
+/* 2010: la tienda, con su barra azul en mayúsculas */
+.steam-page__era--platform .steam-page__frame-top {
+  border-bottom: 2px solid var(--era-accent);
+  background: linear-gradient(90deg, #06223a, #16507a);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.steam-page__era--platform .steam-page__frame-bottom {
+  justify-content: space-between;
+  color: var(--era-muted);
+}
+
+/* 2022: el Deck, con marco de consola y botones abajo */
+.steam-page__era--unified .steam-page__frame {
+  padding: 1rem clamp(0.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--era-border);
+  border-radius: 3rem;
+  background: #05080b;
+}
+
+.steam-page__era--unified .steam-page__frame-top {
+  justify-content: center;
+  border-radius: 1.5rem 1.5rem 0 0;
+  font-weight: 700;
+}
+
+.steam-page__era--unified .steam-page__frame-bottom {
+  justify-content: flex-end;
+  border-radius: 0 0 1.5rem 1.5rem;
+  color: var(--era-muted);
+}
