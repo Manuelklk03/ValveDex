@@ -10,6 +10,8 @@ export type DossierArt = {
   modelTilt?: number;
   // Giro sobre X para los modelos que vienen tumbados (π/2 los pone de pie)
   modelRoll?: number;
+  // Arma que sostiene el modelo (personajes horneados con ATTACH)
+  modelWeapon?: string;
   // Oscilación en lugar de giro completo, en radianes
   modelSway?: number;
   // Los dos dibujos al mismo tamaño y alineados, en vez del segundo más pequeño
@@ -89,7 +91,7 @@ export const dossierArt: Record<string, DossierArt> = {
     tint: "linear-gradient(115deg, #a02a22 50%, #1f4a94 50%)",
     iconsOpacity: 0.9,
     model: "/models/universes/tf2-heavy.glb",
-    modelRoll: Math.PI / 2,
+    modelWeapon: "/models/universes/tf2-minigun.glb",
   },
   // Left 4 Dead: la Witch al activar el dossier; el Jockey en la segunda parte. Texturas a 512 px
   "left-4-dead": {

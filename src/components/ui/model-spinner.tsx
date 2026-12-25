@@ -2,17 +2,21 @@
 
 import { Center, useGLTF } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Suspense, useEffect, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import {
   Box3,
   MathUtils,
   Sphere,
   type Group,
   type PerspectiveCamera,
+  Matrix4,
+  type Object3D,
 } from "three";
 
 type ModelSpinnerProps = {
   src: string;
+  // Arma que sostiene el personaje: se coloca donde el conversor dejó anotada la mano (userData.clips.base.attach)
+  weapon?: string;
   // Solo se mueve (y gasta GPU) mientras está activo: la tarjeta lo activa con el ratón o el teclado
   active: boolean;
   // Inclinación del eje, en radianes: una pieza alargada (palanca, arma) gira mejor en diagonal que plana
@@ -27,8 +31,28 @@ type ModelSpinnerProps = {
   onReady?: () => void;
 };
 
+function Held({ src, matrix }: { src: string; matrix: number[] }) {
+  const { scene } = useGLTF(src);
+  const at = useMemo(() => new Matrix4().fromArray(matrix), [matrix]);
+
+  return (
+    <group matrixAutoUpdate={false} matrix={at}>
+      <primitive object={scene} />
+    </group>
+  );
+}
+
+function handOf(scene: Object3D): number[] | undefined {
+  let found: number[] | undefined;
+  scene.traverse((node) => {
+    found ??= node.userData.clips?.base?.attach?.[0];
+  });
+  return found;
+}
+
 function Spinning({
   src,
+  weapon,
   active,
   tilt = 0,
   roll = 0,
@@ -40,6 +64,7 @@ function Spinning({
   const { scene } = useGLTF(src);
   const get = useThree((state) => state.get);
   const invalidate = useThree((state) => state.invalidate);
+  const hand = weapon ? handOf(scene) : undefined;
 
   // Encuadre por la esfera que envuelve el modelo, para que quepa desde cualquier ángulo
   useEffect(() => {
@@ -75,6 +100,7 @@ function Spinning({
       <group rotation={[roll, 0, tilt]}>
         <Center>
           <primitive object={scene} />
+          {weapon && hand && <Held src={weapon} matrix={hand} />}
         </Center>
       </group>
     </group>
