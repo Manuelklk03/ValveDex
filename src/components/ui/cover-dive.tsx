@@ -58,33 +58,75 @@ export function CoverDive() {
         point && event.timeStamp - point.at < 800
           ? point
           : { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
-      const image = document.createElement("img");
+      const create = <K extends keyof HTMLElementTagNameMap>(
+        tag: K,
+        name: string,
+      ) => {
+        const node = document.createElement(tag);
+        node.className = styles[name];
+        return node;
+      };
+      const shade = create("div", "cover-dive__shade");
+      const card = create("div", "cover-dive__card");
+      const image = create("img", "cover-dive__image");
       image.src = cover;
       image.alt = "";
-      image.className = styles["cover-dive__image"];
+      const shine = create("span", "cover-dive__shine");
+      const title = create("p", "cover-dive__title");
+      title.textContent = link.dataset.elevatorTitle ?? "";
+      card.append(image, shine);
       element.getAnimations().forEach((animation) => animation.cancel());
-      element.replaceChildren(image);
-      const scale =
-        Math.max(window.innerWidth / WIDTH, window.innerHeight / HEIGHT) * 1.1;
-      const place = (x: number, y: number, size: number) =>
-        `translate(${x - WIDTH / 2}px, ${y - HEIGHT / 2}px) scale(${size})`;
+      element.replaceChildren(shade, card, title);
+
+      const { innerWidth: vw, innerHeight: vh } = window;
+      const poster = Math.min((vh * 0.68) / HEIGHT, (vw * 0.8) / WIDTH);
+      const full = Math.max(vw / WIDTH, vh / HEIGHT) * 1.7;
+      const place = (x: number, y: number, size: number, turn = 0) =>
+        `translate(${x - WIDTH / 2}px, ${y - HEIGHT / 2}px) perspective(900px) rotateY(${turn}deg) scale(${size})`;
+      const centre = (size: number) => place(vw / 2, vh / 2, size);
+      const total = 1250;
+      shade.animate({ opacity: [0, 1] }, { duration: 320, fill: "forwards" });
+      // Sale del cajón girando, se planta un instante en el centro y la cámara se mete dentro
+      const flight = card.animate(
+        [
+          {
+            transform: place(from.x, from.y, 0.8, -55),
+            easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          },
+          { transform: centre(poster), offset: 0.42 },
+          {
+            transform: centre(poster * 1.05),
+            offset: 0.62,
+            easing: "cubic-bezier(0.7, 0, 0.9, 0.5)",
+          },
+          { transform: centre(full) },
+        ],
+        { duration: total, fill: "forwards" },
+      );
+      image.animate(
+        [
+          { filter: "brightness(1) blur(0)" },
+          { filter: "brightness(1) blur(0)", offset: 0.7 },
+          { filter: "brightness(1.5) blur(3px)" },
+        ],
+        { duration: total, fill: "forwards" },
+      );
+      // El reflejo que cruza la caja mientras está quieta
+      shine.animate(
+        { transform: ["translateX(-130%)", "translateX(130%)"] },
+        { duration: 500, delay: total * 0.34, fill: "both" },
+      );
+      title.animate(
+        [
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "none", offset: 0.45 },
+          { opacity: 1, offset: 0.62 },
+          { opacity: 0 },
+        ],
+        { duration: total * 0.82, delay: total * 0.18, fill: "both" },
+      );
       const href = `${link.pathname}${link.search}`;
-      image
-        .animate(
-          {
-            transform: [
-              place(from.x, from.y, 1),
-              place(window.innerWidth / 2, window.innerHeight / 2, scale),
-            ],
-          },
-          {
-            duration: 620,
-            easing: "cubic-bezier(0.6, 0, 0.8, 0.4)",
-            fill: "forwards",
-          },
-        )
-        .finished.then(() => router.push(href))
-        .catch(() => undefined);
+      flight.finished.then(() => router.push(href)).catch(() => undefined);
       failsafe.current = window.setTimeout(release, 4000);
     };
     window.addEventListener("pointerdown", onPointerDown, true);
