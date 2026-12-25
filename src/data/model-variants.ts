@@ -9,8 +9,8 @@ const variants: [string, string, string, string, [number, number][]][] = [
     "Counter-Strike 1.6",
     "https://store.steampowered.com/app/10/CounterStrike/",
     [
-      [291, 930],
-      [291, 930],
+      [382, 930],
+      [382, 930],
     ],
   ],
   [

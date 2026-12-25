@@ -683,8 +683,8 @@ const captures: SourceCapture[] = [
     gameId: "portal",
     folder: "portal",
     model: "player/chell",
-    width: 318,
-    height: 937,
+    width: 414,
+    height: 930,
   },
   {
     entryId: "portal-weapon-handheld-portal-device",
