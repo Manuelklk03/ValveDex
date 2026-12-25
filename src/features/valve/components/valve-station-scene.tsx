@@ -203,12 +203,14 @@ function Staged({
   mount,
   reveal,
   delay,
+  reduced,
   children,
 }: {
   position: THREE.Vector3;
   mount: boolean;
   reveal: boolean;
   delay: number;
+  reduced: boolean;
   children: ReactNode;
 }) {
   const [armed, setArmed] = useState(false);
@@ -220,7 +222,7 @@ function Staged({
   }, [mount, delay]);
   if (!mount || !(armed || reveal)) return null;
   return (
-    <StagedBody position={position} reveal={reveal}>
+    <StagedBody position={position} reveal={reveal} reduced={reduced}>
       {children}
     </StagedBody>
   );
@@ -229,10 +231,12 @@ function Staged({
 function StagedBody({
   position,
   reveal,
+  reduced,
   children,
 }: {
   position: THREE.Vector3;
   reveal: boolean;
+  reduced: boolean;
   children: ReactNode;
 }) {
   const gl = useThree((state) => state.gl);
@@ -240,6 +244,18 @@ function StagedBody({
   const camera = useThree((state) => state.camera);
   const group = useRef<THREE.Group>(null);
   const [ready, setReady] = useState(false);
+  const pop = useRef<THREE.Group>(null);
+  const progress = useRef(0);
+  // Al aparecer, la parada crece desde abajo y se pasa un poco antes de asentarse, en lugar de encenderse de golpe
+  useFrame((_, delta) => {
+    if (!pop.current) return;
+    if (!(ready && reveal)) progress.current = 0;
+    else progress.current = Math.min(1, progress.current + delta / 0.6);
+    const x = progress.current - 1;
+    const k = reduced ? 1 : 1 + 2.7 * x ** 3 + 1.7 * x ** 2;
+    pop.current.scale.setScalar(0.55 + 0.45 * k);
+    pop.current.position.y = (k - 1) * 1.2;
+  });
   useEffect(() => {
     const target = group.current;
     if (!target) return;
@@ -264,7 +280,7 @@ function StagedBody({
   }, [reveal, ready]);
   return (
     <group ref={group} position={position} visible={ready && reveal}>
-      {children}
+      <group ref={pop}>{children}</group>
     </group>
   );
 }
@@ -326,6 +342,7 @@ function Scene({
         mount={Math.abs(1 - near) <= 2}
         reveal={near >= 1 && near <= 2}
         delay={1200}
+        reduced={reduced}
       >
         <Hit stop={1} onSelect={onSelect}>
           <HistoryScroll
@@ -342,6 +359,7 @@ function Scene({
         mount={Math.abs(2 - near) <= 2}
         reveal={near >= 2 && near <= 3}
         delay={2400}
+        reduced={reduced}
       >
         <Hit stop={2} onSelect={onSelect}>
           <PeopleStop
@@ -357,6 +375,7 @@ function Scene({
         mount={Math.abs(3 - near) <= 2}
         reveal={show(3)}
         delay={600}
+        reduced={reduced}
       >
         <Hit stop={3} onSelect={onSelect}>
           <HardwareStop reduced={reduced} />
@@ -367,6 +386,7 @@ function Scene({
         mount={Math.abs(4 - near) <= 2}
         reveal={show(4)}
         delay={600}
+        reduced={reduced}
       >
         <Hit stop={4} onSelect={onSelect}>
           <SteamStop
@@ -383,6 +403,7 @@ function Scene({
         mount={Math.abs(5 - near) <= 2}
         reveal={show(5)}
         delay={1000}
+        reduced={reduced}
       >
         <Hit stop={5} onSelect={onSelect}>
           <ArchiveStop

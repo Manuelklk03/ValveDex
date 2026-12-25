@@ -166,7 +166,7 @@ export const lineIcons = {
   },
   "dog-standing": {
     src: "/images/icons/dog-standing.webp",
-    width: 725,
+    width: 728,
     height: 720,
   },
 } satisfies Record<string, LineIcon>;
