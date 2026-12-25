@@ -397,7 +397,8 @@ for (const spec of (process.env.ANIM ?? "").split(",").filter(Boolean)) {
     const frame = loop
       ? Math.floor((k * drive.frames) / count)
       : count === 1
-        ? 0
+        ? // AT=0..1 elige el momento de la secuencia cuando solo se pide una pose
+          Math.round(Number(process.env.AT ?? 0) * (drive.frames - 1))
         : Math.round((k * (drive.frames - 1)) / (count - 1));
     let poses = sequencePose(top, gait ? 0 : frame);
     if (gait) {

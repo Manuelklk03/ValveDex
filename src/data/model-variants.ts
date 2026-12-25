@@ -32,6 +32,12 @@ type Kind = "render" | "capture" | "art";
 
 const listed: [string, string, Kind, [string, number, number][]][] = [
   [
+    "l4d2-ceda-worker-infected",
+    "left-4-dead-2",
+    "capture",
+    [["l4d2-ceda-worker-infected-left-4-dead-2", 576, 684]],
+  ],
+  [
     "portal-character-cave-johnson",
     "portal-2",
     "art",
