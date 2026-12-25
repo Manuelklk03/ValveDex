@@ -1,19 +1,20 @@
-import type { ReactNode } from "react";
-import { ValveNav } from "./valve-nav";
+﻿import type { ReactNode } from "react";
+import archive from "./archive.module.css";
 import styles from "./valve-hero.module.css";
+import { ValveNav } from "./valve-nav";
 
 type ValveHeroProps = {
   breadcrumb: ReactNode;
   eyebrow: string;
   title: string;
   intro: string;
-  // Foto, ficha o imagen que acompaña al texto a la derecha
+  // Foto, ficha o imagen que acompaña al texto a la derecha, clipada a la hoja
   media?: ReactNode;
   // La imagen ocupa media cabecera (fotos de producto)
   wide?: boolean;
 };
 
-// Cabecera a sangre de las páginas de Valve: rejilla técnica, título grande, su imagen si la hay y las salas
+// Portada de cada expediente de Valve: las pestañas de las carpetas y la primera hoja, con membrete y sello
 export function ValveHero({
   breadcrumb,
   eyebrow,
@@ -24,25 +25,35 @@ export function ValveHero({
 }: ValveHeroProps) {
   return (
     <header className={styles["valve-hero"]}>
-      <span className={styles["valve-hero__mark"]} aria-hidden="true">
-        {title}
-      </span>
-      <div
-        className={
-          media
-            ? `${styles["valve-hero__inner"]} ${wide ? styles["valve-hero__inner--wide"] : ""}`
-            : `${styles["valve-hero__inner"]} ${styles["valve-hero__inner--single"]}`
-        }
-      >
-        <div className={styles["valve-hero__text"]}>
-          <div>{breadcrumb}</div>
-          <p className={styles["valve-hero__eyebrow"]}>{eyebrow}</p>
-          <h1 className={styles["valve-hero__title"]}>{title}</h1>
-          <p className={styles["valve-hero__intro"]}>{intro}</p>
-        </div>
-        {media && <div className={styles["valve-hero__media"]}>{media}</div>}
-      </div>
       <ValveNav />
+      <div
+        className={`${archive.archive__sheet} ${styles["valve-hero__sheet"]}`}
+      >
+        <p className={styles["valve-hero__letterhead"]}>
+          <span>Valve Corporation</span>
+          <span>Archivo · Bellevue, Washington</span>
+        </p>
+        <div
+          className={[
+            styles["valve-hero__inner"],
+            media && styles["valve-hero__inner--media"],
+            wide && styles["valve-hero__inner--wide"],
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        >
+          <div className={styles["valve-hero__text"]}>
+            <div>{breadcrumb}</div>
+            <p className={styles["valve-hero__eyebrow"]}>{eyebrow}</p>
+            <h1 className={styles["valve-hero__title"]}>{title}</h1>
+            <p className={styles["valve-hero__intro"]}>{intro}</p>
+          </div>
+          {media && <div className={styles["valve-hero__media"]}>{media}</div>}
+        </div>
+        <span className={styles["valve-hero__stamp"]} aria-hidden="true">
+          Archivado
+        </span>
+      </div>
     </header>
   );
 }

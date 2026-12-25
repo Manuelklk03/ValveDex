@@ -1,118 +1,66 @@
-.hardware-page {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(2rem, 4vw, 3rem);
-  width: 100%;
-  max-width: var(--content-width);
-  margin-inline: auto;
-  padding: clamp(2rem, 5vw, 3.5rem) 1rem clamp(4rem, 8vw, 6rem);
+﻿.hardware-page {
+  width: min(100% - 2rem, var(--content-width));
+  margin: 0 auto;
 }
 
-.hardware-page__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
-  gap: 2rem;
-}
-
-.hardware-page__nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding-top: 1rem;
-}
-
-.hardware-page__nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  font-size: 0.9375rem;
-  transition: color 0.15s ease;
-}
-
-.hardware-page__nav-link:hover {
-  color: var(--foreground);
-}
-
-/* Carril cronológico: una línea con un punto por dispositivo, del color de su tipo */
+/* Índice del inventario: una fila de etiquetas */
 .hardware-page__rail {
   overflow-x: auto;
-  padding-bottom: 0.5rem;
+  margin-bottom: 2rem;
+  padding: 0.75rem;
+  background: var(--manila);
+  scrollbar-width: thin;
 }
 
 .hardware-page__rail-list {
   display: flex;
-  gap: 0;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  min-width: max-content;
-  border-top: 3px solid color-mix(in srgb, var(--foreground) 35%, transparent);
-}
-
-.hardware-page__rail-item {
-  flex: 1 0 8.5rem;
 }
 
 .hardware-page__rail-link {
-  --hw-accent: var(--accent);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  padding: 1.5rem 0.75rem 0.5rem 0;
-  color: var(--foreground);
+  display: grid;
+  min-width: 8rem;
+  height: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ink);
+  background: var(--paper-high);
+  color: var(--ink);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
   text-decoration: none;
-  font-size: 0.875rem;
-  transition: color 0.15s ease;
 }
 
-.hardware-page__rail-link[data-category="controller"] {
-  --hw-accent: #f0a04b;
-}
-.hardware-page__rail-link[data-category="streaming"] {
-  --hw-accent: #4fd1c5;
-}
-.hardware-page__rail-link[data-category="pc"] {
-  --hw-accent: #9ab0ff;
-}
-.hardware-page__rail-link[data-category="vr"] {
-  --hw-accent: #c792ea;
-}
-.hardware-page__rail-link[data-category="handheld"] {
-  --hw-accent: #5ab0ff;
-}
-
-.hardware-page__rail-link::before {
-  content: "";
-  position: absolute;
-  top: -10px;
-  left: 0;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: var(--hw-accent);
-  border: 3px solid var(--background);
-  box-shadow: 0 0 0 2px var(--hw-accent);
+.hardware-page__rail-link:focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: -3px;
 }
 
 .hardware-page__rail-year {
-  font-family: var(--font-mono, monospace);
-  color: var(--hw-accent);
-  font-size: 1.125rem;
   font-weight: 700;
-}
-
-.hardware-page__rail-link:hover .hardware-page__rail-name,
-.hardware-page__rail-link:focus-visible .hardware-page__rail-name {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .hardware-page__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: 1.25rem;
+  gap: 2rem;
+  counter-reset: inventory;
+}
+
+.hardware-page__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.hardware-page__nav-link {
+  padding: 0.625rem 1rem;
+  background: var(--manila);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
 }

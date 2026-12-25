@@ -1,0 +1,44 @@
+﻿/* Archivo de empresa: mesa oscura y todo el contenido sobre papel. Redefine las variables del tema para que lo que
+   ya las usa (migas, fichas, listas) se lea como tinta sobre papel */
+.archive {
+  --paper: #ebe2cd;
+  --paper-high: #f5efdf;
+  --manila: #d9bd82;
+  --ink: #221c15;
+  --stamp: #8f231c;
+  --foreground: var(--ink);
+  --background: var(--paper);
+  --surface: var(--paper-high);
+  --muted: #55493a;
+  --border: #b3a380;
+  --accent: var(--stamp);
+  --valve-red: var(--stamp);
+  padding-bottom: 4rem;
+  background:
+    radial-gradient(80rem 40rem at 50% 0, rgb(255 214 150 / 0.14), transparent),
+    repeating-linear-gradient(
+      92deg,
+      rgb(0 0 0 / 0.18) 0 2px,
+      transparent 2px 9px
+    ),
+    #241a12;
+  color: var(--ink);
+}
+
+/* Hoja de papel: grano muy suave y sombra de estar sobre la mesa */
+.archive__sheet {
+  position: relative;
+  width: min(100% - 2rem, var(--content-width));
+  margin: 0 auto 2rem;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 3px,
+      rgb(90 70 40 / 0.035) 3px 4px
+    ),
+    var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.4) inset,
+    0 1.5rem 3rem rgb(0 0 0 / 0.5);
+}
