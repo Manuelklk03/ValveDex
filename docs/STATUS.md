@@ -574,6 +574,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Fallos de modelos GoldSrc avisados por Manuel (pendientes, bloqueados: `Half-Life` está vacío en disco):** piezas cromadas en negro (arreglo sin probar en `fix/goldsrc-chrome`), marine mirando al suelo, tentáculo tieso, torretas al revés y modelos sin importar.
 
+**Logotipos de equipo y retratos de cómic (Claude, 2026-12-25, rama `feature/tf-official-logos`):** RED, BLU y los robots usan los logotipos del juego (escudos de PASS Time y logotipo de Mann vs. Machine) y el glifo de Enemigos es un robot de MvM. La Administradora, Miss Pauling, Redmond, Blutarch y Gray Mann tienen retrato recortado de los cómics oficiales (Blood in the Water, Ring of Fired y Blood Brothers), acreditado en `/creditos`. Se corrige la errata «mercenari» del rótulo de las fichas. Comprobado: 359 pruebas, tipos, eslint y capturas a 1440 px de dos fichas. Sin móvil real ni revisión de Codex.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
