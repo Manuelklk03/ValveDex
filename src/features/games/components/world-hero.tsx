@@ -21,6 +21,8 @@ type WorldHeroProps = {
   compact?: boolean;
   // Protagonista propio (el visor 3D de una ficha): ocupa el lado derecho y sustituye al arte del dossier
   aside?: ReactNode;
+  // Fondo propio (el de un apartado) en lugar del del juego
+  backdrop?: string;
 };
 
 // Cabecera del hub de un juego de Half-Life: es el mismo mundo del dossier (material, escena, cartel de techo,
@@ -36,8 +38,10 @@ export function WorldHero({
   label = look.label,
   compact = false,
   aside,
+  backdrop,
 }: WorldHeroProps) {
-  const art = dossierArt[game.id];
+  const base = dossierArt[game.id];
+  const art = base && backdrop ? { ...base, backdrop } : base;
   const titleId = `${game.id}-world-title`;
   const className = [
     styles["game-dossier"],
