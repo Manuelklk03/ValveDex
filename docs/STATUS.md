@@ -568,6 +568,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Cambio RED/BLU y cursor de Team Fortress (Claude, 2026-12-25, rama `feature/tf-team-look`; aviso de Manuel: el azul teñía también al Heavy):** se quita la capa con fusión de color que se pintaba sobre toda la página. El equipo se pinta detrás del contenido (papel de la ficha, lema RELIABLE EXCAVATION DEMOLITION o BUILDERS LEAGUE UNITED, foco y emblema tras el mercenario, fondo y expediente, con barrido al cambiar y sin él con «reducir movimiento»). El cursor es el emblema oficial de Team Fortress 2 (Manuel descartó el redibujado). **Pendiente (petición de Manuel):** en las fichas de personaje, armas que usan y comportamiento de los NPC, con fuente (SDK publicados por Valve).
 
+**Portadas de Saxton Hale (Claude, 2026-12-25, rama `feature/gallery-more`):** tres portadas de cómic de teamfortress.com en su galería. **Pendiente:** Miss Pauling y la Administradora (no se encontró imagen oficial descargable) y escenas de juego dentro de un mapa para armas y personajes sin galería, que requieren abrir los juegos en la pantalla de Manuel.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

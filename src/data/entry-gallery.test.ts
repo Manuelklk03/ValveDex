@@ -32,7 +32,11 @@ describe("galería «En el juego»", () => {
       "400": "portal",
       "620": "portal-2",
     };
-    const wrong = galleryShots.flatMap(({ image, ids }) => {
+    // Solo las capturas de la tienda son de un juego concreto; los cómics no
+    const inStore = galleryShots.filter(({ image }) =>
+      image.source.url.includes("/app/"),
+    );
+    const wrong = inStore.flatMap(({ image, ids }) => {
       const app = image.source.url.match(/app\/(\d+)/)![1];
       return ids
         .filter((id) =>
