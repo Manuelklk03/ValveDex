@@ -25,6 +25,7 @@ type SectionBannerProps = {
   tone?: BannerTone;
   // Variante del dossier del juego: su vocabulario, su material y su detalle propios
   variant?: string;
+  backdrop?: string;
 };
 
 // Rótulo y numeración de cada sala: «Sala 02» en todos los juegos, salvo que el juego tenga su palabra
@@ -65,6 +66,7 @@ export function SectionBanner({
   glyph,
   tone = "dark",
   variant,
+  backdrop,
 }: SectionBannerProps) {
   const voice = (variant && bannerVoices[variant]) || defaultBannerVoice;
   const room =
@@ -84,6 +86,16 @@ export function SectionBanner({
 
   return (
     <section className={className} aria-labelledby={titleId}>
+      {backdrop && (
+        <Image
+          className={styles["section-banner__backdrop"]}
+          src={backdrop}
+          alt=""
+          fill
+          sizes="100vw"
+          priority
+        />
+      )}
       <div className={styles["section-banner__inner"]}>
         <div className={styles["section-banner__text"]}>
           <div className={styles["section-banner__crumbs"]}>{breadcrumb}</div>

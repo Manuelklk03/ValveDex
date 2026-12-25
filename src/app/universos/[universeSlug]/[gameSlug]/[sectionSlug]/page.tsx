@@ -23,6 +23,7 @@ import { GameHero } from "@/features/games/components/game-hero";
 import { SectionBanner } from "@/features/games/components/section-banner";
 import { WorldHero } from "@/features/games/components/world-hero";
 import { getDossierLook } from "@/features/games/dossier-looks";
+import { getSectionBackdrops } from "@/features/games/get-section-backdrops";
 import {
   isWorldUniverse,
   resolveTheme,
@@ -186,6 +187,7 @@ export default async function SectionPage({
   );
 
   const teams = getSelectableTeams(game.id);
+  const backdrop = getSectionBackdrops(game.id)[section.id];
   const items = data.kind === "entries" ? data.entries : [];
   const presentation = getSectionPresentation(game.id, section.id);
   const titles = groupTitles[section.id === "enemies" ? "rival" : "own"];
@@ -313,6 +315,7 @@ export default async function SectionPage({
           breadcrumb={breadcrumb}
           tone={theme.banner}
           variant={look.variant}
+          backdrop={backdrop}
           previews={items.flatMap(({ entry }) => {
             const image = getEntryThumbnail(entry, game.id);
             return image ? [image] : [];
@@ -323,6 +326,7 @@ export default async function SectionPage({
           game={game}
           look={look}
           compact
+          backdrop={backdrop}
           title={section.name}
           summary={section.description}
           label={game.name}
@@ -338,11 +342,7 @@ export default async function SectionPage({
             compact
             name={section.name}
             summary={section.description}
-            art={
-              dossierArt[game.id]?.backdrop
-                ? { backdrop: dossierArt[game.id].backdrop, icons: [] }
-                : undefined
-            }
+            art={backdrop ? { backdrop, icons: [] } : undefined}
             specs={specs}
             breadcrumb={breadcrumb}
           />
