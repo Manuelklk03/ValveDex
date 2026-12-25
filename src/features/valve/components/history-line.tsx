@@ -8,6 +8,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
+import type { MediaAsset } from "@/domain/media-asset";
 import type { Milestone } from "@/domain/milestone";
 import type {
   MilestoneGame,
@@ -27,7 +28,7 @@ export type HistoryMilestone = Milestone & {
   // El juego cuyo lanzamiento es el hito, con su portada y su hub
   game?: MilestoneGame;
   // Foto del primer dispositivo o persona que nombra, para los hitos sin foto ni portada
-  picture?: { src: string; width: number; height: number };
+  picture?: MediaAsset;
 };
 
 type HistoryLineProps = {
@@ -212,14 +213,36 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
                 />
               </Link>
             ) : milestone.picture ? (
-              <Image
-                src={milestone.picture.src}
-                alt=""
-                width={milestone.picture.width}
-                height={milestone.picture.height}
-                sizes="(min-width: 56rem) 28rem, 90vw"
-                className={styles["history-line__picture"]}
-              />
+              <figure className={styles["history-line__photo"]}>
+                <Image
+                  src={milestone.picture.src}
+                  alt={milestone.picture.alt}
+                  width={milestone.picture.width}
+                  height={milestone.picture.height}
+                  sizes="(min-width: 56rem) 28rem, 90vw"
+                  className={styles["history-line__picture"]}
+                />
+                <figcaption className={styles["history-line__photo-credit"]}>
+                  Foto: {milestone.picture.credit} ·{" "}
+                  {milestone.picture.licenseUrl ? (
+                    <a
+                      href={milestone.picture.licenseUrl}
+                      className={styles["history-line__source-link"]}
+                    >
+                      {milestone.picture.license}
+                    </a>
+                  ) : (
+                    milestone.picture.license
+                  )}{" "}
+                  ·{" "}
+                  <a
+                    href={milestone.picture.source.url}
+                    className={styles["history-line__source-link"]}
+                  >
+                    Fuente
+                  </a>
+                </figcaption>
+              </figure>
             ) : (
               <span
                 className={styles["history-line__numeral"]}

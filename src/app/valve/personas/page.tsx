@@ -19,6 +19,12 @@ export default function ValvePeoplePage() {
     role: person.role,
     area: getPersonArea(person),
     photo: person.image?.src,
+    // Las fotos CC exigen autor y licencia junto a la imagen
+    credit: person.image
+      ? [person.image.credit?.split(";")[0], person.image.license]
+          .filter(Boolean)
+          .join(", ")
+      : undefined,
   }));
 
   return (

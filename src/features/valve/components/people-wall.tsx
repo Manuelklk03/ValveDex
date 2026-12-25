@@ -14,6 +14,7 @@ export type WallPerson = {
   role: string;
   area: PersonArea;
   photo?: string;
+  credit?: string;
 };
 
 type Filter = PersonArea | "all";
@@ -95,6 +96,11 @@ export function PeopleWall({ people }: { people: WallPerson[] }) {
               </Link>
             </h2>
             <p className={styles["people-wall__role"]}>{person.role}</p>
+            {person.credit && (
+              <p className={styles["people-wall__credit"]}>
+                Foto: {person.credit}
+              </p>
+            )}
             <p className={styles["people-wall__id"]} aria-hidden="true">
               {person.id}
             </p>
