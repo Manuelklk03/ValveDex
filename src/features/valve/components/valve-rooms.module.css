@@ -89,7 +89,7 @@
 .valve-room__paper {
   display: grid;
   align-content: center;
-  height: 18rem;
+  min-height: 18rem;
   margin: 0 1rem -1.5rem;
   padding: 1.25rem 1.5rem 4rem;
   overflow: hidden;
@@ -184,7 +184,8 @@
   justify-items: center;
   align-content: start;
   gap: 0.1875rem;
-  width: 9rem;
+  flex: 0 1 9rem;
+  min-width: 0;
   padding-bottom: 0.375rem;
   overflow: hidden;
   border-radius: 0.5rem;
@@ -210,13 +211,20 @@
   color: #fff;
   font-weight: 800;
   letter-spacing: 0.3em;
+  text-indent: 0.3em;
 }
 
 .valve-room__badges img {
-  width: 5.5rem;
-  height: 5.5rem;
+  width: min(5.5rem, 100% - 0.75rem);
+  height: auto;
+  aspect-ratio: 1;
   margin-top: 0.375rem;
   object-fit: cover;
+}
+
+.valve-room__badges li > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .valve-room__badges strong {
@@ -345,5 +353,45 @@
 @media (prefers-reduced-motion: reduce) {
   .valve-room__paper {
     transition: none;
+  }
+}
+
+@media (max-width: 26rem) {
+  .valve-room__paper {
+    margin-inline: 0.25rem;
+    padding-inline: 0.75rem;
+  }
+
+  .valve-room__clients {
+    gap: 0.375rem;
+  }
+
+  .valve-room__clients li {
+    min-width: 0;
+    padding-inline: 0.375rem;
+    font-size: 0.6875rem;
+  }
+
+  .valve-room__clients span {
+    margin-inline: -0.375rem;
+    padding-inline: 0.375rem;
+  }
+
+  .valve-room__clients strong {
+    font-size: 0.75rem;
+  }
+}
+
+/* En el móvil no se solapan: cada crédito se lee entero */
+@media (max-width: 34rem) {
+  .valve-room__badges {
+    gap: 0.25rem;
+  }
+
+  .valve-room__badges li,
+  .valve-room__badges li + li,
+  .valve-room__badges li + li + li {
+    margin-left: 0;
+    rotate: none;
   }
 }
