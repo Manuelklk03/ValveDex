@@ -198,6 +198,16 @@ export default async function GamePage({
       )}
 
       <div className={styles["game-page__content"]}>
+        {trailers.length + youtube.length > 0 && (
+          <section
+            className={styles["game-page__videos"]}
+            aria-labelledby="videos"
+          >
+            <h2 id="videos">Vídeos</h2>
+            <VideoList trailers={trailers} youtube={youtube} />
+          </section>
+        )}
+
         <StatStrip stats={stats} />
 
         {!look && (
@@ -283,15 +293,6 @@ export default async function GamePage({
           </section>
         )}
       </div>
-      {trailers.length + youtube.length > 0 && (
-        <section
-          className={styles["game-page__videos"]}
-          aria-labelledby="videos"
-        >
-          <h2 id="videos">Vídeos</h2>
-          <VideoList trailers={trailers} youtube={youtube} />
-        </section>
-      )}
     </main>
   );
 }

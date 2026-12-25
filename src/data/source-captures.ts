@@ -925,6 +925,22 @@ const captures: SourceCapture[] = [
     model3d: true,
   },
   {
+    entryId: "cs-team-t",
+    gameId: "counter-strike-source",
+    folder: "cstrike",
+    model: "player/t_phoenix",
+    width: 373,
+    height: 930,
+  },
+  {
+    entryId: "cs-team-ct",
+    gameId: "counter-strike-source",
+    folder: "cstrike",
+    model: "player/ct_urban",
+    width: 370,
+    height: 929,
+  },
+  {
     entryId: "cs-char-phoenix-connexion",
     gameId: "counter-strike-source",
     folder: "cstrike",
