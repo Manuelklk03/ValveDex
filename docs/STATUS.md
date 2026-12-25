@@ -601,6 +601,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 13. Counter-Strike: faltan Arctic Avengers y Guerrilla en todos los juegos; los rehenes con selector de modelos.
 14. Valve por dentro (no la intro 3D): mejorar el índice de `/valve`, la historia (más detalle en el selector de épocas, diseño más profesional y otro fondo en lugar de los negros con cintas), personas y sus fichas, y hardware (fotos que faltan, página y fichas).
 
+**Valve como archivo de empresa y Steam por épocas (Claude, 2026-12-25, ramas `feature/valve-inside-archive` y `feature/steam-client`; PR #287 y #288 abiertas, sin fusionar hasta que Manuel las vea):** `/valve` pasa a ser un archivo de empresa con identidad Valve, carpetas y nuevas vistas (#287; a Manuel le gusta esta dirección); `/valve/steam` se ambienta como el cliente de Steam, época a época (#288, aún sin valorar por Manuel). Arreglos de móvil: carpetas y sello sin recortes, y la página de Steam ya no se ensancha. Comprobado: `npm run check` (361 pruebas) el 2026-12-25 en `feature/steam-client`. Sin `npm run build` local, sin capturas a 360 px de estas dos revisadas en esta sesión y sin revisión de Codex de #288. **Fusión de las PR #262 a #286:** en marcha con un script (hasta #268 fusionadas al escribir esto); #287 y #288 quedan fuera. **Entorno (2026-12-25):** Codex responde (0.177.4, sesión iniciada), `gh` autenticado y Node 24.21.0. **Pendiente de Manuel:** correo de `/colaborar` y color del ojo de P-body (está naranja; él dijo verde).
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
