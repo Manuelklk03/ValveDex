@@ -272,3 +272,19 @@
     transition: none;
   }
 }
+
+.valve-room__credit {
+  position: absolute;
+  inset: auto 1rem 0.5rem;
+  z-index: 1;
+  margin: 0;
+  color: var(--room-muted);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.valve-room__credit a {
+  color: var(--room-ink);
+  text-decoration: underline;
+}

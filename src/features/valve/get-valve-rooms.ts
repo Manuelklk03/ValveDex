@@ -1,4 +1,5 @@
 import { getGameCover } from "@/data/game-covers";
+import type { MediaAsset } from "@/domain/media-asset";
 import { getSteamEras } from "./get-steam-eras";
 import { getMilestoneGame } from "./get-valve-links";
 import { getValveHardware } from "./get-valve-hardware";
@@ -9,8 +10,8 @@ import type { ValveRoom } from "./components/valve-rooms";
 // Las cuatro salas de Valve con sus recuentos reales: las usan /valve y la portada
 export function getValveRooms(): ValveRoom[] {
   // Cuatro fotos reales por sala para el índice
-  const four = (images: ({ src: string } | undefined)[]) =>
-    images.flatMap((image) => (image ? [image.src] : [])).slice(0, 4);
+  const four = (images: (MediaAsset | undefined)[]) =>
+    images.flatMap((image) => (image ? [image] : [])).slice(0, 4);
 
   return [
     {

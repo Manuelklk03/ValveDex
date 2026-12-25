@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { MediaAsset } from "@/domain/media-asset";
 import styles from "./valve-rooms.module.css";
 
 export type ValveRoom = {
@@ -11,7 +12,7 @@ export type ValveRoom = {
   meta: string;
   href: string;
   // Fotos de la sala, decorativas
-  photos: string[];
+  photos: MediaAsset[];
 };
 
 type ValveRoomsProps = {
@@ -32,7 +33,7 @@ export function ValveRooms({ rooms }: ValveRoomsProps) {
             {String(index + 1).padStart(2, "0")}
           </span>
           <div className={styles["valve-room__photos"]} aria-hidden="true">
-            {room.photos.map((src) => (
+            {room.photos.map(({ src }) => (
               <Image
                 key={src}
                 src={src}
@@ -44,6 +45,21 @@ export function ValveRooms({ rooms }: ValveRoomsProps) {
               />
             ))}
           </div>
+          {/* Las fotos CC exigen autor y licencia a la vista */}
+          <p className={styles["valve-room__credit"]}>
+            Imágenes:{" "}
+            {[
+              ...new Set(
+                room.photos.map(({ credit, license }) =>
+                  [credit?.split(/;|, cápsula/)[0], license]
+                    .filter(Boolean)
+                    .join(", "),
+                ),
+              ),
+            ].join(" · ")}
+            {" · "}
+            <Link href="/creditos">Fuentes</Link>
+          </p>
           <div className={styles["valve-room__body"]}>
             <p className={styles["valve-room__kicker"]}>{room.kicker}</p>
             <h2 className={styles["valve-room__title"]}>
