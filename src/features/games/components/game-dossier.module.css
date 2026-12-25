@@ -2401,3 +2401,38 @@
   mask-size: contain;
   opacity: 0.85;
 }
+
+/* Team Fortress 2 con equipo elegido: el papel, el acento, el lema y el emblema son los de ese equipo */
+:global(body:has([data-team-tint="red"])) .game-dossier--team-fortress-2 {
+  --dossier-paper: #efd8c9;
+  --dossier-accent: #9c251f;
+  --corridor-tint: #b8312b;
+  --floor: repeating-linear-gradient(-45deg, #b8312b 0 1rem, #7f1f1b 1rem 2rem);
+  --team-motto: "RELIABLE EXCAVATION DEMOLITION";
+}
+
+:global(body:has([data-team-tint="blu"])) .game-dossier--team-fortress-2 {
+  --dossier-paper: #d6e1ee;
+  --dossier-accent: #24497c;
+  --corridor-tint: #3d6fae;
+  --floor: repeating-linear-gradient(-45deg, #3d6fae 0 1rem, #284d7e 1rem 2rem);
+  --team-motto: "BUILDERS LEAGUE UNITED";
+}
+
+:global(body:has([data-team-tint])) .game-dossier--team-fortress-2::before {
+  background: var(--floor);
+}
+
+:global(body:has([data-team-tint])) .game-dossier--team-fortress-2::after {
+  content: var(--team-motto);
+  position: absolute;
+  inset: auto 0 2.75rem;
+  overflow: hidden;
+  font-size: min(4.4vw, 4rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-align: center;
+  color: color-mix(in srgb, var(--dossier-accent) 9%, transparent);
+  pointer-events: none;
+}

@@ -120,3 +120,17 @@
     white-space: normal;
   }
 }
+
+/* Equipo elegido en Team Fortress: franja y resplandor de su color en el expediente */
+:global(body:has([data-team-tint])) .expediente {
+  border-top: 4px solid var(--team-tint);
+  padding: 1rem 1rem 0;
+  background:
+    url("/images/decor/tf-team-emblem.svg") right -4rem top 3rem / 30rem
+      no-repeat,
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--team-tint) 30%, transparent),
+      transparent 36rem
+    );
+}
