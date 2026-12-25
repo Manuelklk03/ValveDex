@@ -111,6 +111,7 @@ export default async function UniversePage({
             icons: [art.icon],
             model: art.model,
             modelTilt: art.modelTilt,
+            heroWidth: art.heroWidth,
           }
         }
         specs={[

@@ -12,6 +12,8 @@ export type DossierArt = {
   modelRoll?: number;
   // Oscilación en lugar de giro completo, en radianes
   modelSway?: number;
+  // Ancho del dibujo en la cabecera grande, para que uno muy ancho no pise el título
+  heroWidth?: string;
   // Color del icono si no debe ser el del dossier (valor de `background`, admite degradados)
   tint?: string;
   // Alto de la caja de iconos en pantallas anchas, si debe ser menor que el de serie (valor CSS)
@@ -81,7 +83,7 @@ export const dossierArt: Record<string, DossierArt> = {
   },
   // Left 4 Dead: la Witch al activar el dossier; el Jockey en la segunda parte. Texturas a 512 px
   "left-4-dead": {
-    icons: [lineIcons["l4d-tank"]],
+    icons: [lineIcons["left-4-dead"]],
     tint: "#e9e2d0",
     iconsOpacity: 0.8,
     model: "/models/universes/l4d-witch.glb",

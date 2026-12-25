@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { DossierArt } from "@/data/dossier-art";
 import styles from "./game-hero.module.css";
 
@@ -118,7 +118,11 @@ export function GameHero({
       <div className={styles["game-hero__veil"]} aria-hidden="true" />
 
       {art && (
-        <div className={styles["game-hero__icons"]} aria-hidden="true">
+        <div
+          className={styles["game-hero__icons"]}
+          style={{ "--hero-icons-width": art.heroWidth } as CSSProperties}
+          aria-hidden="true"
+        >
           {art.icons.map((icon) => (
             <div
               key={icon.src}

@@ -50,7 +50,7 @@
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-  width: min(44%, 30rem);
+  width: var(--hero-icons-width, min(44%, 30rem));
   pointer-events: none;
 }
 
@@ -81,7 +81,7 @@
   right: max(1rem, calc((100% - var(--content-width)) / 2));
   bottom: 3rem;
   z-index: -1;
-  width: min(44%, 30rem);
+  width: var(--hero-icons-width, min(44%, 30rem));
 }
 
 .game-hero--model .game-hero__icon {

@@ -177,6 +177,7 @@ export type UniverseArt = {
   icon: LineIcon;
   model?: string;
   modelTilt?: number;
+  heroWidth?: string;
 };
 
 // Logotipos oficiales que la lista de universos y el archivero usan en lugar del emblema dibujado (alto entre ancho; `original`: se pinta con
@@ -242,7 +243,8 @@ export const universeArt: Record<string, UniverseArt> = {
   },
   "left-4-dead": {
     accent: universePalettes["left-4-dead"].accent,
-    icon: lineIcons["left-4-dead"],
+    icon: lineIcons["l4d-tank"],
+    heroWidth: "min(30%, 24rem)",
   },
   portal: {
     accent: universePalettes.portal.accent,
