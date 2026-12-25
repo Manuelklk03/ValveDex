@@ -1021,15 +1021,15 @@ const teamCaptures: {
   width: number;
   height: number;
 }[] = [
-  { entryId: "tf-scout", team: "blu", width: 298, height: 850 },
-  { entryId: "tf-soldier", team: "blu", width: 400, height: 850 },
-  { entryId: "tf-pyro", team: "blu", width: 338, height: 850 },
-  { entryId: "tf-demoman", team: "blu", width: 368, height: 850 },
-  { entryId: "tf-heavy", team: "blu", width: 456, height: 850 },
-  { entryId: "tf-engineer", team: "blu", width: 384, height: 850 },
-  { entryId: "tf-medic", team: "blu", width: 360, height: 850 },
-  { entryId: "tf-sniper", team: "blu", width: 352, height: 850 },
-  { entryId: "tf-spy", team: "blu", width: 324, height: 850 },
+  { entryId: "tf-scout", team: "blu", width: 578, height: 930 },
+  { entryId: "tf-soldier", team: "blu", width: 608, height: 930 },
+  { entryId: "tf-pyro", team: "blu", width: 637, height: 854 },
+  { entryId: "tf-demoman", team: "blu", width: 505, height: 930 },
+  { entryId: "tf-heavy", team: "blu", width: 580, height: 916 },
+  { entryId: "tf-engineer", team: "blu", width: 460, height: 930 },
+  { entryId: "tf-medic", team: "blu", width: 736, height: 930 },
+  { entryId: "tf-sniper", team: "blu", width: 462, height: 930 },
+  { entryId: "tf-spy", team: "blu", width: 383, height: 930 },
 ];
 
 function toImages(capture: SourceCapture, name: string) {
