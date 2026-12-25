@@ -614,3 +614,12 @@
   border-radius: 0 0 1.5rem 1.5rem;
   color: var(--era-muted);
 }
+
+/* Sin esto la lista deslizante ensancha toda la página en el móvil */
+.steam-page__era-inner {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.steam-page__frame {
+  min-width: 0;
+}
