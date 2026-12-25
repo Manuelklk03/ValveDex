@@ -1,6 +1,8 @@
 import type { EntryRelation } from "@/domain/entry-relation";
+import { tfWeaponUsers } from "./tf-weapon-users";
 
 export const entryRelations: EntryRelation[] = [
+  ...tfWeaponUsers,
   { fromId: "crowbar", toId: "gordon-freeman", type: "used-by" },
   { fromId: "gordon-freeman", toId: "black-mesa-inbound", type: "found-in" },
   // Mismo personaje con otro modelo y otra cara en Half-Life 2: cada versión es su propia ficha
