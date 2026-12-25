@@ -93,6 +93,7 @@ import { withModelVariants } from "./model-variants";
 import { withTfcCaptures } from "./tfc-captures";
 import { withWikiScreenshots } from "./wiki-screenshots";
 import { withChapterCaptures } from "./chapter-captures";
+import { withNpcBehavior } from "./hl2-npc-behavior";
 
 const baseEntries: Entry[] = [
   ...halfLifeChapters,
@@ -252,7 +253,8 @@ const extraAppearances = {
   ...halfLife2EpisodeAppearances,
 };
 
-export const entries: Entry[] = baseEntries.map((entry) => {
+export const entries: Entry[] = baseEntries.map((rawEntry) => {
+  const entry = withNpcBehavior(rawEntry);
   const extra = extraAppearances[entry.id];
 
   const captured = withChapterCaptures(
