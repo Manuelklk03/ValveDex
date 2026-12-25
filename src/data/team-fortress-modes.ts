@@ -1,3 +1,4 @@
+import type { EntryImages } from "@/domain/entry";
 import type { Entry } from "@/domain/entry";
 import type { Source } from "@/domain/source";
 
@@ -9,6 +10,29 @@ const tf2: Source = {
   kind: "wiki",
 };
 
+// Logotipo de un equipo, sacado de los archivos del juego
+function teamLogo(
+  file: string,
+  alt: string,
+  width: number,
+  height: number,
+): EntryImages {
+  return {
+    original: {
+      src: `/images/teams/${file}.webp`,
+      alt,
+      width,
+      height,
+      source: {
+        title: "Team Fortress 2 en Steam (archivos del juego)",
+        url: "https://store.steampowered.com/app/440/Team_Fortress_2/",
+        kind: "official",
+      },
+      credit: "Logotipo del juego (Team Fortress 2)",
+      license: "Material del juego © Valve",
+    },
+  };
+}
 const only = [{ gameId: "team-fortress-2" }];
 
 function mode(id: string, slug: string, name: string, summary: string): Entry {
@@ -120,6 +144,7 @@ const tf2Teams: Entry[] = [
       "Reliable Excavation Demolition: la empresa de Redmond Mann y uno de los dos equipos enfrentados en los mapas de Team Fortress 2.",
     appearances: [
       {
+        images: teamLogo("tf-red", "Escudo del equipo RED", 388, 435),
         gameId: "team-fortress-2",
         summary:
           "Reliable Excavation Demolition, la empresa de Redmond Mann. Los mercenarios de RED se enfrentan a los de BLU en los mapas de cada modo.",
@@ -136,6 +161,7 @@ const tf2Teams: Entry[] = [
       "Builders' League United: la empresa de Blutarch Mann y el otro equipo enfrentado en los mapas de Team Fortress 2.",
     appearances: [
       {
+        images: teamLogo("tf-blu", "Escudo del equipo BLU", 476, 383),
         gameId: "team-fortress-2",
         summary:
           "Builders' League United, la empresa de Blutarch Mann. Los mercenarios de BLU se enfrentan a los de RED en los mapas de cada modo.",
@@ -152,6 +178,7 @@ const tf2Teams: Entry[] = [
       "El ejército de Gray Mann: los robots que los jugadores combaten en el modo cooperativo Mann vs. Machine.",
     appearances: [
       {
+        images: teamLogo("tf-robots", "Logotipo de Mann vs. Machine", 508, 157),
         gameId: "team-fortress-2",
         summary:
           "Los robots de Gray Mann, rivales de los jugadores en el modo cooperativo Mann vs. Machine. Los jugadores no pueden elegirlos.",
