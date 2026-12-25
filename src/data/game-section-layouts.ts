@@ -145,10 +145,22 @@ const left4Dead: SectionLayoutItem[] = [
   easterEggs,
 ];
 
+// Sin easter eggs documentados con fuente, el juego no tiene el apartado
+const withoutEasterEggs = (items: SectionLayoutItem[]) =>
+  items.filter((item) => item !== easterEggs);
+
 export const gameSectionLayouts: Record<string, SectionLayoutItem[]> = {
-  "team-fortress-classic": teamFortress(false),
+  "team-fortress-classic": withoutEasterEggs(teamFortress(false)),
   "team-fortress-2": teamFortress(true),
-  "left-4-dead": left4Dead,
+  "left-4-dead": withoutEasterEggs(left4Dead),
+  "half-life-dreamcast": [
+    lore,
+    { id: "maps" },
+    { id: "weapons" },
+    { id: "characters" },
+    { id: "enemies" },
+    trivia,
+  ],
   "left-4-dead-2": left4Dead,
   "counter-strike": counterStrike("Unidades", false),
   "counter-strike-source": counterStrike("Unidades", false),

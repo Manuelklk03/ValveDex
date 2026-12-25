@@ -88,6 +88,7 @@ import { counterStrikeConditionZeroEntries } from "./counter-strike-condition-ze
 import { expansionAppearances } from "./expansion-appearances";
 import { withSourceCaptures } from "./source-captures";
 import { withGoldsrcCaptures } from "./goldsrc-captures";
+import { withPortAppearances } from "./port-appearances";
 import { withTfcCaptures } from "./tfc-captures";
 import { withWikiScreenshots } from "./wiki-screenshots";
 import { withChapterCaptures } from "./chapter-captures";
@@ -266,5 +267,5 @@ export const entries: Entry[] = baseEntries.map((entry) => {
   );
 
   // Al final: rellena solo lo que no tiene imagen y lo hereda entre expansiones
-  return withGoldsrcCaptures(captured);
+  return withPortAppearances(withGoldsrcCaptures(captured));
 });

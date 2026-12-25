@@ -35,6 +35,22 @@ const svenSteam: Source = {
 
 export const svenCoOpEntries: Entry[] = [
   {
+    id: "sven-snark-secondary",
+    slug: "sven-guino-del-snark",
+    name: "El guiño del Snark en el manual",
+    category: "easter-eggs",
+    summary:
+      "En la lista de armas del manual oficial, el disparo secundario del Snark figura como «None, or is it? ;)»: ninguno… ¿o sí?",
+    appearances: sven,
+    sources: [
+      {
+        title: "Manual de Sven Co-op: armas",
+        url: "https://svencoop.com/manual/weapons.html",
+        kind: "official",
+      },
+    ],
+  },
+  {
     id: "sven-first-release",
     slug: "sven-primera-version",
     name: "La primera versión, en enero de 1999",
