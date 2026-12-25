@@ -601,6 +601,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 13. Counter-Strike: faltan Arctic Avengers y Guerrilla en todos los juegos; los rehenes con selector de modelos.
 14. Valve por dentro (no la intro 3D): mejorar el índice de `/valve`, la historia (más detalle en el selector de épocas, diseño más profesional y otro fondo en lugar de los negros con cintas), personas y sus fichas, y hardware (fotos que faltan, página y fichas).
 
+**Poses de Counter-Strike 1.6 y Chell de Portal (Claude, 2026-12-25, rama `feature/cs16-chell-poses`, sin PR):** los nueve modelos de jugador de `cstrike` (Arctic Avengers, Guerrilla, Elite Crew, GIGN, GSG-9, Phoenix Connexion, SAS, SEAL Team 6 y VIP) y los bandos CT y T salen apuntando con la secuencia `ref_aim_*` de su arma de `p_*.mdl` (conversor `goldsrc-anim-to-glb.mjs` con `ANIM` y `ATTACH`, banco de capturas temporal fuera del repositorio). El rehén sale en `fear1` con sus dos pieles. Chell de Portal 1 sale con `idle_PORTALGUN` de `Chell_animations` y el `w_portalgun` en su `weapon_bone`. **Límites:** el reparto de armas por facción es elección mía (SAS con AWP, GIGN con FAMAS, SEAL con M4A1, Phoenix con AK-47, VIP con USP…) y no está contrastado con el juego; CT y T repiten la imagen de SEAL y Phoenix, y el rehén base y la variante 1 son la misma piel, como antes; `portal_aimmatrix` es aditiva y no se pudo usar, así que Chell no apunta, la lleva en las manos; Chell va descalza con los muelles de las botas, como en el modelo; sin móvil real ni teclado completo.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
