@@ -98,4 +98,6 @@
 .game-page__videos {
   display: grid;
   gap: 1rem;
+  width: min(60rem, 100% - 2rem);
+  margin: 2.5rem auto;
 }
