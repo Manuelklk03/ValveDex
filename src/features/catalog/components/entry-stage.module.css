@@ -204,3 +204,19 @@
   outline: 1px solid color-mix(in srgb, var(--stage-tint) 35%, transparent);
   outline-offset: 0.25rem;
 }
+
+/* Mercenario con equipo elegido: foco y emblema del equipo detrás del modelo */
+:global(body:has([data-team-tint]))
+  .entry-stage[data-category="characters"]
+  .entry-stage__viewer {
+  padding: 0.75rem;
+  border: 2px solid var(--team-tint);
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      color-mix(in srgb, var(--team-tint) 85%, #fff),
+      transparent 68%
+    ),
+    url("/images/decor/tf-team-emblem.svg") center 30% / 120% no-repeat,
+    color-mix(in srgb, var(--team-tint) 45%, #14110d);
+}

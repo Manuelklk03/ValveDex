@@ -145,17 +145,58 @@ body:has([data-world-home]) > footer {
     pointer;
 }
 
-/* Color del equipo elegido en Team Fortress: tiñe la página sin estorbar los clics */
+/* Equipo elegido en Team Fortress: se pinta detrás del contenido, para no teñir modelos ni capturas */
 body:has([data-team-tint]) [data-universe]::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: -1;
   pointer-events: none;
-  /* La fusión «color» cambia el tono sin tocar la luminosidad: el contraste del texto no varía */
-  mix-blend-mode: color;
-  opacity: 0.42;
-  background: var(--team-tint);
+  background:
+    url("/images/decor/tf-team-emblem.svg") right -6rem bottom -6rem / 34rem
+      no-repeat,
+    radial-gradient(
+      ellipse at 50% 0,
+      color-mix(in srgb, var(--team-tint) 55%, transparent),
+      transparent 70%
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--team-tint) 12%, transparent) 0 2rem,
+      transparent 2rem 4rem
+    ),
+    color-mix(in srgb, var(--team-tint) 20%, transparent);
+}
+
+/* Un nombre de animación por equipo: así el barrido se repite en cada cambio */
+@media (prefers-reduced-motion: no-preference) {
+  body:has([data-team-tint="red"]) [data-universe]::after {
+    animation: team-wipe-red 450ms ease-out both;
+  }
+
+  body:has([data-team-tint="blu"]) [data-universe]::after {
+    animation: team-wipe-blu 450ms ease-out both;
+  }
+}
+
+@keyframes team-wipe-red {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes team-wipe-blu {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
 }
 
 body:has([data-team-tint="red"]) {
