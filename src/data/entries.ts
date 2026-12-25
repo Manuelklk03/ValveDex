@@ -87,6 +87,7 @@ import { portalEntries } from "./portal-expansion";
 import { counterStrikeConditionZeroEntries } from "./counter-strike-condition-zero";
 import { expansionAppearances } from "./expansion-appearances";
 import { withSourceCaptures } from "./source-captures";
+import { withGoldsrcCaptures } from "./goldsrc-captures";
 import { withTfcCaptures } from "./tfc-captures";
 import { withWikiScreenshots } from "./wiki-screenshots";
 import { withChapterCaptures } from "./chapter-captures";
@@ -252,7 +253,7 @@ const extraAppearances = {
 export const entries: Entry[] = baseEntries.map((entry) => {
   const extra = extraAppearances[entry.id];
 
-  return withChapterCaptures(
+  const captured = withChapterCaptures(
     withWikiScreenshots(
       withTfcCaptures(
         withSourceCaptures(
@@ -263,4 +264,7 @@ export const entries: Entry[] = baseEntries.map((entry) => {
       ),
     ),
   );
+
+  // Al final: rellena solo lo que no tiene imagen y lo hereda entre expansiones
+  return withGoldsrcCaptures(captured);
 });
