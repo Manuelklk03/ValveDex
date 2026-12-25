@@ -88,7 +88,40 @@ const gameShot = (file: string, caption: string, ids: string[]) =>
     "Material del juego © Valve",
   );
 
+// Portadas de los cómics de Saxton Hale publicadas por Valve en la web de Team Fortress 2
+function comicShot(file: string, caption: string): Shot {
+  return {
+    caption,
+    ids: ["tf-char-saxton-hale"],
+    image: {
+      src: `/images/gallery/comics/${file}.webp`,
+      alt: "Portada de un cómic de Saxton Hale",
+      width: 600,
+      height: 850,
+      source: {
+        title: "Cómics en la web de Team Fortress 2",
+        url: "https://www.teamfortress.com/comics.php",
+        kind: "official",
+      },
+      credit: "Portada de cómic de Team Fortress 2",
+      license: "Material promocional © Valve",
+    },
+  };
+}
+
 export const galleryShots: Shot[] = [
+  comicShot(
+    "hale-jungle",
+    "«Jungle Brawl»: Saxton Hale se abre paso a cuchilladas contra un gorila.",
+  ),
+  comicShot(
+    "hale-girls",
+    "«Girl's Adventure»: Hale, de jefe de exploradoras, frente a unos osos.",
+  ),
+  comicShot(
+    "hale-mild",
+    "«Mildly Thrilling Tales»: un salto sobre una tortuga que huye con un disco de hockey.",
+  ),
   storeShot(
     "220",
     "220-10",
