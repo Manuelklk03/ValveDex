@@ -1,4 +1,4 @@
-﻿.valve-hero {
+.valve-hero {
   padding-top: 1.5rem;
 }
 
@@ -20,7 +20,36 @@
   text-transform: uppercase;
 }
 
+.valve-hero__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.valve-hero__brand strong {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: 1.75rem;
+  font-stretch: 125%;
+  letter-spacing: 0.04em;
+}
+
+.valve-hero__wheel {
+  width: 2.5rem;
+  color: var(--valve-orange);
+}
+
+.valve-hero__watermark {
+  position: absolute;
+  top: 1rem;
+  right: -3rem;
+  width: 22rem;
+  color: var(--valve-orange);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
 .valve-hero__inner {
+  position: relative;
   display: grid;
   gap: 2rem 3rem;
   align-items: center;
@@ -90,6 +119,9 @@
   position: absolute;
   right: 1.5rem;
   bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.25rem 0.875rem;
   border: 3px solid var(--stamp);
   color: var(--stamp);
@@ -99,6 +131,15 @@
   opacity: 0.55;
   rotate: -8deg;
   pointer-events: none;
+}
+
+.valve-hero__stamp svg {
+  width: 1.5rem;
+}
+
+.valve-hero__sheet {
+  overflow: hidden;
+  border-top: 0.5rem solid var(--valve-orange);
 }
 
 @media (min-width: 56rem) {

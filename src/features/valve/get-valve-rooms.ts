@@ -1,4 +1,5 @@
-﻿import { getSteamEras } from "./get-steam-eras";
+import { getGameCover } from "@/data/game-covers";
+import { getSteamEras } from "./get-steam-eras";
 import { getValveHardware } from "./get-valve-hardware";
 import { getValveMilestones } from "./get-valve-milestones";
 import { getValvePeople } from "./get-valve-people";
@@ -7,14 +8,19 @@ import type { ValveRoom } from "./components/valve-rooms";
 // Las cuatro salas de Valve con sus recuentos reales: las usan /valve y la portada
 export function getValveRooms(): ValveRoom[] {
   const milestones = getValveMilestones();
-  const first = Math.min(...milestones.map((milestone) => milestone.year));
-  const last = Math.max(...milestones.map((milestone) => milestone.year));
-  // Un año por barra, también los que no tienen hitos
-  const counts = Array.from({ length: last - first + 1 }, (_, i) => ({
-    year: first + i,
-    count: milestones.filter((milestone) => milestone.year === first + i)
-      .length,
-  }));
+  // Cuatro lanzamientos que marcan la cronología
+  const shots = (
+    [
+      ["half-life", 1998],
+      ["half-life-2", 2004],
+      ["portal", 2007],
+      ["half-life-alyx", 2020],
+    ] as const
+  ).map(([gameId, year]) => ({ year, image: getGameCover(gameId)! }));
+  const people = getValvePeople();
+  const badges = people
+    .flatMap(({ name, role, image }) => (image ? [{ name, role, image }] : []))
+    .slice(0, 3);
   const device = getValveHardware().find((item) => item.id === "valve-index");
 
   return [
@@ -26,7 +32,7 @@ export function getValveRooms(): ValveRoom[] {
         "De los antiguos empleados de Microsoft a Half-Life, Steam y Steam Deck: los hitos de la empresa, año a año, con su fuente.",
       meta: `${milestones.length} hitos`,
       href: "/valve/historia",
-      visual: { kind: "years", counts },
+      visual: { kind: "timeline", shots },
     },
     {
       id: "people",
@@ -34,11 +40,12 @@ export function getValveRooms(): ValveRoom[] {
       title: "Gente",
       summary:
         "Fundadores, guionistas y diseñadores: las personas clave de Valve y lo que hicieron.",
-      meta: `${getValvePeople().length} personas`,
+      meta: `${people.length} personas`,
       href: "/valve/personas",
       visual: {
-        kind: "names",
-        names: getValvePeople().map((person) => person.name),
+        kind: "badges",
+        people: badges,
+        more: people.length - badges.length,
       },
     },
     {
@@ -62,6 +69,7 @@ export function getValveRooms(): ValveRoom[] {
       visual: {
         kind: "steam",
         eras: getSteamEras().map((era) => ({
+          id: era.id,
           name: era.name,
           years: `${era.yearFrom}–${era.yearTo ?? "hoy"}`,
         })),

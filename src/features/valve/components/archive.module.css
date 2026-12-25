@@ -1,4 +1,4 @@
-﻿/* Archivo de empresa: mesa oscura y todo el contenido sobre papel. Redefine las variables del tema para que lo que
+/* Archivo de empresa: mesa oscura y todo el contenido sobre papel. Redefine las variables del tema para que lo que
    ya las usa (migas, fichas, listas) se lea como tinta sobre papel */
 .archive {
   --paper: #ebe2cd;
@@ -6,6 +6,7 @@
   --manila: #d9bd82;
   --ink: #221c15;
   --stamp: #8f231c;
+  --valve-orange: #c2491d;
   --foreground: var(--ink);
   --background: var(--paper);
   --surface: var(--paper-high);

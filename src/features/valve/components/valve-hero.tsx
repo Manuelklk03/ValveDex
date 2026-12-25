@@ -1,4 +1,5 @@
-﻿import type { ReactNode } from "react";
+import type { ReactNode } from "react";
+import { ValveWheel } from "@/components/ui/valve-wheel";
 import archive from "./archive.module.css";
 import styles from "./valve-hero.module.css";
 import { ValveNav } from "./valve-nav";
@@ -30,9 +31,13 @@ export function ValveHero({
         className={`${archive.archive__sheet} ${styles["valve-hero__sheet"]}`}
       >
         <p className={styles["valve-hero__letterhead"]}>
-          <span>Valve Corporation</span>
+          <span className={styles["valve-hero__brand"]}>
+            <ValveWheel className={styles["valve-hero__wheel"]} />
+            <strong>VALVE</strong> Corporation
+          </span>
           <span>Archivo · Bellevue, Washington</span>
         </p>
+        <ValveWheel className={styles["valve-hero__watermark"]} />
         <div
           className={[
             styles["valve-hero__inner"],
@@ -51,7 +56,8 @@ export function ValveHero({
           {media && <div className={styles["valve-hero__media"]}>{media}</div>}
         </div>
         <span className={styles["valve-hero__stamp"]} aria-hidden="true">
-          Archivado
+          <ValveWheel />
+          Valve · Archivado
         </span>
       </div>
     </header>

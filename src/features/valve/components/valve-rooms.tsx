@@ -1,15 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ValveWheel } from "@/components/ui/valve-wheel";
 import { STEAM_PATH } from "@/data/steam-logo";
 import type { MediaAsset } from "@/domain/media-asset";
 import styles from "./valve-rooms.module.css";
 
 // Lo que enseña cada sala junto a su texto: un solo elemento propio de su tema
 export type ValveRoomVisual =
-  | { kind: "years"; counts: { year: number; count: number }[] }
-  | { kind: "names"; names: string[] }
+  | { kind: "timeline"; shots: { year: number; image: MediaAsset }[] }
+  | {
+      kind: "badges";
+      people: { name: string; role: string; image: MediaAsset }[];
+      more: number;
+    }
   | { kind: "device"; image: MediaAsset }
-  | { kind: "steam"; eras: { name: string; years: string }[] };
+  | {
+      kind: "steam";
+      eras: { id: string; name: string; years: string }[];
+    };
 
 export type ValveRoom = {
   id: "history" | "steam" | "hardware" | "people";
@@ -26,30 +34,42 @@ type ValveRoomsProps = {
   rooms: ValveRoom[];
 };
 
+// Autor y licencia de cada foto, en pequeño
+const credit = (image: MediaAsset) =>
+  `${image.credit?.split(";")[0]} · ${image.license}`;
+
 function Visual({ visual }: { visual: ValveRoomVisual }) {
-  if (visual.kind === "years") {
+  if (visual.kind === "timeline") {
     return (
-      <div className={styles["valve-room__years"]} aria-hidden="true">
-        <ol>
-          {visual.counts.map(({ year, count }) => (
-            <li key={year} style={{ height: `${0.5 + count * 1.25}rem` }} />
-          ))}
-        </ol>
-        <p>
-          <span>{visual.counts[0]?.year}</span>
-          <span>{visual.counts.at(-1)?.year}</span>
-        </p>
-      </div>
+      <ol className={styles["valve-room__timeline"]} aria-hidden="true">
+        {visual.shots.map(({ year, image }) => (
+          <li key={year}>
+            <Image src={image.src} alt="" width={100} height={150} />
+            <span>{year}</span>
+          </li>
+        ))}
+      </ol>
     );
   }
 
-  if (visual.kind === "names") {
+  if (visual.kind === "badges") {
     return (
-      <ul className={styles["valve-room__names"]} aria-hidden="true">
-        {visual.names.map((name) => (
-          <li key={name}>{name}</li>
-        ))}
-      </ul>
+      <>
+        <ul className={styles["valve-room__badges"]}>
+          {visual.people.map(({ name, role, image }) => (
+            <li key={name}>
+              <span className={styles["valve-room__badge-brand"]}>VALVE</span>
+              <Image src={image.src} alt="" width={96} height={96} />
+              <strong>{name}</strong>
+              <span>{role}</span>
+              <small>{credit(image)}</small>
+            </li>
+          ))}
+        </ul>
+        <p className={styles["valve-room__more"]}>
+          + {visual.more} expedientes más
+        </p>
+      </>
     );
   }
 
@@ -65,27 +85,26 @@ function Visual({ visual }: { visual: ValveRoomVisual }) {
           height={image.height}
           sizes="(min-width: 64rem) 34rem, 100vw"
         />
-        <figcaption>
-          {image.credit?.split(";")[0]} · {image.license}
-        </figcaption>
+        <figcaption>{credit(image)}</figcaption>
       </figure>
     );
   }
 
   return (
-    <div className={styles["valve-room__steam"]} aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d={STEAM_PATH} />
-      </svg>
-      <ol>
-        {visual.eras.map((era) => (
-          <li key={era.name}>
-            <strong>{era.years}</strong>
-            {era.name}
-          </li>
-        ))}
-      </ol>
-    </div>
+    <ol className={styles["valve-room__clients"]} aria-hidden="true">
+      {visual.eras.map((era) => (
+        <li key={era.id} data-era={era.id}>
+          <span>
+            <svg viewBox="0 0 24 24">
+              <path d={STEAM_PATH} />
+            </svg>
+            Steam
+          </span>
+          <strong>{era.years}</strong>
+          {era.name}
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -100,6 +119,7 @@ export function ValveRooms({ rooms }: ValveRoomsProps) {
           className={`${styles["valve-room"]} ${styles[`valve-room--${room.id}`]}`}
         >
           <div className={styles["valve-room__body"]}>
+            <ValveWheel className={styles["valve-room__wheel"]} />
             <p className={styles["valve-room__kicker"]}>{room.kicker}</p>
             <h2 className={styles["valve-room__title"]}>
               <Link href={room.href} className={styles["valve-room__link"]}>

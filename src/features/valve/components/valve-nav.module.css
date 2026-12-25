@@ -1,4 +1,4 @@
-﻿/* Pestañas de carpeta: la de la sala abierta se funde con la hoja */
+/* Pestañas de carpeta: la de la sala abierta se funde con la hoja */
 .valve-nav__list {
   display: flex;
   gap: 0.25rem;
@@ -25,7 +25,8 @@
 }
 
 .valve-nav__link[aria-current="page"] {
-  background: #ebe2cd;
+  background: #c2491d;
+  color: #fff;
 }
 
 .valve-nav__link:focus-visible {
