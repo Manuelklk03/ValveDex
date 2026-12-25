@@ -35,8 +35,9 @@ function box(
 
 export const ammoBoxes = {
   "9mm": box("9mm", "Cargador de 9 mm", 1, 559, 331),
+  "9mm-box": box("9mm-box", "Caja grande de 9 mm", 1, 478, 455),
   "357": box("357", "Caja de .357", 1, 390, 470),
-  "9mm-ar": box("9mm-ar", "Cargador de 9 mm para el MP5", 1, 577, 270),
+  "9mm-ar": box("9mm-ar", "Cargador de 9 mm del MP5", 1, 577, 270),
   "ar-grenade": box("ar-grenade", "Granadas del lanzagranadas", 1, 366, 404),
   buckshot: box("buckshot", "Caja de cartuchos de escopeta", 1, 405, 481),
   bolts: box("bolts", "Virotes de ballesta", 1, 511, 178),
@@ -63,9 +64,10 @@ export const ammoBoxes = {
 // Cajas que recoge cada arma en el juego. Se asigna por ficha y no por el texto de «Munición», que es ambiguo.
 // Las armas que no usan caja (las que se lanzan o se recargan solas) no figuran
 export const weaponAmmo: Record<string, (keyof typeof ammoBoxes)[]> = {
-  "glock-17": ["9mm"],
+  // La pistola y el MP5 comparten la munición de 9 mm: cualquiera de las tres sirve para las dos
+  "glock-17": ["9mm", "9mm-ar", "9mm-box"],
   "colt-python": ["357"],
-  mp5: ["9mm-ar", "ar-grenade"],
+  mp5: ["9mm", "9mm-ar", "9mm-box", "ar-grenade"],
   "spas-12": ["buckshot"],
   crossbow: ["bolts"],
   rpg: ["rocket"],
