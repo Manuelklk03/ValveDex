@@ -28,9 +28,32 @@ const variants: [string, string, string, string, [number, number][]][] = [
 ];
 
 // Renders sueltos y capturas oficiales que no salen de un solo modelo. Con varias, se pasan de una a otra
-type Kind = "render" | "capture";
+type Kind = "render" | "capture" | "art";
 
 const listed: [string, string, Kind, [string, number, number][]][] = [
+  [
+    "l4d2-ceda-worker-infected",
+    "left-4-dead-2",
+    "capture",
+    [["l4d2-ceda-worker-infected-left-4-dead-2", 576, 684]],
+  ],
+  [
+    "portal-character-cave-johnson",
+    "portal-2",
+    "art",
+    [
+      ["portal-character-cave-johnson-portal-2-v1", 548, 720],
+      ["portal-character-cave-johnson-portal-2-v2", 548, 720],
+      ["portal-character-cave-johnson-portal-2-v3", 548, 720],
+      ["portal-character-cave-johnson-portal-2-v4", 548, 720],
+    ],
+  ],
+  [
+    "portal-character-caroline",
+    "portal-2",
+    "art",
+    [["portal-character-caroline-portal-2", 250, 420]],
+  ],
   [
     "portal-character-wheatley",
     "portal-2",
@@ -91,6 +114,7 @@ const listed: [string, string, Kind, [string, number, number][]][] = [
 
 const credits: Record<Kind, (label: string) => string> = {
   render: (label) => `Render propio del modelo del juego (${label})`,
+  art: (label) => `Retrato pintado que aparece en ${label}`,
   capture: (label) => `Captura oficial de ${label} en Steam`,
 };
 
