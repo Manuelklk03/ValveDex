@@ -601,6 +601,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 13. Counter-Strike: faltan Arctic Avengers y Guerrilla en todos los juegos; los rehenes con selector de modelos.
 14. Valve por dentro (no la intro 3D): mejorar el índice de `/valve`, la historia (más detalle en el selector de épocas, diseño más profesional y otro fondo en lugar de los negros con cintas), personas y sus fichas, y hardware (fotos que faltan, página y fichas).
 
+**Armas y comportamiento de los NPC de Half-Life 2 (Claude, 2026-12-25, rama `feature/npc-behavior`; punto 8 de la lista de Manuel):** `src/data/hl2-npc-behavior.ts` añade a 24 fichas notas con las armas que el código del NPC reconoce y 1 a 3 rasgos de comportamiento, con el archivo concreto de `source-sdk-2013` (`src/game/server`) como fuente oficial: Protección Civil, soldado y élite Combine, Strider, cañonera, zombis rápido, clásico y venenoso, headcrab clásico, hormiga león y guardián, manhack, rollermine, escáner, torreta, nave de transporte, zombine, Hunter, vortigaunt solitario, Alyx, Barney y d0g. Sin cifras de salud ni daño. Comprobado: 362 pruebas (1 nueva), eslint, prettier, tipos y `npm run build`; capturas a 1440 y 360 px de dos fichas sin desborde. **Límites:** sin cubrir francotirador, escáner blindado, helicóptero cazador, headcrab rápido, hormiga león obrera (ya tenía su ataque), Kleiner, Eli, Breen, G-Man, Mossman y Grigori (sus archivos no aportan armas ni conducta comprobable, o no están claros en el código); los valores por defecto del Hunter vienen del código y el juego los puede sobrescribir; sin revisión de Codex.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
