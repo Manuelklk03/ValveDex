@@ -5,6 +5,8 @@ export type AmmoBox = { name: string; image: MediaAsset };
 const games = {
   1: { label: "Half-Life", path: "70/HalfLife" },
   2: { label: "Half-Life 2", path: "220/HalfLife_2" },
+  tf: { label: "Team Fortress 2", path: "440/Team_Fortress_2" },
+  l4d: { label: "Left 4 Dead", path: "500/Left_4_Dead" },
 };
 
 function box(
@@ -59,8 +61,51 @@ export const ammoBoxes = {
   ),
   "hl2-bolts": box("hl2-bolts", "Virotes de ballesta", 2, 398, 295),
   "hl2-rocket": box("hl2-rocket", "Cohete", 2, 373, 258),
+  "tf-small": box("tf-small", "Paquete pequeño de munición", "tf", 550, 493),
+  "tf-medium": box("tf-medium", "Paquete mediano de munición", "tf", 589, 464),
+  "tf-large": box("tf-large", "Paquete grande de munición", "tf", 364, 566),
+  "l4d-pile": box("l4d-pile", "Montón de munición", "l4d", 447, 224),
 } satisfies Record<string, AmmoBox>;
 
+// En Team Fortress 2 todas las armas con munición recargan de los mismos paquetes
+const tfPacks = ["tf-small", "tf-medium", "tf-large"] as const;
+const tfWeapons = [
+  "tf-minigun",
+  "tf-rocket-launcher",
+  ...[
+    "scattergun",
+    "pistol",
+    "shotgun",
+    "direct-hit",
+    "flamethrower",
+    "backburner",
+    "flare-gun",
+    "grenade-launcher",
+    "stickybomb-launcher",
+    "natascha",
+    "syringe-gun",
+    "sniper-rifle",
+    "huntsman",
+    "smg",
+    "revolver",
+  ].map((id) => `tf-weapon-${id}`),
+];
+
+// Armas principales de Left 4 Dead: las pistolas tienen munición infinita
+const l4dWeapons = [
+  "l4d-pump-shotgun",
+  "l4d-auto-shotgun",
+  "l4d-hunting-rifle",
+  "l4d-assault-rifle",
+  "l4d-submachine-gun",
+  "l4d2-chrome-shotgun",
+  "l4d2-combat-shotgun",
+  "l4d2-sniper-rifle",
+  "l4d2-ak-47",
+  "l4d2-sg552",
+  "l4d2-desert-rifle",
+  "l4d2-silenced-smg",
+];
 // Cajas que recoge cada arma en el juego. Se asigna por ficha y no por el texto de «Munición», que es ambiguo.
 // Las armas que no usan caja (las que se lanzan o se recargan solas) no figuran
 export const weaponAmmo: Record<string, (keyof typeof ammoBoxes)[]> = {
@@ -84,4 +129,6 @@ export const weaponAmmo: Record<string, (keyof typeof ammoBoxes)[]> = {
   "hl2-shotgun": ["hl2-buckshot"],
   "hl2-crossbow": ["hl2-bolts"],
   "hl2-rpg": ["hl2-rocket"],
+  ...Object.fromEntries(tfWeapons.map((id) => [id, [...tfPacks]])),
+  ...Object.fromEntries(l4dWeapons.map((id) => [id, ["l4d-pile" as const]])),
 };
