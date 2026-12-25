@@ -6,6 +6,7 @@ import type { Game } from "@/domain/game";
 import type { DossierLook } from "../dossier-looks";
 import { transitionByLook } from "../dossier-transitions";
 import { getSectionPreviews } from "../get-game-overview";
+import { getSectionGlyphs } from "../get-section-glyphs";
 import { getGameYearLabel } from "../get-game-year-label";
 import { getTf2Classes } from "../get-tf2-classes";
 import { getSectionStatuses } from "../get-section-statuses";
@@ -40,9 +41,16 @@ export function GameDossier({
   // Half-Life es un pasillo de Black Mesa: cada apartado es una puerta con la foto real de sus fichas
   const corridor = universeSlug === "half-life";
   const previews = corridor ? getSectionPreviews(game.id, statuses) : {};
-  // Escena de reserva para las puertas sin foto: la captura del dossier. Decay no tiene captura propia (el juego no
-  // está instalado) y repetir la cara de otra ficha en todas las puertas se veía peor que el color liso
-  const sceneSrc = art?.backdrop;
+  // Las puertas sin foto propia (lore, curiosidades…) enseñan el icono de su apartado: repetir la misma captura en
+  // varias puertas las hacía indistinguibles
+  const glyphs = corridor
+    ? getSectionGlyphs(
+        statuses.map(({ section }) => section.id),
+        undefined,
+        game.id,
+        universeSlug,
+      )
+    : {};
   // Portal tiene su gesto: dos portales que siguen el cursor por el dossier
   const portals = universeSlug === "portal";
   // Team Fortress: entrada por las puertas de reaparición y, en TF2, el selector de clase
@@ -159,10 +167,8 @@ export function GameDossier({
       >
         {statuses.map(({ section, entryNames, isAvailable, label }, index) => {
           const preview = previews[section.id];
-          // Sin foto propia (lore, curiosidades…), la puerta enseña la escena del juego en vez de quedar vacía
-          const doorSrc =
-            preview?.thumbnail?.src ??
-            (corridor && isAvailable ? sceneSrc : undefined);
+          const doorSrc = preview?.thumbnail?.src;
+          const glyph = doorSrc ? undefined : glyphs[section.id];
           const doorIsCapture = preview ? preview.isCapture : true;
           return (
             <li
@@ -181,6 +187,17 @@ export function GameDossier({
                     fill
                     sizes="(min-width: 64rem) 14vw, 45vw"
                     className={styles["game-dossier__door-image"]}
+                  />
+                </span>
+              )}
+              {glyph && (
+                <span
+                  className={styles["game-dossier__door"]}
+                  aria-hidden="true"
+                >
+                  <span
+                    className={styles["game-dossier__door-glyph"]}
+                    style={{ maskImage: `url(${glyph.src})` }}
                   />
                 </span>
               )}
