@@ -46,7 +46,7 @@ export const dossierArt: Record<string, DossierArt> = {
     backdrop: "/images/entries/hl2-highway-17-half-life-2.webp",
     icons: [lineIcons["gordon-hl2"], lineIcons["c17-skull"]],
     model: "/models/universes/hl2-gravity-gun.glb",
-    modelTilt: 0.5,
+    modelSway: 0.55,
   },
   "half-life-2-episode-one": {
     backdrop:

@@ -2391,3 +2391,13 @@
   --plate-ink: #07121c;
   --floor: linear-gradient(90deg, #1c3a55, #6ab6ff 50%, #1c3a55);
 }
+
+.game-dossier__door-glyph {
+  position: absolute;
+  inset: 16% 14% 46%;
+  background: #e9eef2;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  opacity: 0.85;
+}

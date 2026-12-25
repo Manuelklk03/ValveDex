@@ -31,8 +31,8 @@ const DEPTH = 1.5;
 const PULL = 0.65;
 // Hueco que abren los cajones de debajo del abierto, para que se puedan seguir pulsando
 const GAP = 0.22;
-// Las portadas pueden sobresalir un poco del mueble: con ocho juegos, dentro quedarían diminutas
-const COVER_SPAN = 3.6;
+// Las portadas no salen del mueble: más a la izquierda quedaban bajo la columna de texto y no se podían pulsar
+const COVER_SPAN = 3;
 const STEEL = "#39414b";
 const STEEL_DARK = "#232a33";
 
