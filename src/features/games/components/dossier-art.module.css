@@ -65,8 +65,9 @@
 }
 
 .dossier-art__icon:nth-child(2) {
-  height: 72%;
-  margin-top: 1rem;
+  height: var(--art-second-height, 72%);
+  background: var(--art-second-tint, var(--art-tint, var(--dossier-accent)));
+  margin-top: var(--art-second-offset, 1rem);
 }
 
 .dossier-art__model {

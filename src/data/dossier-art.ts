@@ -12,6 +12,10 @@ export type DossierArt = {
   modelRoll?: number;
   // Oscilación en lugar de giro completo, en radianes
   modelSway?: number;
+  // Los dos dibujos al mismo tamaño y alineados, en vez del segundo más pequeño
+  iconsEven?: boolean;
+  // Color propio del segundo dibujo
+  secondTint?: string;
   // Ancho del dibujo en la cabecera grande, para que uno muy ancho no pise el título
   heroWidth?: string;
   // Color del icono si no debe ser el del dossier (valor de `background`, admite degradados)
@@ -57,6 +61,12 @@ export const dossierArt: Record<string, DossierArt> = {
   "half-life-2-episode-two": {
     backdrop: "/images/entries/ep2-riding-shotgun-half-life-2-episode-two.webp",
     icons: [lineIcons.hunter, lineIcons.antlion],
+    // Verde de cazador y ámbar de hormiga león, los dos al mismo tamaño
+    tint: "#14663a",
+    secondTint: "#a85400",
+    iconsOpacity: 0.9,
+    iconsEven: true,
+    iconsHeight: "15rem",
     model: "/models/universes/ep2-hunter.glb",
   },
   "half-life-alyx": {

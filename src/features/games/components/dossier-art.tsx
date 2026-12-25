@@ -177,8 +177,11 @@ export function DossierArt({
       style={
         {
           "--art-tint": art.tint,
+          "--art-second-tint": art.secondTint,
           "--art-icons-height": art.iconsHeight,
           "--art-icons-opacity": art.iconsOpacity,
+          "--art-second-height": art.iconsEven ? "100%" : undefined,
+          "--art-second-offset": art.iconsEven ? "0" : undefined,
         } as CSSProperties
       }
       aria-hidden="true"

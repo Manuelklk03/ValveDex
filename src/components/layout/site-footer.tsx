@@ -19,6 +19,9 @@ export function SiteFooter() {
             <Link href="/creditos" className={styles["site-footer__link"]}>
               Créditos y fuentes
             </Link>
+            <Link href="/colaborar" className={styles["site-footer__link"]}>
+              Proponer una corrección
+            </Link>
           </nav>
           <BackToTop />
         </div>
