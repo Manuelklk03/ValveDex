@@ -558,6 +558,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Lista de Manuel del 2026-12-25 (Claude, PRs #262 a la de `feature/contribute-and-ep-fixes`):** hecho: puertas del dosier sin capturas repetidas, portadas del cajón pulsables, Gravity Gun y zombine legibles, colores de Episode Two, 70 renders GoldSrc y página `/colaborar`. **Pendiente antes de la 1.0:** (1) modelos Source en su pose de reposo; (2) armas de Global Offensive y Counter-Strike 2; (3) fotos propias de Decay desde fuentes en internet; (4) apartados en «Próximamente»; (5) animación de aparición distinta por parada y entorno de la parada de Steam; (6) galería de fotos con pie en fichas de armas, personajes y mapas; (7) ampliar textos y datos con fuentes; (8) decidir el correo de `/colaborar`.
 
+**Cajas de munición en las fichas de armas (Claude, 2026-12-25, rama `feature/ammo-boxes`; petición de Manuel):** sección «Munición» antes de «Datos» con 18 renders propios de las cajas (10 de Half-Life y Opposing Force, 8 de Half-Life 2), asignadas por ficha en `src/data/ammo.ts` y acreditadas en `/creditos`. Comprobado: 357 pruebas, tipos y la ficha del MP5 a 1440 y 390 px sin desborde. **Límites:** faltan Counter-Strike, Team Fortress, Left 4 Dead, Portal y Alyx (no instalado, pendiente de foto); sin móvil real.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
