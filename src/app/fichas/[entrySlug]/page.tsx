@@ -16,7 +16,9 @@ import type { EntryAppearance } from "@/domain/entry";
 import type { Entry, EntryCategory } from "@/domain/entry";
 import Image from "next/image";
 import { ammoBoxes, weaponAmmo, weaponAmmoAlso } from "@/data/ammo";
+import { VideoList } from "@/components/ui/video-list";
 import { dossierArt } from "@/data/dossier-art";
+import { meetTheTeam } from "@/data/videos";
 import { entryGallery } from "@/data/entry-gallery";
 import { EntryHero } from "@/features/catalog/components/entry-hero";
 import { EntryMedia } from "@/features/catalog/components/entry-media";
@@ -538,6 +540,8 @@ export default async function EntryPage({
       ))}
     </ul>
   );
+  const meet = meetTheTeam[entry.id];
+
   // Secciones del expediente, todas a la vista: lo que la ficha sabe está en la página, no tras botones
   const sections: ExpedienteSection[] = [
     ...(levelsBody
@@ -552,6 +556,15 @@ export default async function EntryPage({
       : []),
     ...(ammo.length > 0
       ? [{ id: "municion", label: "Munición", content: ammoBody }]
+      : []),
+    ...(meet
+      ? [
+          {
+            id: "video",
+            label: "Vídeo",
+            content: <VideoList youtube={[meet]} />,
+          },
+        ]
       : []),
     ...(gallery.length > 0
       ? [{ id: "en-el-juego", label: "En el juego", content: galleryBody }]
