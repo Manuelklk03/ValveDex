@@ -570,6 +570,10 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Portadas de Saxton Hale (Claude, 2026-12-25, rama `feature/gallery-more`):** tres portadas de cómic de teamfortress.com en su galería. **Pendiente:** Miss Pauling y la Administradora (no se encontró imagen oficial descargable) y escenas de juego dentro de un mapa para armas y personajes sin galería, que requieren abrir los juegos en la pantalla de Manuel.
 
+**Vídeos (Claude, 2026-12-25, rama `feature/videos`):** «Meet the Team» en la ficha de cada mercenario de Team Fortress 2 (YouTube sin cookies) y sección «Vídeos» en 11 juegos con los tráileres de la tienda de Steam (Global Offensive, del canal de Valve). Los tráileres de Steam son HLS: Chrome y Safari los reproducen; en Firefox queda el enlace a la tienda.
+
+**Fallos de modelos GoldSrc avisados por Manuel (pendientes, bloqueados: `Half-Life` está vacío en disco):** piezas cromadas en negro (arreglo sin probar en `fix/goldsrc-chrome`), marine mirando al suelo, tentáculo tieso, torretas al revés y modelos sin importar.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

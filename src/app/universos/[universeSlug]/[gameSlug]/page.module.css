@@ -94,3 +94,10 @@
 .game-page__meta-muted {
   color: var(--muted);
 }
+
+.game-page__videos {
+  display: grid;
+  gap: 1rem;
+  width: min(72rem, 100% - 2rem);
+  margin: 3rem auto;
+}

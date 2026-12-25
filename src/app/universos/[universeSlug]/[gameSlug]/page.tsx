@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { VideoList } from "@/components/ui/video-list";
 import { dossierArt } from "@/data/dossier-art";
+import { gameTrailers, youtubeTrailers } from "@/data/videos";
 import { ChapterStrip } from "@/features/games/components/chapter-strip";
 import { GameHero } from "@/features/games/components/game-hero";
 import { SectionPortal } from "@/features/games/components/section-portal";
@@ -80,6 +82,9 @@ export default async function GamePage({
   const previews = getSectionPreviews(game.id, statuses);
   const stats = getGameStats(game.id, statuses);
   const chapterShots = getChapterShots(game.id);
+
+  const trailers = gameTrailers.filter((video) => video.gameId === game.id);
+  const youtube = youtubeTrailers.filter((video) => video.gameId === game.id);
 
   const baseGame = game.baseGameId ? getGameById(game.baseGameId) : undefined;
   const mods = getModsByGame(game.id);
@@ -278,6 +283,15 @@ export default async function GamePage({
           </section>
         )}
       </div>
+      {trailers.length + youtube.length > 0 && (
+        <section
+          className={styles["game-page__videos"]}
+          aria-labelledby="videos"
+        >
+          <h2 id="videos">Vídeos</h2>
+          <VideoList trailers={trailers} youtube={youtube} />
+        </section>
+      )}
     </main>
   );
 }
