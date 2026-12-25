@@ -527,6 +527,7 @@ export function ValveStation({
                         <Link
                           id={`station-game-${game.id}`}
                           href={game.href}
+                          data-cover={game.cover}
                           data-elevator={universe.entry}
                           data-elevator-title={game.name}
                           data-elevator-label="Juego"

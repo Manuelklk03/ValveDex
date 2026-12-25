@@ -1,0 +1,16 @@
+.cover-dive {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cover-dive__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 150px;
+  height: 225px;
+  object-fit: cover;
+}
