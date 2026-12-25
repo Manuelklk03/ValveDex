@@ -17,6 +17,7 @@ import type { Entry, EntryCategory } from "@/domain/entry";
 import Image from "next/image";
 import { ammoBoxes, weaponAmmo, weaponAmmoAlso } from "@/data/ammo";
 import { dossierArt } from "@/data/dossier-art";
+import { entryGallery } from "@/data/entry-gallery";
 import { EntryHero } from "@/features/catalog/components/entry-hero";
 import { EntryMedia } from "@/features/catalog/components/entry-media";
 import {
@@ -512,6 +513,31 @@ export default async function EntryPage({
     </ul>
   );
 
+  const gallery = entryGallery[entry.id] ?? [];
+  const galleryBody = (
+    <ul className={styles["entry-page__gallery"]}>
+      {gallery.map(({ image, caption }) => (
+        <li key={image.src}>
+          <figure>
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              sizes="(min-width: 60rem) 24rem, 100vw"
+              className={styles["entry-page__gallery-image"]}
+            />
+            <figcaption className={styles["entry-page__gallery-caption"]}>
+              {caption}
+              <small className={styles["entry-page__ammo-note"]}>
+                {image.credit} · {image.license}
+              </small>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  );
   // Secciones del expediente, todas a la vista: lo que la ficha sabe está en la página, no tras botones
   const sections: ExpedienteSection[] = [
     ...(levelsBody
@@ -526,6 +552,9 @@ export default async function EntryPage({
       : []),
     ...(ammo.length > 0
       ? [{ id: "municion", label: "Munición", content: ammoBody }]
+      : []),
+    ...(gallery.length > 0
+      ? [{ id: "en-el-juego", label: "En el juego", content: galleryBody }]
       : []),
     ...(plainFacts.length > 0 || difficulty
       ? [{ id: "datos", label: "Datos", content: factsBody }]

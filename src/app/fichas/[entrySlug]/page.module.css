@@ -240,3 +240,19 @@
   display: block;
   color: var(--muted);
 }
+
+.entry-page__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+}
+
+.entry-page__gallery-image {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+.entry-page__gallery-caption {
+  margin-top: 0.5rem;
+}
