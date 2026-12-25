@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import archive from "@/features/valve/components/archive.module.css";
 import Image from "next/image";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ValveHero } from "@/features/valve/components/valve-hero";
@@ -64,7 +65,7 @@ export default async function ValvePersonPage({
     people[(index + step + people.length) % people.length];
 
   return (
-    <main>
+    <main className={archive.archive}>
       <ValveHero
         breadcrumb={
           <Breadcrumb

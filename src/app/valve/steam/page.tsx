@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
+import { STEAM_PATH } from "@/data/steam-logo";
+import { ValveNav } from "@/features/valve/components/valve-nav";
 import { SteamEras } from "@/features/valve/components/steam-eras";
 import { getSteamEras } from "@/features/valve/get-steam-eras";
 import styles from "./steam-page.module.css";
@@ -23,6 +25,17 @@ export default function SteamPage() {
     <main className={styles["steam-page"]}>
       <SmoothScroll />
 
+      <div className={styles["steam-page__client"]}>
+        <p className={styles["steam-page__menu"]} aria-hidden="true">
+          <span>Steam</span>
+          <span>Ver</span>
+          <span>Amigos</span>
+          <span>Juegos</span>
+          <span>Ayuda</span>
+        </p>
+        <ValveNav />
+      </div>
+
       <div className={styles["steam-page__intro"]}>
         <Breadcrumb
           items={[
@@ -33,8 +46,12 @@ export default function SteamPage() {
         />
 
         <header className={styles["steam-page__header"]}>
-          <p className={styles["steam-page__eyebrow"]}>Valve</p>
-          <h1 className={styles["steam-page__title"]}>Steam</h1>
+          <h1 className={styles["steam-page__title"]}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={STEAM_PATH} />
+            </svg>
+            Steam
+          </h1>
           <p className={styles["steam-page__lead"]}>
             La plataforma de distribución digital de Valve, contada por épocas.
             Cada una recupera el aspecto del cliente de entonces.

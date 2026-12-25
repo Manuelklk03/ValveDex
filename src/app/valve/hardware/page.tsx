@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import archive from "@/features/valve/components/archive.module.css";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { getValveHardware } from "@/features/valve/get-valve-hardware";
@@ -16,7 +17,7 @@ export default function ValveHardwarePage() {
   const hardwareList = getValveHardware();
 
   return (
-    <main>
+    <main className={archive.archive}>
       <ValveHero
         breadcrumb={
           <Breadcrumb
