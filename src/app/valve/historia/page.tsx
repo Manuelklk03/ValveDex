@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { getMilestoneKind } from "@/features/valve/get-milestone-kind";
+import { getValveHardware } from "@/features/valve/get-valve-hardware";
 import { getValveMilestones } from "@/features/valve/get-valve-milestones";
+import { getValvePeople } from "@/features/valve/get-valve-people";
 import {
   getMilestoneGame,
   getMilestoneLinks,
@@ -15,12 +17,32 @@ export const metadata: Metadata = {
 };
 
 export default function ValveHistoryPage() {
-  const milestones = getValveMilestones().map((milestone) => ({
-    ...milestone,
-    ...getMilestoneKind(milestone.id),
-    links: getMilestoneLinks(milestone),
-    game: getMilestoneGame(milestone.id),
-  }));
+  // Imagen de cada dispositivo y persona, por la ruta de su página
+  const pictures = new Map(
+    [
+      ...getValveHardware().map((item) => ({
+        href: `/valve/hardware/${item.slug}`,
+        image: item.image,
+      })),
+      ...getValvePeople().map((person) => ({
+        href: `/valve/personas/${person.slug}`,
+        image: person.image,
+      })),
+    ].flatMap(({ href, image }) => (image ? [[href, image]] : [])),
+  );
+  const milestones = getValveMilestones().map((milestone) => {
+    const links = getMilestoneLinks(milestone);
+
+    return {
+      ...milestone,
+      ...getMilestoneKind(milestone.id),
+      links,
+      game: getMilestoneGame(milestone.id),
+      picture: links
+        .map((link) => pictures.get(link.href))
+        .find((image) => image !== undefined),
+    };
+  });
 
   return (
     <main>

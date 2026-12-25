@@ -73,9 +73,10 @@ export function PeopleWall({ people }: { people: WallPerson[] }) {
               <Image
                 src={person.photo}
                 alt=""
-                width={112}
-                height={112}
+                width={320}
+                height={400}
                 className={styles["people-wall__portrait"]}
+                sizes="16rem"
               />
             ) : (
               <span

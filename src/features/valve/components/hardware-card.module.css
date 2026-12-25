@@ -212,3 +212,32 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Galería: la foto manda y la tarjeta entera abre la ficha */
+.hardware-card__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: scale 0.35s var(--ease-out, ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hardware-card:hover .hardware-card__image {
+    scale: 1.04;
+  }
+}
+
+.hardware-card__figure {
+  overflow: hidden;
+}
+
+.hardware-card__more {
+  margin-top: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hardware-card__image {
+    transition: none;
+  }
+}

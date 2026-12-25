@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./valve-rooms.module.css";
 
@@ -9,6 +10,8 @@ export type ValveRoom = {
   // Dato corto que se lee de un vistazo («11 hitos», «3 épocas»…)
   meta: string;
   href: string;
+  // Fotos de la sala, decorativas
+  photos: string[];
 };
 
 type ValveRoomsProps = {
@@ -28,6 +31,19 @@ export function ValveRooms({ rooms }: ValveRoomsProps) {
           <span className={styles["valve-room__number"]} aria-hidden="true">
             {String(index + 1).padStart(2, "0")}
           </span>
+          <div className={styles["valve-room__photos"]} aria-hidden="true">
+            {room.photos.map((src) => (
+              <Image
+                key={src}
+                src={src}
+                alt=""
+                width={320}
+                height={400}
+                sizes="12rem"
+                className={styles["valve-room__photo"]}
+              />
+            ))}
+          </div>
           <div className={styles["valve-room__body"]}>
             <p className={styles["valve-room__kicker"]}>{room.kicker}</p>
             <h2 className={styles["valve-room__title"]}>

@@ -299,3 +299,29 @@
   justify-content: space-between;
   gap: 1rem;
 }
+
+/* Especificaciones en losetas: se leen de un vistazo */
+.valve-page__specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+}
+
+.valve-page__spec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  align-content: start;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--valve-red);
+  background: var(--surface);
+}
+
+/* Retrato de la ficha de persona, con el mismo filo que las credenciales */
+.valve-page__portrait-image,
+.valve-page__silhouette {
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--valve-red);
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.45);
+}

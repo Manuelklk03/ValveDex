@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { IndustrialBackdrop } from "@/components/ui/industrial-backdrop";
+import { ValveNav } from "./valve-nav";
 import styles from "./valve-hero.module.css";
 
 type ValveHeroProps = {
@@ -9,23 +9,28 @@ type ValveHeroProps = {
   intro: string;
   // Foto, ficha o imagen que acompaña al texto a la derecha
   media?: ReactNode;
+  // La imagen ocupa media cabecera (fotos de producto)
+  wide?: boolean;
 };
 
-// Cabecera a sangre de las páginas de Valve: fondo industrial con vapor, título grande y, si hay, su imagen
+// Cabecera a sangre de las páginas de Valve: rejilla técnica, título grande, su imagen si la hay y las salas
 export function ValveHero({
   breadcrumb,
   eyebrow,
   title,
   intro,
   media,
+  wide,
 }: ValveHeroProps) {
   return (
     <header className={styles["valve-hero"]}>
-      <IndustrialBackdrop />
+      <span className={styles["valve-hero__mark"]} aria-hidden="true">
+        {title}
+      </span>
       <div
         className={
           media
-            ? styles["valve-hero__inner"]
+            ? `${styles["valve-hero__inner"]} ${wide ? styles["valve-hero__inner--wide"] : ""}`
             : `${styles["valve-hero__inner"]} ${styles["valve-hero__inner--single"]}`
         }
       >
@@ -37,6 +42,7 @@ export function ValveHero({
         </div>
         {media && <div className={styles["valve-hero__media"]}>{media}</div>}
       </div>
+      <ValveNav />
     </header>
   );
 }

@@ -26,6 +26,8 @@ export type HistoryMilestone = Milestone & {
   links: MilestoneLink[];
   // El juego cuyo lanzamiento es el hito, con su portada y su hub
   game?: MilestoneGame;
+  // Foto del primer dispositivo o persona que nombra, para los hitos sin foto ni portada
+  picture?: { src: string; width: number; height: number };
 };
 
 type HistoryLineProps = {
@@ -209,6 +211,15 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
                   className={styles["history-line__cover-image"]}
                 />
               </Link>
+            ) : milestone.picture ? (
+              <Image
+                src={milestone.picture.src}
+                alt=""
+                width={milestone.picture.width}
+                height={milestone.picture.height}
+                sizes="(min-width: 56rem) 28rem, 90vw"
+                className={styles["history-line__picture"]}
+              />
             ) : (
               <span
                 className={styles["history-line__numeral"]}
@@ -248,6 +259,36 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
                 ))}
               </ul>
             )}
+            {sorted.some(
+              (other) => other.year === milestone.year && other !== milestone,
+            ) && (
+              <div className={styles["history-line__same-year"]}>
+                <h3>También en {milestone.year}</h3>
+                <ul>
+                  {sorted
+                    .filter(
+                      (other) =>
+                        other.year === milestone.year && other !== milestone,
+                    )
+                    .map((other) => (
+                      <li key={other.id}>
+                        <button
+                          type="button"
+                          style={
+                            { "--kind-color": other.color } as CSSProperties
+                          }
+                          onClick={() => {
+                            setFilter("all");
+                            setPicked(other.id);
+                          }}
+                        >
+                          {other.title}
+                        </button>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            )}
             <p className={styles["history-line__sources"]}>
               Fuente:{" "}
               {milestone.sources.map((source, i) => (
@@ -268,7 +309,10 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
 
       <div className={styles["history-line__steps"]}>
         <button type="button" onClick={() => move(index - 1)}>
-          ← Anterior
+          <span>← Anterior</span>
+          <small>
+            {visible[(index - 1 + visible.length) % visible.length].title}
+          </small>
         </button>
         {/* Anuncia el hito nuevo a quien lo cambia con estos botones */}
         <span aria-live="polite">
@@ -276,7 +320,8 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
           <span className="sr-only">: {active.title}</span>
         </span>
         <button type="button" onClick={() => move(index + 1)}>
-          Siguiente →
+          <span>Siguiente →</span>
+          <small>{visible[(index + 1) % visible.length].title}</small>
         </button>
       </div>
     </div>
