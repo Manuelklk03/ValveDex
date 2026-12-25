@@ -2277,6 +2277,10 @@
     max-width: calc(100% - min(46%, 38rem) - 2.5rem);
   }
 
+  .game-dossier--stage .game-dossier__header p {
+    max-width: 26rem;
+  }
+
   /* Las migas largas se parten en lugar de pasar por debajo del visor */
   .game-dossier--stage .game-dossier__crumbs > nav {
     width: auto;

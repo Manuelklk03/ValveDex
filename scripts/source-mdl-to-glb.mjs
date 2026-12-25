@@ -753,6 +753,24 @@ for (const [texIndex, g] of groups) {
     const alphaTest = material["$alphatest"] === "1";
     const translucent = material["$translucent"] === "1";
     out.alphaMode = alphaTest ? "MASK" : translucent ? "BLEND" : "OPAQUE";
+    // Infectados de Left 4 Dead 2: la textura no guarda color. El alfa es la luminancia y el color sale de una paleta
+    // (256 x 16). Aproximación: GRADIENT_ROW elige la fila de la ropa; el azul marca la zona de detalle y las cabezas
+    // usan la rampa de piel (izquierda). El motor mezcla además sangre y suciedad, que aquí no se pintan.
+    const palette =
+      material["$gradienttexture"] && readTexture(material["$gradienttexture"]);
+    if (palette) {
+      const ramp = decodeVtf(palette);
+      const head = /head/i.test(name);
+      const cloth = Number(process.env.GRADIENT_ROW ?? 2);
+      for (let p = 0; p < out.rgba.length; p += 4) {
+        const accent = out.rgba[p + 2] > 64;
+        const row = head ? 1 : accent ? 9 : cloth;
+        const [from, to] = head ? [0, 56] : accent ? [64, 255] : [57, 255];
+        const x = from + Math.round((out.rgba[p + 3] / 255) * (to - from));
+        const at = (row * ramp.width + Math.min(ramp.width - 1, x)) * 4;
+        for (let k = 0; k < 3; k++) out.rgba[p + k] = ramp.rgba[at + k];
+      }
+    }
     if (out.alphaMode === "OPAQUE")
       for (let a = 3; a < out.rgba.length; a += 4) out.rgba[a] = 255;
     out.doubleSided = material["$nocull"] === "1" || alphaTest;
