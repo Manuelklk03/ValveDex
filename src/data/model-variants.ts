@@ -1,4 +1,4 @@
-﻿import type { Entry } from "@/domain/entry";
+import type { Entry } from "@/domain/entry";
 import type { MediaAsset } from "@/domain/media-asset";
 
 // Fichas que no son un solo modelo sino varios: [ficha, juego, nombre del juego, tienda, tamaños]
@@ -27,9 +27,8 @@ const variants: [string, string, string, string, [number, number][]][] = [
   ],
 ];
 
-// Imágenes de los infectados de Left 4 Dead. Con varias, se pasan de una a otra. «approx»: el juego colorea a los
-// infectados de la secuela con paletas y el conversor solo lo aproxima
-type Kind = "render" | "approx" | "capture";
+// Imágenes de los infectados de Left 4 Dead. Con varias, se pasan de una a otra
+type Kind = "render" | "capture";
 
 const infected: [string, string, Kind, [string, number, number][]][] = [
   [
@@ -38,7 +37,7 @@ const infected: [string, string, Kind, [string, number, number][]][] = [
     "render",
     [
       ["l4d-common-infected-left-4-dead-v1", 434, 930],
-      ["l4d-common-infected-left-4-dead-v2", 343, 930],
+      ["l4d-common-infected-left-4-dead-v2", 515, 930],
       ["l4d-common-infected-left-4-dead-v3", 444, 930],
       ["l4d-common-infected-left-4-dead-v4", 598, 930],
     ],
@@ -46,44 +45,11 @@ const infected: [string, string, Kind, [string, number, number][]][] = [
   [
     "l4d-common-infected",
     "left-4-dead-2",
-    "approx",
+    "capture",
     [
-      ["l4d-common-infected-left-4-dead-2-v1", 438, 930],
-      ["l4d-common-infected-left-4-dead-2-v2", 346, 930],
-      ["l4d-common-infected-left-4-dead-2-v3", 448, 930],
-      ["l4d-common-infected-left-4-dead-2-v4", 343, 930],
-      ["l4d-common-infected-left-4-dead-2-v5", 430, 930],
+      ["l4d-common-infected-left-4-dead-2-v1", 450, 756],
+      ["l4d-common-infected-left-4-dead-2-v2", 540, 792],
     ],
-  ],
-  [
-    "l4d2-ceda-worker-infected",
-    "left-4-dead-2",
-    "approx",
-    [["l4d2-ceda-worker-infected-left-4-dead-2", 367, 930]],
-  ],
-  [
-    "l4d2-riot-infected",
-    "left-4-dead-2",
-    "approx",
-    [["l4d2-riot-infected-left-4-dead-2", 386, 930]],
-  ],
-  [
-    "l4d2-mud-men",
-    "left-4-dead-2",
-    "approx",
-    [["l4d2-mud-men-left-4-dead-2", 428, 930]],
-  ],
-  [
-    "l4d2-jimmy-gibbs-jr",
-    "left-4-dead-2",
-    "approx",
-    [["l4d2-jimmy-gibbs-jr-left-4-dead-2", 444, 930]],
-  ],
-  [
-    "l4d2-fallen-survivor",
-    "left-4-dead-2",
-    "approx",
-    [["l4d2-fallen-survivor-left-4-dead-2", 432, 930]],
   ],
   [
     "l4d2-clown-infected",
@@ -101,7 +67,7 @@ const infected: [string, string, Kind, [string, number, number][]][] = [
     "l4d-infected-horde",
     "left-4-dead",
     "capture",
-    [["l4d-infected-horde-left-4-dead", 1280, 800]],
+    [["l4d-infected-horde-left-4-dead", 710, 620]],
   ],
   [
     "l4d-infected-horde",
@@ -113,8 +79,6 @@ const infected: [string, string, Kind, [string, number, number][]][] = [
 
 const credits: Record<Kind, (label: string) => string> = {
   render: (label) => `Render propio del modelo del juego (${label})`,
-  approx: (label) =>
-    `Render propio del modelo del juego (${label}), con colores aproximados`,
   capture: (label) => `Captura oficial de ${label} en Steam`,
 };
 
