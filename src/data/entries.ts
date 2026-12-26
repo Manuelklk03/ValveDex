@@ -94,6 +94,7 @@ import { withTfcCaptures } from "./tfc-captures";
 import { withWikiScreenshots } from "./wiki-screenshots";
 import { withChapterCaptures } from "./chapter-captures";
 import { withNpcBehavior } from "./hl2-npc-behavior";
+import { withPortalBehavior } from "./portal-behavior";
 
 const baseEntries: Entry[] = [
   ...halfLifeChapters,
@@ -254,7 +255,7 @@ const extraAppearances = {
 };
 
 export const entries: Entry[] = baseEntries.map((rawEntry) => {
-  const entry = withNpcBehavior(rawEntry);
+  const entry = withPortalBehavior(withNpcBehavior(rawEntry));
   const extra = extraAppearances[entry.id];
 
   const captured = withChapterCaptures(
