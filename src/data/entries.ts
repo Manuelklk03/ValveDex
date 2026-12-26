@@ -93,6 +93,7 @@ import { withModelVariants } from "./model-variants";
 import { withTfcCaptures } from "./tfc-captures";
 import { withWikiScreenshots } from "./wiki-screenshots";
 import { withChapterCaptures } from "./chapter-captures";
+import { withHl1NpcBehavior } from "./hl1-npc-behavior";
 import { withNpcBehavior } from "./hl2-npc-behavior";
 import { withPortalBehavior } from "./portal-behavior";
 
@@ -255,7 +256,9 @@ const extraAppearances = {
 };
 
 export const entries: Entry[] = baseEntries.map((rawEntry) => {
-  const entry = withPortalBehavior(withNpcBehavior(rawEntry));
+  const entry = withPortalBehavior(
+    withNpcBehavior(withHl1NpcBehavior(rawEntry)),
+  );
   const extra = extraAppearances[entry.id];
 
   const captured = withChapterCaptures(
