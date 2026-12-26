@@ -615,6 +615,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Armas y comportamiento de los NPC de Half-Life (Claude, 2026-12-26, rama `feature/hl1-npc-behavior`):** `src/data/hl1-npc-behavior.ts` añade notas a 14 fichas, leídas del Half-Life SDK publicado por Valve (`ValveSoftware/halflife`, `dlls/`), con el archivo como fuente oficial. Revisión de Codex: 4 hallazgos válidos, corregidos (una afirmación sin respaldo, dos repeticiones y una reacción del guardia presentada como fija). Una segunda revisión detectó que la resurrección del vortigaunt está desactivada en el código (`CheckRangeAttack2` devuelve `FALSE` de entrada); la nota lo dice ahora. Comprobado: `npm run check` (364 pruebas); `npm run build` pasa en `main` (`6750334`). **Límites:** sin revisar en el navegador; no cubre Opposing Force ni Blue Shift (su código no está publicado).
 
+**Comportamiento de los infectados de Left 4 Dead (Claude, 2026-12-26, rama `feature/l4d-behavior`):** `src/data/left-4-dead-behavior.ts` añade notas a 7 fichas (infectado común, Hunter, Smoker, Boomer, Tank, Witch y Charger) con Wikipedia como fuente `wiki`, porque Valve no publicó el código. Revisión de Codex sin hallazgos frente a las copias de los dos artículos; la comparación con los resúmenes la hizo Claude. Comprobado: `npm run check` (365 pruebas). **Límites:** Spitter, Jockey, los poco comunes y los supervivientes no tienen notas nuevas (Wikipedia no añade nada a sus resúmenes); sin revisar en el navegador.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
