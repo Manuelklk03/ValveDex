@@ -47,6 +47,8 @@ Las URLs exactas las muestra Render al crear cada servicio. `DOCKERHUB_USERNAME`
 
 ## 3b. Activar los despliegues
 
+**Correo de `/colaborar`:** crea otra variable del repositorio (mismo sitio) llamada `CONTACT_EMAIL` con tu correo. Se pasa como argumento de build a la imagen (`NEXT_PUBLIC_CONTACT_EMAIL`); sin ella, `/colaborar` solo ofrece GitHub. En local va en `.env.local`, que Git ignora.
+
 Los trabajos de despliegue están apagados hasta que crees una **variable del repositorio** (Settings → Secrets and variables → Actions → Variables) llamada `DEPLOY_ENABLED` con el valor `true`. Hazlo cuando Render y los dos entornos estén configurados. Mientras no exista, los trabajos aparecen como «skipped» (no como un despliegue correcto que no ocurrió); una vez activada, si falta el secreto o la URL de un entorno, el trabajo falla.
 
 Producción solo despliega tags con el formato `vX.Y.Z` (por ejemplo `v0.4.0`).
