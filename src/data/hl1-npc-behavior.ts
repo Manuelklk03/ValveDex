@@ -38,7 +38,7 @@ const behaviors: Record<string, NpcBehavior> = {
   vortigaunt: {
     notes: [
       "Ataca con zarpazos; en dificultad difícil, su descarga eléctrica carga más deprisa.",
-      "Su descarga también puede devolver a la vida a un compañero caído: el código crea un vortigaunt nuevo donde estaba el cuerpo.",
+      "El código incluye una rutina para resucitar con la descarga a un compañero caído, pero está desactivada: en el juego no ocurre.",
     ],
     files: ["islave.cpp"],
   },
