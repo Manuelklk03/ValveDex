@@ -611,6 +611,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Fusión de las PR #287 a #291 (Claude, 2026-12-26, por indicación de Manuel: «ves mergeando»):** fusionadas en orden #287 (con la etiqueta `pr-grande`, por superar las 2.000 líneas), #288 (reapuntada a `main`), #289 (poses GoldSrc), #290 (CS 1.6 y Chell) y #291 (armas y comportamiento de NPC de HL2). Conflictos en `docs/STATUS.md` (se conservaron todos los párrafos) y en `goldsrc-capture-list.ts` (tamaños de CS 1.6 de la #290 y de Condition Zero de la #289). `npm run check` pasó en #290 (361 pruebas) y #291 (362) y los cinco checks de GitHub en las cinco PR. **Sin ejecutar** `npm run build` ni revisión visual en local sobre el `main` final. No quedan PR abiertas. Pendientes de Manuel: correo de `/colaborar` y color del ojo de P-body.
 
+**Equipo y comportamiento en Portal (Claude, 2026-12-26, rama `feature/portal-behavior`):** `src/data/portal-behavior.ts` añade notas a Chell (pistola de portales, muelles de talón y qué la mata), GLaDOS (la neurotoxina) y la torreta centinela (letal, hay que desactivarla o evitar su visión; los láseres de James Bond del combate final pasaron en parte a las torretas), todas con Wikipedia como fuente `wiki`: Valve no publicó el código de Portal. Prueba nueva. **Límites:** son pocas notas porque Wikipedia no detalla armas ni conducta; Atlas, P-body, Wheatley, Cave Johnson y los demás juegos no se tocan (sin fuente legible: Fandom y Portal Wiki bloquean las descargas); sin revisión de Codex ni `npm run build` local.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
