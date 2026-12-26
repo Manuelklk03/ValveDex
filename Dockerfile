@@ -19,6 +19,9 @@ COPY . .
 # Va justo antes de compilar para que cambiarlo no invalide las capas anteriores.
 ARG COMMIT_SHA=desconocido
 ENV COMMIT_SHA=$COMMIT_SHA
+# Correo de /colaborar: Next lo incrusta al compilar, así que tiene que llegar como argumento de build.
+ARG NEXT_PUBLIC_CONTACT_EMAIL=
+ENV NEXT_PUBLIC_CONTACT_EMAIL=$NEXT_PUBLIC_CONTACT_EMAIL
 RUN npm run build
 
 # --- Etapa 3: ejecutar ---
