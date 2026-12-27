@@ -651,6 +651,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Rejilla compacta de mapas multijugador (Claude, 2026-12-28, rama `fix/multiplayer-maps-grid`):** las fichas grandes ampliaban las miniaturas de 128 px y la página de mapas de Team Fortress 2 medía 162.000 px en móvil; ahora son una rejilla de nombre, archivo y miniatura (24.700 px), con «Sin imagen» donde el juego no la trae. Comprobado en Chromium a 1440 y 390 px (Team Fortress 2, Half-Life y Opposing Force) sin desborde ni errores de página. **Límites:** sigue siendo una lista larga sin filtro por modo; sin teclado completo ni móvil real.
 
+**Cronología del hardware (Claude, 2026-12-28, rama `feature/hardware-timeline`, PR abierta sin fusionar):** el índice de etiquetas de `/valve/hardware` se sustituye por una regla año a año (también los años sin lanzamientos) con la foto, el nombre y el tipo de cada dispositivo, enlazado a su tarjeta. Comprobado: 369 pruebas y capturas a 1440 y 390 px sin desborde. Revisión de Codex: 1 hallazgo, corregido (lista vacía). **Límites:** en móvil hay que desplazar la regla en horizontal; sin teclado completo ni móvil real.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
