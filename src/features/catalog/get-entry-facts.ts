@@ -61,13 +61,15 @@ export function getEntryFacts(entry: Entry): EntryFact[] {
       ];
     case "maps":
       return [
-        {
-          label: "Capítulo",
-          value:
-            entry.details.chapter === 0
-              ? "Entrenamiento opcional"
-              : String(entry.details.chapter),
-        },
+        entry.details.chapter === undefined
+          ? { label: "Modo", value: "Multijugador" }
+          : {
+              label: "Capítulo",
+              value:
+                entry.details.chapter === 0
+                  ? "Entrenamiento opcional"
+                  : String(entry.details.chapter),
+            },
         { label: "Archivos de mapa", value: entry.details.mapFiles.join(", ") },
         ...(entry.details.designers
           ? [

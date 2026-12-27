@@ -57,6 +57,15 @@ describe("niveles con datos de los mapas del juego", () => {
   });
 });
 
+describe("mapas multijugador", () => {
+  it("no generan niveles", () => {
+    const map = getEntryBySlug("multijugador-crossfire");
+
+    expect(map).toBeDefined();
+    expect(getChapterLevels(map!)).toEqual([]);
+  });
+});
+
 describe("getLevelPage", () => {
   it("enlaza el nivel anterior y el siguiente dentro del capítulo", () => {
     const page = getLevelPage("punto-de-insercion", "d1_trainstation_02");

@@ -643,6 +643,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Enemigos de Half-Life 2 que faltaban (Claude, 2026-12-28, rama `feature/hl2-missing-enemies`):** fichas e imagen en reposo de Stalker, barnacle, ictiosaurio y Consejero, con el Source SDK 2013 (y Wikipedia para el origen del Stalker) como fuente, enlazadas a sus niveles. Los episodios muestran la imagen de Half-Life 2 solo cuando no traen su propio modelo (29 apariciones, 15 de armas). Comprobado: 368 pruebas. Revisión de Codex: 2 hallazgos, corregidos (herencia sin comprobar el modelo y una frase que adelantaba el combate del Consejero). **Límites:** la herencia mira el archivo del modelo, no si un episodio cambia sus texturas; sin revisar en el navegador ni en móvil.
 
+**Mapas multijugador de Half-Life y Opposing Force (Claude, 2026-12-28, rama `feature/multiplayer-maps`):** 44 fichas sacadas de los juegos instalados (19 de Half-Life, 13 de combate y 12 de puntos de control y bandera de Opposing Force), en un bloque «Multijugador» aparte de la campaña. `chapter` pasa a ser opcional: sin él, el mapa no lleva capítulo ni páginas de nivel. Las 12 descripciones de Opposing Force resumen el texto que trae cada mapa; 11 de Half-Life tienen plano cenital. Revisión de Codex: 1 hallazgo, corregido (la página de nivel los presentaba como capítulos). **Límites:** el resto de mapas solo dice su nombre de archivo y va sin imagen; sin revisar en el navegador ni en móvil.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

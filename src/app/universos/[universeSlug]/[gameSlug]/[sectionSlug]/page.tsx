@@ -189,6 +189,12 @@ export default async function SectionPage({
   const teams = getSelectableTeams(game.id);
   const backdrop = getSectionBackdrops(game.id)[section.id];
   const items = data.kind === "entries" ? data.entries : [];
+  // Los mapas sin capítulo son multijugador y van en su propio bloque, después de la campaña
+  const multiplayer = items.filter(
+    ({ entry }) =>
+      entry.category === "maps" && entry.details.chapter === undefined,
+  );
+  const campaign = items.filter((item) => !multiplayer.includes(item));
   const presentation = getSectionPresentation(game.id, section.id);
   const titles = groupTitles[section.id === "enemies" ? "rival" : "own"];
   const groups = groupOrder
@@ -466,7 +472,7 @@ export default async function SectionPage({
             // Registro de incidentes por capítulos en lugar de la rejilla de tarjetas (src/data/section-presentations.ts)
             <ChapterRegister
               items={items.flatMap(({ entry }) =>
-                entry.category === "maps"
+                entry.category === "maps" && entry.details.chapter !== undefined
                   ? [
                       {
                         id: entry.id,
@@ -519,9 +525,26 @@ export default async function SectionPage({
             ))
           ) : (
             <ul className={styles["section-page__entries"]}>
-              {items.map(renderTile)}
+              {campaign.map(renderTile)}
             </ul>
           ))}
+
+        {multiplayer.length > 0 && (
+          <section
+            className={styles["section-page__group"]}
+            aria-labelledby="multiplayer-maps"
+          >
+            <h2
+              id="multiplayer-maps"
+              className={styles["section-page__group-title"]}
+            >
+              Multijugador
+            </h2>
+            <ul className={styles["section-page__entries"]}>
+              {multiplayer.map(renderTile)}
+            </ul>
+          </section>
+        )}
       </div>
     </main>
   );

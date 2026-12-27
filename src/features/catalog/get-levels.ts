@@ -49,7 +49,10 @@ function getGeneratedLinks(chapter: Entry, mapFile: string): LevelLinks {
 
 // Los niveles de un capítulo, en el orden de sus archivos de mapa
 export function getChapterLevels(chapter: Entry): Level[] {
-  if (chapter.category !== "maps") return [];
+  // Un mapa multijugador (sin capítulo) es un solo archivo: no tiene páginas de nivel
+  if (chapter.category !== "maps" || chapter.details.chapter === undefined) {
+    return [];
+  }
 
   const { mapFiles } = chapter.details;
 

@@ -45,7 +45,8 @@ export type WeaponDetails = {
 
 export type MapDetails = {
   // 0 = Hazard Course (entrenamiento opcional, fuera de la numeración del juego)
-  chapter: number;
+  // Sin capítulo: mapa multijugador, fuera de la campaña
+  chapter?: number;
   mapFiles: string[];
   designers?: string[];
 };
