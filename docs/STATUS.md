@@ -647,6 +647,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Puños y Kit de disfraz de Team Fortress 2 (Claude, 2026-12-28, rama `feature/tf2-fists-disguise`):** dos fichas con la imagen de inventario del juego, enlazadas al Heavy y al Spy, con Wikipedia como fuente. Comprobado: 369 pruebas. Codex pidió fuentes específicas por arma; se mantiene la general porque dice ambas cosas y la wiki oficial bloquea las descargas. Sin revisar en el navegador.
 
+**Mapas de Team Fortress 2 (Claude, 2026-12-28, rama `feature/tf2-maps`):** 210 fichas nuevas leídas del juego instalado (nombre, miniatura y, cuando su sello de mapa los da, autores), en una tabla compacta. Los mapas de Team Fortress dejan de tener número de «capítulo» y salen todos en «Multijugador»; la tira «Capítulos» solo muestra campañas. Comprobado: 369 pruebas. Revisión de Codex: 1 hallazgo, corregido (14 autores que no se enlazaban por el archivo). **Límites:** el resumen solo dice modo y archivo; 4 mapas sin miniatura y 3 de prueba quedan fuera; la página de mapas de Team Fortress 2 es muy larga, sin filtro por modo; sin revisar en el navegador ni en móvil.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
