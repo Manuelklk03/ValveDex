@@ -627,6 +627,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Cámara de la intro y segunda optimización (Claude, 2026-12-27, rama `feature/optimize-explore`):** Manuel ve la intro 3D de lado al volver atrás en la web publicada. No se ha reproducido; se limita lo que pueden mover la cámara el puntero, el salto de tiempo entre fotogramas y la posición del recorrido, y la cámara deja de quedarse «lanzada» si la página se oculta antes de su temporizador. **Pendiente de que Manuel lo confirme.** Además, `/explorar` pinta 20 fichas por fila (con el total real) y el visor 3D de la ficha se abre cuando la página ya está quieta, respetando el botón. Dos hallazgos de Codex corregidos.
 
+**Expansiones en reposo (Claude, 2026-12-27, rama `fix/expansion-idle-poses`):** 10 modelos de Opposing Force y Blue Shift vuelven a la imagen de reposo con su arma (tomada del historial) y la pose de acción pasa al selector. Counter-Strike y TFC se dejan apuntando: es la postura con arma de sus modelos de jugador. Revisión de Codex sin hallazgos. **Pendiente:** el mismo repaso en Half-Life 2, Portal y Left 4 Dead.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
