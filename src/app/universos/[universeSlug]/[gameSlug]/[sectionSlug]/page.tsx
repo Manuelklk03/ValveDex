@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isEntryCategory } from "@/domain/entry";
@@ -542,8 +543,43 @@ export default async function SectionPage({
             >
               Multijugador
             </h2>
-            <ul className={styles["section-page__entries"]}>
-              {multiplayer.map(renderTile)}
+            {/* Rejilla compacta: pueden ser cientos y sus miniaturas son pequeñas */}
+            <ul className={styles["section-page__maps"]}>
+              {multiplayer.map(({ entry }) => {
+                const image = getEntryThumbnail(entry, game.id);
+                return (
+                  <li key={entry.id}>
+                    <Link
+                      href={entryHref(entry)}
+                      className={styles["section-page__map-link"]}
+                    >
+                      <span className={styles["section-page__map-frame"]}>
+                        {image ? (
+                          <Image
+                            src={image.src}
+                            alt=""
+                            fill
+                            sizes="(min-width: 48rem) 14rem, 50vw"
+                            className={styles["section-page__map-image"]}
+                          />
+                        ) : (
+                          <span className={styles["section-page__map-missing"]}>
+                            Sin imagen
+                          </span>
+                        )}
+                      </span>
+                      <span className={styles["section-page__map-name"]}>
+                        {entry.name}
+                      </span>
+                      {entry.category === "maps" && (
+                        <span className={styles["section-page__map-file"]}>
+                          {entry.details.mapFiles.join(", ")}
+                        </span>
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         )}

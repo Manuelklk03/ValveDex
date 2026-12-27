@@ -239,3 +239,59 @@
     top: 6rem;
   }
 }
+
+.section-page__maps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.section-page__map-link {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.section-page__map-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.section-page__map-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.section-page__map-image {
+  object-fit: contain;
+}
+
+.section-page__map-link:hover .section-page__map-frame {
+  border-color: var(--accent);
+}
+
+.section-page__map-name {
+  font-weight: 700;
+}
+
+.section-page__map-file {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-family: var(--font-plex-mono, monospace);
+  font-size: 0.75rem;
+}
+
+.section-page__map-missing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}

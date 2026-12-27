@@ -649,6 +649,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Mapas de Team Fortress 2 (Claude, 2026-12-28, rama `feature/tf2-maps`):** 210 fichas nuevas leídas del juego instalado (nombre, miniatura y, cuando su sello de mapa los da, autores), en una tabla compacta. Los mapas de Team Fortress dejan de tener número de «capítulo» y salen todos en «Multijugador»; la tira «Capítulos» solo muestra campañas. Comprobado: 369 pruebas. Revisión de Codex: 1 hallazgo, corregido (14 autores que no se enlazaban por el archivo; la primera corrección no cambió nada y entraron en una PR posterior). **Límites:** el resumen solo dice modo y archivo; 4 mapas sin miniatura y 3 de prueba quedan fuera; la página de mapas de Team Fortress 2 es muy larga, sin filtro por modo; sin revisar en el navegador ni en móvil.
 
+**Rejilla compacta de mapas multijugador (Claude, 2026-12-28, rama `fix/multiplayer-maps-grid`):** las fichas grandes ampliaban las miniaturas de 128 px y la página de mapas de Team Fortress 2 medía 162.000 px en móvil; ahora son una rejilla de nombre, archivo y miniatura (24.700 px), con «Sin imagen» donde el juego no la trae. Comprobado en Chromium a 1440 y 390 px (Team Fortress 2, Half-Life y Opposing Force) sin desborde ni errores de página. **Límites:** sigue siendo una lista larga sin filtro por modo; sin teclado completo ni móvil real.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
