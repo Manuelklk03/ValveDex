@@ -71,4 +71,13 @@ export const goldsrcCaptures: [string, string, number, number][] = [
   ["sentry-gun", "half-life", 346, 930],
   ["snark-creature", "half-life", 463, 379],
   ["tentacle", "half-life", 311, 911],
+  ["cs-weapon-m4a1", "counter-strike", 1038, 277],
+  ["cs-weapon-sg552", "counter-strike", 997, 353],
+  ["cs-weapon-sg550", "counter-strike", 1004, 234],
+  ["cs-weapon-scout", "counter-strike", 956, 167],
+  ["cs-weapon-tmp", "counter-strike", 886, 537],
+  ["cs-weapon-m3", "counter-strike", 1017, 217],
+  ["cs-weapon-usp", "counter-strike", 885, 362],
+  ["cs-weapon-p228", "counter-strike", 763, 574],
+  ["cs-weapon-galil", "counter-strike", 947, 238],
 ];

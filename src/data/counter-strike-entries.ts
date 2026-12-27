@@ -444,10 +444,126 @@ const weapons: Entry[] = [
     category: "weapons",
     details: { slot: 1, ammo: "Cargador de 35 balas" },
     summary:
-      "Fusil de asalto que solo compran los Terroristas. Cuesta 1800 $. Su cargador es de 35 balas.",
+      "Fusil de asalto que solo compran los Terroristas. Cuesta 1800 $ en Global Offensive y CS2, y 2000 $ en el CS original y en Source. Su cargador es de 35 balas.",
 
-    appearances: a("csgo", "cs2"),
-    sources: [csWiki("Galil_AR", "Galil AR")],
+    appearances: [
+      ...["cs", "css"].map((key) => ({
+        gameId: gameIds[key as "cs" | "css"],
+        summary:
+          "Fusil de asalto que solo compran los Terroristas; el juego lo llama IDF Defender y cuesta 2000 $. Su cargador es de 35 balas.",
+      })),
+      ...a("csgo", "cs2"),
+    ],
+    sources: [
+      csWiki("Galil_AR", "Galil AR"),
+      csWiki("IDF_Defender", "IDF Defender"),
+    ],
+  },
+  {
+    id: "cs-weapon-m4a1",
+    slug: "arma-m4a1",
+    name: "M4A1",
+    category: "weapons",
+    details: { slot: 1, ammo: "Cargador de 30 balas" },
+    summary:
+      "Fusil de asalto que solo compran los Antiterroristas. Cuesta 3100 $ y admite silenciador. Su cargador es de 30 balas.",
+    notes: [
+      "El juego lo llama Maverick M4A1 Carbine. En Global Offensive y CS2 le sustituyen el M4A4 y el M4A1-S.",
+    ],
+    appearances: a("cs", "css"),
+    sources: [csWiki("M4A1", "M4A1")],
+  },
+  {
+    id: "cs-weapon-sg552",
+    slug: "arma-sg-552",
+    name: "SG 552",
+    category: "weapons",
+    details: { slot: 1, ammo: "Cargador de 30 balas" },
+    summary:
+      "Fusil de asalto con mira que solo compran los Terroristas. Cuesta 3500 $. Su cargador es de 30 balas.",
+    notes: ["El juego lo llama Krieg 552."],
+    appearances: a("cs", "css"),
+    sources: [csWiki("SG_552", "SG 552")],
+  },
+  {
+    id: "cs-weapon-sg550",
+    slug: "arma-sg-550",
+    name: "SG 550",
+    category: "weapons",
+    details: { slot: 1, ammo: "Cargador de 30 balas" },
+    summary:
+      "Fusil de francotirador automático que solo compran los Antiterroristas. Cuesta 4200 $. Su cargador es de 30 balas.",
+    notes: [
+      "El juego lo llama Krieg 550 Commando. En Global Offensive le sustituye el SCAR-20.",
+    ],
+    appearances: a("cs", "css"),
+    sources: [csWiki("SG_550", "SG 550")],
+  },
+  {
+    id: "cs-weapon-scout",
+    slug: "arma-scout",
+    name: "Scout",
+    category: "weapons",
+    details: { slot: 1, ammo: "Cargador de 10 balas" },
+    summary:
+      "Fusil de francotirador de cerrojo que compran ambos bandos. Cuesta 2750 $. Su cargador es de 10 balas.",
+    notes: [
+      "El juego lo llama Schmidt Scout. En Global Offensive le sustituye el SSG 08.",
+    ],
+    appearances: a("cs", "css"),
+    sources: [csWiki("Scout", "Scout")],
+  },
+  {
+    id: "cs-weapon-tmp",
+    slug: "arma-tmp",
+    name: "TMP",
+    category: "weapons",
+    details: { slot: 1, ammo: "Cargador de 30 balas" },
+    summary:
+      "Subfusil con silenciador que solo compran los Antiterroristas. Cuesta 1250 $. Su cargador es de 30 balas.",
+    notes: ["El juego lo llama Schmidt Machine Pistol."],
+    appearances: a("cs", "css"),
+    sources: [csWiki("TMP", "TMP")],
+  },
+  {
+    id: "cs-weapon-m3",
+    slug: "arma-m3",
+    name: "M3",
+    category: "weapons",
+    details: { slot: 1, ammo: "8 cartuchos" },
+    summary:
+      "Escopeta de corredera que compran ambos bandos. Cuesta 1700 $. Carga 8 cartuchos.",
+    notes: [
+      "El juego la llama Leone 12 Gauge Super; es una Benelli M3 Super 90.",
+    ],
+    appearances: a("cs", "css"),
+    sources: [csWiki("M3", "M3")],
+  },
+  {
+    id: "cs-weapon-usp",
+    slug: "arma-usp",
+    name: "USP",
+    category: "weapons",
+    details: { slot: 2, ammo: "Cargador de 12 balas" },
+    summary:
+      "Pistola que compran ambos bandos y con la que empiezan los Antiterroristas. Cuesta 500 $. Su cargador es de 12 balas.",
+    notes: [
+      "El juego la llama K&M .45 Tactical. En Global Offensive y CS2 le sustituye la USP-S.",
+    ],
+    appearances: a("cs", "css"),
+    sources: [csWiki("USP", "USP")],
+  },
+  {
+    id: "cs-weapon-p228",
+    slug: "arma-p228",
+    name: "P228",
+    category: "weapons",
+    details: { slot: 2, ammo: "Cargador de 13 balas" },
+    summary:
+      "Pistola que compran ambos bandos. Cuesta 600 $. Su cargador es de 13 balas.",
+    notes: ["El juego la llama 228 Compact."],
+    appearances: a("cs", "css"),
+    sources: [csWiki("P228", "P228")],
   },
   {
     id: "cs-weapon-awp",
