@@ -68,7 +68,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-gravel-pit",
     name: "Gravel Pit",
     category: "maps",
-    details: { chapter: 3, mapFiles: ["cp_gravelpit"] },
+    details: { mapFiles: ["cp_gravelpit"] },
     summary:
       "Mapa de ataque y defensa por puntos de control, uno de los seis incluidos en el lanzamiento de Team Fortress 2. BLU debe capturar los puntos A y B, en cualquier orden, antes de poder atacar el C.",
     appearances: tf2,
@@ -79,7 +79,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-badlands",
     name: "Badlands",
     category: "maps",
-    details: { chapter: 4, mapFiles: ["cp_badlands"] },
+    details: { mapFiles: ["cp_badlands"] },
     summary:
       "Remake de control de puntos del Badlands de captura de bandera de Team Fortress Classic, añadido en febrero de 2008. Cada equipo tiene una base y un segundo punto abierto en lo alto de una colina; el punto central está en un puente.",
     appearances: tf2,
@@ -90,7 +90,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-gold-rush",
     name: "Gold Rush",
     category: "maps",
-    details: { chapter: 5, mapFiles: ["pl_goldrush"] },
+    details: { mapFiles: ["pl_goldrush"] },
     summary:
       "Mapa de carga útil de tres etapas que acompañó al estreno del modo Payload en la Gold Rush Update (abril de 2008). Al capturar el último punto de una etapa, el tiempo restante pasa a la siguiente hasta un máximo de nueve minutos.",
     appearances: tf2,
@@ -101,7 +101,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-well",
     name: "Well",
     category: "maps",
-    details: { chapter: 6, mapFiles: ["cp_well", "ctf_well"] },
+    details: { mapFiles: ["cp_well", "ctf_well"] },
     summary:
       "Mapa de la versión de lanzamiento de TF2 en su variante de control de puntos, con tres edificios en línea y un punto neutral en el central. Conserva las dos bases, los puestos de francotirador y el edificio neutral del Well de Team Fortress Classic. En enero de 2008 se añadió una variante de captura de bandera, ctf_well.",
     appearances: tf2,
@@ -115,7 +115,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-granary",
     name: "Granary",
     category: "maps",
-    details: { chapter: 7, mapFiles: ["cp_granary"] },
+    details: { mapFiles: ["cp_granary"] },
     summary:
       "Mapa de control de puntos estándar, uno de los seis del lanzamiento de TF2. Transcurre en una gran fábrica de grano y complejo de envíos en una zona rural.",
     appearances: tf2,
@@ -126,7 +126,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-hydro",
     name: "Hydro",
     category: "maps",
-    details: { chapter: 8, mapFiles: ["tc_hydro"] },
+    details: { mapFiles: ["tc_hydro"] },
     summary:
       "Único mapa oficial de control de territorios, uno de los seis iniciales de TF2. Cada partida elige al azar entre seis disposiciones del mapa y los equipos van conquistando territorios hasta controlar los cuatro.",
     appearances: tf2,
@@ -137,7 +137,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-badwater-basin",
     name: "Badwater Basin",
     category: "maps",
-    details: { chapter: 9, mapFiles: ["pl_badwater"] },
+    details: { mapFiles: ["pl_badwater"] },
     summary:
       "Mapa de carga útil de una sola etapa con cuatro puntos de control que debe capturar BLU, en una gran cuenca que desemboca en un corredor abierto de edificios. Fue el segundo mapa de carga útil del juego y se reveló en la Heavy Update (agosto de 2008).",
     appearances: tf2,
@@ -148,7 +148,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-hightower",
     name: "Hightower",
     category: "maps",
-    details: { chapter: 10, mapFiles: ["plr_hightower"] },
+    details: { mapFiles: ["plr_hightower"] },
     summary:
       "Mapa de carrera de carga útil de la Engineer Update (julio de 2010). Ambos equipos empujan su carro a la vez y, en el tramo final, los carros suben verticalmente por la torre y caen si se les deja solos.",
     appearances: tf2,
@@ -159,7 +159,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-upward",
     name: "Upward",
     category: "maps",
-    details: { chapter: 11, mapFiles: ["pl_upward"] },
+    details: { mapFiles: ["pl_upward"] },
     summary:
       "Mapa de carga útil de la Engineer Update: una instalación construida en una montaña con una vía en espiral que sube hasta la cima, rodeada en gran parte por un precipicio mortal.",
     appearances: tf2,
@@ -170,7 +170,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-thunder-mountain",
     name: "Thunder Mountain",
     category: "maps",
-    details: { chapter: 12, mapFiles: ["pl_thundermountain"] },
+    details: { mapFiles: ["pl_thundermountain"] },
     summary:
       "Mapa de carga útil de varias etapas desarrollado por Valve para la Engineer Update. Introduce un puente que hay que levantar para que el carro cruce y zonas de retroceso en pendiente señaladas con franjas amarillas y negras.",
     appearances: tf2,
@@ -181,7 +181,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-process",
     name: "Process",
     category: "maps",
-    details: { chapter: 13, mapFiles: ["cp_process_final"] },
+    details: { mapFiles: ["cp_process_final"] },
     summary:
       "Mapa de control de puntos creado por la comunidad e incorporado oficialmente en el evento de verano de 2013, ambientado en una instalación alpina. Se juega habitualmente en el 6v6 competitivo de las ligas de la comunidad.",
     appearances: tf2,
@@ -192,7 +192,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-viaduct",
     name: "Viaduct",
     category: "maps",
-    details: { chapter: 14, mapFiles: ["koth_viaduct"] },
+    details: { mapFiles: ["koth_viaduct"] },
     summary:
       "Mapa de rey de la colina publicado en la Classless Update (agosto de 2009), junto con Nucleus y Sawmill, como uno de los primeros mapas oficiales de ese modo.",
     appearances: tf2,
@@ -203,7 +203,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-sawmill",
     name: "Sawmill",
     category: "maps",
-    details: { chapter: 15, mapFiles: ["koth_sawmill"] },
+    details: { mapFiles: ["koth_sawmill"] },
     summary:
       "Versión de rey de la colina de un mapa de arena, publicada en la Classless Update. Una cascada cae al centro de una gran poza que se cruza por una pasarela de troncos flotantes.",
     appearances: tf2,
@@ -216,7 +216,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-harvest",
     name: "Harvest",
     category: "maps",
-    details: { chapter: 16, mapFiles: ["koth_harvest_final"] },
+    details: { mapFiles: ["koth_harvest_final"] },
     summary:
       "Mapa de rey de la colina creado por la comunidad y publicado como oficial en el Haunted Hallowe'en Special de 2009 por su calidad. El punto de control está en un cobertizo en ruinas, abierto por ambos extremos, en el centro del mapa.",
     appearances: tf2,
@@ -227,7 +227,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-turbine",
     name: "Turbine",
     category: "maps",
-    details: { chapter: 17, mapFiles: ["ctf_turbine"] },
+    details: { mapFiles: ["ctf_turbine"] },
     summary:
       "Mapa de captura de bandera creado por la comunidad e incluido en la Pyro Update (junio de 2008). Junto con Fastlane fue de los primeros mapas de la comunidad que Valve añadió como oficiales.",
     appearances: tf2,
@@ -238,7 +238,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-fastlane",
     name: "Fastlane",
     category: "maps",
-    details: { chapter: 18, mapFiles: ["cp_fastlane"] },
+    details: { mapFiles: ["cp_fastlane"] },
     summary:
       "Mapa de control de puntos estándar creado por la comunidad y publicado con la Pyro Update. Las salas de reaparición cambian conforme se capturan los puntos.",
     appearances: tf2,
@@ -249,7 +249,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-egypt",
     name: "Egypt",
     category: "maps",
-    details: { chapter: 19, mapFiles: ["cp_egypt_final"] },
+    details: { mapFiles: ["cp_egypt_final"] },
     summary:
       "Mapa de ataque y defensa creado por la comunidad e incluido en la Scout Update (febrero de 2009). Ambientado en un desierto egipcio con mucho uso de la verticalidad, RED defiende una tumba de oro hallada en una excavación.",
     appearances: tf2,
@@ -260,7 +260,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-steel",
     name: "Steel",
     category: "maps",
-    details: { chapter: 20, mapFiles: ["cp_steel"] },
+    details: { mapFiles: ["cp_steel"] },
     summary:
       "Mapa de ataque y defensa de la comunidad añadido en la Heavy Update. A diferencia de otros mapas de puntos de control, capturar un punto modifica la disposición del mapa, abriendo y cerrando rutas para cada equipo.",
     appearances: tf2,
@@ -271,7 +271,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-coldfront",
     name: "Coldfront",
     category: "maps",
-    details: { chapter: 21, mapFiles: ["cp_coldfront"] },
+    details: { mapFiles: ["cp_coldfront"] },
     summary:
       "Mapa de control de puntos estándar creado por la comunidad e incluido en la Engineer Update. Transcurre entre dos instalaciones en una región alpina nevada.",
     appearances: tf2,
@@ -282,7 +282,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-foundry",
     name: "Foundry",
     category: "maps",
-    details: { chapter: 22, mapFiles: ["cp_foundry"] },
+    details: { mapFiles: ["cp_foundry"] },
     summary:
       "Mapa de control de puntos estándar publicado con la actualización Australian Christmas 2011 (15 de diciembre de 2011). Se ambienta en un complejo industrial con los puntos finales frente a un gran caldero calentado por fuego.",
     appearances: tf2,
@@ -293,7 +293,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-doomsday",
     name: "Doomsday",
     category: "maps",
-    details: { chapter: 23, mapFiles: ["sd_doomsday"] },
+    details: { mapFiles: ["sd_doomsday"] },
     summary:
       "Mapa del modo Special Delivery revelado en la Pyromania Update. Ambos equipos compiten por llevar un paquete de australium hasta la plataforma de lanzamiento y mantenerse allí hasta insertarlo en la punta de un cohete.",
     appearances: tf2,
@@ -304,7 +304,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-mann-manor",
     name: "Mann Manor",
     category: "maps",
-    details: { chapter: 24, mapFiles: ["cp_manor_event"] },
+    details: { mapFiles: ["cp_manor_event"] },
     summary:
       "Mapa nocturno de ataque y defensa de la comunidad, publicado en la Scream Fortress Update (octubre de 2010). Se ambienta en la mansión en ruinas de Redmond Mann e introdujo al Jinete sin Cabeza ni Caballo.",
     appearances: tf2,
@@ -315,7 +315,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-mercenary-park",
     name: "Mercenary Park",
     category: "maps",
-    details: { chapter: 25, mapFiles: ["cp_mercenarypark"] },
+    details: { mapFiles: ["cp_mercenarypark"] },
     summary:
       "Mapa de ataque y defensa publicado con la Jungle Inferno Update (octubre de 2017) y protagonista del vídeo de la actualización. Es una instalación de investigación biológica y fábrica de armas reconvertida en «Yeti Park».",
     appearances: tf2,
@@ -326,7 +326,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-snowplow",
     name: "Snowplow",
     category: "maps",
-    details: { chapter: 26, mapFiles: ["cp_snowplow"] },
+    details: { mapFiles: ["cp_snowplow"] },
     summary:
       "Mapa de ataque y defensa de la comunidad, de dos etapas, añadido con la Gun Mettle Update. El objetivo gira en torno a un tren con carga: BLU debe escoltarlo capturando tres puntos de control por etapa, mientras trampas de RED lo dañan cada 35 segundos.",
     appearances: tf2,
@@ -337,7 +337,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-mannhattan",
     name: "Mannhattan",
     category: "maps",
-    details: { chapter: 27, mapFiles: ["mvm_mannhattan"] },
+    details: { mapFiles: ["mvm_mannhattan"] },
     summary:
       "Mapa de Mann vs. Machine de la Two Cities Update (noviembre de 2013), en una metrópolis que recuerda a Manhattan. Tiene dos puertas, A y B, que los robots «gatebots» intentan abrir como si capturasen puntos de control.",
     appearances: tf2,
@@ -348,7 +348,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-rottenburg",
     name: "Rottenburg",
     category: "maps",
-    details: { chapter: 28, mapFiles: ["mvm_rottenburg"] },
+    details: { mapFiles: ["mvm_rottenburg"] },
     summary:
       "Mapa de Mann vs. Machine de la Two Cities Update, ambientado en Rottenburg, la ciudad natal del Medic en Alemania. Tiene tres misiones: Village Vanguard (intermedia) y Hamlet Hostility y Bavarian Botbash (avanzadas).",
     appearances: tf2,
@@ -360,7 +360,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-tfc-badlands",
     name: "Badlands (Classic)",
     category: "maps",
-    details: { chapter: 3, mapFiles: ["badlands"] },
+    details: { mapFiles: ["badlands"] },
     summary:
       "Mapa de captura de bandera de Team Fortress Classic ambientado en un cañón del desierto. La bandera está en el conducto de ventilación de la base enemiga y se captura llevándola a la sala de reaparición propia.",
     appearances: tfc,
@@ -374,7 +374,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-tfc-well",
     name: "Well (Classic)",
     category: "maps",
-    details: { chapter: 4, mapFiles: ["well"] },
+    details: { mapFiles: ["well"] },
     summary:
       "Mapa de captura de bandera industrial de Team Fortress Classic. La bandera enemiga está en una torre de su base; hay que llevarla a la base de la torre propia. Parte del nivel se puede volar con un Detpack.",
     appearances: tfc,
@@ -388,7 +388,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-tfc-casbah",
     name: "Casbah (Classic)",
     category: "maps",
-    details: { chapter: 5, mapFiles: ["casbah"] },
+    details: { mapFiles: ["casbah"] },
     summary:
       "Mapa de captura de bandera de Team Fortress Classic situado en una ciudad vieja y ruinosa de calles empedradas con ladrillo. Hay que robar la bandera de la sala enemiga y devolverla a la propia.",
     appearances: tfc,
@@ -399,7 +399,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-tfc-rock-2",
     name: "Rock 2 (Classic)",
     category: "maps",
-    details: { chapter: 6, mapFiles: ["rock2"] },
+    details: { mapFiles: ["rock2"] },
     summary:
       "Variante de captura de bandera de Team Fortress Classic en una prisión. En lugar de una bandera hay una tarjeta de acceso que se roba de la oficina del alcaide y se lleva al otro lado de la base enemiga, donde un interruptor libera gas nervioso.",
     appearances: tfc,
@@ -413,7 +413,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-tfc-epicenter",
     name: "Epicenter (Classic)",
     category: "maps",
-    details: { chapter: 7, mapFiles: ["epicenter"] },
+    details: { mapFiles: ["epicenter"] },
     summary:
       "Captura de bandera inversa de Team Fortress Classic en una ciudad de Oriente Próximo. Cada equipo lleva su bandera desde su sala de reaparición hasta su transporte blindado al otro extremo del mapa.",
     appearances: tfc,
@@ -427,7 +427,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-tfc-flagrun",
     name: "Flagrun (Classic)",
     category: "maps",
-    details: { chapter: 8, mapFiles: ["flagrun"] },
+    details: { mapFiles: ["flagrun"] },
     summary:
       "Variante de captura de bandera de Team Fortress Classic en una ciudad del desierto. Para ganar la ronda hay que llevar las cuatro banderas del mapa al punto de captura de la propia base.",
     appearances: tfc,
@@ -441,7 +441,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-tfc-ravelin",
     name: "Ravelin (Classic)",
     category: "maps",
-    details: { chapter: 9, mapFiles: ["ravelin"] },
+    details: { mapFiles: ["ravelin"] },
     summary:
       "Captura de bandera inversa de Team Fortress Classic en un entorno industrial, añadida en la actualización de enero de 2003. Hay que llevar la bandera desde la zona de aparición de la propia base hasta el centro de mando enemigo.",
     appearances: tfc,
@@ -455,7 +455,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-tfc-push",
     name: "Push (Classic)",
     category: "maps",
-    details: { chapter: 10, mapFiles: ["push"] },
+    details: { mapFiles: ["push"] },
     summary:
       "Mapa de «fútbol» de Team Fortress Classic. Se recoge una pelota del almacén del centro del campo y se lleva a la base enemiga para dejarla sobre la plataforma elevada y marcar un gol.",
     appearances: tfc,
@@ -469,7 +469,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-tfc-warpath",
     name: "Warpath (Classic)",
     category: "maps",
-    details: { chapter: 11, mapFiles: ["warpath"] },
+    details: { mapFiles: ["warpath"] },
     summary:
       "Mapa de puntos de mando estándar de Team Fortress Classic en un desierto. Hay que capturar los cinco puntos de mando en orden, simplemente pisando cada uno.",
     appearances: tfc,
@@ -483,7 +483,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-tfc-avanti",
     name: "Avanti (Classic)",
     category: "maps",
-    details: { chapter: 12, mapFiles: ["avanti"] },
+    details: { mapFiles: ["avanti"] },
     summary:
       "Mapa de ataque y defensa de Team Fortress Classic ambientado en una ciudad italiana. Los atacantes empiezan al pie de una colina y suben capturando puntos de mando; los defensores tienen un tiempo de preparación para fortificarse.",
     appearances: tfc,
@@ -494,7 +494,7 @@ export const teamFortressMoreMaps: Entry[] = [
     slug: "mapa-tfc-hunted",
     name: "Hunted (Classic)",
     category: "maps",
-    details: { chapter: 13, mapFiles: ["hunted"] },
+    details: { mapFiles: ["hunted"] },
     summary:
       "Único mapa de asesinato y escolta de Team Fortress Classic. Se juega en el mapa c2a5e de Half-Life con la clase Civil, un personaje poco armado que un equipo de guardaespaldas debe escoltar hasta un camión mientras los asesinos (francotiradores) intentan matarlo.",
     appearances: tfc,

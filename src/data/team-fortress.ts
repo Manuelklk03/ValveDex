@@ -204,7 +204,6 @@ export const teamFortressMaps: Entry[] = [
     name: "2Fort (Two Forts)",
     category: "maps",
     details: {
-      chapter: 1,
       mapFiles: ["2fort", "ctf_2fort"],
     },
     summary:
@@ -218,7 +217,6 @@ export const teamFortressMaps: Entry[] = [
     name: "Dustbowl",
     category: "maps",
     details: {
-      chapter: 2,
       mapFiles: ["dustbowl", "cp_dustbowl"],
     },
     summary:

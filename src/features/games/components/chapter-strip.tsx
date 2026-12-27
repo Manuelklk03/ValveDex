@@ -8,7 +8,13 @@ type ChapterStripProps = {
 };
 
 // Tira horizontal con las capturas propias de los capítulos del juego, que enlazan a su ficha
-export function ChapterStrip({ shots }: ChapterStripProps) {
+export function ChapterStrip({ shots: allShots }: ChapterStripProps) {
+  // Solo capítulos: los mapas multijugador pueden ser cientos y no van en la tira
+  const shots = allShots.filter(
+    ({ entry }) =>
+      entry.category === "maps" && entry.details.chapter !== undefined,
+  );
+
   if (shots.length === 0) return null;
 
   return (

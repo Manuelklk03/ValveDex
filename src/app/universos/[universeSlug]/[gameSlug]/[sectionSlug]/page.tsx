@@ -524,9 +524,11 @@ export default async function SectionPage({
               </section>
             ))
           ) : (
-            <ul className={styles["section-page__entries"]}>
-              {campaign.map(renderTile)}
-            </ul>
+            campaign.length > 0 && (
+              <ul className={styles["section-page__entries"]}>
+                {campaign.map(renderTile)}
+              </ul>
+            )
           ))}
 
         {multiplayer.length > 0 && (
