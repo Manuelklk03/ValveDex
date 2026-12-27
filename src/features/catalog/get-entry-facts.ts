@@ -31,7 +31,14 @@ export function getEntryFacts(entry: Entry): EntryFact[] {
   switch (entry.category) {
     case "weapons":
       return [
-        { label: "Ranura del inventario", value: String(entry.details.slot) },
+        ...(entry.details.slot === undefined
+          ? []
+          : [
+              {
+                label: "Ranura del inventario",
+                value: String(entry.details.slot),
+              },
+            ]),
         ...(entry.details.ammo
           ? [{ label: "Munición", value: entry.details.ammo }]
           : []),

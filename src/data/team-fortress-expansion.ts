@@ -2,6 +2,12 @@ import type { Entry } from "@/domain/entry";
 import type { Source } from "@/domain/source";
 
 // Retratos recortados de los cómics que Valve publica en la web de Team Fortress 2
+const tfcFiles: Source = {
+  title: "Team Fortress Classic en Steam (archivos del juego)",
+  url: "https://store.steampowered.com/app/20/Team_Fortress_Classic/",
+  kind: "official",
+};
+
 function comicPortrait(
   file: string,
   name: string,
@@ -995,6 +1001,169 @@ export const teamFortressMoreWeapons: Entry[] = [
       tfWiki("Wrench_(Classic)", "Wrench (Classic)"),
       tfWiki("Engineer_(Classic)", "Engineer (Classic)"),
     ],
+  },
+  {
+    id: "tfc-weapon-shotgun",
+    slug: "arma-tfc-escopeta",
+    name: "Escopeta (Classic)",
+    category: "weapons",
+    details: { slot: 2 },
+    summary:
+      "Escopeta de un cañón. La llevan el Scout, el Soldier, el Demoman, el Medic, el Heavy y el Pyro.",
+    appearances: tfc,
+    sources: [tfcFiles],
+  },
+  {
+    id: "tfc-weapon-super-shotgun",
+    slug: "arma-tfc-superescopeta",
+    name: "Superescopeta",
+    category: "weapons",
+    details: { slot: 3 },
+    summary:
+      "Escopeta de dos cañones. La llevan el Soldier, el Medic, el Heavy, el Spy y el Engineer.",
+    appearances: tfc,
+    sources: [tfcFiles],
+  },
+  {
+    id: "tfc-weapon-nailgun",
+    slug: "arma-tfc-clavadora",
+    name: "Clavadora",
+    category: "weapons",
+    details: { slot: 4 },
+    summary: "Arma que dispara clavos. La llevan el Scout, el Sniper y el Spy.",
+    appearances: tfc,
+    sources: [tfcFiles],
+  },
+  {
+    id: "tfc-weapon-auto-rifle",
+    slug: "arma-tfc-rifle-automatico",
+    name: "Rifle automático",
+    category: "weapons",
+    details: { slot: 3 },
+    summary:
+      "Arma del Sniper para rematar a corta y media distancia cuando el rifle de francotirador no conviene.",
+    appearances: tfc,
+    sources: [tfcFiles],
+  },
+  {
+    id: "tfc-weapon-crowbar",
+    slug: "arma-tfc-palanca",
+    name: "Palanca (Classic)",
+    category: "weapons",
+    details: { slot: 1 },
+    summary:
+      "Arma cuerpo a cuerpo del Scout, el Sniper, el Soldier, el Demoman, el Heavy y el Pyro.",
+    appearances: tfc,
+    sources: [tfcFiles],
+  },
+  {
+    id: "tfc-weapon-medikit",
+    slug: "arma-tfc-botiquin",
+    name: "Botiquín del Medic",
+    category: "weapons",
+    details: { slot: 1 },
+    summary:
+      "Herramienta del Medic. Cura a los compañeros y les quita estados como la conmoción o el fuego; usado contra un enemigo le contagia una infección.",
+    appearances: tfc,
+    sources: [tfcFiles],
+  },
+  {
+    id: "tfc-weapon-umbrella",
+    slug: "arma-tfc-paraguas",
+    name: "Paraguas del Civil",
+    category: "weapons",
+    details: { slot: 1 },
+    summary:
+      "Lo que empuña el Civil. La ficha de clase del juego lo llama palanca, pero el modelo que sujeta es un paraguas.",
+    appearances: tfc,
+    sources: [tfcFiles],
+  },
+  {
+    id: "tfc-weapon-hand-grenade",
+    slug: "arma-tfc-granada-de-mano",
+    name: "Granada de mano (Classic)",
+    category: "weapons",
+    details: {},
+    summary:
+      "Granada que llevan el Sniper, el Soldier, el Demoman, el Medic, el Heavy, el Pyro, el Spy y el Engineer. Explota 3 segundos después de quitarle la anilla.",
+    appearances: tfc,
+    sources: [tfcFiles],
+  },
+  {
+    id: "tfc-weapon-caltrops",
+    slug: "arma-tfc-abrojos",
+    name: "Abrojos",
+    category: "weapons",
+    details: {},
+    summary:
+      "Primer tipo de granada del Scout: deja abrojos en el suelo para frenar a sus perseguidores.",
+    appearances: tfc,
+    sources: [tfcFiles],
+  },
+  {
+    id: "tfc-weapon-concussion-grenade",
+    slug: "arma-tfc-granada-de-conmocion",
+    name: "Granada de conmoción",
+    category: "weapons",
+    details: {},
+    summary:
+      "Granada del Scout y del Medic. Aturde a los enemigos, que apenas pueden apuntar.",
+    appearances: tfc,
+    sources: [tfcFiles],
+  },
+  {
+    id: "tfc-weapon-nail-grenade",
+    slug: "arma-tfc-granada-de-clavos",
+    name: "Granada de clavos",
+    category: "weapons",
+    details: {},
+    summary:
+      "Segunda granada del Soldier. Se eleva en el aire y dispara clavos.",
+    appearances: tfc,
+    sources: [tfcFiles],
+  },
+  {
+    id: "tfc-weapon-mirv-grenade",
+    slug: "arma-tfc-granada-mirv",
+    name: "Granada MIRV",
+    category: "weapons",
+    details: {},
+    summary:
+      "Granada del Demoman y del Heavy. Se divide en granadas más pequeñas que vuelven a explotar.",
+    appearances: tfc,
+    sources: [tfcFiles],
+  },
+  {
+    id: "tfc-weapon-napalm-grenade",
+    slug: "arma-tfc-granada-de-napalm",
+    name: "Granada de napalm",
+    category: "weapons",
+    details: {},
+    summary:
+      "Granada del Pyro. Prende una zona del suelo durante unos segundos.",
+    appearances: tfc,
+    sources: [tfcFiles],
+  },
+  {
+    id: "tfc-weapon-gas-grenade",
+    slug: "arma-tfc-granada-de-gas",
+    name: "Granada de gas alucinógeno",
+    category: "weapons",
+    details: {},
+    summary: "Segunda granada del Spy.",
+    appearances: tfc,
+    sources: [tfcFiles],
+  },
+  {
+    id: "tfc-weapon-emp-grenade",
+    slug: "arma-tfc-granada-emp",
+    name: "Granada EMP",
+    category: "weapons",
+    details: {},
+    summary:
+      "Granada del Engineer. Hace estallar la munición cercana, incluidas las cargas y las lapas enemigas.",
+    appearances: tfc,
+    sources: [tfcFiles],
   },
 ];
 

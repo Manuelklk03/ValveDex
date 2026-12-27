@@ -635,6 +635,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Contenido que falta, investigado contra los juegos instalados (Claude, 2026-12-27, rama `feature/cs-missing-weapons`):** se añaden las 8 armas que faltaban en Counter-Strike 1.6, Source y Condition Zero (M4A1, SG 552, SG 550, Scout, TMP, M3, USP y P228), y Galil AR gana 1.6 y Source, con datos de la Counter-Strike Wiki y renders propios. **Huecos que quedan:** armas de Team Fortress Classic (escopetas, clavadora, rifle automático, palanca, botiquín, paraguas, granadas); Puños y Kit de disfraz de Team Fortress 2; mapas: 9 cooperativos «Art Therapy» de Portal 2, 11 de CS 1.6, 16 variantes _cz de Condition Zero, 5 de CS:S, la mayoría de los de Team Fortress 2 y los multijugador de Half-Life y Opposing Force; enemigos de Half-Life 2 como el Stalker. Blue Shift, las campañas de Half-Life 2 y Left 4 Dead tienen todos sus mapas.
 
+**Armas de Team Fortress Classic (Claude, 2026-12-27, rama `feature/tfc-missing-weapons`):** 15 fichas nuevas (escopeta, superescopeta, clavadora, rifle automático, palanca, botiquín, paraguas y 8 granadas) a partir de la guía y las ayudas de clase que trae el juego (`tfc/manual` y `titles.txt`), con renders propios; además ganan imagen la pistola tranquilizante y el lanzabombas. Las granadas no tienen ranura (`slot` pasa a opcional). **Sin imagen:** rifle automático, granada de conmoción (el render sale cortado), cañón incendiario y railgun (modelo sin identificar). La wiki oficial de Team Fortress devuelve una página anti-bots y no se usó.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
