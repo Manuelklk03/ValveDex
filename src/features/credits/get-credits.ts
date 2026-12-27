@@ -97,6 +97,10 @@ export function getImageCredits(): ImageCredit[] {
         appearance.images?.original,
         appearance.images?.hd,
         ...(appearance.images?.variants?.slice(1) ?? []),
+        ...(appearance.images?.poses ?? []).flatMap((pose) => [
+          pose.original,
+          pose.hd,
+        ]),
       ]) {
         if (!image) continue;
         const item = bySrc.get(image.src) ?? { image, games: [] };

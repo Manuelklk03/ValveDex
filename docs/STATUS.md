@@ -623,6 +623,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Modelos de Half-Life en reposo, cromado y selector de poses (Claude, 2026-12-27, rama `fix/goldsrc-idle-poses`; aviso de Manuel):** la imagen principal de los modelos GoldSrc de Half-Life vuelve a la animación de reposo (idle) y las poses de acción pasan a un selector (`model-poses.ts`), en original y HD donde hay pareja. El conversor con animaciones calcula las texturas cromadas (vortigaunt, soldado alienígena y asesina salían en negro). Kleiner usa la cabeza con gafas, Barney Calhoun el guardia sin casco ni chaleco (`dead_barney.mdl` de Blue Shift) y Shephard tiene imagen. **Pendiente:** el mismo repaso en Opposing Force, Blue Shift, TFC, Counter-Strike, Half-Life 2, Portal y Left 4 Dead; el cromado de las parejas que no se han rehecho.
 
+**Imágenes oficiales de mapas y revisión de Codex (Claude, 2026-12-27, rama `feature/map-images`):** 118 apariciones de mapas usan la miniatura del menú de su juego (TF2, Left 4 Dead 1 y 2, CS:GO, CS:S, Portal 2) o el plano cenital en los GoldSrc (TFC, CS 1.6, Condition Zero), en `map-captures.ts`. La revisión de Codex de la sesión encontró que las poses no salían en `/creditos` y que el selector sin rótulos mostraba mal el contador; corregidos. **Sin imagen todavía:** capítulos sueltos de Half-Life, Decay, Alyx, Portal 1, cooperativo de Portal 2, Counter-Strike 2, Deleted Scenes y varios mapas de CS en Condition Zero (piden capturas dentro del juego o juegos no instalados).
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

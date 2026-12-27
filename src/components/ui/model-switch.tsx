@@ -43,7 +43,7 @@ export function ModelSwitch({
         <button type="button" onClick={() => step(1)} aria-label="Siguiente">
           →
         </button>
-        <output>{labels?.[index] ?? ` / ${models.length}`}</output>
+        <output>{labels?.[index] ?? `${index + 1} / ${models.length}`}</output>
       </div>
     </div>
   );
