@@ -631,6 +631,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Half-Life 2, Portal y Left 4 Dead en reposo (Claude, 2026-12-27, rama `fix/source-idle-poses`):** 33 personajes usan como imagen principal su animación de reposo del juego (renderizada con `ANIM`), con su arma quien la lleva, y la pose anterior pasa al selector. Atlas, P-body y la Chell de Portal 1 ya estaban en reposo y no cambian; GLaDOS y Wheatley son capturas. Zoey sale con el M16 porque su rifle de caza se renderizaba sin textura y la pistola no enganchaba. Comprobado: 367 pruebas y Codex sin hallazgos; las fichas no se revisaron en el navegador.
 
+**Armas de Left 4 Dead (Claude, 2026-12-27, rama `feature/l4d-weapon-images`):** 43 renders propios de sus modelos w_ (armas, objetos y cuerpo a cuerpo de Left 4 Dead 1 y 2). El conversor monta ya los DLC de Left 4 Dead 2 y admite texturas con `.vtf` en el nombre (el rifle de caza salía en blanco). **Sin imagen todavía:** las 4 armas de Team Fortress Classic (su modelo no está claro). Sin revisar en el navegador ni en móvil.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

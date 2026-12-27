@@ -33,7 +33,7 @@ const MOUNTS = {
   episodic: ["episodic", "hl2"],
   ep2: ["ep2", "episodic", "hl2"],
   l4d: ["left4dead"],
-  l4d2: ["left4dead2"],
+  l4d2: ["update", "left4dead2_dlc2", "left4dead2_dlc1", "left4dead2"],
   tf: ["tf", "hl2"],
   portal: ["portal", "hl2"],
   portal2: ["portal2_dlc2", "portal2_dlc1", "portal2"],
@@ -687,7 +687,9 @@ function findMaterial(name) {
 
 // Algunas rutas de textura llevan una barra inicial (Portal: "/models/player/eyeball_l")
 const readTexture = (path) =>
-  vpk.read(`materials/${path.replace(/^[\/]+/, "")}.vtf`);
+  vpk.read(
+    `materials/${path.replace(/^[\/]+/, "").replace(/\.vtf$/i, "")}.vtf`,
+  );
 
 const missing = [];
 const output_groups = [];
