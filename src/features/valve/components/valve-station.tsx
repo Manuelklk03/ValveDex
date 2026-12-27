@@ -571,7 +571,11 @@ export function ValveStation({
                 Entrar al mundo
                 <span aria-hidden="true">↓</span>
               </button>
-              <Link href="/explorar" className={styles["station__link"]}>
+              <Link
+                href="/explorar"
+                prefetch={false}
+                className={styles["station__link"]}
+              >
                 Explorar fichas
               </Link>
             </div>
