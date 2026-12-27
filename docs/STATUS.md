@@ -641,6 +641,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Cooperativo «Art Therapy» de Portal 2 (Claude, 2026-12-27, rama `feature/portal-2-art-therapy`):** ficha del curso 6 con sus nueve mapas en el orden del `maplist.txt` de la expansión y la fecha de Peer Review según Wikipedia. Sin imagen (los cursos cooperativos no tienen miniatura en el juego) y sin nombres por cámara.
 
+**Enemigos de Half-Life 2 que faltaban (Claude, 2026-12-28, rama `feature/hl2-missing-enemies`):** fichas e imagen en reposo de Stalker, barnacle, ictiosaurio y Consejero, con el Source SDK 2013 (y Wikipedia para el origen del Stalker) como fuente, enlazadas a sus niveles. Los episodios muestran la imagen de Half-Life 2 solo cuando no traen su propio modelo (29 apariciones, 15 de armas). Comprobado: 368 pruebas. Revisión de Codex: 2 hallazgos, corregidos (herencia sin comprobar el modelo y una frase que adelantaba el combate del Consejero). **Límites:** la herencia mira el archivo del modelo, no si un episodio cambia sus texturas; sin revisar en el navegador ni en móvil.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

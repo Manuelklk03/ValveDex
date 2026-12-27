@@ -1428,6 +1428,38 @@ const captures: SourceCapture[] = [
     width: 930,
     height: 268,
   },
+  {
+    entryId: "hl2-stalker",
+    gameId: "half-life-2",
+    folder: "hl2",
+    model: "stalker",
+    width: 267,
+    height: 930,
+  },
+  {
+    entryId: "hl2-barnacle",
+    gameId: "half-life-2",
+    folder: "hl2",
+    model: "barnacle",
+    width: 310,
+    height: 930,
+  },
+  {
+    entryId: "hl2-ichthyosaur",
+    gameId: "half-life-2",
+    folder: "hl2",
+    model: "ichthyosaur",
+    width: 554,
+    height: 395,
+  },
+  {
+    entryId: "ep2-advisor",
+    gameId: "half-life-2-episode-two",
+    folder: "ep2",
+    model: "advisor",
+    width: 742,
+    height: 413,
+  },
 ];
 
 // Renders del mismo modelo con la piel de otro equipo (la piel 1 de los mercenarios de TF2 es BLU)
@@ -1487,13 +1519,42 @@ function toImages(capture: SourceCapture, name: string) {
 }
 
 // Pone el render propio en la aparición de la ficha que corresponde (sustituye a una captura de wiki si la hubiera)
+// Fichas cuyo modelo sustituye cada episodio (Episode Two monta también los archivos de Episode One)
+const episodeOneModels = new Set(
+  (
+    "hl2-strider hl2-fast-zombie hl2-classic-zombie hl2-poison-zombie hl2-antlion " +
+    "hl2-antlion-guard hl2-classic-headcrab hl2-fast-headcrab hl2-poison-headcrab " +
+    "hl2-rollermine hl2-combine-dropship alyx-vance judith-mossman d0g hl2-g-man " +
+    "hl2-barney-calhoun hl2-eli-vance hl2-isaac-kleiner hl2-all-knowing-vortigaunt hl2-stalker"
+  ).split(" "),
+);
+const episodeTwoModels = new Set([
+  ...episodeOneModels,
+  "hl2-frag-grenade",
+  "hl2-hunter-chopper",
+  "hl2-barnacle",
+]);
+
+function sharesBaseModel(entryId: string, gameId: string): boolean {
+  if (gameId === "half-life-2-episode-one")
+    return !episodeOneModels.has(entryId);
+  if (gameId === "half-life-2-episode-two")
+    return !episodeTwoModels.has(entryId);
+  return false;
+}
+
 export function withSourceCaptures(entry: Entry): Entry {
   const matching = captures.filter((c) => c.entryId === entry.id);
   if (matching.length === 0) return entry;
   return {
     ...entry,
     appearances: entry.appearances.map((appearance) => {
-      const capture = matching.find((c) => c.gameId === appearance.gameId);
+      // Sin imagen propia, un episodio muestra la de Half-Life 2 solo si usa su mismo modelo
+      const capture =
+        matching.find((c) => c.gameId === appearance.gameId) ??
+        (sharesBaseModel(entry.id, appearance.gameId)
+          ? matching.find((c) => c.gameId === "half-life-2")
+          : undefined);
       return capture
         ? { ...appearance, images: toImages(capture, entry.name) }
         : appearance;

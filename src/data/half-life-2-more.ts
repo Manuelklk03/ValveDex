@@ -366,6 +366,86 @@ export const halfLife2MoreEnemies: Entry[] = [
       overwiki("Rollermine", "Rollermine"),
     ],
   },
+  {
+    id: "hl2-stalker",
+    slug: "stalker",
+    name: "Stalker",
+    category: "enemies",
+    details: { origin: "Ser humano convertido por la Alianza" },
+    summary:
+      "Persona deformada y mutilada por la Alianza, sin memoria de quién fue, que trabaja como esclava en sus instalaciones. Se mueve muy despacio y ataca de lejos con un rayo.",
+    appearances: [
+      { gameId: "half-life-2" },
+      { gameId: "half-life-2-episode-one" },
+    ],
+    sources: [
+      {
+        title: "npc_stalker.cpp - Source SDK 2013 de Valve",
+        url: "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/npc_stalker.cpp",
+        kind: "official",
+      },
+      {
+        title: "Combine (Half-Life) - Wikipedia",
+        url: "https://en.wikipedia.org/wiki/Combine_(Half-Life)",
+        kind: "wiki",
+      },
+    ],
+  },
+  {
+    id: "hl2-barnacle",
+    slug: "barnacle-half-life-2",
+    name: "Barnacle (Half-Life 2)",
+    category: "enemies",
+    details: { origin: "Criatura de Xen" },
+    summary:
+      "Criatura que se pega al techo y deja colgando la lengua. Lo que la toca queda atrapado y sube hacia su boca.",
+    appearances: [
+      { gameId: "half-life-2" },
+      { gameId: "half-life-2-episode-one" },
+      { gameId: "half-life-2-episode-two" },
+    ],
+    sources: [
+      {
+        title: "npc_barnacle.cpp - Source SDK 2013 de Valve",
+        url: "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/npc_barnacle.cpp",
+        kind: "official",
+      },
+    ],
+  },
+  {
+    id: "hl2-ichthyosaur",
+    slug: "ictiosaurio-half-life-2",
+    name: "Ictiosaurio (Half-Life 2)",
+    category: "enemies",
+    details: { origin: "Depredador acuático de Xen" },
+    summary:
+      "Depredador acuático que persigue a su presa nadando y la arrastra consigo.",
+    appearances: [{ gameId: "half-life-2" }],
+    sources: [
+      {
+        title: "npc_ichthyosaur.cpp - Source SDK 2013 de Valve",
+        url: "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/hl2/npc_ichthyosaur.cpp",
+        kind: "official",
+      },
+    ],
+  },
+  {
+    id: "ep2-advisor",
+    slug: "consejero-de-la-alianza",
+    name: "Consejero",
+    category: "enemies",
+    details: { origin: "Alienígena de la Alianza" },
+    summary:
+      "El código del juego lo describe como un gran alienígena con forma de babosa y poderes psíquicos, capaz de levantar objetos en el aire y lanzarlos.",
+    appearances: [{ gameId: "half-life-2-episode-two" }],
+    sources: [
+      {
+        title: "npc_advisor.cpp - Source SDK 2013 de Valve",
+        url: "https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/episodic/npc_advisor.cpp",
+        kind: "official",
+      },
+    ],
+  },
 ];
 
 // Personajes de Half-Life 2 y versiones de Half-Life 2 de personajes que en Half-Life 1
