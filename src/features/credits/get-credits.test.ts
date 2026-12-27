@@ -41,6 +41,10 @@ describe("getImageCredits", () => {
               appearance.images?.original,
               appearance.images?.hd,
               ...(appearance.images?.variants ?? []),
+              ...(appearance.images?.poses ?? []).flatMap((pose) => [
+                pose.original,
+                pose.hd,
+              ]),
             ])
             .filter((image) => image !== undefined)
             .map((image) => image.src),

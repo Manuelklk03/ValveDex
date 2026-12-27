@@ -62,6 +62,21 @@ export const steamSources: Record<string, Source> = {
     url: "https://store.steampowered.com/app/730/CounterStrike_2/",
     kind: "official",
   },
+  "team-fortress-classic": {
+    title: "Team Fortress Classic en Steam (archivos del juego)",
+    url: "https://store.steampowered.com/app/20/Team_Fortress_Classic/",
+    kind: "official",
+  },
+  "counter-strike": {
+    title: "Counter-Strike en Steam (archivos del juego)",
+    url: "https://store.steampowered.com/app/10/CounterStrike/",
+    kind: "official",
+  },
+  "counter-strike-condition-zero": {
+    title: "Counter-Strike: Condition Zero en Steam (archivos del juego)",
+    url: "https://store.steampowered.com/app/80/CounterStrike_Condition_Zero/",
+    kind: "official",
+  },
   "team-fortress-2": {
     title: "Team Fortress 2 en Steam (archivos del juego)",
     url: "https://store.steampowered.com/app/440/Team_Fortress_2/",

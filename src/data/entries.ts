@@ -89,6 +89,7 @@ import { expansionAppearances } from "./expansion-appearances";
 import { withSourceCaptures } from "./source-captures";
 import { withInventoryCaptures } from "./inventory-captures";
 import { withModelPoses } from "./model-poses";
+import { withMapCaptures } from "./map-captures";
 import { withGoldsrcCaptures } from "./goldsrc-captures";
 import { withPortAppearances } from "./port-appearances";
 import { withModelVariants } from "./model-variants";
@@ -279,7 +280,9 @@ export const entries: Entry[] = baseEntries.map((rawEntry) => {
   // Al final: rellena solo lo que no tiene imagen y lo hereda entre expansiones
   return withModelPoses(
     withModelVariants(
-      withPortAppearances(withGoldsrcCaptures(withInventoryCaptures(captured))),
+      withPortAppearances(
+        withGoldsrcCaptures(withMapCaptures(withInventoryCaptures(captured))),
+      ),
     ),
   );
 });
