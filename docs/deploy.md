@@ -1,5 +1,9 @@
 # Despliegue de ValveDex: staging y producción
 
+## Vercel (lo que se usa hoy)
+
+La web está en https://valvedex.vercel.app. Los despliegues automáticos están apagados (`vercel.json`): ni las PR ni los merges publican nada. Se publica `main` a mano cuando una versión está lista, pidiéndoselo al asistente o desde el panel de Vercel (Deployments → Create Deployment → `main`). Lo que sigue describe Render, que no se usa.
+
 **Para qué sirve este archivo:** explica cómo se despliega ValveDex y qué tiene que configurar Manuel (una sola vez) en Render y en GitHub. El código ya está hecho: lo que falta son los **secretos y las variables**, que nunca van en el repositorio ni en el chat.
 
 ## Cómo funciona
