@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   description: "Todas las fichas de ValveDex agrupadas por categoría.",
 };
 
+// Cada fila enseña solo las primeras: con todas, la página pesaba más de 350 KB de HTML; el resto, en «Ver todo»
+const ROW_LIMIT = 20;
+
 export default function ExplorePage() {
   const rows = getGameSections().flatMap((section) => {
     if (!isEntryCategory(section.id)) {
@@ -55,7 +58,8 @@ export default function ExplorePage() {
             index={index + 1}
             title={section.name}
             href={`/explorar/${section.slug}`}
-            entries={entries}
+            entries={entries.slice(0, ROW_LIMIT)}
+            total={entries.length}
           />
         ))}
       </div>

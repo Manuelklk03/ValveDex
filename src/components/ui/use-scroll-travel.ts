@@ -106,6 +106,9 @@ export function useScrollTravel(count: number) {
     return () => {
       window.removeEventListener("pageshow", restore);
       window.clearTimeout(resetTimer.current);
+      // Con la caché de componentes la página se oculta sin desmontarse: sin el temporizador, la cámara
+      // seguiría lanzada al volver atrás
+      entering.current = false;
     };
   }, []);
 
