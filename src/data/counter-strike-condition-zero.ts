@@ -111,7 +111,7 @@ const multiplayerMaps: Entry[] = [
     category: "maps",
     details: {
       chapter: 4,
-      mapFiles: ["de_truth"],
+      mapFiles: ["de_truth_cz"],
       designers: ["Dan Haigh"],
     },
     summary:
@@ -196,11 +196,12 @@ const multiplayerMaps: Entry[] = [
     summary:
       "Mapa de desactivación de bomba con dos puntos de bomba, original de Condition Zero. Es el único mapa nuevo de Condition Zero que llegó después a Counter-Strike: Source.",
     notes: [
+      "En Condition Zero el archivo del mapa es de_tides_cz; en Source, de_tides.",
       "En Condition Zero sus texturas proceden de la misión Building Recon de Deleted Scenes.",
       "Su logro «Tides Map Veteran» (ganar 100 rondas en el mapa) lo consiguió solo el 1 % de los jugadores, según la wiki de la comunidad.",
       "Los carteles apuntan a Italia, aunque algunos letreros están en alemán, de modo que su ubicación real no está clara.",
     ],
-    appearances: cz,
+    appearances: [...cz, { gameId: "counter-strike-source" }],
     sources: [csWiki("Tides", "Tides"), czWiki],
   },
 ];

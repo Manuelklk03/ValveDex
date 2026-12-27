@@ -637,6 +637,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Armas de Team Fortress Classic (Claude, 2026-12-27, rama `feature/tfc-missing-weapons`):** 15 fichas nuevas (escopeta, superescopeta, clavadora, rifle automático, palanca, botiquín, paraguas y 8 granadas) a partir de la guía y las ayudas de clase que trae el juego (`tfc/manual` y `titles.txt`), con renders propios; además ganan imagen la pistola tranquilizante y el lanzabombas. Las granadas no tienen ranura (`slot` pasa a opcional). **Sin imagen:** rifle automático, granada de conmoción (el render sale cortado), cañón incendiario y railgun (modelo sin identificar). La wiki oficial de Team Fortress devuelve una página anti-bots y no se usó.
 
+**Mapas de Counter-Strike (Claude, 2026-12-27, rama `feature/cs-missing-maps`):** 12 fichas nuevas (747, Backalley, Estate, Siege, Airstrip, Chateau, Piranesi, Prodigy, Storm, Survivor, Torn y Port) con datos de la Counter-Strike Wiki y el plano o la miniatura de su juego. Tides y Truth in Chaos ya tenían ficha: ganan imagen, y Tides gana Source. Las versiones `_cz` van como nota en su ficha.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

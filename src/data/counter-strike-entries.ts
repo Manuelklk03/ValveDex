@@ -24,6 +24,7 @@ const gameIds = {
   css: "counter-strike-source",
   csgo: "counter-strike-global-offensive",
   cs2: "counter-strike-2",
+  cz: "counter-strike-condition-zero",
 } as const;
 
 function a(...keys: (keyof typeof gameIds)[]) {
@@ -43,6 +44,7 @@ const maps: Entry[] = [
     summary:
       "Mapa de desactivación de bomba creado por David Johnston como sucesor conceptual de Dust y publicado el 13 de marzo de 2001 con Counter-Strike 1.1. Está presente en todos los juegos de la serie y se diseñó para ser simple y equilibrado, con una estructura simétrica y dos puntos de bomba.",
     notes: [
+      "En Condition Zero el archivo del mapa es de_dust2_cz.",
       "Chris «MacMan» Ashton aportó las texturas.",
       "Johnston lo tituló «Dust 3» porque no lo consideraba un sucesor digno; antes del lanzamiento pasó a llamarse Dust II.",
       "Su ambientación mezcla influencias norteafricanas, turcas y andaluzas.",
@@ -60,6 +62,7 @@ const maps: Entry[] = [
     summary:
       "Mapa de desactivación de bomba y predecesor de Dust II, ambientado en una ciudad de Oriente Medio alrededor de un palacio. Tiene dos puntos de bomba: uno en la zona de aparición de los Antiterroristas y otro en un área abierta cercana. Aparece en todos los juegos multijugador de la serie salvo en Counter-Strike 2.",
     notes: [
+      "En Condition Zero el archivo del mapa es de_dust_cz.",
       "David Johnston encontró capturas tempranas de un mapa de desierto de Team Fortress 2: Brotherhood of Arms y quiso recrearlas; Jess Cliffe le puso en contacto con MacMan para recrear las texturas.",
       "Se llamó originalmente cs_destiny y recibió el nombre de_dust durante las pruebas.",
       "Su descripción oficial pide a los Terroristas destruir uno de los dos depósitos de armas químicas.",
@@ -76,6 +79,7 @@ const maps: Entry[] = [
     summary:
       "Mapa de desactivación de bomba creado para el CS original en la actualización 1.1 de 2001 junto a Vertigo y Dust II. Se reconstruyó desde cero para Source en 2005, pasando de un pueblo de Oriente Medio a uno europeo, y volvió en Global Offensive y CS2. Destaca por sus rutas estrechas y por la «Banana», la gran escalera central que es la vía más directa de los Terroristas al punto B.",
     notes: [
+      "En Condition Zero el archivo del mapa es de_inferno_cz.",
       "Una actualización de 2016 de Global Offensive ajustó sus gráficos y su visibilidad.",
       "En CS2, Valve lo clasificó como «overhaul»: un mapa reconstruido desde cero.",
       "Tras el último Major de Global Offensive, a principios de 2023, se supo que había sido el mapa más jugado en los Majors: 263 partidas frente a las 243 de Mirage.",
@@ -254,6 +258,7 @@ const maps: Entry[] = [
     summary:
       "Mapa de desactivación de bomba ambientado en un yacimiento arqueológico de América Central, donde los Terroristas deben destruir las valiosas ruinas aztecas. Es uno de los primeros mapas grandes al aire libre del juego. Lo diseñó Christopher «Barney» Auty, con texturas de Chris «MacMan» Ashton, y apareció por primera vez en la beta 6.5 (8 de junio de 2000).",
     notes: [
+      "En Condition Zero el archivo del mapa es de_aztec_cz.",
       "En la beta 7.0 se cambió mucho el mapa; con la versión 1.1 (13 de marzo de 2001) volvió a su distribución original y recibió una renovación visual completa.",
       "La versión 1.6 (16 de enero de 2003) lo renovó de nuevo, con cambios en el puente.",
     ],
@@ -269,6 +274,7 @@ const maps: Entry[] = [
     summary:
       "Mapa de desactivación de bomba grande y abierto, favorable a los francotiradores, con bastante combate vertical en sus primeras versiones. En su descripción oficial, los Antiterroristas protegen la casa de campo de Lord William, amenazado de asesinato, y los Terroristas deben colocar la bomba en uno de los dos puntos. Se llamó antes Cobble; apareció en la beta 6.5 (8 de junio de 2000) y volvió a Global Offensive en la actualización Winter Offensive, junto a Overpass.",
     notes: [
+      "En Condition Zero el archivo del mapa es de_cbble_cz.",
       "Lo crearon David Johnston y Chris Ashton.",
       "El punto A está junto a la aparición de los Antiterroristas y el B, alrededor de una gran estatua.",
     ],
@@ -284,6 +290,7 @@ const maps: Entry[] = [
     summary:
       "Mapa de rescate de rehenes con callejones estrechos y un mercado muy reconocible, que mezcla combate cercano y de largo alcance. Se publicó el 8 de junio de 2000 con la beta 6.5, obra de Glen «glenC» Cooper con texturas de Jaison «DigiChaos» Green, y ha aparecido en todos los juegos de la serie. La comunidad lo considera uno de sus favoritos.",
     notes: [
+      "En Condition Zero el archivo del mapa es cs_italy_cz.",
       "La radio y las gallinas se convirtieron en señas de identidad del mapa.",
     ],
     appearances: all,
@@ -297,7 +304,10 @@ const maps: Entry[] = [
     details: { chapter: 15, mapFiles: ["cs_office"] },
     summary:
       "Mapa de rescate de rehenes llamado «The Office Complex» en el CS original, añadido en la beta 7.0 (26 de agosto de 2000). Transcurre en invierno en un edificio de oficinas con aparcamientos y patios: los Antiterroristas aparecen en un garaje y los Terroristas, dentro de las oficinas, donde hay cuatro rehenes en el CS original. Ha estado en todos los juegos multijugador de la serie y se ha rehecho cuatro veces.",
-    notes: ["Su creador original fue Alexander Manilov."],
+    notes: [
+      "En Condition Zero el archivo del mapa es cs_office_cz.",
+      "Su creador original fue Alexander Manilov.",
+    ],
     appearances: all,
     sources: [csWiki("Office", "Office")],
   },
@@ -320,6 +330,7 @@ const maps: Entry[] = [
     details: { chapter: 17, mapFiles: ["cs_militia"] },
     summary:
       "Mapa de rescate de rehenes publicado en la beta 3.0 (14 de septiembre de 1999), obra de Andrew Aumann. En la descripción oficial del CS original, los Antiterroristas entran en «Cliffe's Compound» para rescatar a los rehenes; hay cuatro más un «floater».",
+    notes: ["En Condition Zero el archivo del mapa es cs_militia_cz."],
     appearances: a("cs", "css", "csgo"),
     sources: [csWiki("Militia", "Militia")],
   },
@@ -331,6 +342,7 @@ const maps: Entry[] = [
     details: { chapter: 18, mapFiles: ["cs_havana"] },
     summary:
       "Mapa de rescate de rehenes ambientado en La Habana Vieja (Cuba), añadido en la actualización 1.4 del CS original (24 de abril de 2002). Los Terroristas retienen a rehenes políticos mientras esperan un helicóptero de evacuación. En Source, el entorno cambia de forma dinámica entre rondas: por ejemplo, una ventana abierta en una ronda puede estar cerrada en la siguiente.",
+    notes: ["En Condition Zero el archivo del mapa es cs_havana_cz."],
     appearances: a("cs", "css"),
     sources: [csWiki("Havana", "Havana")],
   },
@@ -359,6 +371,143 @@ const maps: Entry[] = [
     ],
     appearances: a("cs"),
     sources: [csWiki("Oilrig", "Oilrig")],
+  },
+  {
+    id: "cs-map-747",
+    slug: "mapa-747",
+    name: "747",
+    category: "maps",
+    details: { chapter: 21, mapFiles: ["cs_747"] },
+    summary:
+      "Mapa de rescate de rehenes dentro de un Boeing 747 secuestrado por los Terroristas, con cinco civiles a bordo. El espacio es estrecho y los combates, muy cercanos.",
+    appearances: a("cs"),
+    sources: [csWiki("747", "747")],
+  },
+  {
+    id: "cs-map-backalley",
+    slug: "mapa-backalley",
+    name: "Backalley",
+    category: "maps",
+    details: { chapter: 22, mapFiles: ["cs_backalley"] },
+    summary:
+      "Mapa de rescate de rehenes en una zona urbana de noche, entre bloques de pisos, con mucha altura y pasillos estrechos. En Global Offensive volvió como versión de la comunidad.",
+    appearances: a("cs"),
+    sources: [csWiki("Backalley", "Backalley")],
+  },
+  {
+    id: "cs-map-estate",
+    slug: "mapa-estate",
+    name: "Estate",
+    category: "maps",
+    details: { chapter: 23, mapFiles: ["cs_estate"] },
+    summary:
+      "Mapa pequeño de rescate de rehenes en una finca y sus alrededores, con un rehén en cada planta y una alcantarilla como ruta alternativa.",
+    appearances: a("cs"),
+    sources: [csWiki("Estate", "Estate")],
+  },
+  {
+    id: "cs-map-siege",
+    slug: "mapa-siege",
+    name: "Siege",
+    category: "maps",
+    details: { chapter: 24, mapFiles: ["cs_siege"] },
+    summary:
+      "Mapa grande de rescate de rehenes en un cañón: los Antiterroristas entran en una fortaleza donde hay prisioneros. Tiene muchas posiciones de francotirador.",
+    appearances: a("cs"),
+    sources: [csWiki("Siege", "Siege")],
+  },
+  {
+    id: "cs-map-airstrip",
+    slug: "mapa-airstrip",
+    name: "Airstrip",
+    category: "maps",
+    details: { chapter: 25, mapFiles: ["de_airstrip"] },
+    summary:
+      "Mapa de desactivación de bomba alrededor de una pista de aterrizaje en Colombia, usada para llevar fuerzas especiales a la selva.",
+    notes: ["En Condition Zero el archivo del mapa es de_airstrip_cz."],
+    appearances: a("cs", "cz"),
+    sources: [csWiki("Airstrip", "Airstrip")],
+  },
+  {
+    id: "cs-map-chateau",
+    slug: "mapa-chateau",
+    name: "Chateau",
+    category: "maps",
+    details: { chapter: 26, mapFiles: ["de_chateau"] },
+    summary:
+      "Mapa de desactivación de bomba en el palacete de verano de Lord Williams, que los Terroristas quieren volar mientras se reconstruye.",
+    notes: ["En Condition Zero el archivo del mapa es de_chateau_cz."],
+    appearances: a("cs", "css", "cz"),
+    sources: [csWiki("Chateau", "Chateau")],
+  },
+  {
+    id: "cs-map-piranesi",
+    slug: "mapa-piranesi",
+    name: "Piranesi",
+    category: "maps",
+    details: { chapter: 27, mapFiles: ["de_piranesi"] },
+    summary:
+      "Mapa de desactivación de bomba en Villa Piranesi, un palacio a punto de abrir como museo. Los objetivos son un reloj de sol y un planetario mecánico.",
+    notes: ["En Condition Zero el archivo del mapa es de_piranesi_cz."],
+    appearances: a("cs", "css", "cz"),
+    sources: [csWiki("Piranesi", "Piranesi")],
+  },
+  {
+    id: "cs-map-prodigy",
+    slug: "mapa-prodigy",
+    name: "Prodigy",
+    category: "maps",
+    details: { chapter: 28, mapFiles: ["de_prodigy"] },
+    summary:
+      "Mapa de desactivación de bomba en unas oficinas, probablemente de una base militar en la montaña, con interiores, pasillos y conductos de ventilación.",
+    notes: ["En Condition Zero el archivo del mapa es de_prodigy_cz."],
+    appearances: a("cs", "css", "cz"),
+    sources: [csWiki("Prodigy", "Prodigy")],
+  },
+  {
+    id: "cs-map-storm",
+    slug: "mapa-storm",
+    name: "Storm",
+    category: "maps",
+    details: { chapter: 29, mapFiles: ["de_storm"] },
+    summary:
+      "Mapa de desactivación de bomba en un puesto militar de montaña al atardecer, con poca luz. Es de los pocos en los que las gafas de visión nocturna sirven de algo.",
+    appearances: a("cs"),
+    sources: [csWiki("Storm", "Storm")],
+  },
+  {
+    id: "cs-map-survivor",
+    slug: "mapa-survivor",
+    name: "Survivor",
+    category: "maps",
+    details: { chapter: 30, mapFiles: ["de_survivor"] },
+    summary:
+      "Mapa de desactivación de bomba con zonas abiertas, túneles oscuros, un barranco y un lago helado.",
+    appearances: a("cs"),
+    sources: [csWiki("Survivor", "Survivor")],
+  },
+  {
+    id: "cs-map-torn",
+    slug: "mapa-torn",
+    name: "Torn",
+    category: "maps",
+    details: { chapter: 31, mapFiles: ["de_torn"] },
+    summary:
+      "Mapa de desactivación de bomba en Bahçelievler, un pueblo abandonado del campo turco, con caminos confusos y los dos puntos muy separados.",
+    notes: ["En Condition Zero el archivo del mapa es de_torn_cz."],
+    appearances: a("cs", "cz"),
+    sources: [csWiki("Torn", "Torn")],
+  },
+  {
+    id: "cs-map-port",
+    slug: "mapa-port",
+    name: "Port",
+    category: "maps",
+    details: { chapter: 32, mapFiles: ["de_port"] },
+    summary:
+      "Mapa de desactivación de bomba en un puerto que parece estar en la costa norte de Rusia, con grandes espacios abiertos.",
+    appearances: a("css"),
+    sources: [csWiki("Port", "Port")],
   },
 ];
 
