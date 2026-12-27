@@ -645,6 +645,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Mapas multijugador de Half-Life y Opposing Force (Claude, 2026-12-28, rama `feature/multiplayer-maps`):** 44 fichas sacadas de los juegos instalados (19 de Half-Life, 13 de combate y 12 de puntos de control y bandera de Opposing Force), en un bloque «Multijugador» aparte de la campaña. `chapter` pasa a ser opcional: sin él, el mapa no lleva capítulo ni páginas de nivel. Las 12 descripciones de Opposing Force resumen el texto que trae cada mapa; 11 de Half-Life tienen plano cenital. Revisión de Codex: 1 hallazgo, corregido (la página de nivel los presentaba como capítulos). **Límites:** el resto de mapas solo dice su nombre de archivo y va sin imagen; sin revisar en el navegador ni en móvil.
 
+**Puños y Kit de disfraz de Team Fortress 2 (Claude, 2026-12-28, rama `feature/tf2-fists-disguise`):** dos fichas con la imagen de inventario del juego, enlazadas al Heavy y al Spy, con Wikipedia como fuente. Comprobado: 369 pruebas. Codex pidió fuentes específicas por arma; se mantiene la general porque dice ambas cosas y la wiki oficial bloquea las descargas. Sin revisar en el navegador.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

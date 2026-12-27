@@ -530,6 +530,39 @@ export const teamFortressMoreWeapons: Entry[] = [
     sources: [tfWiki("Pistol", "Pistol")],
   },
   {
+    id: "tf-weapon-fists",
+    slug: "arma-punos",
+    name: "Puños",
+    category: "weapons",
+    details: { slot: 3 },
+    summary: "Arma cuerpo a cuerpo de serie del Heavy: sus propios puños.",
+    appearances: tf2,
+    sources: [
+      {
+        title: "Team Fortress 2 - Wikipedia",
+        url: "https://en.wikipedia.org/wiki/Team_Fortress_2",
+        kind: "wiki",
+      },
+    ],
+  },
+  {
+    id: "tf-weapon-disguise-kit",
+    slug: "arma-kit-de-disfraz",
+    name: "Kit de disfraz",
+    category: "weapons",
+    details: { slot: 4 },
+    summary:
+      "Dispositivo escondido en una pitillera con el que el Spy se disfraza de cualquier jugador, de su equipo o del rival.",
+    appearances: tf2,
+    sources: [
+      {
+        title: "Team Fortress 2 - Wikipedia",
+        url: "https://en.wikipedia.org/wiki/Team_Fortress_2",
+        kind: "wiki",
+      },
+    ],
+  },
+  {
     id: "tf-weapon-bat",
     slug: "arma-bate",
     name: "Bate",

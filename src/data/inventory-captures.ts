@@ -375,6 +375,20 @@ export const inventoryCaptures: [string, string, string, number, number][] = [
     410,
     290,
   ],
+  [
+    "tf-weapon-fists",
+    "team-fortress-2",
+    "tf/materials/backpack/weapons/v_models/v_fist_heavy_large.vtf",
+    442,
+    229,
+  ],
+  [
+    "tf-weapon-disguise-kit",
+    "team-fortress-2",
+    "tf/materials/backpack/weapons/w_models/w_cigarette_case_large.vtf",
+    349,
+    235,
+  ],
 ];
 
 export function withInventoryCaptures(entry: Entry): Entry {

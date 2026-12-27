@@ -42,4 +42,6 @@ export const tfWeaponUsers: EntryRelation[] = [
   { fromId: "tf-weapon-shotgun", toId: "tf-pyro", type: "used-by" },
   { fromId: "tf-weapon-shotgun", toId: "tf-heavy", type: "used-by" },
   { fromId: "tf-weapon-kukri", toId: "tf-sniper", type: "used-by" },
+  { fromId: "tf-weapon-fists", toId: "tf-heavy", type: "used-by" },
+  { fromId: "tf-weapon-disguise-kit", toId: "tf-spy", type: "used-by" },
 ];
