@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { MediaAsset } from "@/domain/media-asset";
 import styles from "./image-compare.module.css";
 
@@ -28,7 +28,7 @@ type ImageCompareProps = {
   beforeLabel: string;
   afterLabel?: string;
   models?: { original: string; hd?: string };
-  // Empieza en el visor 3D (la ficha como mundo): las capturas quedan a un botón
+  // Pasa solo al visor 3D (la ficha como mundo): las capturas quedan a un botón
   start3d?: boolean;
 };
 
@@ -41,7 +41,22 @@ export function ImageCompare({
   start3d = false,
 }: ImageCompareProps) {
   const [position, setPosition] = useState(50);
-  const [is3d, setIs3d] = useState(start3d);
+  const [is3d, setIs3d] = useState(false);
+  // Si ya se ha elegido con el botón, el 3D no se abre solo
+  const [chosen, setChosen] = useState(false);
+
+  // El 3D se abre cuando la página ya está quieta: Three.js no compite con la carga de la ficha
+  useEffect(() => {
+    if (!start3d || chosen) return;
+    if ("requestIdleCallback" in window) {
+      const idle = window.requestIdleCallback(() => setIs3d(true), {
+        timeout: 3000,
+      });
+      return () => window.cancelIdleCallback(idle);
+    }
+    const timer = setTimeout(() => setIs3d(true), 1500);
+    return () => clearTimeout(timer);
+  }, [start3d, chosen]);
 
   return (
     <div className={styles["image-compare"]}>
@@ -50,7 +65,10 @@ export function ImageCompare({
           type="button"
           className={styles["image-compare__toggle"]}
           aria-pressed={is3d}
-          onClick={() => setIs3d(!is3d)}
+          onClick={() => {
+            setChosen(true);
+            setIs3d(!is3d);
+          }}
         >
           {is3d ? "Ver capturas" : "Ver en 3D"}
         </button>

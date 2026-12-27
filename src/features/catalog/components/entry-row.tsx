@@ -9,9 +9,18 @@ type EntryRowProps = {
   title: string;
   href: string;
   entries: Entry[];
+  // Fichas de la categoría, cuando la fila solo enseña las primeras
+  total?: number;
 };
 
-export function EntryRow({ id, index, title, href, entries }: EntryRowProps) {
+export function EntryRow({
+  id,
+  index,
+  title,
+  href,
+  entries,
+  total = entries.length,
+}: EntryRowProps) {
   const titleId = `${id}-title`;
 
   return (
@@ -28,7 +37,7 @@ export function EntryRow({ id, index, title, href, entries }: EntryRowProps) {
           {title}
         </h2>
         <span className={styles["entry-row__count"]}>
-          {entries.length} {entries.length === 1 ? "ficha" : "fichas"}
+          {total} {total === 1 ? "ficha" : "fichas"}
         </span>
         <Link href={href} className={styles["entry-row__more"]}>
           Ver todo<span className="sr-only"> en {title}</span>

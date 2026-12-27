@@ -129,14 +129,20 @@ function Rig({
   useFrame((state, delta) => {
     const camera = state.camera as THREE.PerspectiveCamera;
     const goal = target.current;
-    current.current = reduced
-      ? goal
-      : current.current +
-        (goal - current.current) * (1 - Math.exp(-3.2 * delta));
+    // Al volver a la página el reloj y el puntero pueden dar valores disparatados: la cámara no sale de su recorrido
+    const step = THREE.MathUtils.clamp(delta || 0, 0, 0.1);
+    current.current = THREE.MathUtils.clamp(
+      reduced
+        ? goal
+        : current.current +
+            (goal - current.current) * (1 - Math.exp(-3.2 * step)),
+      0,
+      STOP_COUNT - 1,
+    );
     dolly.current =
       entering.current && !reduced
-        ? Math.min(dolly.current + delta * 1.8, 1)
-        : Math.max(dolly.current - delta * 2.5, 0);
+        ? Math.min(dolly.current + step * 1.8, 1)
+        : Math.max(dolly.current - step * 2.5, 0);
 
     const i = Math.min(Math.floor(current.current), STOP_COUNT - 1);
     const next = Math.min(i + 1, STOP_COUNT - 1);
@@ -147,8 +153,10 @@ function Rig({
       eased,
     );
 
-    const px = reduced ? 0 : state.pointer.x;
-    const py = reduced ? 0 : state.pointer.y;
+    const sway = (v: number) =>
+      reduced ? 0 : THREE.MathUtils.clamp(v || 0, -1, 1);
+    const px = sway(state.pointer.x);
+    const py = sway(state.pointer.y);
     const lift = dolly.current * dolly.current * (3 - 2 * dolly.current);
 
     // De la pared al pasillo la cámara dobla la esquina: primero se desplaza a la izquierda y después avanza de frente
