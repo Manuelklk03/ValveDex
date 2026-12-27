@@ -182,6 +182,7 @@ export default function UniversesPage() {
                         >
                           <Link
                             href={`/explorar?categoria=${category.category}&universo=${universe.id}`}
+                            prefetch={false}
                             className={styles["universes-page__category-link"]}
                             aria-label={`${category.value} ${category.label} de ${universe.name}`}
                           >

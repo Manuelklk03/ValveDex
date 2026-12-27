@@ -13,7 +13,11 @@ export function SiteFooter() {
         </p>
         <div className={styles["site-footer__row"]}>
           <nav aria-label="Pie" className={styles["site-footer__links"]}>
-            <Link href="/explorar" className={styles["site-footer__link"]}>
+            <Link
+              href="/explorar"
+              prefetch={false}
+              className={styles["site-footer__link"]}
+            >
               Explorar fichas
             </Link>
             <Link href="/creditos" className={styles["site-footer__link"]}>

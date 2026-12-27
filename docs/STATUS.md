@@ -617,6 +617,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Comportamiento de los infectados de Left 4 Dead (Claude, 2026-12-26, rama `feature/l4d-behavior`):** `src/data/left-4-dead-behavior.ts` añade notas a 7 fichas (infectado común, Hunter, Smoker, Boomer, Tank, Witch y Charger) con Wikipedia como fuente `wiki`, porque Valve no publicó el código. Revisión de Codex sin hallazgos frente a las copias de los dos artículos; la comparación con los resúmenes la hizo Claude. Comprobado: `npm run check` (365 pruebas). **Límites:** Spitter, Jockey, los poco comunes y los supervivientes no tienen notas nuevas (Wikipedia no añade nada a sus resúmenes); sin revisar en el navegador.
 
+**Publicada en Vercel y primera optimización (Claude, 2026-12-27, rama `feature/optimize-web`):** la web está en https://valvedex.vercel.app (plan Hobby, proyecto `valvedex`): cada merge en `main` publica producción y cada PR genera una vista previa; el despliegue en Render descrito en `deploy.md` queda sin usar. Medido en producción a 1440 px: el enlace a `/explorar` del pie precargaba unos 200 KB en casi todas las páginas (ahora `prefetch={false}`) y 53 imágenes de líneas, retratos y decorado pasan de 3,41 a 2,33 MB sin pérdida visible en la muestra revisada. **Pendiente:** el motor 3D (unos 270 KB comprimidos) se carga en fichas y hubs con modelo, tipografías (169 KB), móvil real, `/version` devuelve «desconocido» en Vercel y actualizar `deploy.md`.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
