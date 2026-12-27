@@ -159,6 +159,22 @@ export function createAnimator(vpk, modelPath, folders = []) {
     return null;
   }
 
+  // Nombres de todas las secuencias, propias e incluidas
+  function namesIn(ctx, depth = 0, out = []) {
+    const { mdl } = ctx;
+    for (let s = 0; s < i32(mdl, 188); s++) {
+      const o = i32(mdl, 192) + s * 212;
+      out.push(cstr(mdl, o + i32(mdl, o + 4)));
+    }
+    if (depth > 3) return out;
+    for (let k = 0; k < i32(mdl, 336); k++) {
+      const o = i32(mdl, 340) + k * 8;
+      const inner = context(cstr(mdl, o + i32(mdl, o + 4)).replace(/\\/g, "/"));
+      if (inner) namesIn(inner, depth + 1, out);
+    }
+    return out;
+  }
+
   function aniOf(ctx) {
     if (ctx.ani === null) {
       const name = cstr(ctx.mdl, i32(ctx.mdl, 348)).replace(/\\/g, "/");
@@ -361,6 +377,7 @@ export function createAnimator(vpk, modelPath, folders = []) {
     isDelta,
     bestBlend,
     find: (name) => findIn(target, name),
+    names: () => namesIn(target),
     describe,
     sample,
   };

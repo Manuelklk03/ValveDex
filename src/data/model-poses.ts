@@ -1,7 +1,7 @@
 import type { Entry } from "@/domain/entry";
 import type { MediaAsset } from "@/domain/media-asset";
 
-// Poses de acción de los modelos GoldSrc de Half-Life y sus expansiones. La imagen principal de la ficha es siempre la de reposo
+// Poses de acción de los modelos del juego (GoldSrc y Source). La imagen principal de la ficha es siempre la de reposo
 // (idle); estas se pasan con el selector. Fila: ficha, juego, rótulo, [archivo, ancho, alto] y, si hay, el HD.
 type File = [string, number, number];
 
@@ -233,6 +233,199 @@ export const modelPoses: [string, string, string, File, File?][] = [
     "Pensando",
     ["simmons-blue-shift-original-pose1", 346, 1091],
     ["simmons-blue-shift-hd-pose1", 346, 1091],
+  ],
+  [
+    "alyx-vance",
+    "half-life-2",
+    "Apuntando",
+    ["alyx-vance-half-life-2-pose1", 301, 930],
+  ],
+  ["d0g", "half-life-2", "Gesto", ["d0g-half-life-2-pose1", 883, 866]],
+  [
+    "ep1-zombine",
+    "half-life-2-episode-one",
+    "En acción",
+    ["ep1-zombine-half-life-2-episode-one-pose1", 710, 930],
+  ],
+  [
+    "ep2-arne-magnusson",
+    "half-life-2-episode-two",
+    "Gesto",
+    ["ep2-arne-magnusson-half-life-2-episode-two-pose1", 344, 930],
+  ],
+  [
+    "ep2-hunter",
+    "half-life-2-episode-two",
+    "En acción",
+    ["ep2-hunter-half-life-2-episode-two-pose1", 843, 930],
+  ],
+  [
+    "father-grigori",
+    "half-life-2",
+    "Apuntando",
+    ["father-grigori-half-life-2-pose1", 568, 930],
+  ],
+  [
+    "hl2-all-knowing-vortigaunt",
+    "half-life-2",
+    "Gesto",
+    ["hl2-all-knowing-vortigaunt-half-life-2-pose1", 719, 930],
+  ],
+  [
+    "hl2-antlion-guard",
+    "half-life-2",
+    "En acción",
+    ["hl2-antlion-guard-half-life-2-pose1", 909, 914],
+  ],
+  [
+    "hl2-antlion",
+    "half-life-2",
+    "En acción",
+    ["hl2-antlion-half-life-2-pose1", 936, 843],
+  ],
+  [
+    "hl2-barney-calhoun",
+    "half-life-2",
+    "Apuntando",
+    ["hl2-barney-calhoun-half-life-2-pose1", 403, 930],
+  ],
+  [
+    "hl2-civil-protection",
+    "half-life-2",
+    "Apuntando",
+    ["hl2-civil-protection-half-life-2-pose1", 362, 930],
+  ],
+  [
+    "hl2-classic-zombie",
+    "half-life-2",
+    "En acción",
+    ["hl2-classic-zombie-half-life-2-pose1", 355, 930],
+  ],
+  [
+    "hl2-combine-elite",
+    "half-life-2",
+    "Apuntando",
+    ["hl2-combine-elite-half-life-2-pose1", 441, 930],
+  ],
+  [
+    "hl2-eli-vance",
+    "half-life-2",
+    "Gesto",
+    ["hl2-eli-vance-half-life-2-pose1", 369, 930],
+  ],
+  [
+    "hl2-fast-zombie",
+    "half-life-2",
+    "En acción",
+    ["hl2-fast-zombie-half-life-2-pose1", 654, 930],
+  ],
+  [
+    "hl2-g-man",
+    "half-life-2",
+    "Gesto",
+    ["hl2-g-man-half-life-2-pose1", 327, 930],
+  ],
+  [
+    "hl2-isaac-kleiner",
+    "half-life-2",
+    "Gesto",
+    ["hl2-isaac-kleiner-half-life-2-pose1", 793, 930],
+  ],
+  [
+    "hl2-odessa-cubbage",
+    "half-life-2",
+    "Gesto",
+    ["hl2-odessa-cubbage-half-life-2-pose1", 419, 930],
+  ],
+  [
+    "hl2-overwatch-soldier",
+    "half-life-2",
+    "Apuntando",
+    ["hl2-overwatch-soldier-half-life-2-pose1", 449, 930],
+  ],
+  [
+    "hl2-strider",
+    "half-life-2",
+    "En acción",
+    ["hl2-strider-half-life-2-pose1", 1012, 676],
+  ],
+  [
+    "judith-mossman",
+    "half-life-2",
+    "Gesto",
+    ["judith-mossman-half-life-2-pose1", 302, 930],
+  ],
+  [
+    "l4d-bill",
+    "left-4-dead",
+    "Apuntando",
+    ["l4d-bill-left-4-dead-pose1", 420, 930],
+  ],
+  [
+    "l4d-boomer",
+    "left-4-dead",
+    "En acción",
+    ["l4d-boomer-left-4-dead-pose1", 745, 1027],
+  ],
+  [
+    "l4d-charger",
+    "left-4-dead-2",
+    "En acción",
+    ["l4d-charger-left-4-dead-2-pose1", 786, 1319],
+  ],
+  [
+    "l4d-francis",
+    "left-4-dead",
+    "Apuntando",
+    ["l4d-francis-left-4-dead-pose1", 401, 930],
+  ],
+  [
+    "l4d-hunter",
+    "left-4-dead",
+    "En acción",
+    ["l4d-hunter-left-4-dead-pose1", 974, 998],
+  ],
+  [
+    "l4d-louis",
+    "left-4-dead",
+    "Apuntando",
+    ["l4d-louis-left-4-dead-pose1", 371, 930],
+  ],
+  [
+    "l4d-smoker",
+    "left-4-dead",
+    "En acción",
+    ["l4d-smoker-left-4-dead-pose1", 374, 493],
+  ],
+  [
+    "l4d-tank",
+    "left-4-dead",
+    "En acción",
+    ["l4d-tank-left-4-dead-pose1", 383, 444],
+  ],
+  [
+    "l4d-witch",
+    "left-4-dead",
+    "Sentada",
+    ["l4d-witch-left-4-dead-pose1", 625, 558],
+  ],
+  [
+    "l4d-zoey",
+    "left-4-dead",
+    "Apuntando",
+    ["l4d-zoey-left-4-dead-pose1", 322, 930],
+  ],
+  [
+    "portal-character-chell",
+    "portal-2",
+    "Apuntando",
+    ["portal-character-chell-portal-2-pose1", 353, 930],
+  ],
+  [
+    "wallace-breen",
+    "half-life-2",
+    "Gesto",
+    ["wallace-breen-half-life-2-pose1", 276, 930],
   ],
 ];
 

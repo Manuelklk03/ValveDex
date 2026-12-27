@@ -629,6 +629,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Expansiones en reposo (Claude, 2026-12-27, rama `fix/expansion-idle-poses`):** 10 modelos de Opposing Force y Blue Shift vuelven a la imagen de reposo con su arma (tomada del historial) y la pose de acción pasa al selector. Counter-Strike y TFC se dejan apuntando: es la postura con arma de sus modelos de jugador. Revisión de Codex sin hallazgos. **Pendiente:** el mismo repaso en Half-Life 2, Portal y Left 4 Dead.
 
+**Half-Life 2, Portal y Left 4 Dead en reposo (Claude, 2026-12-27, rama `fix/source-idle-poses`):** 33 personajes usan como imagen principal su animación de reposo del juego (renderizada con `ANIM`), con su arma quien la lleva, y la pose anterior pasa al selector. Atlas, P-body y la Chell de Portal 1 ya estaban en reposo y no cambian; GLaDOS y Wheatley son capturas. Zoey sale con el M16 porque su rifle de caza se renderizaba sin textura y la pistola no enganchaba. Comprobado: 367 pruebas y Codex sin hallazgos; las fichas no se revisaron en el navegador.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
