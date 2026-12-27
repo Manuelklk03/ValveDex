@@ -22,7 +22,7 @@ const weapon = (entryId: string): EntityLink => ({
 
 // Correspondencia entre las clases de entidad que colocan los mapas (levels/map-entities.ts) y las
 // fichas del catálogo, una tabla por motor porque una misma clase (weapon_crowbar, weapon_357…) es
-// otra ficha en Half-Life 1 y en Half-Life 2. Una clase sin ficha (npc_citizen, npc_barnacle…) no se enlaza.
+// otra ficha en Half-Life 1 y en Half-Life 2. Una clase sin ficha (npc_citizen, npc_crow…) no se enlaza.
 const source: EntityTable = {
   // Personajes
   npc_alyx: character("alyx-vance"),
@@ -37,12 +37,16 @@ const source: EntityTable = {
   npc_mossman: character("judith-mossman"),
 
   // Enemigos
+  npc_advisor: enemy("ep2-advisor"),
   npc_antlion: enemy("hl2-antlion"),
   npc_antlionguard: enemy("hl2-antlion-guard"),
   npc_combine_s: enemy("hl2-overwatch-soldier"),
   npc_combine_s_elite: enemy("hl2-combine-elite"),
   npc_combinedropship: enemy("hl2-combine-dropship"),
   npc_combinegunship: enemy("hl2-gunship"),
+  npc_barnacle: enemy("hl2-barnacle"),
+  npc_ichthyosaur: enemy("hl2-ichthyosaur"),
+  npc_stalker: enemy("hl2-stalker"),
   npc_clawscanner: enemy("hl2-shield-scanner"),
   npc_cscanner: enemy("hl2-city-scanner"),
   npc_fastzombie: enemy("hl2-fast-zombie"),
