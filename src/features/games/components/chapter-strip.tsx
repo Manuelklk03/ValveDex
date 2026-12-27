@@ -39,11 +39,12 @@ export function ChapterStrip({ shots }: ChapterStripProps) {
                   sizes="(min-width: 64rem) 22rem, 80vw"
                   className={styles["chapter-strip__image"]}
                 />
-                {entry.category === "maps" && (
-                  <span className={styles["chapter-strip__number"]}>
-                    {String(entry.details.chapter).padStart(2, "0")}
-                  </span>
-                )}
+                {entry.category === "maps" &&
+                  entry.details.chapter !== undefined && (
+                    <span className={styles["chapter-strip__number"]}>
+                      {String(entry.details.chapter).padStart(2, "0")}
+                    </span>
+                  )}
               </span>
               <span className={styles["chapter-strip__name"]}>
                 {entry.name}

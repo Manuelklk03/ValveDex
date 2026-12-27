@@ -215,7 +215,9 @@ describe("fichas", () => {
     expect(chapterEntries.length).toBeGreaterThan(0);
 
     for (const chapter of chapterEntries) {
-      expect(chapter.details.chapter, chapter.id).toBeGreaterThanOrEqual(0);
+      expect(chapter.details.chapter ?? 0, chapter.id).toBeGreaterThanOrEqual(
+        0,
+      );
       expect(chapter.details.mapFiles.length, chapter.id).toBeGreaterThan(0);
       for (const mapFile of chapter.details.mapFiles) {
         expect(mapFile.trim().length, chapter.id).toBeGreaterThan(0);

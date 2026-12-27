@@ -90,6 +90,7 @@ import { withSourceCaptures } from "./source-captures";
 import { withInventoryCaptures } from "./inventory-captures";
 import { withModelPoses } from "./model-poses";
 import { withMapCaptures } from "./map-captures";
+import { multiplayerMaps } from "./multiplayer-maps";
 import { withGoldsrcCaptures } from "./goldsrc-captures";
 import { withPortAppearances } from "./port-appearances";
 import { withModelVariants } from "./model-variants";
@@ -109,6 +110,7 @@ const baseEntries: Entry[] = [
   ...halfLifeExtras,
   ...opposingForceEntries,
   ...blueShiftEntries,
+  ...multiplayerMaps,
   ...halfLifeDecayChapters,
   ...halfLifeDecayCharacters,
   ...halfLifeDecayExtras,

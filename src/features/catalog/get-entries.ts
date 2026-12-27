@@ -19,7 +19,9 @@ export function compareEntries(a: Entry, b: Entry): number {
     const gameB = b.appearances[0]?.gameId ?? "";
 
     return gameA === gameB
-      ? a.details.chapter - b.details.chapter
+      ? (a.details.chapter ?? Number.MAX_SAFE_INTEGER) -
+          (b.details.chapter ?? Number.MAX_SAFE_INTEGER) ||
+          a.name.localeCompare(b.name, "es")
       : gameA.localeCompare(gameB);
   }
   if (a.category === "teams" && b.category === "teams") {
