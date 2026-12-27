@@ -1,4 +1,4 @@
-﻿import type { Entry, EntryImages } from "@/domain/entry";
+import type { Entry, EntryImages } from "@/domain/entry";
 import type { Source } from "@/domain/source";
 import { goldsrcCaptures } from "./goldsrc-capture-list";
 
@@ -14,6 +14,10 @@ const sources: Record<string, { source: Source; label: string }> = {
   "half-life": {
     source: steam(70, "HalfLife", "Half-Life"),
     label: "Half-Life",
+  },
+  "half-life-opposing-force": {
+    source: steam(50, "HalfLife_Opposing_Force", "Half-Life: Opposing Force"),
+    label: "Opposing Force",
   },
   "counter-strike": {
     source: steam(10, "CounterStrike", "Counter-Strike"),

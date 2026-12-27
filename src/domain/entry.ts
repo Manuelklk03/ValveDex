@@ -14,6 +14,8 @@ export type EntryImages = {
   teams?: Record<string, MediaAsset>;
   // Varios modelos de lo mismo (rehenes, infectados comunes) para pasar de uno a otro
   variants?: MediaAsset[];
+  // Otras poses del mismo modelo; la principal es siempre la de reposo (idle)
+  poses?: { label: string; original: MediaAsset; hd?: MediaAsset }[];
 };
 
 export type EntryAppearance = {
