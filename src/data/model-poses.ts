@@ -1,7 +1,7 @@
 import type { Entry } from "@/domain/entry";
 import type { MediaAsset } from "@/domain/media-asset";
 
-// Poses de acción de los modelos GoldSrc de Half-Life. La imagen principal de la ficha es siempre la de reposo
+// Poses de acción de los modelos GoldSrc de Half-Life y sus expansiones. La imagen principal de la ficha es siempre la de reposo
 // (idle); estas se pasan con el selector. Fila: ficha, juego, rótulo, [archivo, ancho, alto] y, si hay, el HD.
 type File = [string, number, number];
 
@@ -167,6 +167,73 @@ export const modelPoses: [string, string, string, File, File?][] = [
     ["vortigaunt-half-life-original-pose2", 594, 770],
     ["vortigaunt-half-life-hd-pose2", 594, 770],
   ],
+  [
+    "drill-sergeant-barnes",
+    "opposing-force",
+    "Con megáfono",
+    ["drill-sergeant-barnes-opposing-force-pose1", 379, 953],
+  ],
+  [
+    "hecu-ally-grunt",
+    "opposing-force",
+    "Apuntando",
+    ["hecu-ally-grunt-opposing-force-original-pose1", 384, 856],
+    ["hecu-ally-grunt-opposing-force-hd-pose1", 384, 856],
+  ],
+  [
+    "hecu-ally-saw",
+    "opposing-force",
+    "Apuntando",
+    ["hecu-ally-saw-opposing-force-original-pose1", 447, 856],
+    ["hecu-ally-saw-opposing-force-hd-pose1", 447, 856],
+  ],
+  [
+    "hecu-engineer",
+    "opposing-force",
+    "Soldando",
+    ["hecu-engineer-opposing-force-original-pose1", 470, 994],
+    ["hecu-engineer-opposing-force-hd-pose1", 470, 994],
+  ],
+  [
+    "hecu-medic",
+    "opposing-force",
+    "Apuntando",
+    ["hecu-medic-opposing-force-original-pose1", 393, 952],
+    ["hecu-medic-opposing-force-hd-pose1", 393, 952],
+  ],
+  [
+    "male-assassin",
+    "opposing-force",
+    "Apuntando",
+    ["male-assassin-opposing-force-original-pose1", 340, 882],
+    ["male-assassin-opposing-force-hd-pose1", 340, 882],
+  ],
+  [
+    "otis",
+    "opposing-force",
+    "Apuntando",
+    ["otis-opposing-force-pose1", 335, 1033],
+  ],
+  [
+    "rosenberg",
+    "blue-shift",
+    "Señalando",
+    ["rosenberg-blue-shift-original-pose1", 620, 985],
+    ["rosenberg-blue-shift-hd-pose1", 620, 985],
+  ],
+  [
+    "shock-trooper",
+    "opposing-force",
+    "En guardia",
+    ["shock-trooper-opposing-force-pose1", 511, 856],
+  ],
+  [
+    "simmons",
+    "blue-shift",
+    "Pensando",
+    ["simmons-blue-shift-original-pose1", 346, 1091],
+    ["simmons-blue-shift-hd-pose1", 346, 1091],
+  ],
 ];
 
 export function withModelPoses(entry: Entry): Entry {
@@ -179,7 +246,8 @@ export function withModelPoses(entry: Entry): Entry {
       const rows = modelPoses.filter(
         ([id, game]) =>
           id === entry.id &&
-          main.src.startsWith(`/images/entries/${id}-${game}-`),
+          (main.src === `/images/entries/${id}-${game}.webp` ||
+            main.src.startsWith(`/images/entries/${id}-${game}-`)),
       );
       const asset = (
         [file, width, height]: File,
