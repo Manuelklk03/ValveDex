@@ -633,6 +633,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Armas de Left 4 Dead (Claude, 2026-12-27, rama `feature/l4d-weapon-images`):** 43 renders propios de sus modelos w_ (armas, objetos y cuerpo a cuerpo de Left 4 Dead 1 y 2). El conversor monta ya los DLC de Left 4 Dead 2 y admite texturas con `.vtf` en el nombre (el rifle de caza salía en blanco). **Sin imagen todavía:** las 4 armas de Team Fortress Classic (su modelo no está claro). Sin revisar en el navegador ni en móvil.
 
+**Contenido que falta, investigado contra los juegos instalados (Claude, 2026-12-27, rama `feature/cs-missing-weapons`):** se añaden las 8 armas que faltaban en Counter-Strike 1.6, Source y Condition Zero (M4A1, SG 552, SG 550, Scout, TMP, M3, USP y P228), y Galil AR gana 1.6 y Source, con datos de la Counter-Strike Wiki y renders propios. **Huecos que quedan:** armas de Team Fortress Classic (escopetas, clavadora, rifle automático, palanca, botiquín, paraguas, granadas); Puños y Kit de disfraz de Team Fortress 2; mapas: 9 cooperativos «Art Therapy» de Portal 2, 11 de CS 1.6, 16 variantes _cz de Condition Zero, 5 de CS:S, la mayoría de los de Team Fortress 2 y los multijugador de Half-Life y Opposing Force; enemigos de Half-Life 2 como el Stalker. Blue Shift, las campañas de Half-Life 2 y Left 4 Dead tienen todos sus mapas.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
