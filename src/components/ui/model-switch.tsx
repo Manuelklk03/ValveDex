@@ -1,10 +1,18 @@
-﻿"use client";
+"use client";
 
 import { useState, type ReactNode } from "react";
 import styles from "./model-switch.module.css";
 
-// Varios modelos de la misma ficha: se enseña uno y se pasa a los otros con las flechas o el deslizador
-export function ModelSwitch({ models }: { models: ReactNode[] }) {
+// Varios modelos o poses de la misma ficha: se enseña uno y se pasa a los otros con las flechas o el deslizador
+export function ModelSwitch({
+  models,
+  labels,
+  name = "Modelo",
+}: {
+  models: ReactNode[];
+  labels?: string[];
+  name?: string;
+}) {
   const [index, setIndex] = useState(0);
   const last = models.length - 1;
   const step = (by: number) =>
@@ -16,7 +24,7 @@ export function ModelSwitch({ models }: { models: ReactNode[] }) {
       <div
         className={styles["model-switch__controls"]}
         role="group"
-        aria-label="Cambiar de modelo"
+        aria-label={`Cambiar de ${name.toLowerCase()}`}
       >
         <button type="button" onClick={() => step(-1)} aria-label="Anterior">
           ←
@@ -27,15 +35,15 @@ export function ModelSwitch({ models }: { models: ReactNode[] }) {
           max={last}
           value={index}
           onChange={(event) => setIndex(Number(event.target.value))}
-          aria-label="Modelo"
-          aria-valuetext={`Modelo ${index + 1} de ${models.length}`}
+          aria-label={name}
+          aria-valuetext={
+            labels?.[index] ?? `${name} ${index + 1} de ${models.length}`
+          }
         />
         <button type="button" onClick={() => step(1)} aria-label="Siguiente">
           →
         </button>
-        <output>
-          {index + 1} / {models.length}
-        </output>
+        <output>{labels?.[index] ?? ` / ${models.length}`}</output>
       </div>
     </div>
   );

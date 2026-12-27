@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ImageCompare } from "@/components/ui/image-compare";
+import { ModelSwitch } from "@/components/ui/model-switch";
 import type { EntryAppearance } from "@/domain/entry";
 import styles from "./entry-media.module.css";
 
@@ -26,9 +27,41 @@ export function EntryMedia({
   const hd = appearance.images?.hd;
   const single = hd ?? original;
   const models = appearance.images?.models;
-  const credits = [original, hd].filter((image) => image !== undefined);
+  const poses = appearance.images?.poses ?? [];
+  const credits = [
+    original,
+    hd,
+    ...poses.flatMap((p) => [p.original, p.hd]),
+  ].filter((image) => image !== undefined);
 
   if (!single) return null;
+
+  const main =
+    original && hd ? (
+      <ImageCompare
+        before={original}
+        after={hd}
+        beforeLabel="Original"
+        afterLabel="HD Pack"
+        models={models}
+        start3d={start3d}
+      />
+    ) : models ? (
+      <ImageCompare
+        before={single}
+        beforeLabel={entryName}
+        models={models}
+        start3d={start3d}
+      />
+    ) : (
+      <Image
+        src={single.src}
+        alt={single.alt}
+        width={single.width}
+        height={single.height}
+        className={styles["entry-media__image"]}
+      />
+    );
 
   return (
     <figure
@@ -38,29 +71,35 @@ export function EntryMedia({
           : styles["entry-media"]
       }
     >
-      {original && hd ? (
-        <ImageCompare
-          before={original}
-          after={hd}
-          beforeLabel="Original"
-          afterLabel="HD Pack"
-          models={models}
-          start3d={start3d}
-        />
-      ) : models ? (
-        <ImageCompare
-          before={single}
-          beforeLabel={entryName}
-          models={models}
-          start3d={start3d}
-        />
+      {poses.length === 0 ? (
+        main
       ) : (
-        <Image
-          src={single.src}
-          alt={single.alt}
-          width={single.width}
-          height={single.height}
-          className={styles["entry-media__image"]}
+        <ModelSwitch
+          name="Pose"
+          labels={["Reposo", ...poses.map((pose) => pose.label)]}
+          models={[
+            <div key="reposo">{main}</div>,
+            ...poses.map((pose) =>
+              pose.hd ? (
+                <ImageCompare
+                  key={pose.label}
+                  before={pose.original}
+                  after={pose.hd}
+                  beforeLabel="Original"
+                  afterLabel="HD Pack"
+                />
+              ) : (
+                <Image
+                  key={pose.label}
+                  src={pose.original.src}
+                  alt={pose.original.alt}
+                  width={pose.original.width}
+                  height={pose.original.height}
+                  className={styles["entry-media__image"]}
+                />
+              ),
+            ),
+          ]}
         />
       )}
 

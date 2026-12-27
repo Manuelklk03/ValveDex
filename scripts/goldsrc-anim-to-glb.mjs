@@ -272,7 +272,16 @@ function textureRgba({ name, flags, width, height, index }) {
 const group_list = [...groups.entries()].map(([texIndex, g]) => {
   const { width, height } = textures[texIndex];
   const { rgba, masked } = textureRgba(textures[texIndex]);
-  return { ...g, rgba, width, height, ...(masked && { alphaMode: "MASK" }) };
+  // Cromado: el motor calcula sus coordenadas según hacia dónde mira cada cara, no usa las guardadas
+  const chrome = (textures[texIndex].flags & 0x02) !== 0;
+  return {
+    ...g,
+    chrome,
+    rgba,
+    width,
+    height,
+    ...(masked && { alphaMode: "MASK" }),
+  };
 });
 
 // Poses del modelo en un fotograma: las posiciones y normales de cada vértice con los huesos de esa pose
@@ -288,6 +297,12 @@ function setVertices(poses, first, morphs) {
         true,
       );
       const at = i * 3;
+      // Fijadas para el punto de vista de frente, con la primera pose
+      if (first && g.chrome) {
+        const size = Math.hypot(nx, ny, nz) || 1;
+        g.uv[i * 2] = 0.5 + (0.5 * ny) / size;
+        g.uv[i * 2 + 1] = 0.5 - (0.5 * nz) / size;
+      }
       // Z hacia arriba (GoldSrc) a Y hacia arriba (glTF)
       if (first) {
         g.pos[at] = x;

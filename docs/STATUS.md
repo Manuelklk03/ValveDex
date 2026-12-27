@@ -621,6 +621,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Imágenes de armas de Team Fortress 2 y CS:GO (Claude, 2026-12-27, rama `feature/weapon-images`):** 53 armas sin imagen usan la imagen de inventario que trae cada juego (`inventory-captures.ts`), extraída de sus VPK y revisada en una hoja de contactos. Las de CS:GO salen solo en la aparición de Global Offensive (Counter-Strike 2 no está instalado). Comprobado: 366 pruebas. **Pendiente:** unas 26 de Left 4 Dead (renders de sus modelos), 4 de Team Fortress Classic, 4 de Alyx (no instalado) y los geles y mecanismos de Portal 2; sin revisar las fichas en móvil.
 
+**Modelos de Half-Life en reposo, cromado y selector de poses (Claude, 2026-12-27, rama `fix/goldsrc-idle-poses`; aviso de Manuel):** la imagen principal de los modelos GoldSrc de Half-Life vuelve a la animación de reposo (idle) y las poses de acción pasan a un selector (`model-poses.ts`), en original y HD donde hay pareja. El conversor con animaciones calcula las texturas cromadas (vortigaunt, soldado alienígena y asesina salían en negro). Kleiner usa la cabeza con gafas, Barney Calhoun el guardia sin casco ni chaleco (`dead_barney.mdl` de Blue Shift) y Shephard tiene imagen. **Pendiente:** el mismo repaso en Opposing Force, Blue Shift, TFC, Counter-Strike, Half-Life 2, Portal y Left 4 Dead; el cromado de las parejas que no se han rehecho.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
