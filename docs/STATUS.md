@@ -639,6 +639,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Mapas de Counter-Strike (Claude, 2026-12-27, rama `feature/cs-missing-maps`):** 12 fichas nuevas (747, Backalley, Estate, Siege, Airstrip, Chateau, Piranesi, Prodigy, Storm, Survivor, Torn y Port) con datos de la Counter-Strike Wiki y el plano o la miniatura de su juego. Tides y Truth in Chaos ya tenían ficha: ganan imagen, y Tides gana Source. Las versiones `_cz` van como nota en su ficha.
 
+**Cooperativo «Art Therapy» de Portal 2 (Claude, 2026-12-27, rama `feature/portal-2-art-therapy`):** ficha del curso 6 con sus nueve mapas en el orden del `maplist.txt` de la expansión y la fecha de Peer Review según Wikipedia. Sin imagen (los cursos cooperativos no tienen miniatura en el juego) y sin nombres por cámara.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

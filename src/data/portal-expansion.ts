@@ -544,6 +544,37 @@ export const portalMaps: Entry[] = [
       ),
     ],
   },
+  {
+    id: "portal-2-map-coop-6",
+    slug: "mapa-portal-2-cooperativo-art-therapy",
+    name: "Cooperativo, curso 6: Art Therapy",
+    category: "maps",
+    details: {
+      chapter: 6,
+      mapFiles: [
+        "mp_coop_separation_1",
+        "mp_coop_tripleaxis",
+        "mp_coop_catapult_catch",
+        "mp_coop_2paints_1bridge",
+        "mp_coop_paint_conversion",
+        "mp_coop_bridge_catch",
+        "mp_coop_laser_tbeam",
+        "mp_coop_paint_rat_maze",
+        "mp_coop_paint_crazy_box",
+      ],
+    },
+    summary:
+      "Sexto curso del modo cooperativo, de nueve cámaras. Llegó con la expansión Peer Review, publicada el 4 de octubre de 2011.",
+    appearances: p2,
+    sources: [
+      {
+        title: "Portal 2 en Steam (archivos del juego)",
+        url: "https://store.steampowered.com/app/620/Portal_2/",
+        kind: "official",
+      },
+      wikipedia("Portal_2", "Portal 2"),
+    ],
+  },
 ];
 
 export const portalWeapons: Entry[] = [
