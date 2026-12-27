@@ -228,7 +228,7 @@ describe("fichas", () => {
     expect(weaponEntries.length).toBeGreaterThan(0);
 
     for (const weapon of weaponEntries) {
-      expect(weapon.details.slot, weapon.id).toBeGreaterThanOrEqual(1);
+      expect(weapon.details.slot ?? 1, weapon.id).toBeGreaterThanOrEqual(1);
       if (weapon.details.maxAmmo !== undefined) {
         expect(weapon.details.maxAmmo, weapon.id).toBeGreaterThanOrEqual(0);
       }

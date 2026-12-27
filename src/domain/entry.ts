@@ -36,7 +36,8 @@ type EntryBase = {
 };
 
 export type WeaponDetails = {
-  slot: number;
+  // Las granadas no ocupan ranura
+  slot?: number;
   ammo?: string;
   maxAmmo?: number;
   damage?: DifficultyValues;
