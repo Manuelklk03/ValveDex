@@ -619,6 +619,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Publicada en Vercel y primera optimización (Claude, 2026-12-27, rama `feature/optimize-web`):** la web está en https://valvedex.vercel.app (plan Hobby, proyecto `valvedex`): cada merge en `main` publica producción y cada PR genera una vista previa; el despliegue en Render descrito en `deploy.md` queda sin usar. Medido en producción a 1440 px: el enlace a `/explorar` del pie precargaba unos 200 KB en casi todas las páginas (ahora `prefetch={false}`) y 53 imágenes de líneas, retratos y decorado pasan de 3,41 a 2,33 MB sin pérdida visible en la muestra revisada. **Pendiente:** el motor 3D (unos 270 KB comprimidos) se carga en fichas y hubs con modelo, tipografías (169 KB), móvil real, `/version` devuelve «desconocido» en Vercel y actualizar `deploy.md`.
 
+**Imágenes de armas de Team Fortress 2 y CS:GO (Claude, 2026-12-27, rama `feature/weapon-images`):** 53 armas sin imagen usan la imagen de inventario que trae cada juego (`inventory-captures.ts`), extraída de sus VPK y revisada en una hoja de contactos. Las de CS:GO salen solo en la aparición de Global Offensive (Counter-Strike 2 no está instalado). Comprobado: 366 pruebas. **Pendiente:** unas 26 de Left 4 Dead (renders de sus modelos), 4 de Team Fortress Classic, 4 de Alyx (no instalado) y los geles y mecanismos de Portal 2; sin revisar las fichas en móvil.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

@@ -87,6 +87,7 @@ import { portalEntries } from "./portal-expansion";
 import { counterStrikeConditionZeroEntries } from "./counter-strike-condition-zero";
 import { expansionAppearances } from "./expansion-appearances";
 import { withSourceCaptures } from "./source-captures";
+import { withInventoryCaptures } from "./inventory-captures";
 import { withGoldsrcCaptures } from "./goldsrc-captures";
 import { withPortAppearances } from "./port-appearances";
 import { withModelVariants } from "./model-variants";
@@ -275,5 +276,7 @@ export const entries: Entry[] = baseEntries.map((rawEntry) => {
   );
 
   // Al final: rellena solo lo que no tiene imagen y lo hereda entre expansiones
-  return withModelVariants(withPortAppearances(withGoldsrcCaptures(captured)));
+  return withModelVariants(
+    withPortAppearances(withGoldsrcCaptures(withInventoryCaptures(captured))),
+  );
 });
