@@ -23,6 +23,90 @@ const steamController2026Wiki = wiki(
 // Hitos de Valve que faltaban en la línea temporal.
 export const valveMoreMilestones: Milestone[] = [
   {
+    id: "counter-strike-source-release",
+    year: 2004,
+    date: "Octubre de 2004",
+    title: "Counter-Strike: Source",
+    description:
+      "Valve y Turtle Rock Studios rehacen Counter-Strike sobre el motor Source.",
+    sources: [wiki("Counter-Strike: Source", "Counter-Strike:_Source")],
+  },
+  {
+    id: "opposing-force-release",
+    year: 1999,
+    title: "Opposing Force",
+    description:
+      "Valve encarga a Gearbox Software la primera expansión de Half-Life, Opposing Force.",
+    sources: [valveWiki],
+  },
+  {
+    id: "harrington-leaves",
+    year: 2000,
+    title: "Mike Harrington deja Valve",
+    description:
+      "El cofundador Mike Harrington vende su parte de la empresa a Gabe Newell.",
+    sources: [valveWiki],
+  },
+  {
+    id: "blue-shift-release",
+    year: 2001,
+    title: "Blue Shift y Decay",
+    description:
+      "Gearbox Software firma otras dos expansiones de Half-Life: Blue Shift y Decay.",
+    sources: [valveWiki],
+  },
+  {
+    id: "bellevue-move",
+    year: 2003,
+    title: "Traslado a Bellevue",
+    description:
+      "Valve se muda a Bellevue y se reconstituye como Valve Corporation.",
+    sources: [valveWiki],
+  },
+  {
+    id: "day-of-defeat-source",
+    year: 2005,
+    date: "26 de septiembre de 2005",
+    title: "Day of Defeat: Source",
+    description:
+      "Sale por Steam la nueva versión de Day of Defeat sobre el motor Source.",
+    sources: [wiki("Day of Defeat: Source", "Day_of_Defeat:_Source")],
+  },
+  {
+    id: "lost-coast",
+    year: 2005,
+    date: "27 de octubre de 2005",
+    title: "Half-Life 2: Lost Coast",
+    description:
+      "Nivel adicional de Half-Life 2, gratuito en Steam para quienes tienen el juego.",
+    sources: [wiki("Half-Life 2: Lost Coast", "Half-Life_2:_Lost_Coast")],
+  },
+  {
+    id: "episode-one-release",
+    year: 2006,
+    title: "Half-Life 2: Episode One",
+    description:
+      "Primera entrega del formato por episodios, con juegos más cortos y frecuentes.",
+    sources: [valveWiki],
+  },
+  {
+    id: "turtle-rock-acquired",
+    year: 2008,
+    date: "Enero de 2008",
+    title: "Valve compra Turtle Rock Studios",
+    description:
+      "El estudio pasa a llamarse Valve South, trabaja en Left 4 Dead y vuelve a separarse en marzo de 2010.",
+    sources: [valveWiki],
+  },
+  {
+    id: "left-4-dead-2-release",
+    year: 2009,
+    date: "Noviembre de 2009",
+    title: "Left 4 Dead 2",
+    description: "La secuela de Left 4 Dead sale para Windows y Xbox 360.",
+    sources: [wiki("Left 4 Dead 2", "Left_4_Dead_2")],
+  },
+  {
     id: "team-fortress-classic",
     year: 1999,
     date: "Abril de 1999",
