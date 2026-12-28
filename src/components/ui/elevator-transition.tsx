@@ -375,7 +375,10 @@ export function ElevatorTransition() {
         return;
       }
       const transition = link.getAttribute("data-elevator");
-      if (!isDossierTransition(transition)) return;
+      if (!isDossierTransition(transition)) {
+        if (pending.current) release();
+        return;
+      }
       // Solo enlaces internos que Next.js navegaría en esta misma pestaña
       if (
         link.origin !== window.location.origin ||
