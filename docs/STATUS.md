@@ -657,6 +657,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Mapas de Counter-Strike 2 y dos campañas de Left 4 Dead 2 (Claude, 2026-12-28, rama `feature/cs2-l4d2-map-images`):** 12 capturas oficiales de CS2 y las miniaturas de No Mercy y The Sacrifice, leídas de los juegos instalados. Comprobado: 369 pruebas; sin revisar en el navegador.
 
+**Mina láser, headcrab bebé y objetos de Portal 2 (Claude, 2026-12-28, rama `feature/portal-object-images`):** renders propios de la mina láser, el headcrab bebé, el Companion Cube, la placa de fe, el embudo de excursión y el emisor láser. Sin imagen: geles, puente de luz y conducto neumático (sin modelo claro) y las esferas de personalidad (el ojo lo dibuja un efecto del juego que el conversor no tiene).
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
