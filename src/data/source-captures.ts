@@ -417,8 +417,8 @@ const captures: SourceCapture[] = [
     gameId: "left-4-dead",
     folder: "left4dead",
     model: "survivors/survivor_teenangst",
-    width: 358,
-    height: 809,
+    width: 353,
+    height: 817,
   },
   {
     entryId: "l4d-louis",
