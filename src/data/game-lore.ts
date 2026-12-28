@@ -340,12 +340,14 @@ export const gameLore: GameLore[] = [
     gameId: "half-life-alyx",
     paragraphs: [
       {
+        scene: "alyx-russell",
         text: "Cinco años antes de la llegada de Gordon Freeman a la Ciudad 17, Alyx Vance, de diecinueve años, opera en la resistencia clandestina junto a su padre Eli y el excéntrico inventor Russell.",
       },
       {
         text: "Cuando Eli es arrestado por la Protección Civil y enviado en un tren prisión hacia Nova Prospekt, Alyx se adentra en la peligrosa Zona de Cuarentena, un sector urbano sellado y colonizado por infestaciones biológicas de Xen.",
       },
       {
+        scene: "alyx-gravity-gloves",
         spoiler: true,
         text: "Equipada con los «guantes Russell» (gravitatorios) y armas modificadas, Alyx intercepta y descarrila el tren, rescatando a su padre con la intervención de un vortigaunt aliado. Durante la operación descubren la existencia de la «Bóveda» (The Vault), una colosal prisión flotante suspendida sobre la ciudad.",
       },
