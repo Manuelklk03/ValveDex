@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { getValveHardware } from "@/features/valve/get-valve-hardware";
 import { HardwareCard } from "@/features/valve/components/hardware-card";
+import { HardwareTimeline } from "@/features/valve/components/hardware-timeline";
 import { ValveHero } from "@/features/valve/components/valve-hero";
 import styles from "./hardware-page.module.css";
 
@@ -33,32 +34,7 @@ export default function ValveHardwarePage() {
         intro="De la experimentación con controladores hápticos y sistemas de realidad virtual a escala de habitación, hasta ordenadores portátiles para juegos. El recorrido tecnológico de los dispositivos diseñados por Valve."
       />
       <div className={styles["hardware-page"]}>
-        <nav
-          className={styles["hardware-page__rail"]}
-          aria-label="Cronología de dispositivos"
-        >
-          <ol className={styles["hardware-page__rail-list"]}>
-            {hardwareList.map((device) => (
-              <li
-                key={device.id}
-                className={styles["hardware-page__rail-item"]}
-              >
-                <a
-                  href={`#${device.slug}`}
-                  data-category={device.category}
-                  className={styles["hardware-page__rail-link"]}
-                >
-                  <span className={styles["hardware-page__rail-year"]}>
-                    {device.year}
-                  </span>
-                  <span className={styles["hardware-page__rail-name"]}>
-                    {device.name}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <HardwareTimeline devices={hardwareList} />
 
         <section
           className={styles["hardware-page__grid"]}
