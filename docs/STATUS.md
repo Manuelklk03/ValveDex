@@ -653,6 +653,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Imágenes de armas de Counter-Strike 2 y Global Offensive (Claude, 2026-12-28, rama `feature/cs-weapon-images`):** 59 imágenes de inventario leídas de los dos juegos instalados (40 de Counter-Strike 2 y 19 de Global Offensive), revisadas en una hoja de contactos. Counter-Strike 2 sí está instalado, al contrario de lo anotado antes. Comprobado: 369 pruebas; sin revisar en el navegador.
 
+**Modelos de los episodios, Team Fortress 2 y Left 4 Dead 2 (Claude, 2026-12-28, rama `feature/episode-model-images`):** 61 imágenes en reposo de personajes, enemigos y armas que no tenían (Episode One y Two con sus propios modelos, enemigos de Team Fortress 2 y los especiales de Left 4 Dead 2). Bill, Zoey, Louis, Francis y el Tank reutilizan en la secuela el render de Left 4 Dead 1, porque el suyo salía con las armas sueltas o tumbado. Sin imagen: la Spitter (solo sale tumbada) y Saxton Hale (su modelo no está en el juego instalado). Comprobado: 369 pruebas; sin revisar en el navegador ni en móvil.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
