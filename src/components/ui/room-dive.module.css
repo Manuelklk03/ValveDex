@@ -1,0 +1,93 @@
+.room-dive {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.room-dive__shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgb(20 20 24 / 80%),
+    rgb(0 0 0 / 96%) 70%
+  );
+}
+
+.room-dive__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 220px;
+}
+
+.room-dive__card {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  box-shadow: 0 20px 45px rgb(0 0 0 / 70%);
+}
+
+/* Historia: pergamino con renglones entre dos varillas */
+.room-dive__card--history {
+  border-block: 12px solid #5a3a1c;
+  background:
+    repeating-linear-gradient(
+      transparent 0 21px,
+      rgb(90 58 28 / 25%) 21px 22px
+    ),
+    radial-gradient(ellipse at center, #f0dfb4, #c9a866);
+  color: #3a2410;
+}
+
+/* Steam: la ventana verde oliva del cliente de 2003 */
+.room-dive__card--steam {
+  border: 2px solid #889180;
+  border-top-width: 22px;
+  background:
+    repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 18%) 2px 4px),
+    #4c5844;
+  color: #d8ded3;
+}
+
+/* Hardware: plano técnico en cuadrícula */
+.room-dive__card--hardware {
+  border: 2px solid #7fe4ff;
+  outline: 1px solid #7fe4ff;
+  outline-offset: -10px;
+  background:
+    linear-gradient(rgb(127 228 255 / 16%) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgb(127 228 255 / 16%) 1px, transparent 1px) 0 0 /
+      20px 20px,
+    #07303f;
+  color: #c9f4ff;
+}
+
+/* Personas: acreditación con pinza y franja roja */
+.room-dive__card--people {
+  border-radius: 12px;
+  background:
+    linear-gradient(#c23b22 0 26%, transparent 26%),
+    radial-gradient(circle at 50% 13%, #111 0 7px, transparent 8px), #ece7db;
+  color: #1b1916;
+}
+
+/* Universos: carpeta de archivo con su pestaña */
+.room-dive__card--universes {
+  clip-path: polygon(0 0, 38% 0, 44% 14%, 100% 14%, 100% 100%, 0 100%);
+  background: linear-gradient(#c99a52, #a77a38);
+  color: #2a1c08;
+}
+
+.room-dive__title {
+  padding: 0 1rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}

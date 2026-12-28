@@ -14,12 +14,15 @@ export function CoverDive() {
   const router = useRouter();
   const pathname = usePathname();
   const busy = useRef(false);
+  const run = useRef(0);
+  const heading = useRef("");
   const failsafe = useRef<number | undefined>(undefined);
 
   const release = useCallback(() => {
     const element = root.current;
     if (!element || !busy.current) return;
     busy.current = false;
+    run.current += 1;
     window.clearTimeout(failsafe.current);
     element
       .animate({ opacity: [1, 0] }, { duration: 380, fill: "forwards" })
@@ -44,13 +47,31 @@ export function CoverDive() {
       );
       const element = root.current;
       const cover = link?.dataset.cover;
-      if (!link || !cover || !element) return;
+      if (event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
         return;
+      // El último clic manda: ir a otro sitio durante la entrada la cancela
+      const other = (event.target as Element).closest<HTMLAnchorElement>(
+        "a[href]",
+      );
+      if (other && `${other.pathname}${other.search}` !== heading.current)
+        release();
+      // Un enlace externo, a otra pestaña o de descarga sigue su curso normal
+      if (
+        link &&
+        (link.origin !== window.location.origin ||
+          (link.target && link.target !== "_self") ||
+          link.hasAttribute("download"))
+      )
+        return;
+      if (!link || !cover || !element) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       event.preventDefault();
       if (busy.current) return;
       busy.current = true;
+      heading.current = `${link.pathname}${link.search}`;
+      const id = ++run.current;
+      const start = window.location.href;
 
       const rect = link.getBoundingClientRect();
       // Con teclado no hay puntero reciente: la portada sale del propio enlace
@@ -126,13 +147,20 @@ export function CoverDive() {
         { duration: total * 0.82, delay: total * 0.18, fill: "both" },
       );
       const href = `${link.pathname}${link.search}`;
-      flight.finished.then(() => router.push(href)).catch(() => undefined);
+      flight.finished
+        .then(() => {
+          if (run.current === id && window.location.href === start)
+            router.push(href);
+        })
+        .catch(() => undefined);
       failsafe.current = window.setTimeout(release, 4000);
     };
     window.addEventListener("pointerdown", onPointerDown, true);
     // En captura: antes de que el enlace de Next.js navegue
     document.addEventListener("click", onClick, true);
+    window.addEventListener("popstate", release);
     return () => {
+      window.removeEventListener("popstate", release);
       window.removeEventListener("pointerdown", onPointerDown, true);
       document.removeEventListener("click", onClick, true);
       window.clearTimeout(failsafe.current);

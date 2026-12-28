@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   useCallback,
   useEffect,
@@ -18,6 +17,10 @@ import type { DossierTransition } from "@/domain/dossier-transition";
 import type { Mention } from "../valve-mentions";
 import { ValveIntro } from "./valve-intro";
 import type { StationPerson } from "./valve-people-stop";
+import {
+  ROOM_DIVE_EVENT,
+  type RoomDiveDetail,
+} from "@/components/ui/room-dive";
 import type { StationSaga } from "./valve-station-scene";
 import type { ValveRoom } from "./valve-rooms";
 import styles from "./valve-station.module.css";
@@ -63,13 +66,6 @@ type ValveStationProps = {
 };
 
 // Entrada animada de cada sala de Valve
-const roomEntry: Record<ValveRoom["id"], DossierTransition> = {
-  history: "shutter",
-  steam: "crt",
-  hardware: "scan",
-  people: "gate",
-};
-
 // Orden de los cajones: las flechas saltan entre vecinos según este orden
 const UNIVERSE_ORDER = [
   "half-life",
@@ -101,7 +97,6 @@ export function ValveStation({
   universes,
   stats,
 }: ValveStationProps) {
-  const router = useRouter();
   const [steamEra, setSteamEra] = useState(0);
   // Saga con el cajón abierto (con su botón o pulsando el cajón)
   const [focus, setFocus] = useState<string | null>(null);
@@ -314,7 +309,19 @@ export function ValveStation({
               }
               focus={focus}
               onFocus={setFocus}
-              onPerson={(slug) => router.push(`/valve/personas/${slug}`)}
+              onPerson={(slug) =>
+                window.dispatchEvent(
+                  new CustomEvent<RoomDiveDetail>(ROOM_DIVE_EVENT, {
+                    detail: {
+                      room: "people",
+                      href: `/valve/personas/${slug}`,
+                      title:
+                        people.find((person) => person.slug === slug)?.name ??
+                        "",
+                    },
+                  }),
+                )
+              }
               onHistoryLine={onHistoryLine}
             />
           </SceneBoundary>
@@ -585,9 +592,8 @@ export function ValveStation({
               id="station-enter"
               href={room.href}
               className={styles["station__button"]}
-              data-elevator={roomEntry[room.id]}
-              data-elevator-title={room.title}
-              data-elevator-label="Sala de Valve"
+              data-dive={room.id}
+              data-dive-title={room.title}
               onClick={startEntering}
             >
               Entrar a la sala
@@ -599,6 +605,8 @@ export function ValveStation({
               id="station-universes"
               href="/universos"
               className={styles["station__button"]}
+              data-dive="universes"
+              data-dive-title="Universos"
               onClick={startEntering}
             >
               Ver todos los universos

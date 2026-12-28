@@ -3,6 +3,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ChromeScroll } from "@/components/ui/chrome-scroll";
 import { CoverDive } from "@/components/ui/cover-dive";
+import { ElevatorTransition } from "@/components/ui/elevator-transition";
+import { RoomDive } from "@/components/ui/room-dive";
 import { GameCursor } from "@/components/ui/game-cursor";
 import { MainNav } from "@/features/navigation/components/main-nav";
 import { SearchPalette } from "@/features/search/components/search-palette";
@@ -45,6 +47,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
         <GameCursor />
         <CoverDive />
+        <RoomDive />
+        {/* Después de CoverDive: una carátula se anima con su portada y el ascensor respeta ese clic */}
+        <ElevatorTransition />
       </body>
     </html>
   );
