@@ -653,6 +653,16 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Cronología del hardware (Claude, 2026-12-28, rama `feature/hardware-timeline`, PR abierta sin fusionar):** el índice de etiquetas de `/valve/hardware` se sustituye por una regla año a año (también los años sin lanzamientos) con la foto, el nombre y el tipo de cada dispositivo, enlazado a su tarjeta. Comprobado: 369 pruebas y capturas a 1440 y 390 px sin desborde. Revisión de Codex: 1 hallazgo, corregido (lista vacía). **Límites:** en móvil hay que desplazar la regla en horizontal; sin teclado completo ni móvil real.
 
+**Imágenes de armas de Counter-Strike 2 y Global Offensive (Claude, 2026-12-28, rama `feature/cs-weapon-images`):** 59 imágenes de inventario leídas de los dos juegos instalados (40 de Counter-Strike 2 y 19 de Global Offensive), revisadas en una hoja de contactos. Counter-Strike 2 sí está instalado, al contrario de lo anotado antes. Comprobado: 369 pruebas; sin revisar en el navegador.
+
+**Modelos de los episodios, Team Fortress 2 y Left 4 Dead 2 (Claude, 2026-12-28, rama `feature/episode-model-images`):** 61 imágenes en reposo de personajes, enemigos y armas que no tenían (Episode One y Two con sus propios modelos, enemigos de Team Fortress 2 y los especiales de Left 4 Dead 2). Bill, Zoey, Louis, Francis y el Tank reutilizan en la secuela el render de Left 4 Dead 1, porque el suyo salía con las armas sueltas o tumbado. Sin imagen: la Spitter (solo sale tumbada) y Saxton Hale (su modelo no está en el juego instalado). Comprobado: 369 pruebas; sin revisar en el navegador ni en móvil.
+
+**Mapas de Counter-Strike 2 y dos campañas de Left 4 Dead 2 (Claude, 2026-12-28, rama `feature/cs2-l4d2-map-images`):** 12 capturas oficiales de CS2 y las miniaturas de No Mercy y The Sacrifice, leídas de los juegos instalados. Comprobado: 369 pruebas; sin revisar en el navegador.
+
+**Mina láser, headcrab bebé y objetos de Portal 2 (Claude, 2026-12-28, rama `feature/portal-object-images`):** renders propios de la mina láser, el headcrab bebé, el Companion Cube, la placa de fe, el embudo de excursión y el emisor láser. Sin imagen: geles, puente de luz y conducto neumático (sin modelo claro) y las esferas de personalidad (el ojo lo dibuja un efecto del juego que el conversor no tiene).
+
+**Diez hitos más en la historia de Valve (Claude, 2026-12-28, rama `feature/valve-history-more`):** Opposing Force, Counter-Strike: Source, salida de Harrington, Blue Shift y Decay, traslado a Bellevue, Day of Defeat: Source, Lost Coast, Episode One, compra de Turtle Rock y Left 4 Dead 2, con Wikipedia en inglés como fuente. No se han encontrado fotos libres nuevas de gente de Valve porque no se ha buscado en este paso.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

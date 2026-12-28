@@ -80,4 +80,6 @@ export const goldsrcCaptures: [string, string, number, number][] = [
   ["cs-weapon-usp", "counter-strike", 885, 362],
   ["cs-weapon-p228", "counter-strike", 763, 574],
   ["cs-weapon-galil", "counter-strike", 947, 238],
+  ["tripmine", "half-life", 454, 260],
+  ["baby-headcrab", "half-life", 859, 398],
 ];

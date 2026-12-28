@@ -109,6 +109,11 @@ describe("getMilestoneGame", () => {
       ),
     ).toEqual({
       "half-life-release": "/universos/half-life/half-life",
+      "counter-strike-source-release":
+        "/universos/counter-strike/counter-strike-source",
+      "opposing-force-release": "/universos/half-life/opposing-force",
+      "episode-one-release": "/universos/half-life/episode-one",
+      "left-4-dead-2-release": "/universos/left-4-dead/left-4-dead-2",
       "team-fortress-classic": "/universos/team-fortress/team-fortress-classic",
       "counter-strike-beta": "/universos/counter-strike/counter-strike",
       "half-life-2-release": "/universos/half-life/half-life-2",
