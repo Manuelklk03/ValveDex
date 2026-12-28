@@ -15,6 +15,7 @@ export function CoverDive() {
   const pathname = usePathname();
   const busy = useRef(false);
   const run = useRef(0);
+  const heading = useRef("");
   const failsafe = useRef<number | undefined>(undefined);
 
   const release = useCallback(() => {
@@ -46,15 +47,21 @@ export function CoverDive() {
       );
       const element = root.current;
       const cover = link?.dataset.cover;
-      // Pulsar otro enlace durante la entrada la cancela
-      if (!link && (event.target as Element).closest("a[href]")) release();
-      if (!link || !cover || !element) return;
+      if (event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
         return;
+      // El último clic manda: ir a otro sitio durante la entrada la cancela
+      const other = (event.target as Element).closest<HTMLAnchorElement>(
+        "a[href]",
+      );
+      if (other && `${other.pathname}${other.search}` !== heading.current)
+        release();
+      if (!link || !cover || !element) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       event.preventDefault();
       if (busy.current) return;
       busy.current = true;
+      heading.current = `${link.pathname}${link.search}`;
       const id = ++run.current;
       const start = window.location.href;
 

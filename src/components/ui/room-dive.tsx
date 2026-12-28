@@ -61,6 +61,8 @@ export function RoomDive() {
   const busy = useRef(false);
   // Cada entrada tiene su número: si se cancela, la que termina tarde ya no navega
   const run = useRef(0);
+  // Destino de la entrada en curso: un clic a otro sitio la sustituye
+  const heading = useRef("");
   const failsafe = useRef<number | undefined>(undefined);
 
   const release = useCallback(() => {
@@ -94,6 +96,7 @@ export function RoomDive() {
       const arrival = ARRIVALS[room];
       if (!element || !arrival || busy.current) return;
       busy.current = true;
+      heading.current = href;
       const id = ++run.current;
       const start = window.location.href;
       const { innerWidth: vw, innerHeight: vh } = window;
@@ -161,11 +164,14 @@ export function RoomDive() {
     const onClick = (event: MouseEvent) => {
       const target = event.target as Element;
       const link = target.closest<HTMLAnchorElement>("a[data-dive]");
-      // Pulsar otro enlace durante la entrada la cancela
-      if (!link && target.closest("a[href]")) release();
-      if (!link || event.button !== 0 || reduced()) return;
+      if (event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
         return;
+      // El último clic manda: ir a otro sitio durante la entrada la cancela
+      const other = target.closest<HTMLAnchorElement>("a[href]");
+      if (other && `${other.pathname}${other.search}` !== heading.current)
+        release();
+      if (!link || reduced()) return;
       // Una sala sin animación propia navega como cualquier enlace
       if (!ARRIVALS[link.dataset.dive ?? ""]) return;
       // Un segundo clic durante la entrada se ignora
@@ -178,6 +184,7 @@ export function RoomDive() {
     };
     const onRequest = (event: Event) => {
       const detail = (event as CustomEvent<RoomDiveDetail>).detail;
+      if (detail.href !== heading.current) release();
       if (reduced()) router.push(detail.href);
       else dive(detail);
     };

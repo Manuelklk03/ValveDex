@@ -271,7 +271,7 @@ const plans: Record<DossierTransition, Plan> = {
 };
 
 // Navegación en curso: su identificador evita que una respuesta tardía actúe sobre otra navegación
-type Pending = { id: number; transition: DossierTransition };
+type Pending = { id: number; transition: DossierTransition; href: string };
 
 // Entrada animada a un mundo: al pulsar un enlace interno marcado con `data-elevator="<animación>"` la
 // pantalla se cierra a la manera del juego y se abre cuando llega la página nueva. Con «reducir movimiento»
@@ -283,11 +283,13 @@ export function ElevatorTransition() {
   const pending = useRef<Pending | null>(null);
   const failsafe = useRef<number | undefined>(undefined);
   const counter = useRef(0);
+  const slides = useRef(0);
 
   const slide = useCallback(
     (transition: DossierTransition, closing: boolean) => {
       const element = root.current;
       if (!element) return Promise.resolve();
+      const current = ++slides.current;
       const plan = plans[transition];
       const step = closing ? plan.close : plan.open;
 
@@ -343,7 +345,9 @@ export function ElevatorTransition() {
       return Promise.all(finished)
         .catch(() => undefined)
         .then(() => {
-          if (!closing) delete element.dataset.active;
+          // Una apertura cancelada por un cierre nuevo no debe ocultar ese cierre
+          if (!closing && current === slides.current)
+            delete element.dataset.active;
         });
     },
     [],
@@ -359,7 +363,6 @@ export function ElevatorTransition() {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       if (
-        event.defaultPrevented ||
         event.button !== 0 ||
         event.metaKey ||
         event.ctrlKey ||
@@ -368,17 +371,20 @@ export function ElevatorTransition() {
       )
         return;
       const target = event.target as Element;
+      // El último clic manda: ir a otro sitio durante el cierre anula la navegación pendiente. Va antes de mirar
+      // defaultPrevented, porque ese otro enlace puede haberlo tomado otra entrada animada
+      const other = target.closest<HTMLAnchorElement>("a[href]");
+      if (
+        pending.current &&
+        other &&
+        `${other.pathname}${other.search}${other.hash}` !== pending.current.href
+      )
+        release();
+      if (event.defaultPrevented) return;
       const link = target.closest<HTMLAnchorElement>("a[data-elevator]");
-      if (!link) {
-        // Pulsar otro enlace durante el cierre manda: se anula la navegación pendiente
-        if (pending.current && target.closest("a[href]")) release();
-        return;
-      }
+      if (!link) return;
       const transition = link.getAttribute("data-elevator");
-      if (!isDossierTransition(transition)) {
-        if (pending.current) release();
-        return;
-      }
+      if (!isDossierTransition(transition)) return;
       // Solo enlaces internos que Next.js navegaría en esta misma pestaña
       if (
         link.origin !== window.location.origin ||
@@ -393,14 +399,14 @@ export function ElevatorTransition() {
       if (pending.current) return;
 
       const id = ++counter.current;
-      pending.current = { id, transition };
+      const href = `${link.pathname}${link.search}${link.hash}`;
+      pending.current = { id, transition, href };
       const label =
         root.current?.querySelector<HTMLElement>("[data-plate-label]");
       const title =
         root.current?.querySelector<HTMLElement>("[data-plate-title]");
       if (label) label.textContent = link.dataset.elevatorLabel ?? "";
       if (title) title.textContent = link.dataset.elevatorTitle ?? "";
-      const href = `${link.pathname}${link.search}${link.hash}`;
       void slide(transition, true).then(() => {
         if (pending.current?.id === id) router.push(href);
       });
