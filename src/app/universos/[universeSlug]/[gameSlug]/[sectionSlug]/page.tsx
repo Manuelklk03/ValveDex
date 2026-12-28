@@ -31,6 +31,7 @@ import {
   worldStyle,
 } from "@/features/theme/resolve-theme";
 import { getGameLore } from "@/features/games/get-game-lore";
+import { LoreBlock } from "@/features/games/components/lore-block";
 import { getSectionGlyphs } from "@/features/games/get-section-glyphs";
 import { getSectionPresentation } from "@/features/games/get-section-presentation";
 import { getGameYearLabel } from "@/features/games/get-game-year-label";
@@ -373,13 +374,12 @@ export default async function SectionPage({
             >
               {data.lore.paragraphs
                 .filter((paragraph) => !paragraph.spoiler)
-                .map((paragraph, index) => (
-                  <p
-                    key={`lore-premise-${index}`}
-                    className={styles["section-page__lore-text"]}
-                  >
-                    {paragraph.text}
-                  </p>
+                .map((paragraph) => (
+                  <LoreBlock
+                    key={paragraph.text}
+                    paragraph={paragraph}
+                    gameId={data.game.id}
+                  />
                 ))}
               {data.lore.paragraphs.some((paragraph) => paragraph.spoiler) && (
                 <details className={styles["section-page__spoilers"]}>
@@ -390,13 +390,12 @@ export default async function SectionPage({
                   </summary>
                   {data.lore.paragraphs
                     .filter((paragraph) => paragraph.spoiler)
-                    .map((paragraph, index) => (
-                      <p
-                        key={`lore-spoiler-${index}`}
-                        className={styles["section-page__lore-text"]}
-                      >
-                        {paragraph.text}
-                      </p>
+                    .map((paragraph) => (
+                      <LoreBlock
+                        key={paragraph.text}
+                        paragraph={paragraph}
+                        gameId={data.game.id}
+                      />
                     ))}
                 </details>
               )}
