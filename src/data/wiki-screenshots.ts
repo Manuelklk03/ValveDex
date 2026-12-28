@@ -23,27 +23,6 @@ const alyxStore: Source = {
 
 const screenshots: WikiScreenshot[] = [
   {
-    entryId: "decay-gina-cross",
-    gameId: "half-life-decay",
-    file: "Gina_Cross.jpg",
-    width: 471,
-    height: 716,
-  },
-  {
-    entryId: "decay-colette-green",
-    gameId: "half-life-decay",
-    file: "Colette_Green.jpg",
-    width: 467,
-    height: 684,
-  },
-  {
-    entryId: "decay-richard-keller",
-    gameId: "half-life-decay",
-    file: "Keller_bust.jpg",
-    width: 739,
-    height: 713,
-  },
-  {
     entryId: "alyx-pistol",
     gameId: "half-life-alyx",
     width: 1400,

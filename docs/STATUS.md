@@ -670,6 +670,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Escenas en la historia de Alyx (Claude, 2026-12-28, rama `feature/alyx-lore-scenes`):** dos párrafos llevan las capturas oficiales ya identificadas (Russell y los guantes). Se probaron además 72 fotogramas en 1080p de los cuatro tráileres de Steam: sirven, pero ninguno permite asegurar a qué capítulo o enemigo corresponde, así que no se han asignado. **Pendiente:** que alguien que conozca Alyx los identifique; Decay sigue sin fuente de imágenes.
 
+**Imágenes de Half-Life: Decay (Claude, 2026-12-28, rama `feature/decay-images`):** Manuel descargó el port de fans para PC (v1.025, ModDB). De sus modelos salen Gina y Colette con traje HEV, Keller en su silla, Rosenberg, el asistente holográfico y la pareja de vortigaunts (`decay-captures.ts`), acreditados como port de fans; sustituyen a las tres capturas de wiki. No se ha ejecutado nada del mod. **Pendiente:** imágenes de las diez misiones (piden cargar los mapas en el juego).
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
