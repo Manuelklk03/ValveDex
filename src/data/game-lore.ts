@@ -11,32 +11,40 @@ export const gameLore: GameLore[] = [
     gameId: "half-life",
     paragraphs: [
       {
+        scene: "black-mesa-inbound",
         text: "Gordon Freeman, físico teórico, llega en tranvía a su puesto en el Centro de Investigación Black Mesa, en Nuevo México, para participar en un experimento del laboratorio de Materiales Anómalos.",
       },
       {
+        scene: "anomalous-materials",
         text: "El experimento con una muestra desconocida provoca una cascada de resonancia que abre una brecha entre la Tierra y Xen, un mundo fronterizo. Criaturas alienígenas empiezan a aparecer por toda la instalación, destrozada, y Gordon intenta llegar a la superficie para pedir ayuda.",
       },
       {
+        scene: "hecu-marine",
         spoiler: true,
         text: "Los soldados que llegan para el supuesto rescate son marines de la HECU, y Gordon descubre que tienen orden de eliminar a las criaturas y también a cualquiera relacionado con el proyecto, incluidos los científicos. Con la superficie bajo control militar, se entera de que el equipo Lambda, al otro lado de Black Mesa, podría cerrar la brecha, y emprende el viaje hacia el complejo Lambda.",
       },
       {
+        scene: "on-a-rail",
         spoiler: true,
         text: "Por el camino acaba con los tentáculos de un viejo silo de misiles encendiendo el motor de un cohete, devuelve la corriente a la red de transporte y llega al centro de lanzamiento, donde pone en órbita un satélite que el equipo Lambda necesita para revertir la cascada. Poco después, unos soldados le tienden una emboscada, le quitan las armas y le dejan inconsciente en una compactadora de basura.",
       },
       {
+        scene: "questionable-ethics",
         spoiler: true,
         text: "Tras escapar de la zona de residuos, Gordon entra en un laboratorio secreto de investigación biológica y descubre que los científicos traían especímenes de Xen desde mucho antes del accidente. Cuando vuelve a salir, la superficie es un campo de batalla que las fuerzas de Xen están ganando, y los militares deciden retirarse: «Forget about Freeman!», cubriendo la huida con bombardeos.",
       },
       {
+        scene: "lambda-core",
         spoiler: true,
         text: "En el complejo Lambda, los últimos científicos le explican que allí se desarrolló la tecnología de teletransporte que permitía viajar a Xen, y que el satélite no ha bastado: un ser inmensamente poderoso mantiene la brecha abierta desde el otro lado. Gordon tiene que ir a Xen y acabar con él, y le teletransportan allí.",
       },
       {
+        scene: "gonarchs-lair",
         spoiler: true,
         text: "En Xen encuentra en su hábitat a las criaturas que invadieron Black Mesa y los restos de investigadores con traje HEV que llegaron antes que él. Vence a la gonarca en su guarida, atraviesa las minas donde se almacena y transporta el ejército de alien grunts y salta a un portal que le lleva ante el Nihilanth. Destruye el cristal que le devuelve la fuerza, ataca su cerebro vulnerable y el Nihilanth estalla en una enorme explosión verde.",
       },
       {
+        scene: "interloper",
         spoiler: true,
         text: "Gordon despierta frente al G-Man, que le lleva por distintos lugares de Xen mientras elogia lo que ha hecho. Le cuenta que sus «empleadores» controlan ahora el mundo fronterizo y que le han autorizado a ofrecerle un trabajo. Si Gordon acepta, cruza un portal y oye una última frase; si se niega, aparece en una caverna frente a filas de alien grunts y el juego termina con un «No regrets, Mr. Freeman».",
       },
@@ -53,20 +61,25 @@ export const gameLore: GameLore[] = [
     gameId: "half-life-opposing-force",
     paragraphs: [
       {
+        scene: "of-boot-camp",
         text: "El cabo Adrian Shephard, de la HECU, es enviado a Black Mesa durante el incidente, pero su Osprey cae derribado antes de aterrizar y queda separado de su unidad.",
       },
       {
+        scene: "of-welcome-to-black-mesa",
         text: "Solo y sin órdenes, tiene que sobrevivir en una instalación invadida por las criaturas de Xen y por una nueva amenaza alienígena. Su historia transcurre en paralelo a la de Half-Life y se cruza con lugares y sucesos del juego original.",
       },
       {
+        scene: "of-we-are-pulling-out",
         spoiler: true,
         text: "Tras el accidente, Shephard despierta en una enfermería y descubre que el ejército se retira. Llega tarde al punto de extracción y se queda atrás, y el G-Man tiene que ver con ello. Se une a otros marines abandonados mientras la raza X empieza su propia invasión.",
       },
       {
+        scene: "of-pit-worms-nest",
         spoiler: true,
         text: "Descubre que los Black Ops han venido a eliminar a los marines que quedan y a borrar el incidente con una cabeza nuclear. Pasando por Xen y el Sector E vence al pit worm, cruza los canales infestados de voltigores hasta la presa y, en «The Package», desactiva la bomba, aunque el G-Man vuelve a activarla.",
       },
       {
+        scene: "of-worlds-collide",
         spoiler: true,
         text: "En Worlds Collide mata al gusano gen con los láseres montados y un portal lo engulle. Despierta en un Osprey frente al G-Man mientras la bomba destruye Black Mesa. El G-Man le dice que le recuerda a sí mismo, pero que, como sus empleadores le consideran un testigo peligroso, quedará retenido «en un lugar donde no pueda hacer ningún daño».",
       },
@@ -83,20 +96,25 @@ export const gameLore: GameLore[] = [
     gameId: "half-life-blue-shift",
     paragraphs: [
       {
+        scene: "bs-living-quarters-outbound",
         text: "Barney Calhoun, guardia de seguridad de nivel medio de Black Mesa, empieza lo que parece una jornada normal: baja en tranvía desde los dormitorios, recoge su uniforme y le mandan a ayudar a unos científicos con un ascensor.",
       },
       {
+        scene: "bs-insecurity",
         text: "Mientras tanto ocurre el mismo desastre que vive Gordon Freeman. Barney tiene que sobrevivir a la invasión alienígena y encontrar una forma de salir de las instalaciones junto a un grupo de científicos.",
       },
       {
+        scene: "bs-captive-freight",
         spoiler: true,
         text: "La cascada de resonancia le sorprende arreglando el ascensor, y despierta en el fondo del hueco. Cruza los canales de residuos y descubre que los marines de la HECU están encubriendo el desastre. En el patio de mercancías libera al doctor Rosenberg y a otros científicos retenidos.",
       },
       {
+        scene: "bs-focal-point",
         spoiler: true,
         text: "El plan de Rosenberg es usar un viejo teletransportador prototipo de los laboratorios tapiados de la Sección A-17. Barney viaja a Xen para alinear el Focuser y después baja a una central eléctrica a recargar las baterías del aparato.",
       },
       {
+        scene: "bs-deliverance",
         spoiler: true,
         text: "Hace pasar por el portal a Rosenberg, Walter Bennet y Simmons y los sigue. Una descarga le lanza por varios lugares, entre ellos Xen y un rincón de Black Mesa donde ve cómo los soldados se llevan a Gordon. Al final se reúne con los científicos junto al túnel de acceso sur, donde han arreglado un todoterreno, y Walter abre la verja para escapar.",
       },
@@ -160,33 +178,54 @@ export const gameLore: GameLore[] = [
     gameId: "half-life-2",
     paragraphs: [
       {
+        scene: "hl2-point-insertion",
         text: "Aproximadamente dos décadas después del incidente de Black Mesa, el G-Man saca a Gordon Freeman de su estado de estasis y lo introduce en un tren de pasajeros que llega a la estación de la Ciudad 17.",
       },
       {
         text: "La Tierra ha sido subyugada por el Imperio Combine (la Alianza) tras la Guerra de las Siete Horas. La humanidad vive hacinada en distritos urbanos bajo estricta vigilancia de la Protección Civil, esterilizada mediante un campo de supresión y gobernada por el doctor Wallace Breen como administrador títere.",
       },
       {
+        scene: "hl2-route-kanal",
         spoiler: true,
         text: "Reclutado por Barney Calhoun y Alyx Vance, Gordon llega al laboratorio secreto del doctor Isaac Kleiner. Un fallo en el teletransportador alerta a Breen y a la Alianza de su presencia, obligando a Gordon a huir a pie y en hidrodeslizador a través de los canales de la ciudad hasta Black Mesa Este, la base de la resistencia dirigida por el doctor Eli Vance.",
       },
       {
+        scene: "judith-mossman",
+        spoiler: true,
+        text: "En la base, Gordon se reencuentra con Eli Vance y conoce a la doctora Judith Mossman. Alyx le presenta a D0g, su robot mascota, y le entrega el arma gravitatoria.",
+      },
+      {
+        scene: "hl2-we-dont-go-to-ravenholm",
         spoiler: true,
         text: "Un bombardeo Combine destruye Black Mesa Este y captura a Eli Vance. Gordon se ve forzado a cruzar el pueblo minero abandonado de Ravenholm, infestado de zombis y headcrabs, donde sobrevive gracias a la ayuda del enigmático padre Grigori y al arma gravitatoria.",
       },
       {
+        scene: "hl2-nova-prospekt",
         spoiler: true,
         text: "Tras recorrer la Autopista 17 en un buggy y controlar las feromonas de las hormigas león en la costa, Freeman asalta Nova Prospekt, una antigua prisión convertida en centro de procesamiento y modificación cibernética de humanos. Allí rescata a Eli Vance, pero la doctora Judith Mossman los traiciona y huye con él a la Ciudadela utilizando el teletransportador Combine.",
       },
       {
+        scene: "alyx-vance",
+        spoiler: true,
+        text: "El teletransportador de Nova Prospekt estalla justo después de que Gordon y Alyx lo usen para escapar. Al volver al laboratorio de Kleiner descubren que el aparato ha fallado: ha pasado una semana, y la resistencia ha aprovechado el asalto a la prisión para levantarse en armas.",
+      },
+      {
+        scene: "hl2-anticitizen-one",
         spoiler: true,
         text: "La destrucción de Nova Prospekt desencadena un levantamiento armado masivo en la Ciudad 17. Gordon encabeza a los rebeldes en una feroz guerra urbana contra los Striders y las tropas Combine, abriéndose paso hasta el interior de la Ciudadela con la ayuda de Alyx y Barney.",
       },
       {
+        scene: "hl2-our-benefactors",
         spoiler: true,
-        text: "Dentro de la Ciudadela, el arma gravitatoria se sobrecarga de energía oscura, permitiendo a Gordon destruir las defensas de la torre. En la cima, confronta a Breen mientras este intenta escapar a través de un portal interdimensional. Gordon destruye el reactor de fusión oscura; justo en el instante de la deflagración mortal, el G-Man congela el tiempo, elogia el desempeño de Freeman y lo devuelve al estado de hibernación.",
+        text: "Dentro de la Ciudadela, el arma gravitatoria se sobrecarga de energía oscura, permitiendo a Gordon destruir las defensas de la torre. En la cima lo capturan y acaba en el despacho de Breen, con Eli y Alyx presos: Breen admite que piensa usarlos para negociar con los Combine, al contrario de lo que le había dicho a Mossman, y ella los libera. Gordon persigue entonces a Breen, que intenta escapar a través de un portal interdimensional. Gordon destruye el reactor de fusión oscura; justo en el instante de la deflagración mortal, el G-Man congela el tiempo, elogia el desempeño de Freeman y lo devuelve al estado de hibernación.",
       },
     ],
     sources: [
+      {
+        title: "Half-Life 2 - Wikipedia",
+        url: "https://en.wikipedia.org/wiki/Half-Life_2",
+        kind: "wiki",
+      },
       {
         title: "Half-Life 2 storyline - Combine OverWiki",
         url: "https://combineoverwiki.net/wiki/Half-Life_2_storyline",
@@ -206,22 +245,41 @@ export const gameLore: GameLore[] = [
         text: "Instantes después de la explosión del reactor de la Ciudadela, un grupo de vortigaunts interviene espiritualmente, rescata a Alyx Vance y arranca a Gordon Freeman del control del G-Man, depositándolo a los pies de la torre derruida.",
       },
       {
+        scene: "d0g",
+        spoiler: true,
+        text: "El G-Man, que había sacado a Gordon de la explosión, ve cómo los vortigaunts cortan su conexión psíquica con él. Gordon despierta en las ruinas de la Ciudad 17, D0g le rescata de un montón de escombros y se reencuentra con Alyx. Kleiner, que ha escapado de la ciudad, les avisa de que el núcleo de la Ciudadela va a colapsar y la destruirá.",
+      },
+      {
+        scene: "ep1-undue-alarm",
         text: "Con el núcleo de la Ciudadela al borde de una fusión crítica que arrasará toda la Ciudad 17, Gordon y Alyx deben infiltrarse nuevamente en la estructura para retrasar la detonación el tiempo suficiente para evacuar a la población civil.",
       },
       {
+        scene: "ep1-direct-intervention",
         spoiler: true,
         text: "En las profundidades de la Ciudadela, Gordon estabiliza manualmente las cámaras de contención del núcleo. Durante la misión, descubren que las fuerzas Combine están apresurando deliberadamente la sobrecarga para enviar un mensaje de socorro de emergencia a su mundo natal.",
       },
       {
+        scene: "ep1-lowlife",
         spoiler: true,
-        text: "Alyx descarga una copia del paquete de datos que la Alianza intentaba transmitir, el cual incluye información vital sobre el liderazgo Combine y las coordenadas de la doctora Mossman en el Ártico. Junto con Barney Calhoun, organizan convoyes de refugiados hacia la estación de ferrocarril.",
+        text: "Alyx descarga una copia de la transmisión de los Combine y un vídeo grabado por Judith Mossman, en el que habla de un proyecto del que aún no saben nada antes de que un ataque la interrumpa. Junto con Barney Calhoun, organizan convoyes de refugiados hacia la estación de ferrocarril.",
       },
       {
+        scene: "ep1-urban-flight",
+        spoiler: true,
+        text: "Cerca de una estación tomada por los Combine, Gordon y Alyx se reencuentran con Barney Calhoun y escoltan a los refugiados. Al estallar el reactor sale la transmisión de los Combine, mientras varias cápsulas con Consejeros huyen de la Ciudadela.",
+      },
+      {
+        scene: "ep1-exit-17",
         spoiler: true,
         text: "Tras derrotar a un Strider en las vías del tren, Gordon y Alyx abordan el último vagón de evacuación. Mientras el tren se aleja, la Ciudadela colapsa en una cataclísmica explosión de energía oscura que destruye la Ciudad 17 y descarrila el convoy en las montañas circundantes.",
       },
     ],
     sources: [
+      {
+        title: "Half-Life 2: Episode One - Wikipedia",
+        url: "https://en.wikipedia.org/wiki/Half-Life_2:_Episode_One",
+        kind: "wiki",
+      },
       {
         title: "Half-Life 2: Episode One storyline - Combine OverWiki",
         url: "https://combineoverwiki.net/wiki/Half-Life_2:_Episode_One_storyline",
@@ -233,22 +291,32 @@ export const gameLore: GameLore[] = [
     gameId: "half-life-2-episode-two",
     paragraphs: [
       {
+        scene: "ep2-to-the-white-forest",
         text: "Tras el descarrilamiento del tren en las afueras rurales de la destruida Ciudad 17, Gordon Freeman y Alyx Vance contemplan la formación de un superportal en el cielo, que amenaza con traer refuerzos masivos del Imperio Combine.",
       },
       {
+        scene: "ep2-our-mutual-fiend",
         text: "Su objetivo es llegar a White Forest, una base de misiles soviética reconvertida en centro de mando de la resistencia por Eli Vance y el doctor Arne Magnusson, portando el paquete de datos recuperado de la Ciudadela.",
       },
       {
+        scene: "ep2-this-vortal-coil",
         spoiler: true,
         text: "Al inicio del viaje, un Hunter de la Alianza hiere gravemente a Alyx. Gordon, asistido por un vortigaunt, desciende a un nido subterráneo de hormigas león para recolectar extracto larval curativo mientras defiende la posición frente a enjambres enemigos.",
       },
       {
+        scene: "ep2-riding-shotgun",
         spoiler: true,
         text: "Tras curar a Alyx, el G-Man se manifiesta brevemente para reactivar su inversión en ella y encargarle un mensaje para su padre: «Prepárate para consecuencias imprevistas». Viajando en un viejo Dodge Charger, la pareja supera emboscadas y se reúne con la resistencia en White Forest.",
       },
       {
+        scene: "ep2-our-mutual-fiend",
         spoiler: true,
-        text: "El análisis del paquete de datos revela la existencia del Borealis, un rompehielos de investigación de Aperture Science desaparecido misteriosamente. La base es atacada por decenas de Striders y Hunters, repelidos por Gordon mediante los dispositivos adhesivos Magnusson. El cohete de la resistencia es lanzado con éxito, cerrando definitivamente el superportal.",
+        text: "En White Forest les esperan Eli, Kleiner, D0g y el doctor Arne Magnusson. Alyx entrega un mensaje grabado por Judith Mossman con la posición del Borealis, un barco de investigación de Aperture Science: Kleiner cree que lleva tecnología capaz de combatir a los Combine y Eli opina que hay que destruirlo. Sin saberlo, Alyx repite a su padre el mensaje del G-Man, y Eli le cuenta a Gordon que fue el G-Man quien proporcionó la muestra que provocó el incidente de Black Mesa.",
+      },
+      {
+        scene: "ep2-t-minus-one",
+        spoiler: true,
+        text: "La base es atacada por decenas de Striders y Hunters, repelidos por Gordon mediante los dispositivos adhesivos Magnusson. El cohete de la resistencia es lanzado con éxito, cerrando definitivamente el superportal.",
       },
       {
         spoiler: true,
@@ -256,6 +324,11 @@ export const gameLore: GameLore[] = [
       },
     ],
     sources: [
+      {
+        title: "Half-Life 2: Episode Two - Wikipedia",
+        url: "https://en.wikipedia.org/wiki/Half-Life_2:_Episode_Two",
+        kind: "wiki",
+      },
       {
         title: "Half-Life 2: Episode Two storyline - Combine OverWiki",
         url: "https://combineoverwiki.net/wiki/Half-Life_2:_Episode_Two_storyline",

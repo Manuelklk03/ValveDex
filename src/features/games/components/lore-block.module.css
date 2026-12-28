@@ -1,0 +1,54 @@
+.lore-block {
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* La captura es el escenario: el texto va abajo, sobre un degradado que asegura el contraste */
+.lore-block__scene {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 22rem;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.lore-block__image {
+  object-fit: cover;
+}
+
+.lore-block__caption {
+  position: relative;
+  width: 100%;
+  padding: 6rem 1.25rem 1.25rem;
+  background: linear-gradient(
+    transparent,
+    rgb(0 0 0 / 82%) 5rem,
+    rgb(0 0 0 / 92%)
+  );
+  color: #fff;
+}
+
+.lore-block__text {
+  margin: 0 0 0.75rem;
+  line-height: 1.7;
+}
+
+.lore-block__link {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* En móvil el texto ocupa casi todo: se deja la captura a la vista por encima */
+@media (max-width: 48rem) {
+  .lore-block__caption {
+    padding-top: 13rem;
+    background: linear-gradient(
+      transparent 8rem,
+      rgb(0 0 0 / 84%) 13rem,
+      rgb(0 0 0 / 92%)
+    );
+  }
+}
