@@ -665,6 +665,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Visor 3D de armas, poses y Left 4 Dead 2 (Claude, 2026-12-28, rama `fix/poses-hd-weapon-3d`):** 164 modelos de armas convertidos de los juegos instalados (`weapon-models.ts`), parejas original y HD en las poses de Alien Grunt, Eli, Kleiner y Barney, fuera siete poses repetidas, comparador y selector de pose en cajas separadas, y enlace «Colaborar» en la cabecera. El lector de animaciones ignoraba tres formatos de Left 4 Dead 2 (`mdl-anim.mjs`): por eso los supervivientes salían de pie sin arma y la Spitter tumbada; también se rehacen la Witch, el Jockey y el Jinete con su hacha. Comprobado: `npm run check` (369 pruebas), capturas de dos fichas a 1440 y 390 px y revisión de Codex (1 hallazgo, corregido). **Límites:** sin visor 3D en las armas de Counter-Strike 2 y Alyx; el Charger de Left 4 Dead 2 conserva su imagen anterior; no se ha girado a mano cada modelo en el visor; sin móvil real.
 
+**Entrada a cada sala de la portada (Claude, 2026-12-28, rama `feature/intro-enter-animations`, PR abierta sin fusionar):** la portada no montaba ninguna transición y cada objeto saltaba directo a la página. `RoomDive` da una entrada distinta a cada sala (pergamino, monitor de Steam, plano técnico, acreditación para la gente y carpeta para los universos) y `ElevatorTransition` pasa al layout raíz para animar la entrada a cada universo. Las carátulas del archivero no cambian. Comprobado: `npm run check`, las cinco entradas capturadas a la mitad y llegando a su página, y revisión de Codex (2 hallazgos, corregidos). Sin móvil real ni teclado.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

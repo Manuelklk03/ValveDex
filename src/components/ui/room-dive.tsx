@@ -66,9 +66,13 @@ export function RoomDive() {
     if (!element || !busy.current) return;
     busy.current = false;
     window.clearTimeout(failsafe.current);
+    // Si durante el desvanecimiento empieza otra entrada, esta salida no debe borrar la nueva
+    const leaving = element.firstChild;
     element
       .animate({ opacity: [1, 0] }, { duration: 420, fill: "forwards" })
-      .finished.then(() => element.replaceChildren())
+      .finished.then(() => {
+        if (element.firstChild === leaving) element.replaceChildren();
+      })
       .catch(() => undefined);
   }, []);
 
@@ -150,6 +154,9 @@ export function RoomDive() {
       if (!link || event.button !== 0 || reduced()) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
         return;
+      // Una sala sin animación propia navega como cualquier enlace
+      if (!ARRIVALS[link.dataset.dive ?? ""]) return;
+      // Un segundo clic durante la entrada se ignora
       event.preventDefault();
       dive({
         room: link.dataset.dive ?? "",
