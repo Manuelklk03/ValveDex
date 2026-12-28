@@ -217,12 +217,7 @@ export const gameLore: GameLore[] = [
       {
         scene: "hl2-our-benefactors",
         spoiler: true,
-        text: "Dentro de la Ciudadela, un sistema de seguridad desintegra sus armas pero sobrecarga sin querer el arma gravitatoria, con la que Gordon sube por la torre hasta que lo capturan. En el despacho de Breen, con Eli y Alyx presos, Breen admite que piensa usarlos para negociar con los Combine, al contrario de lo que le había dicho a Mossman, y ella, furiosa, los libera.",
-      },
-      {
-        scene: "hl2-eli-vance",
-        spoiler: true,
-        text: "Dentro de la Ciudadela, el arma gravitatoria se sobrecarga de energía oscura, permitiendo a Gordon destruir las defensas de la torre. En la cima, confronta a Breen mientras este intenta escapar a través de un portal interdimensional. Gordon destruye el reactor de fusión oscura; justo en el instante de la deflagración mortal, el G-Man congela el tiempo, elogia el desempeño de Freeman y lo devuelve al estado de hibernación.",
+        text: "Dentro de la Ciudadela, el arma gravitatoria se sobrecarga de energía oscura, permitiendo a Gordon destruir las defensas de la torre. En la cima lo capturan y acaba en el despacho de Breen, con Eli y Alyx presos: Breen admite que piensa usarlos para negociar con los Combine, al contrario de lo que le había dicho a Mossman, y ella los libera. Gordon persigue entonces a Breen, que intenta escapar a través de un portal interdimensional. Gordon destruye el reactor de fusión oscura; justo en el instante de la deflagración mortal, el G-Man congela el tiempo, elogia el desempeño de Freeman y lo devuelve al estado de hibernación.",
       },
     ],
     sources: [
@@ -266,7 +261,7 @@ export const gameLore: GameLore[] = [
       {
         scene: "ep1-lowlife",
         spoiler: true,
-        text: "Alyx descarga una copia del paquete de datos que la Alianza intentaba transmitir, el cual incluye información vital sobre el liderazgo Combine y las coordenadas de la doctora Mossman en el Ártico. Junto con Barney Calhoun, organizan convoyes de refugiados hacia la estación de ferrocarril.",
+        text: "Alyx descarga una copia de la transmisión de los Combine y un vídeo grabado por Judith Mossman, en el que habla de un proyecto del que aún no saben nada antes de que un ataque la interrumpa. Junto con Barney Calhoun, organizan convoyes de refugiados hacia la estación de ferrocarril.",
       },
       {
         scene: "ep1-urban-flight",
@@ -314,14 +309,14 @@ export const gameLore: GameLore[] = [
         text: "Tras curar a Alyx, el G-Man se manifiesta brevemente para reactivar su inversión en ella y encargarle un mensaje para su padre: «Prepárate para consecuencias imprevistas». Viajando en un viejo Dodge Charger, la pareja supera emboscadas y se reúne con la resistencia en White Forest.",
       },
       {
-        scene: "ep2-under-the-radar",
+        scene: "ep2-our-mutual-fiend",
         spoiler: true,
         text: "En White Forest les esperan Eli, Kleiner, D0g y el doctor Arne Magnusson. Alyx entrega un mensaje grabado por Judith Mossman con la posición del Borealis, un barco de investigación de Aperture Science: Kleiner cree que lleva tecnología capaz de combatir a los Combine y Eli opina que hay que destruirlo. Sin saberlo, Alyx repite a su padre el mensaje del G-Man, y Eli le cuenta a Gordon que fue el G-Man quien proporcionó la muestra que provocó el incidente de Black Mesa.",
       },
       {
         scene: "ep2-t-minus-one",
         spoiler: true,
-        text: "El análisis del paquete de datos revela la existencia del Borealis, un rompehielos de investigación de Aperture Science desaparecido misteriosamente. La base es atacada por decenas de Striders y Hunters, repelidos por Gordon mediante los dispositivos adhesivos Magnusson. El cohete de la resistencia es lanzado con éxito, cerrando definitivamente el superportal.",
+        text: "La base es atacada por decenas de Striders y Hunters, repelidos por Gordon mediante los dispositivos adhesivos Magnusson. El cohete de la resistencia es lanzado con éxito, cerrando definitivamente el superportal.",
       },
       {
         spoiler: true,

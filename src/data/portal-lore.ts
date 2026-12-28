@@ -32,7 +32,6 @@ export const portalLore: GameLore[] = [
         spoiler: true,
       },
       {
-        scene: "portal-weapon-weighted-storage-cube",
         spoiler: true,
         text: "En el combate final se desprende de GLaDOS una esfera, su núcleo de moralidad, y al incinerarlo ella recupera el acceso a la neurotoxina. Empieza una cuenta atrás de seis minutos en la que Chell arranca y destruye sus núcleos de personalidad. La última escena muestra una tarta de la Selva Negra y un Companion Cube rodeados de núcleos apagados, y en los créditos suena «Still Alive».",
       },
@@ -81,7 +80,6 @@ export const portalLore: GameLore[] = [
         spoiler: true,
       },
       {
-        scene: "portal-enemy-sentry-turret",
         spoiler: true,
         text: "Al volver a los niveles superiores, la incompetencia de Wheatley tiene el complejo al borde del colapso. Pone a prueba a Chell y a GLaDOS con sus «franken-torretas» y, cuando descubre a los robots del modo cooperativo y deja de necesitar a Chell, les tiende una trampa mortal de la que ella escapa justo antes de que se active.",
       },
