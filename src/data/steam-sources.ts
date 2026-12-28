@@ -62,6 +62,11 @@ export const steamSources: Record<string, Source> = {
     url: "https://store.steampowered.com/app/730/CounterStrike_2/",
     kind: "official",
   },
+  "counter-strike-2": {
+    title: "Counter-Strike 2 en Steam (archivos del juego)",
+    url: "https://store.steampowered.com/app/730/CounterStrike_2/",
+    kind: "official",
+  },
   "team-fortress-classic": {
     title: "Team Fortress Classic en Steam (archivos del juego)",
     url: "https://store.steampowered.com/app/20/Team_Fortress_Classic/",

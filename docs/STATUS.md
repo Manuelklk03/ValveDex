@@ -651,6 +651,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Rejilla compacta de mapas multijugador (Claude, 2026-12-28, rama `fix/multiplayer-maps-grid`):** las fichas grandes ampliaban las miniaturas de 128 px y la página de mapas de Team Fortress 2 medía 162.000 px en móvil; ahora son una rejilla de nombre, archivo y miniatura (24.700 px), con «Sin imagen» donde el juego no la trae. Comprobado en Chromium a 1440 y 390 px (Team Fortress 2, Half-Life y Opposing Force) sin desborde ni errores de página. **Límites:** sigue siendo una lista larga sin filtro por modo; sin teclado completo ni móvil real.
 
+**Imágenes de armas de Counter-Strike 2 y Global Offensive (Claude, 2026-12-28, rama `feature/cs-weapon-images`):** 59 imágenes de inventario leídas de los dos juegos instalados (40 de Counter-Strike 2 y 19 de Global Offensive), revisadas en una hoja de contactos. Counter-Strike 2 sí está instalado, al contrario de lo anotado antes. Comprobado: 369 pruebas; sin revisar en el navegador.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
