@@ -1949,6 +1949,38 @@ const captures: SourceCapture[] = [
     width: 378,
     height: 877,
   },
+  {
+    entryId: "portal-weapon-weighted-companion-cube",
+    gameId: "portal-2",
+    folder: "portal2",
+    model: "props/metal_box",
+    width: 845,
+    height: 734,
+  },
+  {
+    entryId: "portal-weapon-aerial-faith-plate",
+    gameId: "portal-2",
+    folder: "portal2",
+    model: "props/faith_plate",
+    width: 536,
+    height: 930,
+  },
+  {
+    entryId: "portal-weapon-excursion-funnel",
+    gameId: "portal-2",
+    folder: "portal2",
+    model: "props/tractor_beam_emitter",
+    width: 676,
+    height: 583,
+  },
+  {
+    entryId: "portal-weapon-thermal-discouragement-beam",
+    gameId: "portal-2",
+    folder: "portal2",
+    model: "props/laser_emitter",
+    width: 659,
+    height: 774,
+  },
 ];
 
 // Renders del mismo modelo con la piel de otro equipo (la piel 1 de los mercenarios de TF2 es BLU)
