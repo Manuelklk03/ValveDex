@@ -59,12 +59,15 @@ export function RoomDive() {
   const router = useRouter();
   const pathname = usePathname();
   const busy = useRef(false);
+  // Cada entrada tiene su número: si se cancela, la que termina tarde ya no navega
+  const run = useRef(0);
   const failsafe = useRef<number | undefined>(undefined);
 
   const release = useCallback(() => {
     const element = root.current;
     if (!element || !busy.current) return;
     busy.current = false;
+    run.current += 1;
     window.clearTimeout(failsafe.current);
     // Si durante el desvanecimiento empieza otra entrada, esta salida no debe borrar la nueva
     const leaving = element.firstChild;
@@ -91,6 +94,8 @@ export function RoomDive() {
       const arrival = ARRIVALS[room];
       if (!element || !arrival || busy.current) return;
       busy.current = true;
+      const id = ++run.current;
+      const start = window.location.href;
       const { innerWidth: vw, innerHeight: vh } = window;
       const from =
         point && performance.now() - point.at < 800
@@ -140,7 +145,13 @@ export function RoomDive() {
         [{ opacity: 1 }, { opacity: 1, offset: 0.66 }, { opacity: 0 }],
         { duration: TOTAL, fill: "forwards" },
       );
-      flight.finished.then(() => router.push(href)).catch(() => undefined);
+      flight.finished
+        .then(() => {
+          // Otra navegación hecha mientras tanto manda
+          if (run.current === id && window.location.href === start)
+            router.push(href);
+        })
+        .catch(() => undefined);
       failsafe.current = window.setTimeout(release, 4000);
     }
 
@@ -148,9 +159,10 @@ export function RoomDive() {
       point = { x: event.clientX, y: event.clientY, at: performance.now() };
     };
     const onClick = (event: MouseEvent) => {
-      const link = (event.target as Element).closest<HTMLAnchorElement>(
-        "a[data-dive]",
-      );
+      const target = event.target as Element;
+      const link = target.closest<HTMLAnchorElement>("a[data-dive]");
+      // Pulsar otro enlace durante la entrada la cancela
+      if (!link && target.closest("a[href]")) release();
       if (!link || event.button !== 0 || reduced()) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
         return;
@@ -171,11 +183,13 @@ export function RoomDive() {
     };
     window.addEventListener("pointerdown", onPointerDown, true);
     window.addEventListener(ROOM_DIVE_EVENT, onRequest);
+    window.addEventListener("popstate", release);
     // En captura: antes de que el enlace de Next.js navegue
     document.addEventListener("click", onClick, true);
     return () => {
       window.removeEventListener("pointerdown", onPointerDown, true);
       window.removeEventListener(ROOM_DIVE_EVENT, onRequest);
+      window.removeEventListener("popstate", release);
       document.removeEventListener("click", onClick, true);
       window.clearTimeout(failsafe.current);
     };

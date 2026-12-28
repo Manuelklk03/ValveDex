@@ -367,10 +367,13 @@ export function ElevatorTransition() {
         event.altKey
       )
         return;
-      const link = (event.target as Element).closest<HTMLAnchorElement>(
-        "a[data-elevator]",
-      );
-      if (!link) return;
+      const target = event.target as Element;
+      const link = target.closest<HTMLAnchorElement>("a[data-elevator]");
+      if (!link) {
+        // Pulsar otro enlace durante el cierre manda: se anula la navegación pendiente
+        if (pending.current && target.closest("a[href]")) release();
+        return;
+      }
       const transition = link.getAttribute("data-elevator");
       if (!isDossierTransition(transition)) return;
       // Solo enlaces internos que Next.js navegaría en esta misma pestaña
