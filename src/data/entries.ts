@@ -89,6 +89,7 @@ import { expansionAppearances } from "./expansion-appearances";
 import { withSourceCaptures } from "./source-captures";
 import { withInventoryCaptures } from "./inventory-captures";
 import { withModelPoses } from "./model-poses";
+import { withDecayCaptures } from "./decay-captures";
 import { withWeaponModels } from "./weapon-models";
 import { withMapCaptures } from "./map-captures";
 import { tf2Maps } from "./tf2-maps";
@@ -292,4 +293,6 @@ const illustrated: Entry[] = baseEntries.map((rawEntry) => {
   );
 });
 
-export const entries: Entry[] = withWeaponModels(illustrated);
+export const entries: Entry[] = withWeaponModels(
+  illustrated.map(withDecayCaptures),
+);
