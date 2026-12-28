@@ -1,4 +1,4 @@
-﻿.model-switch {
+.model-switch {
   display: grid;
   gap: 0.5rem;
   width: 100%;
@@ -7,12 +7,29 @@
 
 .model-switch__controls {
   display: flex;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 32rem;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.25rem 0.75rem;
+  /* Aire de sobra para que no se confunda con el comparador original/HD */
+  margin-top: 1.25rem;
+  padding: 0.5rem 0.75rem;
+  border-top: 3px solid var(--accent);
   background: #1b1916;
   color: #fff;
   font-weight: 700;
+}
+
+.model-switch__title {
+  flex-basis: 100%;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 .model-switch__controls button {

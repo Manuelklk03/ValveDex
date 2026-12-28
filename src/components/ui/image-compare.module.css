@@ -46,12 +46,28 @@
   pointer-events: none;
 }
 
+.image-compare__title {
+  flex-basis: 100%;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Caja oscura, como la de «Pose»: se lee sobre papel claro y queda claro qué controla cada una */
 .image-compare__control {
+  position: relative;
+  z-index: 2;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  color: var(--muted);
+  padding: 0.5rem 0.75rem;
+  border-top: 3px solid var(--accent);
+  background: #1b1916;
+  color: #fff;
   font-size: 0.875rem;
+  font-weight: 700;
 }
 
 /* Visor 3D: alto fijo para el lienzo; se arrastra para girar */

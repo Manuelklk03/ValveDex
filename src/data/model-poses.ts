@@ -10,13 +10,15 @@ export const modelPoses: [string, string, string, File, File?][] = [
     "alien-grunt",
     "half-life",
     "Andando",
-    ["alien-grunt-half-life-gs-pose1", 587, 731],
+    ["alien-grunt-half-life-gs-pose1", 593, 746],
+    ["alien-grunt-half-life-gs-pose1-hd", 593, 746],
   ],
   [
     "alien-grunt",
     "half-life",
     "Amenaza",
-    ["alien-grunt-half-life-gs-pose2", 633, 665],
+    ["alien-grunt-half-life-gs-pose2", 636, 680],
+    ["alien-grunt-half-life-gs-pose2-hd", 636, 680],
   ],
   [
     "female-assassin",
@@ -28,25 +30,29 @@ export const modelPoses: [string, string, string, File, File?][] = [
     "barney-calhoun",
     "half-life",
     "Andando",
-    ["barney-calhoun-half-life-gs-pose1", 336, 930],
+    ["barney-calhoun-half-life-gs-pose1", 335, 930],
+    ["barney-calhoun-half-life-gs-pose1-hd", 335, 930],
   ],
   [
     "eli-vance",
     "half-life",
     "Pensando",
     ["eli-vance-half-life-gs-pose1", 282, 930],
+    ["eli-vance-half-life-gs-pose1-hd", 282, 930],
   ],
   [
     "isaac-kleiner",
     "half-life",
     "Pensando",
     ["isaac-kleiner-half-life-gs-pose1", 285, 930],
+    ["isaac-kleiner-half-life-gs-pose1-hd", 285, 930],
   ],
   [
     "isaac-kleiner",
     "half-life",
     "Se seca las manos",
-    ["isaac-kleiner-half-life-gs-pose2", 259, 930],
+    ["isaac-kleiner-half-life-gs-pose2", 279, 930],
+    ["isaac-kleiner-half-life-gs-pose2-hd", 279, 930],
   ],
   [
     "gordon-freeman",
@@ -71,12 +77,6 @@ export const modelPoses: [string, string, string, File, File?][] = [
     "half-life-opposing-force",
     "Corriendo",
     ["adrian-shephard-half-life-opposing-force-gs-pose2", 332, 926],
-  ],
-  [
-    "automatic-turret",
-    "half-life",
-    "Disparando",
-    ["automatic-turret-half-life-gs-pose1", 636, 533],
   ],
   [
     "automatic-turret",
@@ -260,12 +260,6 @@ export const modelPoses: [string, string, string, File, File?][] = [
     ["ep2-hunter-half-life-2-episode-two-pose1", 843, 930],
   ],
   [
-    "father-grigori",
-    "half-life-2",
-    "Apuntando",
-    ["father-grigori-half-life-2-pose1", 568, 930],
-  ],
-  [
     "hl2-all-knowing-vortigaunt",
     "half-life-2",
     "Gesto",
@@ -344,22 +338,10 @@ export const modelPoses: [string, string, string, File, File?][] = [
     ["hl2-overwatch-soldier-half-life-2-pose1", 449, 930],
   ],
   [
-    "hl2-strider",
-    "half-life-2",
-    "En acción",
-    ["hl2-strider-half-life-2-pose1", 1012, 676],
-  ],
-  [
     "judith-mossman",
     "half-life-2",
     "Gesto",
     ["judith-mossman-half-life-2-pose1", 302, 930],
-  ],
-  [
-    "l4d-bill",
-    "left-4-dead",
-    "Apuntando",
-    ["l4d-bill-left-4-dead-pose1", 420, 930],
   ],
   [
     "l4d-boomer",
@@ -372,12 +354,6 @@ export const modelPoses: [string, string, string, File, File?][] = [
     "left-4-dead-2",
     "En acción",
     ["l4d-charger-left-4-dead-2-pose1", 786, 1319],
-  ],
-  [
-    "l4d-francis",
-    "left-4-dead",
-    "Apuntando",
-    ["l4d-francis-left-4-dead-pose1", 401, 930],
   ],
   [
     "l4d-hunter",
@@ -416,18 +392,19 @@ export const modelPoses: [string, string, string, File, File?][] = [
     ["l4d-zoey-left-4-dead-pose1", 322, 930],
   ],
   [
-    "portal-character-chell",
-    "portal-2",
-    "Apuntando",
-    ["portal-character-chell-portal-2-pose1", 353, 930],
-  ],
-  [
     "wallace-breen",
     "half-life-2",
     "Gesto",
     ["wallace-breen-half-life-2-pose1", 276, 930],
   ],
 ];
+
+const hdIdle: Record<string, [number, number]> = {
+  "barney-calhoun": [353, 930],
+  "alien-grunt": [591, 719],
+  "eli-vance": [292, 930],
+  "isaac-kleiner": [295, 930],
+};
 
 export function withModelPoses(entry: Entry): Entry {
   return {
@@ -447,16 +424,21 @@ export function withModelPoses(entry: Entry): Entry {
         label: string,
       ): MediaAsset => ({
         ...main,
+        // Las versiones HD salen de la carpeta _hd del mismo juego
+        ...(file.endsWith("-hd") && {
+          credit: main.credit?.replace(/(\w+)\/models/, "$1_hd/models"),
+        }),
         src: `/images/entries/${file}.webp`,
         alt: `${entry.name}, pose: ${label.toLowerCase()}`,
         width,
         height,
       });
-      // Barney Calhoun usa el guardia sin casco ni chaleco de Blue Shift, que sí tiene versión HD
+      // La imagen en reposo de estos también tiene versión High Definition (Barney, el guardia de Blue Shift)
+      const hdSize = hdIdle[entry.id];
       const hd =
-        entry.id === "barney-calhoun" && main.src.endsWith("-half-life-gs.webp")
+        hdSize && main.src.endsWith("-half-life-gs.webp")
           ? {
-              ...asset(["barney-calhoun-half-life-hd", 353, 930], "reposo"),
+              ...asset([`${entry.id}-half-life-gs-hd`, ...hdSize], "reposo"),
               alt: `${entry.name}, con el modelo del High Definition Pack`,
             }
           : appearance.images.hd;
