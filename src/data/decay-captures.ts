@@ -11,10 +11,25 @@ const captures: [string, string, number, number][] = [
   ["decay-x-8973-r-4913", "player/dm_slave/dm_slave", 464, 680],
 ];
 
+// Capturas propias de las misiones, con los mapas del port cargados en Half-Life. [ficha, mapa]
+const missions: [string, string][] = [
+  ["decay-dual-access", "dy_accident2"],
+  ["decay-hazardous-course", "dy_hazard"],
+  ["decay-surface-call", "dy_uplink"],
+  ["decay-resonance", "dy_dampen"],
+  ["decay-domestic-violence", "dy_dorms"],
+  ["decay-code-green", "dy_signal"],
+  ["decay-crossfire", "dy_focus"],
+  ["decay-intensity", "dy_lasers"],
+  ["decay-rift", "dy_fubar"],
+  ["decay-xen-attacks", "dy_alien"],
+];
+
 export function withDecayCaptures(entry: Entry): Entry {
   const row = captures.find(([id]) => id === entry.id);
-  if (!row) return entry;
-  const [, model, width, height] = row;
+  const map = missions.find(([id]) => id === entry.id)?.[1];
+  if (!row && !map) return entry;
+  const [width, height] = row ? [row[2], row[3]] : [1280, 720];
   return {
     ...entry,
     appearances: entry.appearances.map((appearance) =>
@@ -24,7 +39,9 @@ export function withDecayCaptures(entry: Entry): Entry {
             images: {
               original: {
                 src: `/images/entries/${entry.id}-half-life-decay.webp`,
-                alt: `${entry.name}, con el modelo del port para PC`,
+                alt: map
+                  ? `${entry.name}, captura del port para PC`
+                  : `${entry.name}, con el modelo del port para PC`,
                 width,
                 height,
                 source: {
@@ -32,7 +49,9 @@ export function withDecayCaptures(entry: Entry): Entry {
                   url: "https://www.moddb.com/games/half-life-decay/downloads",
                   kind: "community",
                 },
-                credit: `Render propio del modelo decay/models/${model}.mdl del port de fans para PC, no de la versión de PlayStation 2`,
+                credit: map
+                  ? `Captura propia del mapa ${map} del port de fans para PC, no de la versión de PlayStation 2`
+                  : `Render propio del modelo decay/models/${row?.[1]}.mdl del port de fans para PC, no de la versión de PlayStation 2`,
                 license: "Material del juego © Valve",
               },
             },
