@@ -78,7 +78,7 @@ export function ImageCompare({
         <ModelCompare
           before={models.original}
           after={models.hd}
-          position={after ? position : 100}
+          position={after && models.hd ? position : 100}
           label={`Modelo 3D: ${after ? `${beforeLabel} y ${afterLabel}` : beforeLabel}. Arrastra o usa las flechas para girarlo`}
         />
       ) : (
@@ -122,8 +122,12 @@ export function ImageCompare({
       )}
 
       {/* Cada etiqueta va en el extremo hacia el que hay que llevar el control para ver esa versión entera */}
-      {after && (
+      {/* Con un solo modelo en 3D no hay dos versiones que comparar (is3d puede ser cierto sin modelos) */}
+      {after && !(is3d && models && !models.hd) && (
         <label className={styles["image-compare__control"]}>
+          <span className={styles["image-compare__title"]} aria-hidden="true">
+            Comparar versiones
+          </span>
           <span>{afterLabel}</span>
           <input
             type="range"

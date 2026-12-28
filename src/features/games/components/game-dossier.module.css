@@ -2268,6 +2268,17 @@
     min-height: 36rem;
   }
 
+  /* El visor va en posición absoluta: con deslizadores debajo, la cabecera crece para que no invadan lo de abajo */
+  .game-dossier--hero.game-dossier--stage:has(.game-dossier__aside input) {
+    min-height: 42rem;
+  }
+
+  .game-dossier--hero.game-dossier--stage:has(
+      .game-dossier__aside label > input
+    ):has(.game-dossier__aside [role="group"]) {
+    min-height: 49rem;
+  }
+
   .game-dossier--stage .game-dossier__header {
     min-height: 30rem;
   }

@@ -16,6 +16,10 @@ const FRAME_CONST_POS = 0x01;
 const FRAME_CONST_ROT = 0x02;
 const FRAME_ANIM_POS = 0x04;
 const FRAME_ANIM_ROT = 0x08;
+// Formatos añadidos por L4D2: posición sin comprimir y cuaternión «de las tres menores»
+const FRAME_FULL_POS = 0x10;
+const FRAME_CONST_ROT2 = 0x40;
+const FRAME_ANIM_ROT2 = 0x80;
 
 const i32 = (b, o) => b.readInt32LE(o);
 const cstr = (b, o) => b.toString("latin1", o, b.indexOf(0, o));
@@ -62,6 +66,22 @@ function quat64(b, o) {
   let w = Math.sqrt(Math.max(0, 1 - x * x - y * y - z * z));
   if (bits >> 63n) w = -w;
   return [x, y, z, w];
+}
+
+// Quaternion48S del SDK: tres componentes de 15 bits; los bits sobrantes dicen cuál falta y su signo
+function quat48s(b, o) {
+  const words = [0, 2, 4].map((k) => b.readUInt16LE(o + k));
+  const first = (words[1] >> 15) + (words[0] >> 15) * 2;
+  const q = [0, 0, 0, 0];
+  let sum = 0;
+  words.forEach((word, k) => {
+    const value = ((word & 0x7fff) - 16384) / 23168;
+    q[(first + k) % 4] = value;
+    sum += value * value;
+  });
+  const w = Math.sqrt(Math.max(0, 1 - sum));
+  q[(first + 3) % 4] = words[2] >> 15 ? -w : w;
+  return q;
 }
 
 // Valor de un canal RLE en un fotograma (ExtractAnimValue del SDK)
@@ -254,6 +274,10 @@ export function createAnimator(vpk, modelPath, folders = []) {
         quat = quat48(buf, constant);
         constant += 6;
       }
+      if (f & FRAME_CONST_ROT2) {
+        quat = quat48s(buf, constant);
+        constant += 6;
+      }
       if (f & FRAME_CONST_POS) {
         pos = [0, 1, 2].map((j) => half(buf.readUInt16LE(constant + j * 2)));
         constant += 6;
@@ -262,9 +286,17 @@ export function createAnimator(vpk, modelPath, folders = []) {
         quat = quat48(buf, perFrame);
         perFrame += 6;
       }
+      if (f & FRAME_ANIM_ROT2) {
+        quat = quat48s(buf, perFrame);
+        perFrame += 6;
+      }
       if (f & FRAME_ANIM_POS) {
         pos = [0, 1, 2].map((j) => half(buf.readUInt16LE(perFrame + j * 2)));
         perFrame += 6;
+      }
+      if (f & FRAME_FULL_POS) {
+        pos = [0, 1, 2].map((j) => buf.readFloatLE(perFrame + j * 4));
+        perFrame += 12;
       }
       const dst = targetIndex.get(src.name.toLowerCase());
       if (dst !== undefined && f !== 0) out[dst] = { pos, quat };

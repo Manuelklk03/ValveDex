@@ -26,6 +26,9 @@ export function ModelSwitch({
         role="group"
         aria-label={`Cambiar de ${name.toLowerCase()}`}
       >
+        <span className={styles["model-switch__title"]} aria-hidden="true">
+          {name}
+        </span>
         <button type="button" onClick={() => step(-1)} aria-label="Anterior">
           ←
         </button>

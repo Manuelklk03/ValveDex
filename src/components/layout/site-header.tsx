@@ -51,6 +51,11 @@ export function SiteHeader({ nav, search }: SiteHeaderProps) {
               </Link>
             </li>
             {nav}
+            <li>
+              <Link href="/colaborar" className={styles["site-header__link"]}>
+                Colaborar
+              </Link>
+            </li>
           </ul>
           {search}
         </nav>
