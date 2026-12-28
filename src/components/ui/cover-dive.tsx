@@ -56,6 +56,14 @@ export function CoverDive() {
       );
       if (other && `${other.pathname}${other.search}` !== heading.current)
         release();
+      // Un enlace externo, a otra pestaña o de descarga sigue su curso normal
+      if (
+        link &&
+        (link.origin !== window.location.origin ||
+          (link.target && link.target !== "_self") ||
+          link.hasAttribute("download"))
+      )
+        return;
       if (!link || !cover || !element) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       event.preventDefault();

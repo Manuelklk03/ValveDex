@@ -171,6 +171,14 @@ export function RoomDive() {
       const other = target.closest<HTMLAnchorElement>("a[href]");
       if (other && `${other.pathname}${other.search}` !== heading.current)
         release();
+      // Un enlace externo, a otra pestaña o de descarga sigue su curso normal
+      if (
+        link &&
+        (link.origin !== window.location.origin ||
+          (link.target && link.target !== "_self") ||
+          link.hasAttribute("download"))
+      )
+        return;
       if (!link || reduced()) return;
       // Una sala sin animación propia navega como cualquier enlace
       if (!ARRIVALS[link.dataset.dive ?? ""]) return;
