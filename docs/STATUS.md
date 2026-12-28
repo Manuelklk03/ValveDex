@@ -659,6 +659,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Mina láser, headcrab bebé y objetos de Portal 2 (Claude, 2026-12-28, rama `feature/portal-object-images`):** renders propios de la mina láser, el headcrab bebé, el Companion Cube, la placa de fe, el embudo de excursión y el emisor láser. Sin imagen: geles, puente de luz y conducto neumático (sin modelo claro) y las esferas de personalidad (el ojo lo dibuja un efecto del juego que el conversor no tiene).
 
+**Diez hitos más en la historia de Valve (Claude, 2026-12-28, rama `feature/valve-history-more`):** Opposing Force, Counter-Strike: Source, salida de Harrington, Blue Shift y Decay, traslado a Bellevue, Day of Defeat: Source, Lost Coast, Episode One, compra de Turtle Rock y Left 4 Dead 2, con Wikipedia en inglés como fuente. No se han encontrado fotos libres nuevas de gente de Valve porque no se ha buscado en este paso.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

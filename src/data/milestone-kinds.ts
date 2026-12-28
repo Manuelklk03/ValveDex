@@ -18,6 +18,16 @@ const company: KindEntry = { kind: "company" };
 
 export const milestoneKinds: Record<string, KindEntry> = {
   "valve-founded": company,
+  "counter-strike-source-release": game("counter-strike"),
+  "opposing-force-release": game("half-life"),
+  "harrington-leaves": company,
+  "blue-shift-release": game("half-life"),
+  "bellevue-move": company,
+  "day-of-defeat-source": game(),
+  "lost-coast": game("half-life"),
+  "episode-one-release": game("half-life"),
+  "turtle-rock-acquired": company,
+  "left-4-dead-2-release": game("left-4-dead"),
   "half-life-release": game("half-life"),
   "team-fortress-classic": game("team-fortress"),
   "counter-strike-beta": game("counter-strike"),
@@ -64,6 +74,10 @@ export const milestoneKinds: Record<string, KindEntry> = {
 // lista explícita y no una búsqueda por nombre, porque «Half-Life» aparece en casi todos los hitos
 export const milestoneGames: Record<string, string> = {
   "half-life-release": "half-life",
+  "counter-strike-source-release": "counter-strike-source",
+  "opposing-force-release": "half-life-opposing-force",
+  "episode-one-release": "half-life-2-episode-one",
+  "left-4-dead-2-release": "left-4-dead-2",
   "team-fortress-classic": "team-fortress-classic",
   "counter-strike-beta": "counter-strike",
   "half-life-2-release": "half-life-2",
