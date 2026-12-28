@@ -663,6 +663,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Diez hitos más en la historia de Valve (Claude, 2026-12-28, rama `feature/valve-history-more`):** Opposing Force, Counter-Strike: Source, salida de Harrington, Blue Shift y Decay, traslado a Bellevue, Day of Defeat: Source, Lost Coast, Episode One, compra de Turtle Rock y Left 4 Dead 2, con Wikipedia en inglés como fuente. No se han encontrado fotos libres nuevas de gente de Valve porque no se ha buscado en este paso.
 
+**Visor 3D de armas, poses y Left 4 Dead 2 (Claude, 2026-12-28, rama `fix/poses-hd-weapon-3d`):** 164 modelos de armas convertidos de los juegos instalados (`weapon-models.ts`), parejas original y HD en las poses de Alien Grunt, Eli, Kleiner y Barney, fuera siete poses repetidas, comparador y selector de pose en cajas separadas, y enlace «Colaborar» en la cabecera. El lector de animaciones ignoraba tres formatos de Left 4 Dead 2 (`mdl-anim.mjs`): por eso los supervivientes salían de pie sin arma y la Spitter tumbada; también se rehacen la Witch, el Jockey y el Jinete con su hacha. Comprobado: `npm run check` (369 pruebas), capturas de dos fichas a 1440 y 390 px y revisión de Codex (1 hallazgo, corregido). **Límites:** sin visor 3D en las armas de Counter-Strike 2 y Alyx; el Charger de Left 4 Dead 2 conserva su imagen anterior; no se ha girado a mano cada modelo en el visor; sin móvil real.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

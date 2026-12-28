@@ -302,7 +302,9 @@ function withModel(images: EntryImages, glb: string): EntryImages {
   const note = " · también como modelo 3D (.glb) convertido del juego";
   return {
     ...images,
-    original: { ...original, credit: `${original.credit ?? ""}${note}` },
+    original: original.credit?.includes("modelo 3D")
+      ? original
+      : { ...original, credit: `${original.credit ?? ""}${note}` },
     models: { original: glb },
   };
 }
