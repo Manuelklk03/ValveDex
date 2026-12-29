@@ -672,6 +672,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Imágenes de Half-Life: Decay (Claude, 2026-12-28, rama `feature/decay-images`):** Manuel descargó el port de fans para PC (v1.025, ModDB). De sus modelos salen Gina y Colette con traje HEV, Keller en su silla, Rosenberg, el asistente holográfico y la pareja de vortigaunts (`decay-captures.ts`), acreditados como port de fans; sustituyen a las tres capturas de wiki. No se ha ejecutado nada del mod. Las diez misiones tienen captura propia: se cargaron los mapas del port en Half-Life desde una carpeta temporal sin sus programas, borrada al terminar (2026-12-29).
 
+**Repaso del 2026-12-29 (Claude, ramas `fix/mobile-overflow` y `feature/lore-l4d-alyx`):** recorridas 197 páginas de universos y secciones y 224 fichas de muestra en producción local; corregidos los desbordes en móvil (fuentes largas en las fichas y migas de Deleted Scenes). El Charger de Left 4 Dead 2 sale en su pose. Lore ampliado en Left 4 Dead, Left 4 Dead 2 y Alyx desde Wikipedia. **Pendiente:** sonido y música por universo (falta que Manuel elija la fuente), lore de Team Fortress y Counter-Strike, 3D de armas de Counter-Strike 2 y Alyx, imágenes de capítulos y enemigos de Alyx, móvil real, teclado y lector de pantalla.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
