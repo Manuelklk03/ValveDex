@@ -651,6 +651,74 @@ if (process.env.ANIM) {
   }
 }
 
+// SKIN="bind" o "clip=Secuencia,...": en vez de hornear poses, guarda el esqueleto (nombres de hueso del juego), los
+// pesos de cada vértice y las animaciones. Así los brazos pueden seguir por nombre los huesos del arma, como en el juego
+let rig;
+if (process.env.SKIN) {
+  if (posedWorld || process.env.ANIM)
+    throw new Error("SKIN no se combina con [brazos] ni con ANIM");
+  const rest = bones.map((_, b) => {
+    const o = i32(mdl, 160) + b * 216;
+    const at = (from, n) =>
+      Array.from({ length: n }, (_, k) => mdl.readFloatLE(o + from + k * 4));
+    return { pos: at(32, 3), quat: at(44, 4) };
+  });
+  for (const g of groups.values()) {
+    g.joints = new Array((g.pos.length / 3) * 4).fill(0);
+    g.weights = new Array((g.pos.length / 3) * 4).fill(0);
+    for (const [global, index] of g.remap) {
+      const o = vertexStart + vertexIndexes[global] * 48;
+      for (let k = 0; k < vvd[o + 15]; k++) {
+        g.joints[index * 4 + k] = vvd[o + 12 + k];
+        g.weights[index * 4 + k] = vvd.readFloatLE(o + k * 4);
+      }
+    }
+  }
+  const clips = [];
+  if (process.env.SKIN !== "bind") {
+    const folders = MOUNTS[mod].map((folder) => `${root}/${folder}`);
+    const animator = createAnimator(vpk, modelPath, folders);
+    for (const spec of process.env.SKIN.split(",")) {
+      const [name, sequence] = spec.split("=");
+      const ref = animator.find(sequence);
+      if (!ref) throw new Error(`secuencia no encontrada: ${sequence}`);
+      const info = animator.describe(ref);
+      const frames = Array.from({ length: info.frames }, (_, f) =>
+        animator.sample(info, f),
+      );
+      clips.push({
+        name,
+        times: frames.map((_, f) => f / info.fps),
+        pos: bones.map((_, b) =>
+          frames.flatMap((p) => p[b]?.pos ?? rest[b].pos),
+        ),
+        quat: bones.map((_, b) =>
+          frames.flatMap((p) => p[b]?.quat ?? rest[b].quat),
+        ),
+      });
+    }
+  }
+  // Pose a hueso en el espacio de glTF: la malla ya está girada, así que se deshace el giro antes (x, y, z) -> (x, -z, y)
+  rig = {
+    rotation: [-Math.SQRT1_2, 0, 0, Math.SQRT1_2],
+    clips,
+    bones: bones.map((bone, b) => {
+      const m = bone.poseToBone.map((r) => [r[0], r[2], -r[1], r[3]]);
+      return {
+        name: bone.name,
+        parent: bone.parent,
+        ...rest[b],
+        inverseBind: [0, 1, 2, 3].flatMap((col) => [
+          m[0][col],
+          m[1][col],
+          m[2][col],
+          col === 3 ? 1 : 0,
+        ]),
+      };
+    }),
+  };
+}
+
 // Materiales: .mdl -> nombre y carpetas -> .vmt -> $basetexture -> .vtf
 const textureName = (i) => {
   const o = i32(mdl, 208) + i * 64;
@@ -710,6 +778,8 @@ for (const [texIndex, g] of groups) {
     uv: g.uv,
     idx: g.idx,
     morphs: g.morphs,
+    joints: g.joints,
+    weights: g.weights,
   };
   const material = findMaterial(name);
   // Un material aditivo (el cristal de las gafas de Kleiner) solo suma luz en el juego: glTF no lo puede imitar
@@ -779,6 +849,7 @@ const { triangles, kilobytes } = await writeGlb(
   output_groups,
   "ValveDex source-mdl-to-glb",
   Object.keys(clipInfo).length ? { clips: clipInfo } : undefined,
+  rig,
 );
 console.log(
   `${output}: ${output_groups.length} texturas, ${triangles} triángulos, ${kilobytes} KB` +
