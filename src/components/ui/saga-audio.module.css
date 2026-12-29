@@ -1,0 +1,46 @@
+.saga-audio {
+  position: fixed;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 30;
+  display: grid;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+  color: #f3efe6;
+}
+
+.saga-audio__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  background: #15191e;
+  border: 1px solid #39414b;
+}
+
+.saga-audio__name {
+  padding: 0 0.4rem;
+}
+
+.saga-audio__button {
+  min-height: 2rem;
+  padding: 0 0.65rem;
+  background: #232a33;
+  border: 1px solid #4b5663;
+  cursor: pointer;
+}
+
+.saga-audio__button:hover {
+  background: #39414b;
+}
+
+.saga-audio__video {
+  width: min(20rem, calc(100vw - 1.5rem));
+  aspect-ratio: 16 / 9;
+  border: 1px solid #39414b;
+  background: #000;
+}

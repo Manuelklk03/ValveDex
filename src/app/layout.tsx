@@ -5,6 +5,7 @@ import { ChromeScroll } from "@/components/ui/chrome-scroll";
 import { CoverDive } from "@/components/ui/cover-dive";
 import { ElevatorTransition } from "@/components/ui/elevator-transition";
 import { RoomDive } from "@/components/ui/room-dive";
+import { SagaAudio } from "@/components/ui/saga-audio";
 import { GameCursor } from "@/components/ui/game-cursor";
 import { MainNav } from "@/features/navigation/components/main-nav";
 import { SearchPalette } from "@/features/search/components/search-palette";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <SiteFooter />
         <GameCursor />
+        <SagaAudio />
         <CoverDive />
         <RoomDive />
         {/* Después de CoverDive: una carátula se anima con su portada y el ascensor respeta ese clic */}

@@ -4,6 +4,7 @@ import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import { announceSagaHover } from "@/lib/saga-sound";
 import { StopLight } from "./valve-light-pool";
 import { Bolts, type Bolt } from "./valve-parts";
 
@@ -186,8 +187,14 @@ function Drawer({
             event.stopPropagation();
             onToggle();
           }}
-          onPointerOver={() => setHover(true)}
-          onPointerOut={() => setHover(false)}
+          onPointerOver={() => {
+            setHover(true);
+            announceSagaHover(saga.slug);
+          }}
+          onPointerOut={() => {
+            setHover(false);
+            announceSagaHover(null);
+          }}
         >
           <Panel
             size={[WIDTH - 0.08, DRAWER - 0.06, 0.1]}
