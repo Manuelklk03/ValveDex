@@ -40,5 +40,14 @@
   "El bando que la desactiva y rescata rehenes": "The side that defuses it and rescues hostages",
   "El ejército de robots de Gray Mann (Mann vs. Machine)": "Gray Mann's robot army (Mann vs. Machine)",
   "Terroristas": "Terrorists",
-  "Antiterroristas": "Counter-Terrorists"
+  "Antiterroristas": "Counter-Terrorists",
+  "Activar sonido": "Turn sound on",
+  "Música": "Music",
+  "Señala un universo": "Point at a universe",
+  "Pausar": "Pause",
+  "Oír": "Play",
+  "Cerrar vídeo": "Close video",
+  "En YouTube": "On YouTube",
+  "Silenciar": "Mute",
+  "fragmento de 25 segundos de {file}": "25-second clip of {file}"
 }

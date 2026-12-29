@@ -90,6 +90,7 @@ export default async function UniversesPage() {
                 key={universe.id}
                 id={`saga-${universe.slug}`}
                 data-saga={universe.id}
+                data-saga-sound={universe.slug}
                 className={`${styles["universes-page__card"]} ${open ? "" : styles["universes-page__card--soon"]}`}
                 style={
                   {
