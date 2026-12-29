@@ -8,7 +8,8 @@ export type GameSectionId =
   | "easter-eggs"
   // Solo en los juegos multijugador: los modos de juego y los equipos o bandos
   | "modes"
-  | "teams";
+  | "teams"
+  | "gloves";
 
 export type GameSection = {
   id: GameSectionId;

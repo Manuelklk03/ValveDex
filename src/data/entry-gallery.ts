@@ -1,5 +1,4 @@
 import type { MediaAsset } from "@/domain/media-asset";
-import { gloveShots } from "./cs-gloves";
 
 export type GalleryShot = { caption: string; image: MediaAsset };
 
@@ -786,4 +785,3 @@ for (const item of galleryShots)
   for (const id of item.ids) (entryGallery[id] ??= []).push(item);
 
 // La ficha de guantes enseña un par de cada modelo
-entryGallery["cs-weapon-gloves"] = gloveShots;
