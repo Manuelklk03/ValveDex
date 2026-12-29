@@ -1,0 +1,90 @@
+.glove-inventory {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.glove-inventory__grid {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.glove-inventory__item {
+  display: grid;
+  justify-items: center;
+  width: 7rem;
+  height: 100%;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.glove-inventory__item[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+.glove-inventory__view {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.glove-inventory__stage {
+  height: clamp(18rem, 60vh, 34rem);
+  border: 1px solid var(--border);
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    color-mix(in srgb, var(--foreground) 14%, var(--surface)),
+    var(--surface) 70%
+  );
+}
+
+.glove-inventory__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.glove-inventory__controls label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.glove-inventory__controls select,
+.glove-inventory__controls button {
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.glove-inventory__controls button {
+  cursor: pointer;
+}
+
+@media (width >= 56rem) {
+  .glove-inventory {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .glove-inventory__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    overflow: visible;
+  }
+
+  .glove-inventory__item {
+    width: 100%;
+  }
+}

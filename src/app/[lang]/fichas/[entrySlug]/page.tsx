@@ -22,6 +22,7 @@ import { dossierArt } from "@/data/dossier-art";
 import { meetTheTeam } from "@/data/videos";
 import { entryGallery } from "@/data/entry-gallery";
 import { EntryHero } from "@/features/catalog/components/entry-hero";
+import { GloveInventory } from "@/features/catalog/components/glove-inventory";
 import { EntryMedia } from "@/features/catalog/components/entry-media";
 import {
   EntryExpediente,
@@ -806,6 +807,8 @@ export default async function EntryPage({
         {renderHero(category, at)}
 
         <div className={styles["entry-page__content"]}>
+          {entry.id === "cs-weapon-gloves" && <GloveInventory />}
+
           <EntryExpediente
             sections={sectionsFor(at)}
             variant={worldLookOf(at)?.variant}
