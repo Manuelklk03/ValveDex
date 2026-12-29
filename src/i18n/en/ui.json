@@ -92,5 +92,19 @@
   "De conductor": "Driver",
   "De motorista": "Moto",
   "Vendas": "Hand wraps",
-  "De sabueso": "Bloodhound"
+  "De sabueso": "Bloodhound",
+  "Variantes e inspección": "Variants and inspect",
+  "Vista": "View",
+  "Girar": "Rotate",
+  "Variante": "Variant",
+  "Festivizada": "Festivized",
+  "Los matabots no se pueden festivizar": "Botkillers cannot be festivized",
+  "Mata-robots plata Mk.I": "Silver Botkiller Mk.I",
+  "Mata-robots oro Mk.I": "Gold Botkiller Mk.I",
+  "Mata-robots óxido Mk.I": "Rust Botkiller Mk.I",
+  "Mata-robots sangre Mk.I": "Blood Botkiller Mk.I",
+  "Mata-robots carbonado Mk.I": "Carbonado Botkiller Mk.I",
+  "Mata-robots diamante Mk.I": "Diamond Botkiller Mk.I",
+  "Mata-robots plata Mk.II": "Silver Botkiller Mk.II",
+  "Mata-robots oro Mk.II": "Gold Botkiller Mk.II"
 }

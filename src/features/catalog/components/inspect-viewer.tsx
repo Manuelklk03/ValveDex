@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useId, useState } from "react";
+import { useState } from "react";
 import {
   csDefaultGloves,
   csGloves,
@@ -10,6 +10,7 @@ import {
 } from "@/data/cs-arms";
 import { csModels } from "@/data/cs-skins";
 import { useT } from "@/lib/i18n/client";
+import { ChipRadios } from "./chip-radios";
 import styles from "./skin-viewer.module.css";
 
 // Three.js y los modelos solo se descargan al pedir la inspección
@@ -32,7 +33,6 @@ export function InspectViewer({
   chooseGloves = false,
 }: InspectViewerProps) {
   const t = useT();
-  const id = useId();
   const [team, setTeam] = useState<ArmsTeam>("t");
   const [sleeve, setSleeve] = useState(0);
   const [glove, setGlove] = useState(csGloves[0][0]);
@@ -43,28 +43,6 @@ export function InspectViewer({
     file(`arms/${chooseGloves ? glove : csDefaultGloves[team]}`),
   ];
 
-  const radios = (
-    legend: string,
-    options: [value: string, label: string][],
-    selected: string,
-    select: (value: string) => void,
-  ) => (
-    <fieldset className={styles["skin-viewer__row"]}>
-      <legend className="sr-only">{legend}</legend>
-      {options.map(([value, label]) => (
-        <label key={value} className={styles["skin-viewer__chip"]}>
-          <input
-            type="radio"
-            name={`${id}-${legend}`}
-            checked={selected === value}
-            onChange={() => select(value)}
-          />
-          {label}
-        </label>
-      ))}
-    </fieldset>
-  );
-
   return (
     <div className={styles["skin-viewer"]}>
       <div
@@ -73,8 +51,9 @@ export function InspectViewer({
         aria-label={`${t("Inspección en primera persona de")} ${t(entryName)}`}
       >
         <InspectCanvas
-          weapon={file(weapon)}
-          arms={arms}
+          driver={file(weapon)}
+          followers={arms}
+          clip="inspect"
           material={material}
           skin={skin}
           play={play}
@@ -87,28 +66,32 @@ export function InspectViewer({
       >
         {t("Repetir inspección")}
       </button>
-      {radios(
-        t("Bando"),
-        [
+      <ChipRadios
+        legend={t("Bando")}
+        options={[
           ["t", t("Terroristas")],
           ["ct", t("Antiterroristas")],
-        ],
-        team,
-        (value) => setTeam(value as ArmsTeam),
+        ]}
+        selected={team}
+        onSelect={(value) => setTeam(value as ArmsTeam)}
+      />
+      <ChipRadios
+        legend={t("Brazos")}
+        options={csSleeves[team].map(([, label], index) => [
+          String(index),
+          t(label),
+        ])}
+        selected={String(sleeve)}
+        onSelect={(value) => setSleeve(Number(value))}
+      />
+      {chooseGloves && (
+        <ChipRadios
+          legend={t("Guantes")}
+          options={csGloves.map(([value, label]) => [value, t(label)])}
+          selected={glove}
+          onSelect={setGlove}
+        />
       )}
-      {radios(
-        t("Brazos"),
-        csSleeves[team].map(([, label], index) => [String(index), t(label)]),
-        String(sleeve),
-        (value) => setSleeve(Number(value)),
-      )}
-      {chooseGloves &&
-        radios(
-          t("Guantes"),
-          csGloves.map(([value, label]) => [value, t(label)]),
-          glove,
-          setGlove,
-        )}
     </div>
   );
 }

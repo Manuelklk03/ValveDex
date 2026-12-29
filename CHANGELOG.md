@@ -8,6 +8,7 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 - Inspeccionar en primera persona las armas de Counter-Strike (animación de CS:GO), con la skin elegida, bando T o CT y cinco mangas por bando.
 - La ficha de guantes permite verlos puestos: siete modelos con su textura de serie.
+- Armas de Team Fortress 2: inspección en primera persona, australium, matabots y festivizadas.
 
 ## [1.0.0] — 2026-12-29
 

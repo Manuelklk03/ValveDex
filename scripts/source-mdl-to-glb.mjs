@@ -679,16 +679,24 @@ if (process.env.SKIN) {
     const folders = MOUNTS[mod].map((folder) => `${root}/${folder}`);
     const animator = createAnimator(vpk, modelPath, folders);
     for (const spec of process.env.SKIN.split(",")) {
-      const [name, sequence] = spec.split("=");
-      const ref = animator.find(sequence);
-      if (!ref) throw new Error(`secuencia no encontrada: ${sequence}`);
-      const info = animator.describe(ref);
-      const frames = Array.from({ length: info.frames }, (_, f) =>
-        animator.sample(info, f),
-      );
+      // «clip=A+B+C»: varias secuencias seguidas (TF2 parte la inspección en empezar, sostener y terminar)
+      const [name, sequences] = spec.split("=");
+      const frames = [];
+      const times = [];
+      let end = 0;
+      for (const sequence of sequences.split("+")) {
+        const ref = animator.find(sequence);
+        if (!ref) throw new Error(`secuencia no encontrada: ${sequence}`);
+        const info = animator.describe(ref);
+        for (let f = 0; f < info.frames; f++) {
+          frames.push(animator.sample(info, f));
+          times.push(end + f / info.fps);
+        }
+        end += info.frames / info.fps;
+      }
       clips.push({
         name,
-        times: frames.map((_, f) => f / info.fps),
+        times,
         pos: bones.map((_, b) =>
           frames.flatMap((p) => p[b]?.pos ?? rest[b].pos),
         ),
