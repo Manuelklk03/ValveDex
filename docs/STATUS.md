@@ -674,6 +674,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Repaso del 2026-12-29 (Claude, ramas `fix/mobile-overflow` y `feature/lore-l4d-alyx`):** recorridas 197 páginas de universos y secciones y 224 fichas de muestra en producción local; corregidos los desbordes en móvil (fuentes largas en las fichas y migas de Deleted Scenes). El Charger de Left 4 Dead 2 sale en su pose. Lore ampliado en Left 4 Dead, Left 4 Dead 2 y Alyx desde Wikipedia. **Pendiente:** sonido y música por universo (falta que Manuel elija la fuente), lore de Team Fortress y Counter-Strike, 3D de armas de Counter-Strike 2 y Alyx, imágenes de capítulos y enemigos de Alyx, móvil real, teclado y lector de pantalla.
 
+**Español e inglés (Claude, 2026-12-29, rama `feature/i18n-base`):** el español conserva sus direcciones y el inglés va en `/en/...` (`app/[lang]`, reescritura en `next.config.ts`). La primera visita pregunta el idioma, se guarda en el navegador y se cambia desde la cabecera. El texto en español es la clave: `src/i18n/en/ui*.json` (interfaz, también en el navegador), `content.json` (datos, solo servidor) y reglas para textos repetitivos en `src/lib/i18n/content.ts`. **Al añadir contenido hay que añadir su inglés**; si falta, se ve en español. Comprobado: 375 pruebas, build (4.583 páginas), 28 páginas en inglés a 1440 y 390 px y revisión de Codex. **Límites:** la traducción es automática y nadie la ha leído entera; los nombres oficiales en inglés no se contrastaron con los juegos; las listas se ordenan con el orden del español; no se revisaron en inglés los textos dibujados en la escena 3D, ni móvil real ni lector de pantalla.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
