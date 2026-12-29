@@ -245,7 +245,7 @@ export const modelPoses: [string, string, string, File, File?][] = [
     "ep1-zombine",
     "half-life-2-episode-one",
     "En acción",
-    ["ep1-zombine-half-life-2-episode-one-pose1", 710, 930],
+    ["ep1-zombine-half-life-2-episode-one-pose1", 584, 930],
   ],
   [
     "ep2-arne-magnusson",
@@ -293,7 +293,7 @@ export const modelPoses: [string, string, string, File, File?][] = [
     "hl2-classic-zombie",
     "half-life-2",
     "En acción",
-    ["hl2-classic-zombie-half-life-2-pose1", 355, 930],
+    ["hl2-classic-zombie-half-life-2-pose1", 596, 667],
   ],
   [
     "hl2-combine-elite",
@@ -308,10 +308,52 @@ export const modelPoses: [string, string, string, File, File?][] = [
     ["hl2-eli-vance-half-life-2-pose1", 369, 930],
   ],
   [
+    "hl2-poison-zombie",
+    "half-life-2",
+    "En acción",
+    ["hl2-poison-zombie-half-life-2-pose1", 690, 762],
+  ],
+  [
     "hl2-fast-zombie",
     "half-life-2",
     "En acción",
-    ["hl2-fast-zombie-half-life-2-pose1", 654, 930],
+    ["hl2-fast-zombie-half-life-2-pose1", 711, 630],
+  ],
+  [
+    "hl2-classic-zombie",
+    "half-life-2-episode-one",
+    "En acción",
+    ["hl2-classic-zombie-half-life-2-pose1", 596, 667],
+  ],
+  [
+    "hl2-classic-zombie",
+    "half-life-2-episode-two",
+    "En acción",
+    ["hl2-classic-zombie-half-life-2-pose1", 596, 667],
+  ],
+  [
+    "hl2-poison-zombie",
+    "half-life-2-episode-one",
+    "En acción",
+    ["hl2-poison-zombie-half-life-2-pose1", 690, 762],
+  ],
+  [
+    "hl2-poison-zombie",
+    "half-life-2-episode-two",
+    "En acción",
+    ["hl2-poison-zombie-half-life-2-pose1", 690, 762],
+  ],
+  [
+    "hl2-fast-zombie",
+    "half-life-2-episode-one",
+    "En acción",
+    ["hl2-fast-zombie-half-life-2-pose1", 711, 630],
+  ],
+  [
+    "hl2-fast-zombie",
+    "half-life-2-episode-two",
+    "En acción",
+    ["hl2-fast-zombie-half-life-2-pose1", 711, 630],
   ],
   [
     "hl2-g-man",
