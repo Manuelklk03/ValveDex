@@ -135,3 +135,39 @@
 .skin-viewer__tabs[hidden] {
   display: none;
 }
+
+.skin-viewer__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.skin-viewer__bar .skin-viewer__row {
+  width: auto;
+  padding-bottom: 0;
+}
+
+.skin-viewer__select {
+  width: 11.5rem;
+  max-width: 100%;
+  min-height: 2.25rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+  font-size: 0.85rem;
+}
+
+.skin-viewer__bar .skin-viewer__chip:has(input:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* La lista desplegada la pinta el sistema: con los colores de la página */
+.skin-viewer__select option {
+  background: var(--background);
+  color: var(--foreground);
+}

@@ -88,50 +88,67 @@ export function Tf2Viewer({ children, weapon, entryName }: Tf2ViewerProps) {
               />
             </SceneBoundary>
           </div>
-          {weapon.slot !== null && (
-            <ChipRadios
-              legend={t("Vista")}
-              options={[
-                ["orbit", t("Girar")],
-                ["inspect", t("Inspeccionar")],
-              ]}
-              selected={view}
-              onSelect={setView}
-            />
-          )}
-          {inspecting && (
-            <button
-              type="button"
-              className={styles["skin-viewer__chip"]}
-              onClick={() => setPlay((times) => times + 1)}
-            >
-              {t("Repetir inspección")}
-            </button>
-          )}
-          {variants.length > 1 && (
-            <ChipRadios
-              legend={t("Variante")}
-              options={variants}
-              selected={variant}
-              onSelect={setVariant}
-            />
-          )}
-          {weapon.festive && (
-            <label className={styles["skin-viewer__chip"]}>
-              <input
-                type="checkbox"
-                checked={Boolean(lit)}
-                disabled={Boolean(bot)}
-                onChange={(event) => setFestive(event.target.checked)}
+          {/* Una sola barra: vista, variante y luces */}
+          <div className={styles["skin-viewer__bar"]}>
+            {weapon.slot !== null && (
+              <ChipRadios
+                legend={t("Vista")}
+                options={[
+                  ["orbit", t("Girar")],
+                  ["inspect", t("Inspeccionar")],
+                ]}
+                selected={view}
+                onSelect={setView}
               />
-              {t("Festivizada")}
-            </label>
-          )}
-          {weapon.festive && bot && (
-            <p className={styles["skin-viewer__hint"]}>
-              {t("Los matabots no se pueden festivizar")}
-            </p>
-          )}
+            )}
+            {inspecting && (
+              <button
+                type="button"
+                className={styles["skin-viewer__chip"]}
+                aria-label={t("Repetir inspección")}
+                title={t("Repetir inspección")}
+                onClick={() => setPlay((times) => times + 1)}
+              >
+                ↻
+              </button>
+            )}
+            {variants.length > 1 && (
+              <select
+                className={styles["skin-viewer__select"]}
+                aria-label={t("Variante")}
+                value={variant}
+                onChange={(event) => setVariant(event.target.value)}
+              >
+                {variants.map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            )}
+            {weapon.festive && (
+              <label
+                className={styles["skin-viewer__chip"]}
+                title={
+                  bot ? t("Los matabots no se pueden festivizar") : undefined
+                }
+              >
+                <input
+                  type="checkbox"
+                  checked={Boolean(lit)}
+                  disabled={Boolean(bot)}
+                  aria-describedby={bot ? "no-festive" : undefined}
+                  onChange={(event) => setFestive(event.target.checked)}
+                />
+                {t("Festivizada")}
+              </label>
+            )}
+            {weapon.festive && bot && (
+              <span id="no-festive" className="sr-only">
+                {t("Los matabots no se pueden festivizar")}
+              </span>
+            )}
+          </div>
         </>
       )}
     </div>
