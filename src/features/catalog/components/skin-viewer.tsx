@@ -52,7 +52,7 @@ export function SkinViewer({
     ["name", t("Nombre")],
   ];
   const name = ([en, es]: Skin) => (locale === "en" ? en : es);
-  const [material, anchor] = csModels[weapon];
+  const [material] = csModels[weapon];
   const still = skin ? (
     <Image
       src={skin[2]}
@@ -88,7 +88,7 @@ export function SkinViewer({
           <WeaponCanvas
             model={`/models/skins/${weapon}.glb`}
             material={material}
-            anchor={anchor}
+            weapon={weapon}
             skin={skin?.[5]}
             keychain={chain?.[2]}
             stattrak={stattrak}
