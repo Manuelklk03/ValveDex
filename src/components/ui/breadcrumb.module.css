@@ -72,3 +72,10 @@
 .breadcrumb__current {
   color: var(--foreground);
 }
+
+/* Un nombre más ancho que un móvil (Condition Zero – Deleted Scenes) se parte */
+@media (max-width: 30rem) {
+  .breadcrumb__item {
+    white-space: normal;
+  }
+}

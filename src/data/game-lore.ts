@@ -347,9 +347,23 @@ export const gameLore: GameLore[] = [
         text: "Cuando Eli es arrestado por la Protección Civil y enviado en un tren prisión hacia Nova Prospekt, Alyx se adentra en la peligrosa Zona de Cuarentena, un sector urbano sellado y colonizado por infestaciones biológicas de Xen.",
       },
       {
+        scene: "alyx-russell",
+        spoiler: true,
+        text: "La detención fue una redada contra la resistencia en la que también cayó Alyx: Russell la rescató y le avisó de que los Combine pensaban llevar a Eli a Nova Prospekt para interrogarlo.",
+      },
+      {
+        spoiler: true,
+        text: "En la Zona de Cuarentena, Alyx conoce al vortigaunt Gary, que le pide que salve a sus compañeros y le anuncia que Eli va a morir. Gary es quien saca a Eli del tren descarrilado.",
+      },
+      {
         scene: "alyx-gravity-gloves",
         spoiler: true,
         text: "Equipada con los «guantes Russell» (gravitatorios) y armas modificadas, Alyx intercepta y descarrila el tren, rescatando a su padre con la intervención de un vortigaunt aliado. Durante la operación descubren la existencia de la «Bóveda» (The Vault), una colosal prisión flotante suspendida sobre la ciudad.",
+      },
+      {
+        scene: "alyx-pistol",
+        spoiler: true,
+        text: "Para apagar las centrales que mantienen la Bóveda en el aire, Alyx descubre que cada una funciona con un vortigaunt esclavizado. Libera al primero, que le promete que ellos desactivarán las demás, y atraviesa una destilería de la que escapa de Jeff, un trabajador de residuos consumido por la infección.",
       },
       {
         spoiler: true,
@@ -365,6 +379,11 @@ export const gameLore: GameLore[] = [
       },
     ],
     sources: [
+      {
+        title: "Half-Life: Alyx - Wikipedia",
+        url: "https://en.wikipedia.org/wiki/Half-Life:_Alyx",
+        kind: "wiki",
+      },
       {
         title: "Half-Life: Alyx storyline - Combine OverWiki",
         url: "https://combineoverwiki.net/wiki/Half-Life:_Alyx_storyline",
@@ -455,6 +474,26 @@ export const gameLore: GameLore[] = [
         text: "En «No Mercy», los supervivientes llegan a la azotea del hospital Mercy y los recoge un helicóptero cuyo piloto resulta estar infectado; Zoey se ve obligada a matarlo y la aeronave se estrella en una zona industrial a las afueras de la ciudad.",
         spoiler: true,
       },
+      {
+        scene: "l4d-francis",
+        spoiler: true,
+        text: "Con un camión blindado de reparto llegan al pueblo de Riverside. Tras dar en la iglesia con un hombre paranoico y delirante, ven que el pueblo está invadido y van a un cobertizo de botes, desde donde contactan con un pequeño pesquero («Death Toll»).",
+      },
+      {
+        scene: "l4d-zoey",
+        spoiler: true,
+        text: "El barco los deja en Newburg, al otro lado del río, con buena parte de la ciudad en llamas. Ven pasar un avión militar C-130 y suponen que aterrizará en el aeropuerto: el ejército lo ha bombardeado para contener la infección, pero la pista resiste lo justo para que repongan combustible y escapen en el avión («Dead Air»).",
+      },
+      {
+        scene: "l4d-bill",
+        spoiler: true,
+        text: "Ese avión también se estrella, junto al bosque nacional de Allegheny. Siguiendo las vías llegan a un puesto de evacuación militar abandonado y resisten hasta que un blindado viene a por ellos («Blood Harvest»). En la instalación militar descubren que no son inmunes, sino portadores sin síntomas que han contagiado a la mayoría de quienes los rescataron. La base cae por un motín y huyen en tren hacia el sur, porque Bill cree que en los Cayos de Florida estarán a salvo.",
+      },
+      {
+        scene: "l4d-louis",
+        spoiler: true,
+        text: "En el puerto de Rayford, en Georgia, encuentran un velero, pero antes deben alzar un puente levadizo con tres generadores. El más viejo falla y Bill se sacrifica para volver a arrancarlo. Louis, Zoey y Francis ayudan después a los supervivientes de Left 4 Dead 2 a cruzar y zarpan rumbo a los Cayos («The Sacrifice»).",
+      },
     ],
     sources: [
       {
@@ -479,6 +518,11 @@ export const gameLore: GameLore[] = [
         text: "Cuatro nuevos supervivientes inmunes —Coach, un entrenador de instituto; Ellis, un joven mecánico; Nick, un ludópata cínico; y Rochelle, una productora de televisión— se unen en Savannah (Georgia) y atraviesan Luisiana hasta Nueva Orleans en busca de una última oportunidad de rescate militar.",
       },
       {
+        scene: "l4d2-coach",
+        spoiler: true,
+        text: "En «Dead Center», los helicópteros de rescate los abandonan en la azotea de un hotel de Savannah. Buscan el segundo punto de evacuación de CEDA en el centro comercial, hablan de pasada con Whitaker, el armero, y descubren que los agentes han muerto o se han infectado. Ellis ayuda a sacar al grupo en un coche de carreras de exhibición, camino de Nueva Orleans.",
+      },
+      {
         text: "Aunque se concibió como continuación del primero, Valve decidió crear un reparto nuevo porque cambiaba el escenario: el Sur profundo. Las cinco campañas forman un arco que empieza en Savannah (Georgia) y termina en Nueva Orleans (Luisiana), con refugios intermedios donde descansar hasta llegar a cada punto de extracción.",
       },
       {
@@ -487,6 +531,26 @@ export const gameLore: GameLore[] = [
       {
         text: "La campaña «The Passing» transcurre entre «Dead Center» y «Dark Carnival», después de los hechos de «The Sacrifice»: en el puente de Rayford, los supervivientes de la secuela se encuentran con Francis, Louis y Zoey, los del primer juego.",
         spoiler: true,
+      },
+      {
+        scene: "l4d2-dark-carnival",
+        spoiler: true,
+        text: "En «Dark Carnival», la autopista está bloqueada y cruzan a pie un parque de atracciones abandonado que sigue funcionando. En el estadio, Coach propone usar el espectáculo de luces del concierto que dejaron los Midnight Riders para avisar a un helicóptero. El piloto está infectado, Nick tiene que matarlo y el aparato cae en un pantano.",
+      },
+      {
+        scene: "l4d2-swamp-fever",
+        spoiler: true,
+        text: "En «Swamp Fever» atraviesan el pantano entre un avión estrellado, paracaidistas muertos y aldeas que resistieron hasta ser arrasadas. Llegan a la mansión de una plantación y contactan por radio con Virgil, cuyo barco se está quedando sin gasóleo.",
+      },
+      {
+        scene: "l4d2-rochelle",
+        spoiler: true,
+        text: "Con un huracán encima, en «Hard Rain» desembarcan en Ducatel, en Misisipi, cruzan un ingenio azucarero plagado de Witches hasta una gasolinera y vuelven para avisar a Virgil con el neón de una hamburguesería.",
+      },
+      {
+        scene: "l4d2-ellis",
+        spoiler: true,
+        text: "En «The Parish», Virgil los deja en Nueva Orleans. La ciudad está invadida y el ejército se marcha mientras bombardea carreteras y puentes. Los pilotos sospechan que son portadores; aun así, bajan el puente, lo cruzan y escapan en helicóptero justo cuando lo destruyen. El juego no aclara su destino: el guionista Chet Faliszek dijo en 2009 que el ejército llevaba a los supervivientes en cruceros al Caribe.",
       },
     ],
     sources: [

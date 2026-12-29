@@ -256,3 +256,9 @@
 .entry-page__gallery-caption {
   margin-top: 0.5rem;
 }
+
+/* Los créditos y fuentes llevan cadenas largas sin espacios: que se partan en vez de ensanchar la ficha */
+.entry-page__content > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
