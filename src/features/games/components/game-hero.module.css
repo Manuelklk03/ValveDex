@@ -59,8 +59,9 @@
   min-width: 0;
   height: 100%;
   max-height: 34rem;
-  background: var(--accent);
-  opacity: 0.55;
+  /* El color del universo aclarado: en rojo oscuro el dibujo apenas se veía */
+  background: color-mix(in srgb, var(--accent) 75%, #fff);
+  opacity: 0.85;
   mask-repeat: no-repeat;
   mask-position: right top;
   mask-size: contain;
