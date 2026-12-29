@@ -12,8 +12,8 @@ export type RoomDiveDetail = {
   title: string;
   // Época de Steam que se está viendo al entrar
   era?: string;
-  // Cajones de la entrada a los universos: nombre y color de cada saga
-  drawers?: [name: string, accent: string][];
+  // Cajones de la entrada a los universos: nombre, color y carátulas de cada saga
+  drawers?: [name: string, accent: string, covers: string[]][];
 };
 
 const IN = "cubic-bezier(0.7, 0, 0.9, 0.5)";
@@ -77,14 +77,36 @@ export function RoomDive() {
     run.current += 1;
     delete document.documentElement.dataset.diving;
     // Al descubrir la página se atraviesa el material, no solo se apaga
-    element
-      .querySelector(`.${styles["room-dive__portal"]}`)
-      ?.animate({ scale: [1, 1.25] }, { duration: 420, fill: "forwards" });
+    const drawers = element.querySelectorAll(`.${styles["room-dive__drawer"]}`);
+    const surface = element.querySelector(`.${styles["room-dive__portal"]}`);
+    if (drawers.length) {
+      drawers.forEach((drawer, index) => {
+        drawer.animate(
+          { translate: ["0", index % 2 ? "105% 0" : "-105% 0"] },
+          { delay: index * 60, duration: 460, easing: IN, fill: "forwards" },
+        );
+      });
+      surface?.animate(
+        { backgroundColor: ["#0b0b0d", "rgb(11 11 13 / 0%)"] },
+        { duration: 200, fill: "forwards" },
+      );
+    } else
+      surface?.animate(
+        { scale: [1, 1.25] },
+        { duration: 420, fill: "forwards" },
+      );
     window.clearTimeout(failsafe.current);
     // Si durante el desvanecimiento empieza otra entrada, esta salida no debe borrar la nueva
     const leaving = element.firstChild;
     element
-      .animate({ opacity: [1, 0] }, { duration: 420, fill: "forwards" })
+      .animate(
+        { opacity: [1, 0] },
+        {
+          delay: drawers.length ? 520 : 0,
+          duration: drawers.length ? 200 : 420,
+          fill: "forwards",
+        },
+      )
       .finished.then(() => {
         if (element.firstChild === leaving) element.replaceChildren();
       })
@@ -134,23 +156,43 @@ export function RoomDive() {
           fill: "both",
         }),
       ];
-      for (const [index, [name, accent]] of (drawers ?? []).entries()) {
+      for (const [index, [name, accent, covers]] of (drawers ?? []).entries()) {
         const drawer = create("room-dive__drawer");
         drawer.style.setProperty("--saga", accent);
-        drawer.textContent = name;
+        const label = create("room-dive__label");
+        label.textContent = name;
+        const inside = create("room-dive__covers");
+        drawer.append(label, create("room-dive__handle"), inside);
         surface.append(drawer);
-        // Cada cajón entra desde un lado, uno detrás de otro
+        const delay = PORTAL_AT + index * 90;
+        // Cada cajón sale del mueble hacia delante, uno detrás de otro
         fills.push(
           drawer.animate(
-            { translate: [index % 2 ? "100%" : "-100%", "0%"] },
-            {
-              delay: PORTAL_AT + index * 90,
-              duration: 420,
-              easing: OUT,
-              fill: "both",
-            },
+            { scale: [0.7, 1], opacity: [0, 1] },
+            { delay, duration: 380, easing: OUT, fill: "both" },
           ),
         );
+        // Y de dentro asoman las carátulas de sus juegos
+        covers.forEach((cover, position) => {
+          const image = document.createElement("img");
+          image.src = `/_next/image?url=${encodeURIComponent(cover)}&w=256&q=75`;
+          image.alt = "";
+          inside.append(image);
+          fills.push(
+            image.animate(
+              {
+                translate: ["0 110%", "0 0"],
+                rotate: [`${position % 2 ? 9 : -9}deg`, "0deg"],
+              },
+              {
+                delay: delay + 260 + position * 45,
+                duration: 420,
+                easing: OUT,
+                fill: "both",
+              },
+            ),
+          );
+        });
       }
       Promise.all(fills.map((fill) => fill.finished))
         .then(go)
