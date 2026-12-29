@@ -1,7 +1,7 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import * as THREE from "three";
 import {
   Bolts,
@@ -24,8 +24,8 @@ export const OPPOSITE_X = -22;
 const FLOOR_Y = -4.4;
 const CEILING_Y = 5.4;
 const START_Z = WALL_Z; // donde empieza el lado del bloque
-// El pasillo acaba antes de la parada de los universos: esa parada queda «fuera de la estación», en el espacio abierto
-const END_Z = -84;
+// Sigue mucho más allá de la última parada y se pierde en la niebla: la fábrica no se acaba a la vista
+const END_Z = -156;
 const LENGTH = START_Z - END_Z;
 const PIPE_X = CORNER_X - 0.25;
 const PIPE_HEIGHTS = [2.6, -2.5];
@@ -36,6 +36,97 @@ const LEAK_Z = [-27, -52];
 type CorridorProps = {
   reduced: boolean;
 };
+
+// Muchas cajas iguales en una sola llamada de dibujo: cada fila es [x, y, z, ancho, alto, fondo]
+function Instanced({
+  boxes,
+  children,
+}: {
+  boxes: number[][];
+  children: ReactNode;
+}) {
+  const mesh = useRef<THREE.InstancedMesh>(null);
+  useEffect(() => {
+    const target = mesh.current;
+    if (!target) return;
+    const matrix = new THREE.Matrix4();
+    const position = new THREE.Vector3();
+    const scale = new THREE.Vector3();
+    const none = new THREE.Quaternion();
+    boxes.forEach(([x, y, at, w, h, d], index) => {
+      matrix.compose(position.set(x, y, at), none, scale.set(w, h, d));
+      target.setMatrixAt(index, matrix);
+    });
+    target.instanceMatrix.needsUpdate = true;
+    target.computeBoundingSphere();
+  }, [boxes]);
+
+  return (
+    <instancedMesh
+      ref={mesh}
+      args={[undefined, undefined, boxes.length]}
+      raycast={() => null}
+    >
+      <boxGeometry />
+      {children}
+    </instancedMesh>
+  );
+}
+
+// Pórticos de la nave: dos pilares con alas y una viga de techo en cada tramo, con su placa de anclaje. Una sola malla
+// por pieza (instanciada) para que alargar el pasillo no cueste
+function Girders({ z }: { z: number[] }) {
+  const boxes = useMemo(() => {
+    const middle = (CORNER_X + OPPOSITE_X) / 2;
+    const span = CORNER_X - OPPOSITE_X;
+    return z.flatMap((at) => {
+      const x = at - FLANGE_STEP / 2;
+      const columns = [CORNER_X - 0.12, OPPOSITE_X + 0.12].flatMap((wall) => [
+        // alma y dos alas del perfil en H
+        [wall, 0.5, x, 0.14, 9.8, 0.5],
+        [wall, 0.5, x + 0.28, 0.42, 9.8, 0.09],
+        [wall, 0.5, x - 0.28, 0.42, 9.8, 0.09],
+        [wall, FLOOR_Y + 0.12, x, 0.7, 0.22, 0.95],
+      ]);
+      return [
+        ...columns,
+        [middle, CEILING_Y - 0.28, x, span, 0.5, 0.14],
+        [middle, CEILING_Y - 0.06, x, span, 0.09, 0.5],
+        [middle, CEILING_Y - 0.52, x, span, 0.09, 0.5],
+      ];
+    });
+  }, [z]);
+  // Un piloto por pilar: se ven a lo lejos sin añadir luces
+  const pilots = useMemo(
+    () =>
+      z.flatMap((at) =>
+        [CORNER_X - 0.24, OPPOSITE_X + 0.24].map((wall) => [
+          wall,
+          1.4,
+          at - FLANGE_STEP / 2,
+          0.08,
+          0.55,
+          0.12,
+        ]),
+      ),
+    [z],
+  );
+
+  return (
+    <>
+      <Instanced boxes={boxes}>
+        <meshStandardMaterial
+          color="#4a525b"
+          metalness={0.6}
+          roughness={0.45}
+        />
+      </Instanced>
+      <Instanced boxes={pilots}>
+        <meshBasicMaterial color="#ffb257" />
+      </Instanced>
+    </>
+  );
+}
 
 export function ValveCorridor({ reduced }: CorridorProps) {
   const sideMap = useMemo(() => makeWallMaps(LENGTH / 13, 2), []);
@@ -117,7 +208,10 @@ export function ValveCorridor({ reduced }: CorridorProps) {
     }
   });
 
-  const lamps = Array.from({ length: 6 }, (_, i) => START_Z - 10 - i * 12);
+  const lamps = Array.from(
+    { length: Math.floor((LENGTH - 10) / 12) },
+    (_, i) => START_Z - 10 - i * 12,
+  );
   const centerZ = (START_Z + END_Z) / 2;
 
   return (
@@ -224,6 +318,27 @@ export function ValveCorridor({ reduced }: CorridorProps) {
             axis="x"
           />
         ))}
+
+      <Girders z={flangeZ} />
+      {/* Tuberías de la pared de enfrente: dan fondo al lado que se ve a lo lejos */}
+      {[3.6, 1.1, -3].map((y, index) => (
+        <mesh
+          key={y}
+          position={[OPPOSITE_X + 0.45, y, (START_Z + END_Z) / 2]}
+          rotation={[Math.PI / 2, 0, 0]}
+          raycast={() => null}
+        >
+          <cylinderGeometry
+            args={[0.34 - index * 0.07, 0.34 - index * 0.07, LENGTH, 16]}
+          />
+          <meshStandardMaterial
+            color="#4d4038"
+            map={pipeMaps.map}
+            metalness={0.7}
+            roughness={0.55}
+          />
+        </mesh>
+      ))}
 
       <Steam vents={vents} reduced={reduced} />
       {LEAK_Z.map((z) => (
