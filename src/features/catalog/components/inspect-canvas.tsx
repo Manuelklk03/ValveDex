@@ -14,6 +14,7 @@ import {
   AnimationMixer,
   Bone,
   Box3,
+  CanvasTexture,
   Sphere,
   LoopOnce,
   Mesh,
@@ -108,15 +109,44 @@ function Follower({
   return <primitive object={copy} />;
 }
 
-// Metal pulido en el modelo cuya dirección es `shiny`: un entorno de estudio generado, sin descargar nada
+// Máscara del oro: solo los píxeles dorados de la textura son metal pulido (azul = metal, verde = rugosidad)
+function goldMask(map: Texture) {
+  const image = map.image as ImageBitmap;
+  const canvas = document.createElement("canvas");
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const g = canvas.getContext("2d", { willReadFrequently: true })!;
+  g.drawImage(image, 0, 0);
+  const data = g.getImageData(0, 0, canvas.width, canvas.height);
+  const px = data.data;
+  for (let i = 0; i < px.length; i += 4) {
+    const gold = px[i] - px[i + 2] > 35 && px[i + 1] > px[i] * 0.55;
+    px[i] = 0;
+    px[i + 1] = gold ? 85 : 255;
+    px[i + 2] = gold ? 255 : 0;
+  }
+  g.putImageData(data, 0, 0);
+  const mask = new CanvasTexture(canvas);
+  mask.flipY = false;
+  mask.wrapS = map.wrapS;
+  mask.wrapT = map.wrapT;
+  return mask;
+}
+
+// Australium en el modelo cuya dirección es `shiny`: el oro refleja un entorno de estudio generado, sin descargar nada
 function polish(model: Object3D, environment: Texture) {
   model.traverse((node) => {
     if (!(node instanceof Mesh)) return;
     const material = node.material as MeshStandardMaterial;
+    if (!material.map) return;
+    const mask = goldMask(material.map);
     material.envMap = environment;
-    material.metalness = 0.85;
-    material.roughness = 0.3;
+    material.metalnessMap = mask;
+    material.roughnessMap = mask;
+    material.metalness = 1;
+    material.roughness = 1;
     material.needsUpdate = true;
+    material.addEventListener("dispose", () => mask.dispose());
   });
 }
 
@@ -228,9 +258,11 @@ function Scene({
 function Eye() {
   useFrame(({ camera, size }) => {
     const view = camera as PerspectiveCamera;
-    const half = Math.tan((38 * Math.PI) / 180) / (size.width / size.height);
+    const half = Math.tan((40 * Math.PI) / 180) / (size.width / size.height);
     const fov = Math.min(75, Math.max(40, (Math.atan(half) * 360) / Math.PI));
     view.rotation.set(0, -Math.PI / 2, 0);
+    // Un paso atrás respecto al ojo del juego, para que el arma entera quepa en el cuadro
+    view.position.set(-3, 0, 0);
     if (view.fov !== fov) {
       view.fov = fov;
       view.updateProjectionMatrix();
@@ -271,7 +303,7 @@ export default function InspectCanvas(props: InspectCanvasProps) {
         key={eye ? "eye" : "orbit"}
         camera={
           eye
-            ? { position: [0, 0, 0], near: 0.5, far: 500 }
+            ? { position: [-3, 0, 0], near: 0.1, far: 500 }
             : { position: [0.5, 0.3, 4.6], fov: 30 }
         }
         dpr={[1, 2]}

@@ -60,16 +60,15 @@
   color: var(--accent);
 }
 
-/* Una sola fila que se desliza: la cabecera no crece con el número de opciones */
+/* Las opciones saltan de línea: ninguna queda escondida tras el borde */
 .skin-viewer__row {
   display: flex;
   gap: 0.4rem;
   width: 100%;
   min-width: 0;
+  flex-wrap: wrap;
   padding-bottom: 0.4rem;
-  overflow-x: auto;
-  justify-content: safe center;
-  scrollbar-width: thin;
+  justify-content: center;
 }
 
 .skin-viewer__row[hidden] {
@@ -126,7 +125,7 @@
 
 .skin-viewer__eye {
   width: 100%;
-  height: clamp(14rem, 36vh, 20rem);
+  height: clamp(17rem, 50vh, 28rem);
   background: radial-gradient(circle at 50% 40%, #4a5058, #171a1e 75%);
 }
 
