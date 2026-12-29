@@ -6,32 +6,6 @@
   pointer-events: none;
 }
 
-.room-dive__shade {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgb(20 20 24 / 80%),
-    rgb(0 0 0 / 96%) 70%
-  );
-}
-
-.room-dive__frame {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 320px;
-  height: 220px;
-}
-
-.room-dive__card {
-  display: grid;
-  width: 100%;
-  height: 100%;
-  place-items: center;
-  box-shadow: 0 20px 45px rgb(0 0 0 / 70%);
-}
-
 /* Historia: pergamino con renglones entre dos varillas */
 .room-dive__card--history {
   border-block: 12px solid #5a3a1c;
@@ -76,22 +50,6 @@
   color: #1b1916;
 }
 
-/* Universos: carpeta de archivo con su pestaña */
-.room-dive__card--universes {
-  clip-path: polygon(0 0, 38% 0, 44% 14%, 100% 14%, 100% 100%, 0 100%);
-  background: linear-gradient(#c99a52, #a77a38);
-  color: #2a1c08;
-}
-
-.room-dive__title {
-  padding: 0 1rem;
-  font-size: 1.75rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-align: center;
-  text-transform: uppercase;
-}
-
 /* La piel cambia con la época: 2010 gris azulado, hoy azul noche */
 .room-dive__card--platform {
   border-color: #5b6673;
@@ -122,14 +80,85 @@
 
 .room-dive__drawer {
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(9rem, 24%) 4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: 3vw;
   border-block: 2px solid #050506;
   border-left: 0.5rem solid var(--saga);
-  background: linear-gradient(180deg, #2b2b30, #17171b);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
-  color: var(--saga);
-  font-size: clamp(1.25rem, 5vmin, 2.75rem);
+  background: linear-gradient(180deg, #34343a, #1a1a1f 60%, #141418);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.14),
+    0 0.75rem 1.5rem rgb(0 0 0 / 0.6);
+}
+
+/* La etiqueta de papel del archivero */
+.room-dive__label {
+  padding: 0.6rem 0.9rem;
+  border-left: 0.4rem solid var(--saga);
+  background: #e9e3d3;
+  color: #17140f;
+  font-size: clamp(0.8rem, 2.6vmin, 1.4rem);
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
+  text-align: center;
   text-transform: uppercase;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.55);
+}
+
+.room-dive__handle {
+  height: 0.6rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #d9d9df, #6c6c75);
+  box-shadow: 0 3px 5px rgb(0 0 0 / 0.6);
+}
+
+.room-dive__covers {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 0.6rem;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.room-dive__covers img {
+  height: 86%;
+  min-height: 0;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 3px 3px 0 0;
+  box-shadow: 0 0 1.25rem color-mix(in srgb, var(--saga) 35%, transparent);
+}
+
+@media (max-width: 40rem) {
+  .room-dive__drawer {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0.4rem;
+    padding-top: 0.6rem;
+  }
+
+  .room-dive__handle {
+    display: none;
+  }
+
+  .room-dive__label {
+    justify-self: center;
+    padding-block: 0.3rem;
+  }
+
+  .room-dive__covers {
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  .room-dive__covers img {
+    height: auto;
+    width: min(16%, 4rem);
+  }
 }

@@ -637,6 +637,7 @@ export function ValveStation({
                 universes.map((universe) => [
                   t(universe.name),
                   universe.accent,
+                  universe.games.map((game) => game.cover).filter(Boolean),
                 ]),
               )}
               data-dive-title={t("Universos")}
