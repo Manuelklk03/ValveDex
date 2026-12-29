@@ -324,6 +324,10 @@ export default function WeaponCanvas({
       return;
     }
     const orbit = controls.current;
+    if (event.key === "Home") {
+      event.preventDefault();
+      return orbit?.reset();
+    }
     const step = Math.PI / 12;
     const turn = {
       ArrowLeft: [step, 0],
@@ -343,6 +347,8 @@ export default function WeaponCanvas({
       aria-label={label}
       tabIndex={0}
       onKeyDown={handleKeyDown}
+      // Pegando una pegatina, los clics son para colocarla
+      onDoubleClick={() => !weapon.sticker && controls.current?.reset()}
       style={{ width: "100%", height: "100%", touchAction: "none" }}
     >
       <Failed fallback={fallback}>
@@ -371,7 +377,7 @@ export default function WeaponCanvas({
           <OrbitControls
             ref={controls}
             makeDefault
-            enablePan={false}
+            zoomToCursor
             minDistance={2}
             maxDistance={9}
           />

@@ -278,6 +278,10 @@ export default function InspectCanvas(props: InspectCanvasProps) {
   // Teclado: las flechas giran la cámara alrededor del arma
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const orbit = controls.current;
+    if (event.key === "Home") {
+      event.preventDefault();
+      return orbit?.reset();
+    }
     const step = Math.PI / 12;
     const turn = {
       ArrowLeft: [step, 0],
@@ -296,6 +300,7 @@ export default function InspectCanvas(props: InspectCanvasProps) {
       role={eye ? undefined : "application"}
       tabIndex={eye ? undefined : 0}
       onKeyDown={eye ? undefined : handleKeyDown}
+      onDoubleClick={() => controls.current?.reset()}
       style={{ width: "100%", height: "100%" }}
     >
       {/* Cada vista tiene su cámara */}
@@ -317,7 +322,7 @@ export default function InspectCanvas(props: InspectCanvasProps) {
           <OrbitControls
             ref={controls}
             makeDefault
-            enablePan={false}
+            zoomToCursor
             minDistance={2}
             maxDistance={9}
           />
