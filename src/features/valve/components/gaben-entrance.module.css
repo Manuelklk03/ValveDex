@@ -1,0 +1,119 @@
+/* Entrada de Gabe Newell: corona, billetes y ofertas */
+.gaben-entrance {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.gaben-entrance__portrait {
+  position: relative;
+  padding-top: 2.5rem;
+}
+
+.gaben-entrance__crown {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: 7rem;
+  fill: #ffc83d;
+  stroke: #7a4d00;
+  stroke-width: 2;
+  filter: drop-shadow(0 0.25rem 0.5rem rgb(0 0 0 / 0.45));
+  translate: -50% 0;
+}
+
+.gaben-entrance__listen {
+  padding: 0.5rem 0.875rem;
+  border: 2px solid currentcolor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gaben-entrance__listen:focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+.gaben-entrance__source {
+  margin: 0;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.625rem;
+}
+
+.gaben-entrance__rain {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gaben-entrance__bill,
+.gaben-entrance__offer {
+  position: absolute;
+  top: -5rem;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.35);
+  animation: gaben-fall linear both;
+}
+
+.gaben-entrance__bill {
+  width: 4.5rem;
+  height: 2.25rem;
+  border: 3px double #1d4a2a;
+  background: radial-gradient(circle, #dcefd2 0 28%, #7fb077 30%);
+  color: #1d4a2a;
+  font-size: 1.125rem;
+}
+
+.gaben-entrance__offer {
+  padding: 0.25rem 0.5rem;
+  background: #4c6b22;
+  color: #beee11;
+  font-size: 1.25rem;
+}
+
+@keyframes gaben-fall {
+  to {
+    transform: translateY(calc(100vh + 10rem)) rotate(220deg);
+  }
+}
+
+/* La corona aparece, se queda un rato y vuelve a irse */
+@media (prefers-reduced-motion: no-preference) {
+  .gaben-entrance__crown {
+    animation: gaben-crown 11s ease-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gaben-entrance__rain {
+    display: none;
+  }
+}
+
+@keyframes gaben-crown {
+  0%,
+  8% {
+    opacity: 0;
+    translate: -50% -4rem;
+  }
+
+  13%,
+  60% {
+    opacity: 1;
+    translate: -50% 0;
+  }
+
+  68%,
+  100% {
+    opacity: 0;
+    translate: -50% -1rem;
+  }
+}

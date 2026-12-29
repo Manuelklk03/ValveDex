@@ -10,6 +10,7 @@ import {
 } from "@/features/valve/get-person-area";
 import Link from "@/components/ui/link";
 import { notFound } from "next/navigation";
+import { GabenEntrance } from "@/features/valve/components/gaben-entrance";
 import {
   getValvePeople,
   getValvePersonBySlug,
@@ -62,6 +63,50 @@ export default async function ValvePersonPage({
       entries: credits.filter((c) => c.role === role).map((c) => c.entry),
     }))
     .filter((group) => group.entries.length > 0);
+  const portrait = person.image ? (
+    <figure className={styles["valve-page__portrait"]}>
+      <Image
+        src={person.image.src}
+        alt={t(person.image.alt)}
+        width={person.image.width}
+        height={person.image.height}
+        priority
+        className={styles["valve-page__portrait-image"]}
+      />
+      <figcaption className={styles["valve-page__portrait-credit"]}>
+        {t("Foto:")}{" "}
+        <a
+          href={person.image.source.url}
+          className={styles["valve-page__source-link"]}
+        >
+          {t(person.image.credit ?? "")}
+        </a>
+        {person.image.license && (
+          <>
+            {" · "}
+            {person.image.licenseUrl ? (
+              <a
+                href={person.image.licenseUrl}
+                className={styles["valve-page__source-link"]}
+              >
+                {t(person.image.license)}
+              </a>
+            ) : (
+              t(person.image.license)
+            )}
+          </>
+        )}
+      </figcaption>
+    </figure>
+  ) : (
+    <span className={styles["valve-page__silhouette"]} aria-hidden="true">
+      {person.name
+        .split(" ")
+        .slice(0, 2)
+        .map((word) => word[0])
+        .join("")}
+    </span>
+  );
   const people = getValvePeople();
   const index = people.findIndex((p) => p.slug === person.slug);
   const neighbour = (step: number) =>
@@ -84,52 +129,19 @@ export default async function ValvePersonPage({
         title={person.name}
         intro={t(person.summary)}
         media={
-          person.image ? (
-            <figure className={styles["valve-page__portrait"]}>
-              <Image
-                src={person.image.src}
-                alt={t(person.image.alt)}
-                width={person.image.width}
-                height={person.image.height}
-                priority
-                className={styles["valve-page__portrait-image"]}
-              />
-              <figcaption className={styles["valve-page__portrait-credit"]}>
-                {t("Foto:")}{" "}
-                <a
-                  href={person.image.source.url}
-                  className={styles["valve-page__source-link"]}
-                >
-                  {t(person.image.credit ?? "")}
-                </a>
-                {person.image.license && (
-                  <>
-                    {" · "}
-                    {person.image.licenseUrl ? (
-                      <a
-                        href={person.image.licenseUrl}
-                        className={styles["valve-page__source-link"]}
-                      >
-                        {t(person.image.license)}
-                      </a>
-                    ) : (
-                      t(person.image.license)
-                    )}
-                  </>
-                )}
-              </figcaption>
-            </figure>
-          ) : (
-            <span
-              className={styles["valve-page__silhouette"]}
-              aria-hidden="true"
+          person.slug === "gabe-newell" ? (
+            <GabenEntrance
+              labels={{
+                listen: t("Escuchar a Gabe"),
+                source: t(
+                  "Voz: comentario de desarrollador de Half-Life 2 © Valve",
+                ),
+              }}
             >
-              {person.name
-                .split(" ")
-                .slice(0, 2)
-                .map((word) => word[0])
-                .join("")}
-            </span>
+              {portrait}
+            </GabenEntrance>
+          ) : (
+            portrait
           )
         }
       />
