@@ -128,14 +128,14 @@ function textTexture(text: string, width: number, ink: string, paper: string) {
 const PARTS = {
   stattrack: {
     model: "/models/skins/parts/stattrack.glb",
-    position: [0.22, 0.2, 0],
+    position: [0.24, 0.2, 0],
     size: [1.6, 0.4],
     ink: "#ff8a1f",
     paper: "#101010",
   },
   uid: {
     model: "/models/skins/parts/uid.glb",
-    position: [0.02, 0.05, 0],
+    position: [0.04, 0.05, 0],
     size: [2.6, 0.3],
     ink: "#1b1f24",
     paper: "#c9ced6",
