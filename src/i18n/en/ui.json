@@ -76,5 +76,7 @@
   "Haz clic en el arma (o pulsa Intro) para pegarla": "Click on the weapon (or press Enter) to stick it",
   "Nombre": "Name",
   "Etiqueta de nombre": "Name tag",
-  "Ponle nombre al arma": "Name your weapon"
+  "Ponle nombre al arma": "Name your weapon",
+  "Modo de juego": "Game mode",
+  "Campaña": "Campaign"
 }

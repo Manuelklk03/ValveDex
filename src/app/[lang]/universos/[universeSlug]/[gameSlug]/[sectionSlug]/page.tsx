@@ -22,6 +22,7 @@ import {
 import { getTileFacts } from "@/features/catalog/get-entry-facts";
 import { ChamberPanel } from "@/features/games/components/chamber-panel";
 import { ChapterRegister } from "@/features/games/components/chapter-register";
+import { SectionModes } from "@/features/games/components/section-modes";
 import { GameHero } from "@/features/games/components/game-hero";
 import { SectionBanner } from "@/features/games/components/section-banner";
 import { WorldHero } from "@/features/games/components/world-hero";
@@ -209,6 +210,13 @@ export default async function SectionPage({
       entry.category === "maps" && entry.details.chapter === undefined,
   );
   const campaign = items.filter((item) => !multiplayer.includes(item));
+  // Portal 2 tiene, además de la campaña, cursos cooperativos: van en una vista aparte
+  const coop = campaign.filter(
+    ({ entry }) =>
+      entry.category === "maps" &&
+      entry.details.mapFiles[0]?.startsWith("mp_coop"),
+  );
+  const solo = campaign.filter((item) => !coop.includes(item));
   const presentation = getSectionPresentation(game.id, section.id);
   const titles = groupTitles[section.id === "enemies" ? "rival" : "own"];
   const groups = groupOrder
@@ -547,6 +555,21 @@ export default async function SectionPage({
                 </ul>
               </section>
             ))
+          ) : coop.length > 0 && solo.length > 0 ? (
+            <SectionModes
+              label={t("Modo de juego")}
+              modes={[
+                { name: t("Campaña"), items: solo },
+                { name: t("Cooperativo"), items: coop },
+              ].map(({ name, items: modeItems }) => ({
+                name,
+                content: (
+                  <ul className={styles["section-page__entries"]}>
+                    {modeItems.map(renderTile)}
+                  </ul>
+                ),
+              }))}
+            />
           ) : (
             campaign.length > 0 && (
               <ul className={styles["section-page__entries"]}>
