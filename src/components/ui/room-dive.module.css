@@ -93,12 +93,6 @@
 }
 
 /* La piel cambia con la época: 2010 gris azulado, hoy azul noche */
-.room-dive__card--steam {
-  grid-template-rows: 1fr auto auto;
-  gap: 0.6rem;
-  padding: 0.9rem;
-}
-
 .room-dive__card--platform {
   border-color: #5b6673;
   background: linear-gradient(#3b4049, #1f2329);
@@ -109,47 +103,12 @@
   background: linear-gradient(160deg, #2a475e, #171a21 70%);
 }
 
-.room-dive__progress {
-  width: 80%;
-  height: 8px;
-  border: 1px solid currentcolor;
-  background: linear-gradient(currentcolor, currentcolor) left / 0 100%
-    no-repeat;
-  animation: room-dive-load 0.75s 0.15s ease-out forwards;
+/* El material de la sala a pantalla completa: gana a la tarjeta (misma clase de fondo) */
+.room-dive__portal {
+  position: absolute;
+  inset: 0;
 }
 
-.room-dive__library {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 0.3rem;
-  width: 100%;
-}
-
-.room-dive__library i {
-  aspect-ratio: 2 / 3;
-  background: color-mix(in srgb, currentcolor 22%, transparent);
-  border: 1px solid color-mix(in srgb, currentcolor 45%, transparent);
-  opacity: 0;
-  animation: room-dive-tile 0.25s ease-out forwards;
-}
-
-.room-dive__card--unified .room-dive__progress,
-.room-dive__card--unified .room-dive__library {
-  color: #66c0f4;
-}
-
-@keyframes room-dive-load {
-  to {
-    background-size: 100% 100%;
-  }
-}
-
-@keyframes room-dive-tile {
-  from {
-    translate: 0 0.5rem;
-  }
-
-  to {
-    opacity: 1;
-  }
+.room-dive__portal.room-dive__card--people {
+  border-radius: 0;
 }

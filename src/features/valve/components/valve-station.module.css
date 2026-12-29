@@ -694,3 +694,11 @@
     white-space: nowrap;
   }
 }
+
+/* Al entrar en una sala, lo que flota sobre la escena se retira */
+:global(html[data-diving]) .station__info,
+:global(html[data-diving]) .station__cards,
+:global(html[data-diving]) .station__era {
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}

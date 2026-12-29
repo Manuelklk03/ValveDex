@@ -22,28 +22,6 @@ const TOTAL = 1200;
 
 // Cómo aparece el objeto de cada sala antes de que la cámara se meta dentro
 const ARRIVALS: Record<string, Keyframe[]> = {
-  // El pergamino se desenrolla desde el centro
-  history: [
-    { clipPath: "inset(48% 0 48% 0)", rotate: "-6deg" },
-    { clipPath: "inset(0)", rotate: "0deg" },
-  ],
-  // El monitor se enciende: una raya que se abre
-  steam: [
-    { clipPath: "inset(49% 45% 49% 45%)", filter: "brightness(4)" },
-    {
-      clipPath: "inset(49% 0 49% 0)",
-      filter: "brightness(3)",
-      offset: 0.45,
-    },
-    { clipPath: "inset(0)", filter: "brightness(1)" },
-  ],
-  // El plano técnico se traza de izquierda a derecha
-  hardware: [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }],
-  // La acreditación llega dando la vuelta
-  people: [
-    { transform: "perspective(800px) rotateY(-180deg) scale(0.4)" },
-    { transform: "perspective(800px) rotateY(0deg) scale(1)" },
-  ],
   // La carpeta del archivo se levanta
   universes: [
     {
@@ -56,6 +34,41 @@ const ARRIVALS: Record<string, Keyframe[]> = {
     },
   ],
 };
+
+// Las cuatro salas no enseñan cartel: la cámara de la escena se mete en el objeto y, ya encima, su material
+// llena la pantalla (cada uno a su manera)
+const PORTALS: Record<string, Keyframe[]> = {
+  // El pergamino se desenrolla hasta los bordes
+  history: [
+    { clipPath: "inset(50% 32% 50% 32%)", opacity: 0 },
+    { clipPath: "inset(12% 30% 12% 30%)", opacity: 1, offset: 0.35 },
+    { clipPath: "inset(0)", opacity: 1 },
+  ],
+  // El monitor se enciende: una raya que se abre
+  steam: [
+    { clipPath: "inset(49.6% 45% 49.6% 45%)", filter: "brightness(4)" },
+    {
+      clipPath: "inset(49.6% 0 49.6% 0)",
+      filter: "brightness(3)",
+      offset: 0.4,
+    },
+    { clipPath: "inset(0)", filter: "brightness(1)" },
+  ],
+  // El plano técnico se traza desde el aparato hacia fuera
+  hardware: [
+    { clipPath: "circle(0% at 50% 50%)" },
+    { clipPath: "circle(75%)" },
+  ],
+  // El fogonazo de la foto de la acreditación
+  people: [
+    { opacity: 0, filter: "brightness(6)" },
+    { opacity: 1, filter: "brightness(4)", offset: 0.3 },
+    { opacity: 1, filter: "brightness(1)" },
+  ],
+};
+// Cuándo empieza a llenar la pantalla: la cámara ya está casi dentro
+const PORTAL_AT = 620;
+const PORTAL_TIME = 560;
 
 // Entrada «a través» del objeto de una sala de la portada: al pulsar un enlace con `data-dive="<sala>"` aparece su
 // objeto (cada sala el suyo), crece hasta llenar la pantalla y se desvanece sobre la página. Con «reducir movimiento»
@@ -76,6 +89,11 @@ export function RoomDive() {
     if (!element || !busy.current) return;
     busy.current = false;
     run.current += 1;
+    delete document.documentElement.dataset.diving;
+    // Al descubrir la página se atraviesa el material, no solo se apaga
+    element
+      .querySelector(`.${styles["room-dive__portal"]}`)
+      ?.animate({ scale: [1, 1.25] }, { duration: 420, fill: "forwards" });
     window.clearTimeout(failsafe.current);
     // Si durante el desvanecimiento empieza otra entrada, esta salida no debe borrar la nueva
     const leaving = element.firstChild;
@@ -100,7 +118,8 @@ export function RoomDive() {
     function dive({ room, href, title, era }: RoomDiveDetail) {
       const element = root.current;
       const arrival = ARRIVALS[room];
-      if (!element || !arrival || busy.current) return;
+      const portal = PORTALS[room];
+      if (!element || !(arrival || portal) || busy.current) return;
       busy.current = true;
       heading.current = href;
       const id = ++run.current;
@@ -115,6 +134,32 @@ export function RoomDive() {
         node.className = styles[name];
         return node;
       };
+      const go = () => {
+        // Otra navegación hecha mientras tanto manda
+        if (run.current === id && window.location.href === start)
+          router.push(href);
+      };
+      // El texto de la portada se aparta para que solo quede la escena
+      document.documentElement.dataset.diving = room;
+      if (portal) {
+        const surface = create("room-dive__portal");
+        surface.classList.add(styles[`room-dive__card--${room}`]);
+        if (room === "steam" && era)
+          surface.classList.add(styles[`room-dive__card--${era}`]);
+        element.getAnimations().forEach((animation) => animation.cancel());
+        element.replaceChildren(surface);
+        surface
+          .animate(portal, {
+            delay: PORTAL_AT,
+            duration: PORTAL_TIME,
+            easing: IN,
+            fill: "both",
+          })
+          .finished.then(go)
+          .catch(() => undefined);
+        failsafe.current = window.setTimeout(release, 4000);
+        return;
+      }
       const shade = create("room-dive__shade");
       const frame = create("room-dive__frame");
       const card = create("room-dive__card");
@@ -122,18 +167,6 @@ export function RoomDive() {
       const label = create("room-dive__title");
       label.textContent = title;
       card.append(label);
-      // Steam entra como arrancaba su cliente: barra de carga y luego los juegos de la biblioteca
-      if (room === "steam") {
-        if (era) card.classList.add(styles[`room-dive__card--${era}`]);
-        const bar = create("room-dive__progress");
-        const library = create("room-dive__library");
-        for (let n = 0; n < 6; n++) {
-          const tile = document.createElement("i");
-          tile.style.animationDelay = `${350 + n * 70}ms`;
-          library.append(tile);
-        }
-        card.append(bar, library);
-      }
       frame.append(card);
       element.getAnimations().forEach((animation) => animation.cancel());
       element.replaceChildren(shade, frame);
@@ -166,13 +199,7 @@ export function RoomDive() {
         [{ opacity: 1 }, { opacity: 1, offset: 0.66 }, { opacity: 0 }],
         { duration: TOTAL, fill: "forwards" },
       );
-      flight.finished
-        .then(() => {
-          // Otra navegación hecha mientras tanto manda
-          if (run.current === id && window.location.href === start)
-            router.push(href);
-        })
-        .catch(() => undefined);
+      flight.finished.then(go).catch(() => undefined);
       failsafe.current = window.setTimeout(release, 4000);
     }
 
@@ -199,11 +226,12 @@ export function RoomDive() {
         return;
       if (!link || reduced()) return;
       // Una sala sin animación propia navega como cualquier enlace
-      if (!ARRIVALS[link.dataset.dive ?? ""]) return;
+      const room = link.dataset.dive ?? "";
+      if (!ARRIVALS[room] && !PORTALS[room]) return;
       // Un segundo clic durante la entrada se ignora
       event.preventDefault();
       dive({
-        room: link.dataset.dive ?? "",
+        room,
         href: `${link.pathname}${link.search}`,
         title: link.dataset.diveTitle ?? "",
         era: link.dataset.diveEra,
@@ -226,6 +254,7 @@ export function RoomDive() {
       window.removeEventListener("popstate", release);
       document.removeEventListener("click", onClick, true);
       window.clearTimeout(failsafe.current);
+      delete document.documentElement.dataset.diving;
     };
   }, [router, release]);
 
