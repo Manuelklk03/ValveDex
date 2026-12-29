@@ -349,7 +349,7 @@ export const gameLore: GameLore[] = [
       {
         scene: "alyx-russell",
         spoiler: true,
-        text: "Alyx y Eli son detenidos en una redada contra la resistencia. Russell rescata a Alyx y le avisa de que los Combine piensan llevar a Eli a Nova Prospekt para interrogarlo.",
+        text: "La detención fue una redada contra la resistencia en la que también cayó Alyx: Russell la rescató y le avisó de que los Combine pensaban llevar a Eli a Nova Prospekt para interrogarlo.",
       },
       {
         spoiler: true,
@@ -361,13 +361,13 @@ export const gameLore: GameLore[] = [
         text: "Equipada con los «guantes Russell» (gravitatorios) y armas modificadas, Alyx intercepta y descarrila el tren, rescatando a su padre con la intervención de un vortigaunt aliado. Durante la operación descubren la existencia de la «Bóveda» (The Vault), una colosal prisión flotante suspendida sobre la ciudad.",
       },
       {
-        spoiler: true,
-        text: "Interceptando comunicaciones de la Alianza, Alyx y Russell descubren que la Bóveda fue construida para contener a una entidad de inmenso poder que sobrevivió al incidente de Black Mesa, la cual asumen que es Gordon Freeman.",
-      },
-      {
         scene: "alyx-pistol",
         spoiler: true,
         text: "Para apagar las centrales que mantienen la Bóveda en el aire, Alyx descubre que cada una funciona con un vortigaunt esclavizado. Libera al primero, que le promete que ellos desactivarán las demás, y atraviesa una destilería de la que escapa de Jeff, un trabajador de residuos consumido por la infección.",
+      },
+      {
+        spoiler: true,
+        text: "Interceptando comunicaciones de la Alianza, Alyx y Russell descubren que la Bóveda fue construida para contener a una entidad de inmenso poder que sobrevivió al incidente de Black Mesa, la cual asumen que es Gordon Freeman.",
       },
       {
         spoiler: true,
