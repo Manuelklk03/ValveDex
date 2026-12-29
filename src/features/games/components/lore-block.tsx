@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import type { LoreParagraph } from "@/domain/game-lore";
 import { getLoreScene } from "../get-lore-scene";
 import styles from "./lore-block.module.css";

@@ -8,7 +8,7 @@ import {
 } from "@/data/steam-event-kinds";
 import type { SteamEra, SteamEvent } from "@/domain/steam-era";
 import { SteamKindFilter, type SteamFilter } from "./steam-kind-filter";
-import styles from "@/app/valve/steam/steam-page.module.css";
+import styles from "@/app/[lang]/valve/steam/steam-page.module.css";
 
 // Espera antes de abrir al pasar el ratón: cruzar otros hechos de camino a la ficha no cambia la selección
 const HOVER_DELAY = 120;

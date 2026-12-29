@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { ValveWheel } from "@/components/ui/valve-wheel";
 import { STEAM_PATH } from "@/data/steam-logo";
 import type { MediaAsset } from "@/domain/media-asset";

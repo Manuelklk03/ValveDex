@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import type { Entry } from "@/domain/entry";
 import { EntryCard } from "./entry-card";
 import styles from "./entry-row.module.css";

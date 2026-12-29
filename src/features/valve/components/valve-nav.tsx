@@ -1,7 +1,9 @@
 ﻿"use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { usePathname } from "next/navigation";
+import { useT } from "@/lib/i18n/client";
+import { stripLocale } from "@/lib/i18n/translate";
 import styles from "./valve-nav.module.css";
 
 const rooms = [
@@ -14,10 +16,11 @@ const rooms = [
 
 // Barra para saltar entre las salas de Valve sin volver al índice
 export function ValveNav() {
-  const pathname = usePathname();
+  const t = useT();
+  const pathname = stripLocale(usePathname());
 
   return (
-    <nav className={styles["valve-nav"]} aria-label="Salas de Valve">
+    <nav className={styles["valve-nav"]} aria-label={t("Salas de Valve")}>
       <ul className={styles["valve-nav__list"]}>
         {rooms.map((room) => {
           const current =
@@ -32,7 +35,7 @@ export function ValveNav() {
                 className={styles["valve-nav__link"]}
                 aria-current={current ? "page" : undefined}
               >
-                {room.label}
+                {t(room.label)}
               </Link>
             </li>
           );

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { lineIcons } from "@/data/universe-art";
 import { universePalettes } from "@/data/universe-palettes";
 import { getUniverses } from "@/features/universes/get-universes";

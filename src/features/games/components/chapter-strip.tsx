@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import type { ChapterShot } from "../get-game-overview";
 import styles from "./chapter-strip.module.css";
 

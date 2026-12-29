@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import type { LineIcon } from "@/data/universe-art";
 import type { SectionPreview } from "../get-game-overview";
 import type { SectionStatus } from "../get-section-statuses";

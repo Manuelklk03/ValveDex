@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import type { ValveHardware } from "@/domain/valve-hardware";
 import { hardwareCategoryLabels } from "@/features/valve/hardware-category-labels";
 import styles from "./hardware-card.module.css";

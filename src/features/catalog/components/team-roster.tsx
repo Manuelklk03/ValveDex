@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { getSelectableTeams } from "@/data/game-teams";
 import { engineerBuildings } from "@/data/team-fortress-buildings";
 import {

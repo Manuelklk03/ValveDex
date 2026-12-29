@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import type { Entry } from "@/domain/entry";
 import { getEntryThumbnail } from "@/features/catalog/get-entries";
 import { getTileFacts } from "@/features/catalog/get-entry-facts";

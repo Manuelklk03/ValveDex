@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import styles from "./chapter-register.module.css";
 
 export type ChapterRegisterItem = {

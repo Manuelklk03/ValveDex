@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { dossierArt } from "@/data/dossier-art";
 import { getGameTeams } from "@/data/game-teams";
 import type { Game } from "@/domain/game";

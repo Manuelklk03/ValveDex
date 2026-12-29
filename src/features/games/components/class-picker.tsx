@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { TeamScope, useTeam } from "@/components/ui/team-scope";
 import type { Team } from "@/domain/team";
 import type { Tf2Class } from "../get-tf2-classes";
