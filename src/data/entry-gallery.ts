@@ -4,26 +4,51 @@ export type GalleryShot = { caption: string; image: MediaAsset };
 
 // Juegos de la tienda de Steam de los que salen las capturas: nombre y ruta de su página
 const apps = {
-  "10": ["Counter-Strike", "10/CounterStrike"],
-  "20": ["Team Fortress Classic", "20/Team_Fortress_Classic"],
-  "50": ["Half-Life: Opposing Force", "50/HalfLife_Opposing_Force"],
-  "70": ["Half-Life", "70/HalfLife"],
-  "130": ["Half-Life: Blue Shift", "130/HalfLife_Blue_Shift"],
-  "220": ["Half-Life 2", "220/HalfLife_2"],
-  "240": ["Counter-Strike: Source", "240/CounterStrike_Source"],
-  "380": ["Half-Life 2: Episode One", "380/HalfLife_2_Episode_One"],
-  "400": ["Portal", "400/Portal"],
-  "420": ["Half-Life 2: Episode Two", "420/HalfLife_2_Episode_Two"],
-  "440": ["Team Fortress 2", "440/Team_Fortress_2"],
-  "500": ["Left 4 Dead", "500/Left_4_Dead"],
-  "550": ["Left 4 Dead 2", "550/Left_4_Dead_2"],
-  "620": ["Portal 2", "620/Portal_2"],
-  "730": ["Counter-Strike 2", "730/CounterStrike_2"],
-  "546560": ["Half-Life: Alyx", "546560/HalfLife_Alyx"],
+  "10": ["Counter-Strike", "10/CounterStrike", "counter-strike"],
+  "20": [
+    "Team Fortress Classic",
+    "20/Team_Fortress_Classic",
+    "team-fortress-classic",
+  ],
+  "50": [
+    "Half-Life: Opposing Force",
+    "50/HalfLife_Opposing_Force",
+    "half-life-opposing-force",
+  ],
+  "70": ["Half-Life", "70/HalfLife", "half-life"],
+  "130": [
+    "Half-Life: Blue Shift",
+    "130/HalfLife_Blue_Shift",
+    "half-life-blue-shift",
+  ],
+  "220": ["Half-Life 2", "220/HalfLife_2", "half-life-2"],
+  "240": [
+    "Counter-Strike: Source",
+    "240/CounterStrike_Source",
+    "counter-strike-source",
+  ],
+  "380": [
+    "Half-Life 2: Episode One",
+    "380/HalfLife_2_Episode_One",
+    "half-life-2-episode-one",
+  ],
+  "400": ["Portal", "400/Portal", "portal"],
+  "420": [
+    "Half-Life 2: Episode Two",
+    "420/HalfLife_2_Episode_Two",
+    "half-life-2-episode-two",
+  ],
+  "440": ["Team Fortress 2", "440/Team_Fortress_2", "team-fortress-2"],
+  "500": ["Left 4 Dead", "500/Left_4_Dead", "left-4-dead"],
+  "550": ["Left 4 Dead 2", "550/Left_4_Dead_2", "left-4-dead-2"],
+  "620": ["Portal 2", "620/Portal_2", "portal-2"],
+  "730": ["Counter-Strike 2", "730/CounterStrike_2", "counter-strike-2"],
+  "546560": ["Half-Life: Alyx", "546560/HalfLife_Alyx", "half-life-alyx"],
 } as const;
 
 type AppId = keyof typeof apps;
-type Shot = GalleryShot & { ids: string[] };
+// gameId: el juego del que es la captura; una ficha solo enseña las del juego que se está mirando
+type Shot = GalleryShot & { ids: string[]; gameId: string };
 
 function shot(
   app: AppId,
@@ -35,10 +60,11 @@ function shot(
   credit: string,
   license: string,
 ): Shot {
-  const [title, path] = apps[app];
+  const [title, path, gameId] = apps[app];
   return {
     caption,
     ids,
+    gameId,
     image: {
       src,
       alt: `Captura de ${title}`,
@@ -93,6 +119,7 @@ function comicShot(file: string, caption: string): Shot {
   return {
     caption,
     ids: ["tf-char-saxton-hale"],
+    gameId: "team-fortress-2",
     image: {
       src: `/images/gallery/comics/${file}.webp`,
       alt: "Portada de un cómic de Saxton Hale",
@@ -129,14 +156,6 @@ export const galleryShots: Shot[] = [
     720,
     "Los soldados avanzan separados y apuntan al mismo blanco; la línea de luz es su disparo.",
     ["hl2-overwatch-soldier"],
-  ),
-  storeShot(
-    "220",
-    "220-14",
-    1024,
-    576,
-    "Alyx empuña la escopeta a la altura del hombro en un pasillo con zombis.",
-    ["hl2-shotgun"],
   ),
   storeShot(
     "70",
@@ -420,14 +439,6 @@ export const galleryShots: Shot[] = [
     720,
     "El arma gravitatoria en la mano frente a una calle en llamas.",
     ["hl2-gravity-gun"],
-  ),
-  storeShot(
-    "220",
-    "220-05",
-    1280,
-    960,
-    "Alyx, pistola en mano, junto a un coche en una granja.",
-    ["alyx-vance"],
   ),
   storeShot(
     "220",
@@ -780,8 +791,16 @@ export const galleryShots: Shot[] = [
 ];
 
 // Imágenes del juego en marcha de cada ficha, debajo del modelo. El pie cuenta lo que se ve
-export const entryGallery: Record<string, GalleryShot[]> = {};
+const byEntry: Record<string, Shot[]> = {};
 for (const item of galleryShots)
-  for (const id of item.ids) (entryGallery[id] ??= []).push(item);
+  for (const id of item.ids) (byEntry[id] ??= []).push(item);
+
+// Solo las capturas de ese juego: una de otro (un AK-47 de CS2 en la ficha de 1.6) engaña
+export function getEntryGallery(
+  entryId: string,
+  gameId: string,
+): GalleryShot[] {
+  return (byEntry[entryId] ?? []).filter((item) => item.gameId === gameId);
+}
 
 // La ficha de guantes enseña un par de cada modelo

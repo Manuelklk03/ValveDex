@@ -13,12 +13,10 @@ export const portalLore: GameLore[] = [
         text: "GLaDOS la guía y se burla de ella durante las pruebas y le promete tarta cuando las termine. La historia transcurre en el universo de Half-Life, entre el primer y el segundo juego de esa serie.",
       },
       {
-        scene: "portal-enemy-sentry-turret",
         spoiler: true,
         text: "Las cámaras se vuelven cada vez más peligrosas, con un circuito de fuego real pensado para androides militares y salas inundadas de un líquido peligroso. Superada la última prueba, GLaDOS intenta llevar a Chell a un incinerador; ella escapa con el dispositivo y recorre las zonas de mantenimiento, cubiertas de grafitis como «the cake is a lie».",
       },
       {
-        scene: "portal-character-glados",
         text: "Según la web promocional de Aperture Science que cita Wikipedia, Cave Johnson fundó la empresa en 1943 para fabricar cortinas de ducha para el ejército de Estados Unidos. El desarrollo de GLaDOS empezó en 1986 para acelerar la investigación de portales en competencia con Black Mesa. GLaDOS inundó el centro de neurotoxina durante el primer día de «trae a tu hija al trabajo» de 1998.",
         spoiler: true,
       },
