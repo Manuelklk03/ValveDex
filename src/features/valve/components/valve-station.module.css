@@ -702,3 +702,14 @@
   opacity: 0;
   transition: opacity 0.25s ease-out;
 }
+
+/* Arriba del todo la cabecera todavía ocupa sitio: el texto sube lo que ella mide para no quedar cortado */
+:global(html:not([data-chrome-scrolled])) .station__info {
+  translate: 0 -4.5rem;
+}
+
+@media (max-width: 39.99rem) {
+  :global(html:not([data-chrome-scrolled])) .station__info {
+    translate: 0 -6rem;
+  }
+}

@@ -13,7 +13,7 @@
 .entry-stage__viewer {
   position: relative;
   /* Se ciñe a su contenido: así los marcos por categoría rodean el visor y no el hueco entero */
-  justify-self: end;
+  justify-self: center;
   width: fit-content;
   grid-row: 1;
   grid-column: 1;
@@ -219,4 +219,11 @@
     ),
     url("/images/decor/tf-team-emblem.svg") center 30% / 120% no-repeat,
     color-mix(in srgb, var(--team-tint) 45%, #14110d);
+}
+
+/* En ancho, el visor va a la derecha, junto a la cabecera */
+@media (min-width: 56rem) {
+  .entry-stage__viewer {
+    justify-self: end;
+  }
 }
