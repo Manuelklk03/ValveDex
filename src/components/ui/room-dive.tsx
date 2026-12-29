@@ -6,7 +6,13 @@ import styles from "./room-dive.module.css";
 
 // Evento para entrar desde un objeto 3D que no es un enlace (los expedientes de la pared de personas)
 export const ROOM_DIVE_EVENT = "valvedex:room-dive";
-export type RoomDiveDetail = { room: string; href: string; title: string };
+export type RoomDiveDetail = {
+  room: string;
+  href: string;
+  title: string;
+  // Época de Steam que se está viendo al entrar
+  era?: string;
+};
 
 const WIDTH = 320;
 const HEIGHT = 220;
@@ -91,7 +97,7 @@ export function RoomDive() {
     const reduced = () =>
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function dive({ room, href, title }: RoomDiveDetail) {
+    function dive({ room, href, title, era }: RoomDiveDetail) {
       const element = root.current;
       const arrival = ARRIVALS[room];
       if (!element || !arrival || busy.current) return;
@@ -116,6 +122,18 @@ export function RoomDive() {
       const label = create("room-dive__title");
       label.textContent = title;
       card.append(label);
+      // Steam entra como arrancaba su cliente: barra de carga y luego los juegos de la biblioteca
+      if (room === "steam") {
+        if (era) card.classList.add(styles[`room-dive__card--${era}`]);
+        const bar = create("room-dive__progress");
+        const library = create("room-dive__library");
+        for (let n = 0; n < 6; n++) {
+          const tile = document.createElement("i");
+          tile.style.animationDelay = `${350 + n * 70}ms`;
+          library.append(tile);
+        }
+        card.append(bar, library);
+      }
       frame.append(card);
       element.getAnimations().forEach((animation) => animation.cancel());
       element.replaceChildren(shade, frame);
@@ -188,6 +206,7 @@ export function RoomDive() {
         room: link.dataset.dive ?? "",
         href: `${link.pathname}${link.search}`,
         title: link.dataset.diveTitle ?? "",
+        era: link.dataset.diveEra,
       });
     };
     const onRequest = (event: Event) => {

@@ -618,6 +618,10 @@ export function ValveStation({
               className={styles["station__button"]}
               data-dive={room.id}
               data-dive-title={t(room.title)}
+              // La ventana de la entrada lleva la piel de la época que se está viendo
+              data-dive-era={
+                room.id === "steam" ? eras[steamEra]?.id : undefined
+              }
               onClick={startEntering}
             >
               {t("Entrar a la sala")}
