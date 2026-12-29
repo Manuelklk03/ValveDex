@@ -245,7 +245,6 @@ export const gameLore: GameLore[] = [
         text: "Instantes después de la explosión del reactor de la Ciudadela, un grupo de vortigaunts interviene espiritualmente, rescata a Alyx Vance y arranca a Gordon Freeman del control del G-Man, depositándolo a los pies de la torre derruida.",
       },
       {
-        scene: "d0g",
         spoiler: true,
         text: "El G-Man, que había sacado a Gordon de la explosión, ve cómo los vortigaunts cortan su conexión psíquica con él. Gordon despierta en las ruinas de la Ciudad 17, D0g le rescata de un montón de escombros y se reencuentra con Alyx. Kleiner, que ha escapado de la ciudad, les avisa de que el núcleo de la Ciudadela va a colapsar y la destruirá.",
       },

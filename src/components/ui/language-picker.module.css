@@ -16,6 +16,7 @@
   max-height: none;
   padding: 2rem 1rem;
   border: 0;
+  overflow-y: auto;
   background: radial-gradient(circle at 50% 35%, #2b1512 0, #0b0b0b 65%);
   color: #f3efe6;
   text-align: center;

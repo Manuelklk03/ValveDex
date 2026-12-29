@@ -1,5 +1,6 @@
 /* Marco del visor de la ficha: la pieza sola, con el material de su juego. La información va en el expediente */
 .entry-stage {
+  grid-template-columns: minmax(0, 1fr);
   --stage-ink: #f2ede4;
   --stage-muted: #c4bbad;
   --stage-bg: rgb(10 9 8 / 0.94);
@@ -226,4 +227,11 @@
   .entry-stage__viewer {
     justify-self: end;
   }
+}
+
+/* El visor 3D no tiene ancho propio (el lienzo mide 300 px por defecto): se le da sitio para ver el arma */
+.entry-stage__viewer:has(canvas) {
+  justify-items: stretch;
+  width: min(28rem, 100%);
+  min-width: 0;
 }
