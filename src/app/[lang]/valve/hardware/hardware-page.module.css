@@ -3,11 +3,137 @@
   margin: 0 auto;
 }
 
-.hardware-page__grid {
+/* Una sola línea continua: en móvil a la izquierda; con sitio, en el centro y las fichas a los lados */
+.hardware-page__line {
+  --spine: 0.75rem;
+  --reach: 1.75rem;
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
   gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   counter-reset: inventory;
+}
+
+.hardware-page__line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--spine);
+  width: 4px;
+  background: var(--manila);
+  translate: -50% 0;
+}
+
+.hardware-page__span {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hardware-page__year {
+  position: relative;
+  justify-self: start;
+  margin: 0;
+  padding: 0.25rem 0.875rem;
+  background: var(--manila);
+  color: var(--ink);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.hardware-page__span--empty .hardware-page__year {
+  border: 2px dashed var(--ink);
+  font-size: 0.8125rem;
+}
+
+.hardware-page__devices {
+  display: grid;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada ficha cuelga de la línea con su tramo y su nudo */
+.hardware-page__device {
+  position: relative;
+  margin-left: calc(var(--spine) + var(--reach));
+}
+
+.hardware-page__device::before,
+.hardware-page__device::after {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  background: var(--manila);
+}
+
+.hardware-page__device::before {
+  right: 100%;
+  width: var(--reach);
+  height: 3px;
+}
+
+.hardware-page__device::after {
+  left: calc(-1 * var(--reach));
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 3px solid var(--manila);
+  border-radius: 50%;
+  background: var(--stamp);
+  translate: -50% calc(-50% + 1.5px);
+}
+
+@media (min-width: 48rem) {
+  .hardware-page__line {
+    --spine: 50%;
+    --reach: 2.5rem;
+  }
+
+  .hardware-page__year {
+    justify-self: center;
+  }
+
+  .hardware-page__devices {
+    grid-template-columns: 1fr 1fr;
+    column-gap: calc(var(--reach) * 2);
+  }
+
+  .hardware-page__device {
+    grid-column: 1;
+    justify-self: stretch;
+    margin-left: 0;
+  }
+
+  .hardware-page__device::before {
+    left: 100%;
+    right: auto;
+    width: var(--reach);
+  }
+
+  .hardware-page__device::after {
+    left: auto;
+    right: calc(-1 * var(--reach));
+    translate: 50% calc(-50% + 1.5px);
+  }
+
+  .hardware-page__device--right {
+    grid-column: 2;
+  }
+
+  .hardware-page__device--right::before {
+    right: 100%;
+    left: auto;
+  }
+
+  .hardware-page__device--right::after {
+    left: calc(-1 * var(--reach));
+    right: auto;
+    translate: -50% calc(-50% + 1.5px);
+  }
 }
 
 .hardware-page__nav {
