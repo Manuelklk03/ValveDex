@@ -6,6 +6,7 @@ import { useState, type ReactNode } from "react";
 import { csModels, type Skin } from "@/data/cs-skins";
 import { useLocale, useT } from "@/lib/i18n/client";
 import styles from "./skin-viewer.module.css";
+import type { Sticker } from "./weapon-canvas";
 
 // Three.js solo se descarga en las fichas que lo usan
 const WeaponCanvas = dynamic(() => import("./weapon-canvas"), { ssr: false });
@@ -18,7 +19,11 @@ type SkinViewerProps = {
   skins: Skin[];
   // Solo Counter-Strike 2 tiene llaveros
   keychains?: Skin[];
+  stickers: Skin[];
 };
+
+// Como en el juego, unas pocas por arma
+const MAX_STICKERS = 5;
 
 // Selector de aspecto de un arma de Counter-Strike: skin, contador StatTrak y llavero
 export function SkinViewer({
@@ -27,12 +32,21 @@ export function SkinViewer({
   entryName,
   skins,
   keychains = [],
+  stickers,
 }: SkinViewerProps) {
   const t = useT();
   const locale = useLocale();
   const [skin, setSkin] = useState<Skin>();
   const [chain, setChain] = useState<Skin>();
   const [stattrak, setStattrak] = useState(false);
+  const [sticker, setSticker] = useState<Skin>();
+  const [placed, setPlaced] = useState<Sticker[]>([]);
+  const [tab, setTab] = useState("skin");
+  const tabs = [
+    ["skin", "Skin"],
+    ...(keychains.length > 0 ? [["keychain", t("Llavero")]] : []),
+    ["stickers", `${t("Pegatinas")} ${placed.length}/${MAX_STICKERS}`],
+  ];
   const name = ([en, es]: Skin) => (locale === "en" ? en : es);
   const [material, anchor] = csModels[weapon];
   const still = skin ? (
@@ -57,16 +71,49 @@ export function SkinViewer({
           skin={skin?.[5]}
           keychain={chain?.[2]}
           stattrak={stattrak}
+          stickers={placed}
+          sticker={sticker?.[2]}
+          onStick={(next) =>
+            setPlaced((all) => [...all, next].slice(-MAX_STICKERS))
+          }
           label={`${t("Modelo 3D de")} ${t(entryName)}`}
           fallback={still}
         />
       </div>
       <p className={styles["skin-viewer__hint"]}>
-        {t("Arrastra para girar el arma")}
+        {sticker
+          ? t("Haz clic en el arma (o pulsa Intro) para pegarla")
+          : t("Arrastra para girar el arma")}
       </p>
 
-      <fieldset className={styles["skin-viewer__row"]}>
-        <legend>Skin</legend>
+      <div className={styles["skin-viewer__tabs"]}>
+        {tabs.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            className={styles["skin-viewer__tab"]}
+            aria-pressed={tab === id}
+            onClick={() => {
+              setTab(id);
+              // Fuera de la pestaña de pegatinas, un clic en el arma ya no pega nada
+              if (id !== "stickers") setSticker(undefined);
+            }}
+          >
+            {label}
+          </button>
+        ))}
+        <label className={styles["skin-viewer__tab"]}>
+          <input
+            type="checkbox"
+            checked={stattrak}
+            onChange={(event) => setStattrak(event.target.checked)}
+          />
+          StatTrak™
+        </label>
+      </div>
+
+      <fieldset className={styles["skin-viewer__row"]} hidden={tab !== "skin"}>
+        <legend className="sr-only">Skin</legend>
         {[undefined, ...skins].map((option) => (
           <label
             key={option?.[2] ?? ""}
@@ -84,8 +131,11 @@ export function SkinViewer({
       </fieldset>
 
       {keychains.length > 0 && (
-        <fieldset className={styles["skin-viewer__row"]}>
-          <legend>{t("Llavero")}</legend>
+        <fieldset
+          className={styles["skin-viewer__row"]}
+          hidden={tab !== "keychain"}
+        >
+          <legend className="sr-only">{t("Llavero")}</legend>
           {[undefined, ...keychains].map((option) => (
             <label
               key={option?.[2] ?? ""}
@@ -103,14 +153,39 @@ export function SkinViewer({
         </fieldset>
       )}
 
-      <label className={styles["skin-viewer__chip"]}>
-        <input
-          type="checkbox"
-          checked={stattrak}
-          onChange={(event) => setStattrak(event.target.checked)}
-        />
-        StatTrak™
-      </label>
+      <fieldset
+        className={styles["skin-viewer__row"]}
+        hidden={tab !== "stickers"}
+      >
+        <legend className="sr-only">{t("Pegatinas")}</legend>
+        {stickers.map((option) => (
+          <button
+            key={option[2]}
+            type="button"
+            className={styles["skin-viewer__sticker"]}
+            aria-pressed={sticker === option}
+            aria-label={name(option)}
+            title={name(option)}
+            onClick={() => setSticker(sticker === option ? undefined : option)}
+          >
+            <Image
+              src={option[2]}
+              alt=""
+              width={option[3]}
+              height={option[4]}
+            />
+          </button>
+        ))}
+        {placed.length > 0 && (
+          <button
+            type="button"
+            className={styles["skin-viewer__chip"]}
+            onClick={() => setPlaced([])}
+          >
+            {t("Quitar pegatinas")}
+          </button>
+        )}
+      </fieldset>
     </div>
   );
 }

@@ -1,7 +1,12 @@
 "use client";
 
 import { Center, OrbitControls, useGLTF, useTexture } from "@react-three/drei";
-import { Canvas, useFrame } from "@react-three/fiber";
+import {
+  Canvas,
+  useFrame,
+  type RootState,
+  type ThreeEvent,
+} from "@react-three/fiber";
 import {
   Component,
   Suspense,
@@ -15,7 +20,11 @@ import {
 import {
   Box3,
   CanvasTexture,
+  Euler,
   Mesh,
+  Object3D,
+  Raycaster,
+  Vector2,
   MeshStandardMaterial,
   SRGBColorSpace,
   Sphere,
@@ -24,6 +33,55 @@ import {
   type Sprite,
   type Texture,
 } from "three";
+import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
+
+// Una pegatina puesta: su imagen, la pieza del arma y dónde (en coordenadas de la escena)
+export type Sticker = {
+  src: string;
+  mesh: Mesh;
+  position: Vector3;
+  rotation: Euler;
+};
+
+// Lado de la pegatina con el arma ya encuadrada
+const STICKER = 0.24;
+
+// Orienta la pegatina contra la cara que se ha tocado
+function stick(mesh: Mesh, point: Vector3, normal: Vector3) {
+  const facing = normal.clone().transformDirection(mesh.matrixWorld);
+  const helper = new Object3D();
+  helper.position.copy(point);
+  helper.lookAt(point.clone().add(facing));
+  return { mesh, position: point.clone(), rotation: helper.rotation.clone() };
+}
+
+function Decal({ sticker }: { sticker: Sticker }) {
+  const texture = useTexture(sticker.src, (loaded) => {
+    loaded.colorSpace = SRGBColorSpace;
+  });
+  const geometry = useMemo(
+    () =>
+      new DecalGeometry(
+        sticker.mesh,
+        sticker.position,
+        sticker.rotation,
+        new Vector3(STICKER, STICKER, STICKER),
+      ),
+    [sticker],
+  );
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  return (
+    <mesh geometry={geometry}>
+      <meshStandardMaterial
+        map={texture}
+        transparent
+        depthWrite={false}
+        polygonOffset
+        polygonOffsetFactor={-4}
+      />
+    </mesh>
+  );
+}
 
 type WeaponCanvasProps = {
   model: string;
@@ -36,10 +94,36 @@ type WeaponCanvasProps = {
   // Punto del arma donde va el StatTrak
   anchor: [number, number, number] | null;
   stattrak: boolean;
+  nametag: string;
+  stickers: Sticker[];
+  // Imagen de la pegatina elegida: al tocar el arma se pega ahí
+  sticker?: string;
+  onStick: (sticker: Sticker) => void;
   label: string;
   // Lo que se ve si el modelo no carga o no hay WebGL
   fallback: ReactNode;
 };
+
+// Placa con el nombre que se le ha puesto al arma, como la etiqueta del juego
+function tagTexture(text: string) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 384;
+  canvas.height = 80;
+  const g = canvas.getContext("2d")!;
+  g.fillStyle = "#c9ced6";
+  g.fillRect(0, 0, 384, 80);
+  g.strokeStyle = "#5b626c";
+  g.lineWidth = 8;
+  g.strokeRect(0, 0, 384, 80);
+  g.fillStyle = "#1b1f24";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.font = "700 36px system-ui, sans-serif";
+  g.fillText(text, 192, 42, 352);
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  return texture;
+}
 
 // Contador como el del juego, dibujado en un lienzo
 function counterTexture() {
@@ -103,16 +187,39 @@ function Weapon({
   keychain,
   anchor,
   stattrak,
-}: Omit<WeaponCanvasProps, "label" | "fallback">) {
+  nametag,
+  sticker,
+  onStick,
+}: Omit<WeaponCanvasProps, "label" | "fallback" | "stickers">) {
   const { scene } = useGLTF(model);
   // Cada visor pinta su copia: la de la caché se queda como viene
   const own = useMemo(() => {
     const copy = scene.clone(true);
     copy.traverse((node) => {
-      if (node instanceof Mesh) node.material = node.material.clone();
+      if (!(node instanceof Mesh)) return;
+      node.material = node.material.clone();
+      node.userData.weapon = true;
     });
     return copy;
   }, [scene]);
+  // Los materiales copiados son de este visor: se liberan al quitarlo
+  useEffect(
+    () => () =>
+      own.traverse((node) => {
+        if (node instanceof Mesh)
+          (node.material as MeshStandardMaterial).dispose();
+      }),
+    [own],
+  );
+
+  function handleClick(event: ThreeEvent<MouseEvent>) {
+    // Si se ha arrastrado, era para girar
+    if (!sticker || event.delta > 6 || !event.face) return;
+    event.stopPropagation();
+    const mesh = event.object as Mesh;
+    if (!mesh.userData.weapon) return;
+    onStick({ src: sticker, ...stick(mesh, event.point, event.face.normal) });
+  }
   const paint = useTexture(skin ?? "/models/skins/blank.webp", (loaded) => {
     loaded.colorSpace = SRGBColorSpace;
     loaded.flipY = false;
@@ -133,6 +240,8 @@ function Weapon({
 
   const counter = useMemo(() => counterTexture(), []);
   useEffect(() => () => counter.dispose(), [counter]);
+  const tag = useMemo(() => (nametag ? tagTexture(nametag) : null), [nametag]);
+  useEffect(() => () => tag?.dispose(), [tag]);
 
   // Encuadre: el arma entera cabe en cualquier ángulo
   const radius = useMemo(
@@ -151,7 +260,7 @@ function Weapon({
     <group scale={scale}>
       <Center>
         <group ref={group}>
-          <primitive object={own} />
+          <primitive object={own} onClick={handleClick} />
           {stattrak && (
             <mesh
               position={[x + 0.45, y, z]}
@@ -160,6 +269,16 @@ function Weapon({
             >
               <boxGeometry args={[4.6, 1.75, 0.35]} />
               <meshBasicMaterial map={counter} toneMapped={false} />
+            </mesh>
+          )}
+          {tag && (
+            <mesh
+              position={[x + 0.45, y - 1.7 * fit, z - 4 * fit]}
+              rotation={[0, Math.PI / 2, 0]}
+              scale={fit}
+            >
+              <boxGeometry args={[6, 1.25, 0.2]} />
+              <meshBasicMaterial map={tag} toneMapped={false} />
             </mesh>
           )}
           {keychain && (
@@ -196,12 +315,30 @@ class Failed extends Component<
 export default function WeaponCanvas({
   label,
   fallback,
+  stickers,
   ...weapon
 }: WeaponCanvasProps) {
+  const three = useRef<RootState>(null);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
 
   // Teclado: las flechas giran la cámara alrededor del arma
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const state = three.current;
+    // Intro pega en el centro de lo que se ve: colocar sin ratón
+    if (event.key === "Enter" && weapon.sticker && state) {
+      event.preventDefault();
+      const ray = new Raycaster();
+      ray.setFromCamera(new Vector2(0, 0), state.camera);
+      const hit = ray
+        .intersectObjects(state.scene.children, true)
+        .find((found) => found.object.userData.weapon);
+      if (hit?.face)
+        weapon.onStick({
+          src: weapon.sticker,
+          ...stick(hit.object as Mesh, hit.point, hit.face.normal),
+        });
+      return;
+    }
     const orbit = controls.current;
     const step = Math.PI / 12;
     const turn = {
@@ -227,6 +364,9 @@ export default function WeaponCanvas({
       <Failed fallback={fallback}>
         {/* El llavero se mueve solo; sin él, el lienzo solo se repinta al girar */}
         <Canvas
+          onCreated={(state) => {
+            three.current = state;
+          }}
           camera={{ fov: 30, position: [4.6, 0.3, 0.5] }}
           dpr={[1, 2]}
           frameloop={weapon.keychain ? "always" : "demand"}
@@ -239,6 +379,11 @@ export default function WeaponCanvas({
           <Suspense fallback={null}>
             <Weapon {...weapon} />
           </Suspense>
+          {stickers.map((placed, index) => (
+            <Suspense key={index} fallback={null}>
+              <Decal sticker={placed} />
+            </Suspense>
+          ))}
           <OrbitControls
             ref={controls}
             makeDefault

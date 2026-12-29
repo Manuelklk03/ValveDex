@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ImageCompare } from "@/components/ui/image-compare";
 import { ModelSwitch } from "@/components/ui/model-switch";
-import { csKeychains, csSkins } from "@/data/cs-skins";
+import { csKeychains, csSkins, csStickers } from "@/data/cs-skins";
 import { SkinViewer } from "./skin-viewer";
 import type { EntryAppearance } from "@/domain/entry";
 import { getT } from "@/lib/i18n/server";
@@ -89,6 +89,7 @@ export async function EntryMedia({
           weapon={weapon}
           entryName={entryName}
           skins={skins}
+          stickers={csStickers}
           keychains={game === "counter-strike-2" ? csKeychains : undefined}
         >
           {main}
