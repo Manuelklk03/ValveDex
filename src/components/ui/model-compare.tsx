@@ -65,6 +65,7 @@ function Models({ before, after, position }: Omit<ModelCompareProps, "label">) {
     controls.minDistance = radius * 1.2;
     controls.maxDistance = distance * 2.5;
     controls.update();
+    controls.saveState(); // el doble clic vuelve a este encuadre
     invalidate();
   }, [get, hasControls, invalidate, after]);
 
@@ -151,6 +152,10 @@ export default function ModelCompare({
   // Teclado: las flechas giran la cámara alrededor del arma
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const orbit = controls.current;
+    if (event.key === "Home") {
+      event.preventDefault();
+      return orbit?.reset();
+    }
     const step = Math.PI / 12;
     const turn = {
       ArrowLeft: [step, 0],
@@ -171,6 +176,7 @@ export default function ModelCompare({
       aria-label={label}
       tabIndex={0}
       onKeyDown={handleKeyDown}
+      onDoubleClick={() => controls.current?.reset()}
     >
       <ModelError>
         <Canvas
@@ -187,7 +193,8 @@ export default function ModelCompare({
           <Suspense fallback={null}>
             <Models before={before} after={after} position={position} />
           </Suspense>
-          <OrbitControls ref={controls} makeDefault enablePan={false} />
+          {/* Botón derecho o dos dedos mueven el arma; la rueda acerca hacia el cursor */}
+          <OrbitControls ref={controls} makeDefault zoomToCursor />
         </Canvas>
       </ModelError>
       {after && (

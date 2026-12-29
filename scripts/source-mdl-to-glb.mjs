@@ -250,13 +250,49 @@ const boneWorld = posedWorld ?? bones.map((bone) => bone.world);
 const skinMatrices = posedWorld
   ? bones.map((bone, b) => mul34(posedWorld[b], bone.poseToBone))
   : null;
+// BONEMERGE="modelo del personaje|secuencia": como hace el motor, cada hueso del arma toma el sitio del hueso del mismo
+// nombre del personaje en el primer fotograma (la medigun tiene uno por mano); sale ya colocada en sus manos
+function mergedMatrices(spec) {
+  const [character, sequence] = spec.split("|");
+  const animator = createAnimator(
+    vpk,
+    character,
+    MOUNTS[mod].map((folder) => `${root}/${folder}`),
+  );
+  const ref = animator.find(sequence);
+  if (!ref) throw new Error(`BONEMERGE: secuencia no encontrada: ${sequence}`);
+  const poses = animator.sample(animator.describe(ref), 0);
+  const world = [];
+  animator.bones.forEach((bone, b) => {
+    const { pos, quat } = poses[b] ?? bone;
+    const [x, y, z, w] = quat;
+    const local = [
+      [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+      [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+    ].map((row, k) => [...row, pos[k]]);
+    world[b] = bone.parent < 0 ? local : mul34(world[bone.parent], local);
+  });
+  const merged = bones.map((bone) => {
+    const found = animator.bones.findIndex((other) => other.name === bone.name);
+    return found < 0 ? null : mul34(world[found], bone.poseToBone);
+  });
+  // Un hueso propio del arma sigue a su padre, o al primero que coincida
+  const any = merged.find(Boolean);
+  if (!any) throw new Error("BONEMERGE: no coincide ningún hueso");
+  bones.forEach((bone, b) => (merged[b] ??= merged[bone.parent] ?? any));
+  return merged;
+}
+const weaponMatrices = process.env.BONEMERGE
+  ? mergedMatrices(process.env.BONEMERGE)
+  : null;
 const apply = (m, v, isNormal) =>
   m.map(
     (row) =>
       row[0] * v[0] + row[1] * v[1] + row[2] * v[2] + (isNormal ? 0 : row[3]),
   );
 
-const vertexAt = (i, matrices = skinMatrices) => {
+const vertexAt = (i, matrices = weaponMatrices ?? skinMatrices) => {
   const o = vertexStart + vertexIndexes[i] * 48;
   let pos = [0, 1, 2].map((k) => vvd.readFloatLE(o + 16 + k * 4));
   let nrm = [0, 1, 2].map((k) => vvd.readFloatLE(o + 28 + k * 4));
