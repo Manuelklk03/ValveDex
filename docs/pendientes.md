@@ -30,7 +30,7 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 
 ## Otras páginas
 
-- [ ] `/valve/hardware`: rediseñar (línea de tiempo desubicada y partida; fichas descuadradas).
+- [x] `/valve/hardware`: rediseñar (línea de tiempo desubicada y partida; fichas descuadradas).
 - [ ] Ficha de Gabe Newell: entrada especial (corona, billetes, ofertas de Steam) y su voz.
 - [ ] v1.1 de Team Fortress 2: war paints, efectos inusuales, cosméticos y burlas.
 - [ ] README: capturas en `docs/assets/readme/` (el texto está reescrito).

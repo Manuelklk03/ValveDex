@@ -3,7 +3,8 @@ import archive from "@/features/valve/components/archive.module.css";
 import Link from "@/components/ui/link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { getValveHardware } from "@/features/valve/get-valve-hardware";
-import { HardwareCard } from "@/features/valve/components/hardware-card";
+import { HardwareShowcase } from "@/features/valve/components/hardware-showcase";
+import { hardwareCategoryLabels } from "@/features/valve/hardware-category-labels";
 import { ValveHero } from "@/features/valve/components/valve-hero";
 import styles from "./hardware-page.module.css";
 import { getT } from "@/lib/i18n/server";
@@ -21,18 +22,22 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ValveHardwarePage() {
   const t = await getT();
   const hardwareList = getValveHardware();
-  // Un tramo por año con dispositivos; los años seguidos sin lanzamientos se juntan en uno corto
-  const first = Math.min(...hardwareList.map((device) => device.year));
-  const last = Math.max(...hardwareList.map((device) => device.year));
-  const spans: { from: number; to: number; devices: typeof hardwareList }[] =
-    [];
-  for (let year = first; year <= last; year += 1) {
-    const devices = hardwareList.filter((device) => device.year === year);
-    const previous = spans.at(-1);
-    if (devices.length === 0 && previous?.devices.length === 0)
-      previous.to = year;
-    else spans.push({ from: year, to: year, devices });
-  }
+  const devices = hardwareList.map(({ category, image, ...device }) => ({
+    ...device,
+    name: t(device.name),
+    tagline: t(device.tagline),
+    specs: device.specs.map((spec) => ({
+      label: t(spec.label),
+      value: t(spec.value),
+    })),
+    categoryLabel: t(hardwareCategoryLabels[category]),
+    image: image && {
+      ...image,
+      alt: t(image.alt),
+      credit: t(image.credit?.split(";")[0] ?? ""),
+      license: t(image.license ?? ""),
+    },
+  }));
 
   return (
     <main className={archive.archive}>
@@ -53,44 +58,15 @@ export default async function ValveHardwarePage() {
         )}
       />
       <div className={styles["hardware-page"]}>
-        <ol
-          className={styles["hardware-page__line"]}
-          aria-label={t("Catálogo de hardware de Valve")}
-        >
-          {spans.map(({ from, to, devices }) => (
-            <li
-              key={from}
-              className={
-                devices.length > 0
-                  ? styles["hardware-page__span"]
-                  : `${styles["hardware-page__span"]} ${styles["hardware-page__span--empty"]}`
-              }
-            >
-              <p className={styles["hardware-page__year"]}>
-                {from === to ? from : `${from}–${to}`}
-                {devices.length === 0 && (
-                  <span className="sr-only"> {t("Sin lanzamientos")}</span>
-                )}
-              </p>
-              {devices.length > 0 && (
-                <ul className={styles["hardware-page__devices"]}>
-                  {devices.map((device) => (
-                    <li
-                      key={device.id}
-                      className={
-                        hardwareList.indexOf(device) % 2 === 0
-                          ? styles["hardware-page__device"]
-                          : `${styles["hardware-page__device"]} ${styles["hardware-page__device--right"]}`
-                      }
-                    >
-                      <HardwareCard hardware={device} />
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ol>
+        <HardwareShowcase
+          devices={devices}
+          labels={{
+            list: t("Catálogo de hardware de Valve"),
+            photo: t("Foto:"),
+            more: t("Ver la ficha →"),
+            steamStore: t("Tienda de Steam"),
+          }}
+        />
 
         <nav
           className={styles["hardware-page__nav"]}

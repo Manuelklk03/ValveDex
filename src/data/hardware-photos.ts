@@ -44,6 +44,13 @@ export const officialHardwarePhotos: Record<string, MediaAsset> = {
     1200,
     675,
   ),
+  "steam-deck-oled": official(
+    "steam-deck-oled",
+    1675200,
+    "Steam Deck OLED de frente con la biblioteca de Steam en pantalla",
+    1200,
+    675,
+  ),
   "valve-index-controllers": official(
     "valve-index-controllers",
     1059550,
