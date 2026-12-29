@@ -14,12 +14,12 @@ const rows: [string, string, number, number][] = [
   ["Guantes de especialista · Tela escarlata","/images/gloves/specialist_gloves_specialist_webs_red.webp",453,315],
   ["Guantes de motorista · Transporte","/images/gloves/motorcycle_gloves_motorcycle_yellow_camo.webp",467,328],
   ["Guantes de motorista · Polígono","/images/gloves/motorcycle_gloves_motorcycle_trigrid_blue.webp",467,328],
-  ["Guantes de conductor · slick_stitched_green_grey","/images/gloves/slick_gloves_slick_stitched_green_grey.webp",453,319],
-  ["Guantes de conductor · slick_stitched_black_white","/images/gloves/slick_gloves_slick_stitched_black_white.webp",453,319],
+  ["Guantes de conductor · Verde de competición","/images/gloves/slick_gloves_slick_stitched_green_grey.webp",453,319],
+  ["Guantes de conductor · De punta en blanco","/images/gloves/slick_gloves_slick_stitched_black_white.webp",453,319],
   ["Vendas · Masacre","/images/gloves/leather_handwraps_handwrap_red_slaughter.webp",390,259],
   ["Vendas · Constrictor","/images/gloves/leather_handwraps_handwrap_leathery_snakeskin_orange.webp",390,259],
   ["Guantes de sabueso · Mordedura de serpiente","/images/gloves/studded_bloodhound_gloves_bloodhound_snakeskin_brass.webp",403,270],
-  ["Guantes Hydra · operation_10_snakeskin_black","/images/gloves/studded_hydra_gloves_operation_10_snakeskin_black.webp",403,270],
+  ["Guantes Hydra","/images/gloves/studded_hydra_gloves_operation_10_snakeskin_black.webp",403,270],
   ["Guantes Broken Fang · Inestable","/images/gloves/studded_brokenfang_gloves_operation10_snakeskin_black.webp",403,270],
 ];
 

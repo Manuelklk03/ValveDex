@@ -2,12 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import {
-  csDefaultGloves,
-  csGloves,
-  csSleeves,
-  type ArmsTeam,
-} from "@/data/cs-arms";
+import { csDefaultGloves, csSleeves, type ArmsTeam } from "@/data/cs-arms";
 import { csModels } from "@/data/cs-skins";
 import { useT } from "@/lib/i18n/client";
 import { ChipRadios } from "./chip-radios";
@@ -20,27 +15,19 @@ type InspectViewerProps = {
   weapon: string;
   entryName: string;
   skin?: string;
-  // En la ficha de guantes se elige el guante; en un arma, van los de serie del bando
-  chooseGloves?: boolean;
 };
 
 const file = (path: string) => `/models/inspect/${path}.glb`;
 
-export function InspectViewer({
-  weapon,
-  entryName,
-  skin,
-  chooseGloves = false,
-}: InspectViewerProps) {
+export function InspectViewer({ weapon, entryName, skin }: InspectViewerProps) {
   const t = useT();
   const [team, setTeam] = useState<ArmsTeam>("t");
   const [sleeve, setSleeve] = useState(0);
-  const [glove, setGlove] = useState(csGloves[0][0]);
   const [play, setPlay] = useState(0);
   const [material] = csModels[weapon];
   const arms = [
     file(`arms/${csSleeves[team][sleeve][0]}`),
-    file(`arms/${chooseGloves ? glove : csDefaultGloves[team]}`),
+    file(`arms/${csDefaultGloves[team]}`),
   ];
 
   return (
@@ -84,14 +71,6 @@ export function InspectViewer({
         selected={String(sleeve)}
         onSelect={(value) => setSleeve(Number(value))}
       />
-      {chooseGloves && (
-        <ChipRadios
-          legend={t("Guantes")}
-          options={csGloves.map(([value, label]) => [value, t(label)])}
-          selected={glove}
-          onSelect={setGlove}
-        />
-      )}
     </div>
   );
 }
