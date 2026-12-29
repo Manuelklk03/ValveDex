@@ -20,6 +20,8 @@ import type {
   SearchItem,
   SearchItemType,
 } from "@/features/search/search-index";
+import { useLocale, useT } from "@/lib/i18n/client";
+import { localePath } from "@/lib/i18n/translate";
 import styles from "./search-palette.module.css";
 
 const typeLabels: Record<SearchItemType, string> = {
@@ -36,6 +38,8 @@ type LoadState = "idle" | "loading" | "ready" | "error";
 // vez que se abre, filtra al teclear y se maneja con flechas, Intro y Escape.
 export function SearchPalette() {
   const router = useRouter();
+  const locale = useLocale();
+  const t = useT();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -69,7 +73,7 @@ export function SearchPalette() {
     setLoad("loading");
 
     try {
-      const response = await fetch("/indice-busqueda");
+      const response = await fetch(localePath(locale, "/indice-busqueda"));
       if (!response.ok) throw new Error(String(response.status));
       setPrepared(prepareItems((await response.json()) as SearchItem[]));
       setLoad("ready");
@@ -77,7 +81,7 @@ export function SearchPalette() {
       loadStarted.current = false;
       setLoad("error");
     }
-  }, []);
+  }, [locale]);
 
   const openPalette = useCallback(() => {
     const dialog = dialogRef.current;
@@ -109,7 +113,7 @@ export function SearchPalette() {
 
   function go(item: SearchItem) {
     closePalette();
-    router.push(item.href);
+    router.push(localePath(locale, item.href));
   }
 
   function moveActive(next: number) {
@@ -171,14 +175,14 @@ export function SearchPalette() {
             strokeLinecap="round"
           />
         </svg>
-        Buscar
+        {t("Buscar")}
         <kbd className={styles["search-palette__kbd"]}>Ctrl K</kbd>
       </button>
 
       <dialog
         ref={dialogRef}
         className={styles["search-palette"]}
-        aria-label="Buscar en ValveDex"
+        aria-label={t("Buscar en ValveDex")}
         onClick={handleDialogClick}
         onClose={() => {
           setQuery("");
@@ -192,11 +196,11 @@ export function SearchPalette() {
             enterKeyHint="search"
             role="combobox"
             className={styles["search-palette__input"]}
-            placeholder="Busca un juego, un arma, un personaje…"
+            placeholder={t("Busca un juego, un arma, un personaje…")}
             autoComplete="off"
             spellCheck={false}
             value={query}
-            aria-label="Buscar"
+            aria-label={t("Buscar")}
             aria-expanded="true"
             aria-controls={listId}
             aria-activedescendant={
@@ -210,13 +214,17 @@ export function SearchPalette() {
           />
 
           <p className={styles["search-palette__hint"]} aria-live="polite">
-            {load === "loading" && "Cargando el índice…"}
+            {load === "loading" && t("Cargando el índice…")}
             {load === "error" &&
-              "No se pudo cargar el índice. Cierra y vuelve a abrir el buscador."}
+              t(
+                "No se pudo cargar el índice. Cierra y vuelve a abrir el buscador.",
+              )}
             {load === "ready" &&
               (query.trim() === ""
-                ? "Accesos rápidos"
-                : `${results.length} ${results.length === 1 ? "resultado" : "resultados"}`)}
+                ? t("Accesos rápidos")
+                : t(results.length === 1 ? "{n} resultado" : "{n} resultados", {
+                    n: results.length,
+                  }))}
           </p>
 
           <ul
@@ -224,7 +232,7 @@ export function SearchPalette() {
             id={listId}
             role="listbox"
             className={styles["search-palette__list"]}
-            aria-label="Resultados"
+            aria-label={t("Resultados")}
           >
             {results.map((item, index) => (
               <li
@@ -238,7 +246,7 @@ export function SearchPalette() {
                 onClick={() => go(item)}
               >
                 <span className={styles["search-palette__type"]}>
-                  {typeLabels[item.type]}
+                  {t(typeLabels[item.type])}
                 </span>
                 <span className={styles["search-palette__name"]}>
                   {item.name}
@@ -252,14 +260,16 @@ export function SearchPalette() {
 
           {showEmpty && (
             <p className={styles["search-palette__empty"]}>
-              Nada con «{query.trim()}». Prueba con otra palabra o explora las{" "}
-              fichas por categoría.
+              {t(
+                "Nada con «{query}». Prueba con otra palabra o explora las fichas por categoría.",
+                { query: query.trim() },
+              )}
             </p>
           )}
 
           <p className={styles["search-palette__footer"]} aria-hidden="true">
-            <kbd>↑</kbd> <kbd>↓</kbd> moverse · <kbd>Intro</kbd> abrir ·{" "}
-            <kbd>Esc</kbd> cerrar
+            <kbd>↑</kbd> <kbd>↓</kbd> {t("moverse")} · <kbd>Intro</kbd>{" "}
+            {t("abrir")} · <kbd>Esc</kbd> {t("cerrar")}
           </p>
         </div>
       </dialog>

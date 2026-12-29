@@ -1,10 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import type { ValveHardware } from "@/domain/valve-hardware";
 import { hardwareCategoryLabels } from "@/features/valve/hardware-category-labels";
+import { getT } from "@/lib/i18n/server";
 import styles from "./hardware-card.module.css";
 
-export function HardwareCard({ hardware }: { hardware: ValveHardware }) {
+export async function HardwareCard({ hardware }: { hardware: ValveHardware }) {
+  const t = await getT();
+
   return (
     <article
       id={hardware.slug}
@@ -16,19 +19,19 @@ export function HardwareCard({ hardware }: { hardware: ValveHardware }) {
         <figure className={styles["hardware-card__figure"]}>
           <Image
             src={hardware.image.src}
-            alt={hardware.image.alt}
+            alt={t(hardware.image.alt)}
             width={hardware.image.width}
             height={hardware.image.height}
             sizes="(min-width: 64rem) 34rem, 100vw"
             className={styles["hardware-card__image"]}
           />
           <figcaption className={styles["hardware-card__caption"]}>
-            Foto: {hardware.image.credit?.split(";")[0]} ·{" "}
+            {t("Foto:")} {t(hardware.image.credit?.split(";")[0] ?? "")} ·{" "}
             <a
               href={hardware.image.licenseUrl}
               className={styles["hardware-card__caption-link"]}
             >
-              {hardware.image.license}
+              {t(hardware.image.license ?? "")}
             </a>{" "}
             ·{" "}
             <a
@@ -36,7 +39,7 @@ export function HardwareCard({ hardware }: { hardware: ValveHardware }) {
               className={styles["hardware-card__caption-link"]}
             >
               {hardware.image.source.kind === "official"
-                ? "Tienda de Steam"
+                ? t("Tienda de Steam")
                 : "Wikimedia Commons"}
             </a>
           </figcaption>
@@ -46,7 +49,7 @@ export function HardwareCard({ hardware }: { hardware: ValveHardware }) {
         <div className={styles["hardware-card__meta"]}>
           <span className={styles["hardware-card__year"]}>{hardware.year}</span>
           <span className={styles["hardware-card__category"]}>
-            {hardwareCategoryLabels[hardware.category]}
+            {t(hardwareCategoryLabels[hardware.category])}
           </span>
         </div>
         <h2
@@ -57,14 +60,16 @@ export function HardwareCard({ hardware }: { hardware: ValveHardware }) {
             href={`/valve/hardware/${hardware.slug}`}
             className={styles["hardware-card__title-link"]}
           >
-            {hardware.name}
+            {t(hardware.name)}
           </Link>
         </h2>
-        <p className={styles["hardware-card__tagline"]}>{hardware.tagline}</p>
+        <p className={styles["hardware-card__tagline"]}>
+          {t(hardware.tagline)}
+        </p>
       </header>
 
       <p className={styles["hardware-card__more"]} aria-hidden="true">
-        Ver la ficha →
+        {t("Ver la ficha →")}
       </p>
     </article>
   );

@@ -8,7 +8,7 @@ import {
   type CSSProperties,
   type MouseEvent,
 } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import styles from "./nav-menu.module.css";
 
 export type NavMenuLink = { label: string; href: string; detail?: string };

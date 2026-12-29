@@ -1,4 +1,5 @@
 import type { Entry } from "@/domain/entry";
+import type { Locale } from "@/lib/i18n/translate";
 import type { DifficultyValues } from "@/domain/difficulty";
 
 export type EntryFact = {
@@ -11,6 +12,13 @@ function formatDifficulty(values: DifficultyValues): string {
   return [values.easy, values.medium, values.hard]
     .map((value) => value.toLocaleString("es"))
     .join(" / ");
+}
+
+// Las cifras salen con coma decimal; en inglés se muestran con punto. Solo toca valores que son solo números
+export function localizeNumbers(value: string, locale: Locale): string {
+  return locale === "en" && /^[\d,\s/]+$/.test(value)
+    ? value.replace(/(\d),(\d)/g, "$1.$2")
+    : value;
 }
 
 export type EntryDifficulty = {

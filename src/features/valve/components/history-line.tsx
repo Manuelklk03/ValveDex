@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import {
   useRef,
   useState,
@@ -18,6 +18,7 @@ import {
   milestoneKindLabels,
   type MilestoneKind,
 } from "@/data/milestone-kinds";
+import { useT } from "@/lib/i18n/client";
 import styles from "./history-line.module.css";
 
 export type HistoryMilestone = Milestone & {
@@ -52,6 +53,7 @@ function when({ year, date }: HistoryMilestone) {
 export function HistoryLine({ milestones }: HistoryLineProps) {
   const [filter, setFilter] = useState<Filter>("all");
   const [picked, setPicked] = useState("");
+  const t = useT();
   const timer = useRef<number>(undefined);
   const nodes = useRef(new Map<string, HTMLButtonElement>());
 
@@ -95,7 +97,7 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
       <div
         className={styles["history-line__filters"]}
         role="group"
-        aria-label="Filtrar por tipo de hito"
+        aria-label={t("Filtrar por tipo de hito")}
       >
         {(["all", ...kinds] as Filter[]).map((option) => (
           <button
@@ -108,18 +110,20 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
               setFilter(option);
             }}
           >
-            {option === "all" ? "Todos" : milestoneKindLabels[option]}
+            {t(option === "all" ? "Todos" : milestoneKindLabels[option])}
           </button>
         ))}
         <span className={styles["history-line__count"]} role="status">
-          {visible.length} {visible.length === 1 ? "hito" : "hitos"}
+          {t(visible.length === 1 ? "{n} hito" : "{n} hitos", {
+            n: visible.length,
+          })}
         </span>
       </div>
 
       <div
         className={styles["history-line__ruler"]}
         role="tablist"
-        aria-label="Hitos por año. Usa las flechas para recorrerlos"
+        aria-label={t("Hitos por año. Usa las flechas para recorrerlos")}
         onKeyDown={onKeyDown}
       >
         {years.map((year) => (
@@ -143,9 +147,9 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
                     id={`tab-${milestone.id}`}
                     aria-selected={milestone === active}
                     aria-controls={`hito-${milestone.id}`}
-                    aria-label={`${year}: ${milestone.title}`}
+                    aria-label={`${year}: ${t(milestone.title)}`}
                     tabIndex={milestone === active ? 0 : -1}
-                    title={milestone.title}
+                    title={t(milestone.title)}
                     className={styles["history-line__node"]}
                     style={{ "--kind-color": milestone.color } as CSSProperties}
                     onClick={() => setPicked(milestone.id)}
@@ -187,21 +191,24 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
               <figure className={styles["history-line__photo"]}>
                 <Image
                   src={milestone.image.src}
-                  alt={milestone.image.alt}
+                  alt={t(milestone.image.alt)}
                   width={milestone.image.width}
                   height={milestone.image.height}
                   sizes="(min-width: 56rem) 28rem, 90vw"
                   className={styles["history-line__photo-image"]}
                 />
                 <figcaption className={styles["history-line__photo-credit"]}>
-                  Foto: {milestone.image.credit} · {milestone.image.license}
+                  {t("Foto:")} {t(milestone.image.credit ?? "")} ·{" "}
+                  {t(milestone.image.license ?? "")}
                 </figcaption>
               </figure>
             ) : milestone.game?.cover ? (
               <Link
                 href={milestone.game.href}
                 className={styles["history-line__cover"]}
-                aria-label={`Abrir ${milestone.game.name}`}
+                aria-label={t("Abrir {name}", {
+                  name: t(milestone.game.name),
+                })}
               >
                 <Image
                   src={milestone.game.cover.src}
@@ -216,30 +223,30 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
               <figure className={styles["history-line__photo"]}>
                 <Image
                   src={milestone.picture.src}
-                  alt={milestone.picture.alt}
+                  alt={t(milestone.picture.alt)}
                   width={milestone.picture.width}
                   height={milestone.picture.height}
                   sizes="(min-width: 56rem) 28rem, 90vw"
                   className={styles["history-line__picture"]}
                 />
                 <figcaption className={styles["history-line__photo-credit"]}>
-                  Foto: {milestone.picture.credit} ·{" "}
+                  {t("Foto:")} {t(milestone.picture.credit ?? "")} ·{" "}
                   {milestone.picture.licenseUrl ? (
                     <a
                       href={milestone.picture.licenseUrl}
                       className={styles["history-line__source-link"]}
                     >
-                      {milestone.picture.license}
+                      {t(milestone.picture.license ?? "")}
                     </a>
                   ) : (
-                    milestone.picture.license
+                    t(milestone.picture.license ?? "")
                   )}{" "}
                   ·{" "}
                   <a
                     href={milestone.picture.source.url}
                     className={styles["history-line__source-link"]}
                   >
-                    Fuente
+                    {t("Fuente")}
                   </a>
                 </figcaption>
               </figure>
@@ -255,14 +262,21 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
 
           <div className={styles["history-line__body"]}>
             <p className={styles["history-line__kind"]}>
-              {milestoneKindLabels[milestone.kind]}
+              {t(milestoneKindLabels[milestone.kind])}
             </p>
             <p className={styles["history-line__when"]}>
-              <time dateTime={String(milestone.year)}>{when(milestone)}</time>
+              <time dateTime={String(milestone.year)}>
+                {when({
+                  ...milestone,
+                  date: milestone.date && t(milestone.date),
+                })}
+              </time>
             </p>
-            <h2 className={styles["history-line__title"]}>{milestone.title}</h2>
+            <h2 className={styles["history-line__title"]}>
+              {t(milestone.title)}
+            </h2>
             <p className={styles["history-line__text"]}>
-              {milestone.description}
+              {t(milestone.description)}
             </p>
             {milestone.links.length > 0 && (
               <ul className={styles["history-line__links"]}>
@@ -273,9 +287,9 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
                       className={styles["history-line__link"]}
                     >
                       <span className={styles["history-line__link-kind"]}>
-                        {link.kind === "device" ? "Dispositivo" : "Persona"}
+                        {t(link.kind === "device" ? "Dispositivo" : "Persona")}
                       </span>
-                      {link.label}
+                      {t(link.label)}
                       <span aria-hidden="true">{"\u00a0"}→</span>
                     </Link>
                   </li>
@@ -286,7 +300,7 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
               (other) => other.year === milestone.year && other !== milestone,
             ) && (
               <div className={styles["history-line__same-year"]}>
-                <h3>También en {milestone.year}</h3>
+                <h3>{t("También en {year}", { year: milestone.year })}</h3>
                 <ul>
                   {sorted
                     .filter(
@@ -305,7 +319,7 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
                             setPicked(other.id);
                           }}
                         >
-                          {other.title}
+                          {t(other.title)}
                         </button>
                       </li>
                     ))}
@@ -313,7 +327,7 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
               </div>
             )}
             <p className={styles["history-line__sources"]}>
-              Fuente:{" "}
+              {t("Fuente:")}{" "}
               {milestone.sources.map((source, i) => (
                 <span key={source.url}>
                   {i > 0 && ", "}
@@ -321,7 +335,7 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
                     href={source.url}
                     className={styles["history-line__source-link"]}
                   >
-                    {source.title}
+                    {t(source.title)}
                   </a>
                 </span>
               ))}
@@ -332,19 +346,19 @@ export function HistoryLine({ milestones }: HistoryLineProps) {
 
       <div className={styles["history-line__steps"]}>
         <button type="button" onClick={() => move(index - 1)}>
-          <span>← Anterior</span>
+          <span>{t("← Anterior")}</span>
           <small>
-            {visible[(index - 1 + visible.length) % visible.length].title}
+            {t(visible[(index - 1 + visible.length) % visible.length].title)}
           </small>
         </button>
         {/* Anuncia el hito nuevo a quien lo cambia con estos botones */}
         <span aria-live="polite">
-          {index + 1} de {visible.length}
-          <span className="sr-only">: {active.title}</span>
+          {t("{n} de {total}", { n: index + 1, total: visible.length })}
+          <span className="sr-only">: {t(active.title)}</span>
         </span>
         <button type="button" onClick={() => move(index + 1)}>
-          <span>Siguiente →</span>
-          <small>{visible[(index + 1) % visible.length].title}</small>
+          <span>{t("Siguiente →")}</span>
+          <small>{t(visible[(index + 1) % visible.length].title)}</small>
         </button>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import type { LineIcon } from "@/data/universe-art";
+import { getT } from "@/lib/i18n/server";
 import styles from "./entry-hero.module.css";
 
 type EntryHeroProps = {
@@ -20,7 +21,7 @@ type EntryHeroProps = {
 };
 
 // Cabecera de una ficha: título y hoja técnica a la izquierda y, a la derecha, su visor 3D o su imagen
-export function EntryHero({
+export async function EntryHero({
   name,
   summary,
   sectionName,
@@ -31,6 +32,8 @@ export function EntryHero({
   breadcrumb,
   media,
 }: EntryHeroProps) {
+  const t = await getT();
+
   return (
     <header
       className={styles["entry-hero"]}
@@ -74,15 +77,15 @@ export function EntryHero({
         <div className={styles["entry-hero__text"]}>
           <div className={styles["entry-hero__crumbs"]}>{breadcrumb}</div>
           {sectionName && (
-            <p className={styles["entry-hero__kicker"]}>{sectionName}</p>
+            <p className={styles["entry-hero__kicker"]}>{t(sectionName)}</p>
           )}
-          <h1 className={styles["entry-hero__title"]}>{name}</h1>
-          <p className={styles["entry-hero__summary"]}>{summary}</p>
+          <h1 className={styles["entry-hero__title"]}>{t(name)}</h1>
+          <p className={styles["entry-hero__summary"]}>{t(summary)}</p>
           <dl className={styles["entry-hero__specs"]}>
             {specs.map((spec) => (
               <div key={spec.label} className={styles["entry-hero__spec"]}>
-                <dt>{spec.label}</dt>
-                <dd>{spec.value}</dd>
+                <dt>{t(spec.label)}</dt>
+                <dd>{t(spec.value)}</dd>
               </div>
             ))}
           </dl>

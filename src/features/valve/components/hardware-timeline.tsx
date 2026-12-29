@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ValveHardware } from "@/domain/valve-hardware";
 import { hardwareCategoryLabels } from "@/features/valve/hardware-category-labels";
+import { getT } from "@/lib/i18n/server";
 import styles from "./hardware-timeline.module.css";
 
 type HardwareTimelineProps = {
@@ -8,7 +9,8 @@ type HardwareTimelineProps = {
 };
 
 // Cronología año a año: una columna por año, también los años sin lanzamientos, para que se vean los huecos
-export function HardwareTimeline({ devices }: HardwareTimelineProps) {
+export async function HardwareTimeline({ devices }: HardwareTimelineProps) {
+  const t = await getT();
   if (devices.length === 0) return null;
 
   const first = Math.min(...devices.map((device) => device.year));
@@ -24,13 +26,13 @@ export function HardwareTimeline({ devices }: HardwareTimelineProps) {
         id="hardware-timeline-title"
         className={styles["hardware-timeline__title"]}
       >
-        Cronología {first}–{last}
+        {t("Cronología")} {first}–{last}
       </h2>
       {/* tabIndex: la regla se puede desplazar con las flechas del teclado */}
       <ol
         className={styles["hardware-timeline__years"]}
         tabIndex={0}
-        aria-label="Años, desplazable"
+        aria-label={t("Años, desplazable")}
       >
         {years.map((year) => {
           const released = devices.filter((device) => device.year === year);
@@ -65,17 +67,17 @@ export function HardwareTimeline({ devices }: HardwareTimelineProps) {
                           />
                         )}
                         <span className={styles["hardware-timeline__name"]}>
-                          {device.name}
+                          {t(device.name)}
                         </span>
                         <span className={styles["hardware-timeline__category"]}>
-                          {hardwareCategoryLabels[device.category]}
+                          {t(hardwareCategoryLabels[device.category])}
                         </span>
                       </a>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <span className="sr-only">Sin lanzamientos</span>
+                <span className="sr-only">{t("Sin lanzamientos")}</span>
               )}
             </li>
           );

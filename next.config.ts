@@ -14,6 +14,20 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
   },
+  // Las páginas viven en app/[lang]. El español no lleva prefijo: se reescribe a /es sin cambiar la dirección
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/es" },
+        {
+          source: "/:path((?!en$|en/|es$|es/|_next/|version$)[^.]*)",
+          destination: "/es/:path",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   // Fichas que cambiaron de dirección: la antigua sigue llevando a su contenido
   async redirects() {
     return [

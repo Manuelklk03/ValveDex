@@ -1,10 +1,14 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
+import { getT } from "@/lib/i18n/server";
 import type { CSSProperties } from "react";
 import type { DossierTransition } from "@/domain/dossier-transition";
 import type { LineIcon } from "@/data/universe-art";
 import type { SectionPreview } from "../get-game-overview";
-import type { SectionStatus } from "../get-section-statuses";
+import {
+  translateStatusLabel,
+  type SectionStatus,
+} from "../get-section-statuses";
 import { RoomModel } from "./room-model";
 import styles from "./world-rooms.module.css";
 
@@ -49,7 +53,7 @@ type WorldRoomsProps = {
 
 // Los apartados de un juego de Half-Life como salas: cada una es una franja a todo el ancho con la foto real de sus
 // fichas, su número, sus nombres y una entrada que lleva al apartado con la animación del juego
-export function WorldRooms({
+export async function WorldRooms({
   gameName,
   hubHref,
   statuses,
@@ -60,11 +64,12 @@ export function WorldRooms({
   tone,
   transition,
 }: WorldRoomsProps) {
+  const t = await getT();
   const transitionProps = transition
     ? {
         "data-elevator": transition.name,
-        "data-elevator-title": transition.title,
-        "data-elevator-label": transition.label,
+        "data-elevator-title": t(transition.title),
+        "data-elevator-label": transition.label && t(transition.label),
       }
     : {};
 
@@ -75,9 +80,10 @@ export function WorldRooms({
           ? `${styles["world-rooms"]} ${styles[`world-rooms--${tone}`]}`
           : styles["world-rooms"]
       }
-      aria-label={`Apartados de ${gameName}`}
+      aria-label={t("Apartados de {name}", { name: t(gameName) })}
     >
-      {statuses.map(({ section, entryNames, isAvailable, label }, index) => {
+      {statuses.map((status, index) => {
+        const { section, entryNames, isAvailable } = status;
         const preview = previews[section.id];
         const roomIcon =
           sectionGlyphs?.[section.id] ??
@@ -141,28 +147,32 @@ export function WorldRooms({
                   className={styles["world-room__link"]}
                   {...transitionProps}
                 >
-                  {section.name}
+                  {t(section.name)}
                 </Link>
               ) : (
                 <span className={styles["world-room__name"]}>
-                  {section.name}
+                  {t(section.name)}
                 </span>
               )}
               <p className={styles["world-room__description"]}>
-                {section.description}
+                {t(section.description)}
               </p>
-              <p className={styles["world-room__count"]}>{label}</p>
+              <p className={styles["world-room__count"]}>
+                {translateStatusLabel(status, t)}
+              </p>
 
               {entryNames.length > 0 && (
                 <ul className={styles["world-room__entries"]}>
                   {entryNames.slice(0, PREVIEW_COUNT).map((name) => (
                     <li key={name} className={styles["world-room__entry"]}>
-                      {name}
+                      {t(name)}
                     </li>
                   ))}
                   {entryNames.length > PREVIEW_COUNT && (
                     <li className={styles["world-room__entry"]}>
-                      y {entryNames.length - PREVIEW_COUNT} más
+                      {t("y {n} más", {
+                        n: entryNames.length - PREVIEW_COUNT,
+                      })}
                     </li>
                   )}
                 </ul>
@@ -173,7 +183,8 @@ export function WorldRooms({
                   className={styles["world-room__enter"]}
                   aria-hidden="true"
                 >
-                  Entrar <span className={styles["world-room__arrow"]}>→</span>
+                  {t("Entrar")}{" "}
+                  <span className={styles["world-room__arrow"]}>→</span>
                 </span>
               )}
             </div>

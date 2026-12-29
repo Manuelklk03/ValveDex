@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { sagaMusic } from "@/data/saga-music";
 import { SAGA_HOVER_EVENT, sagaFromTarget } from "@/lib/saga-sound";
+import { useT } from "@/lib/i18n/client";
 import styles from "./saga-audio.module.css";
 
 const KEY = "valvedex-sound";
@@ -69,6 +70,7 @@ function tick() {
 }
 
 export function SagaAudio() {
+  const t = useT();
   const enabled = useSyncExternalStore(subscribe, readEnabled, () => false);
   const [saga, setSaga] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -186,14 +188,15 @@ export function SagaAudio() {
           className={styles["saga-audio__button"]}
           onClick={() => writeEnabled(true)}
         >
-          <span aria-hidden="true">♪ </span>Activar sonido
+          <span aria-hidden="true">♪ </span>
+          {t("Activar sonido")}
         </button>
       </div>
     );
   }
 
   return (
-    <section className={styles["saga-audio"]} aria-label="Música">
+    <section className={styles["saga-audio"]} aria-label={t("Música")}>
       {full && music?.youtube && (
         <iframe
           className={styles["saga-audio__video"]}
@@ -206,7 +209,7 @@ export function SagaAudio() {
       <div className={styles["saga-audio__bar"]}>
         <p className={styles["saga-audio__name"]} role="status">
           <span aria-hidden="true">♪ </span>
-          {music?.name ?? "Señala un universo"}
+          {music?.name ?? t("Señala un universo")}
         </p>
         {music && !full && (
           <button
@@ -214,7 +217,7 @@ export function SagaAudio() {
             className={styles["saga-audio__button"]}
             onClick={toggle}
           >
-            {playing ? "Pausar" : "Oír"}
+            {playing ? t("Pausar") : t("Oír")}
           </button>
         )}
         {music?.youtube && (
@@ -227,7 +230,7 @@ export function SagaAudio() {
               setFull(!full);
             }}
           >
-            {full ? "Cerrar vídeo" : "En YouTube"}
+            {full ? t("Cerrar vídeo") : t("En YouTube")}
           </button>
         )}
         <button
@@ -240,7 +243,7 @@ export function SagaAudio() {
             writeEnabled(false);
           }}
         >
-          Silenciar
+          {t("Silenciar")}
         </button>
       </div>
     </section>

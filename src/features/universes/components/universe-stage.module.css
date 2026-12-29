@@ -247,6 +247,10 @@
   rotate: 35deg;
 }
 
+.universe-stage--source-2 .universe-stage__sealed:lang(en)::after {
+  content: "Quarantine zone" / "";
+}
+
 /* --- Recorrido por etapas: espina de línea de tiempo, fundido entre épocas y partículas propias de cada una --- */
 .universe-stage__blend,
 .universe-stage__motes {

@@ -17,6 +17,7 @@ import {
   type Bolt,
   type Vent,
 } from "./valve-parts";
+import { useT } from "@/lib/i18n/client";
 import { StopLight } from "./valve-light-pool";
 
 type WallProps = {
@@ -42,7 +43,7 @@ const LEAK_RISER_Y = -0.8;
 const PIPE_Z = WALL_Z + 0.25;
 
 // Esfera del reloj medidor: marcas, números y una zona roja de presión
-function makeGaugeFace() {
+function makeGaugeFace(pressure: string) {
   const size = 512;
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
@@ -83,7 +84,7 @@ function makeGaugeFace() {
       }
     }
     g.font = "bold 30px sans-serif";
-    g.fillText("PRESIÓN", c, c + 120);
+    g.fillText(pressure, c, c + 120);
     g.font = "22px sans-serif";
     g.fillText("STEAM", c, c + 156);
   }
@@ -97,7 +98,9 @@ function makeGaugeFace() {
 // avanza el mundo
 export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
   const wallMaps = useMemo(() => makeWallMaps(3, 2), []);
-  const faceMap = useMemo(() => makeGaugeFace(), []);
+  const t = useT();
+  const pressure = t("PRESIÓN");
+  const faceMap = useMemo(() => makeGaugeFace(pressure), [pressure]);
   const paint = useMemo(() => makeValvePaint(), []);
   const rimPaint = useMemo(() => {
     const copy = paint.clone();

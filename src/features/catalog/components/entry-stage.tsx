@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { EntryCategory } from "@/domain/entry";
+import { getT } from "@/lib/i18n/server";
 import styles from "./entry-stage.module.css";
 
 type EntryStageProps = {
@@ -14,19 +15,21 @@ type EntryStageProps = {
 
 // Marco del visor de una ficha: la pieza es la protagonista y el resto de la información va debajo, en el expediente,
 // siempre a la vista. Sin botones ni paneles encima del visor, así nada se monta sobre él
-export function EntryStage({
+export async function EntryStage({
   children,
   category,
   variant,
   plaque,
 }: EntryStageProps) {
+  const t = await getT();
+
   return (
     <div
       className={styles["entry-stage"]}
       data-category={category}
       data-variant={variant}
     >
-      {plaque && <p className={styles["entry-stage__plaque"]}>{plaque}</p>}
+      {plaque && <p className={styles["entry-stage__plaque"]}>{t(plaque)}</p>}
       <div className={styles["entry-stage__viewer"]}>{children}</div>
     </div>
   );

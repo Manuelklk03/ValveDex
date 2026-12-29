@@ -19,6 +19,7 @@ import {
   type PerspectiveCamera,
 } from "three";
 import styles from "./image-compare.module.css";
+import { useT } from "@/lib/i18n/client";
 
 type ModelCompareProps = {
   before: string;
@@ -114,6 +115,15 @@ function Models({ before, after, position }: Omit<ModelCompareProps, "label">) {
   );
 }
 
+function ModelFailed() {
+  const t = useT();
+  return (
+    <p className={styles["image-compare__loading"]}>
+      {t("No se pudo cargar el modelo 3D. Vuelve a las capturas.")}
+    </p>
+  );
+}
+
 // Si un modelo no se descarga o no se puede leer, el visor lo dice en vez de quedarse vacío
 class ModelError extends Component<
   { children: ReactNode },
@@ -126,13 +136,7 @@ class ModelError extends Component<
   }
 
   render() {
-    return this.state.failed ? (
-      <p className={styles["image-compare__loading"]}>
-        No se pudo cargar el modelo 3D. Vuelve a las capturas.
-      </p>
-    ) : (
-      this.props.children
-    );
+    return this.state.failed ? <ModelFailed /> : this.props.children;
   }
 }
 

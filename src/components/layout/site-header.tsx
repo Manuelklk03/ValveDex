@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
+import { LanguagePicker } from "@/components/ui/language-picker";
+import { getT } from "@/lib/i18n/server";
 import styles from "./site-header.module.css";
 
 type SiteHeaderProps = {
@@ -8,7 +10,9 @@ type SiteHeaderProps = {
   search: ReactNode;
 };
 
-export function SiteHeader({ nav, search }: SiteHeaderProps) {
+export async function SiteHeader({ nav, search }: SiteHeaderProps) {
+  const t = await getT();
+
   return (
     <header className={styles["site-header"]}>
       <div className={styles["site-header__inner"]}>
@@ -43,21 +47,22 @@ export function SiteHeader({ nav, search }: SiteHeaderProps) {
           </svg>
           ValveDex
         </Link>
-        <nav aria-label="Principal" className={styles["site-header__nav"]}>
+        <nav aria-label={t("Principal")} className={styles["site-header__nav"]}>
           <ul className={styles["site-header__list"]}>
             <li>
               <Link href="/" className={styles["site-header__link"]}>
-                Inicio
+                {t("Inicio")}
               </Link>
             </li>
             {nav}
             <li>
               <Link href="/colaborar" className={styles["site-header__link"]}>
-                Colaborar
+                {t("Colaborar")}
               </Link>
             </li>
           </ul>
           {search}
+          <LanguagePicker />
         </nav>
       </div>
       <div className={styles["site-header__progress"]} aria-hidden="true" />

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ValveWheel } from "@/components/ui/valve-wheel";
+import { getT } from "@/lib/i18n/server";
 import archive from "./archive.module.css";
 import styles from "./valve-hero.module.css";
 import { ValveNav } from "./valve-nav";
@@ -16,7 +17,7 @@ type ValveHeroProps = {
 };
 
 // Portada de cada expediente de Valve: las pestañas de las carpetas y la primera hoja, con membrete y sello
-export function ValveHero({
+export async function ValveHero({
   breadcrumb,
   eyebrow,
   title,
@@ -24,6 +25,8 @@ export function ValveHero({
   media,
   wide,
 }: ValveHeroProps) {
+  const t = await getT();
+
   return (
     <header className={styles["valve-hero"]}>
       <ValveNav />
@@ -35,7 +38,7 @@ export function ValveHero({
             <ValveWheel className={styles["valve-hero__wheel"]} />
             <strong>VALVE</strong> Corporation
           </span>
-          <span>Archivo · Bellevue, Washington</span>
+          <span>{t("Archivo · Bellevue, Washington")}</span>
         </p>
         <ValveWheel className={styles["valve-hero__watermark"]} />
         <div
@@ -49,15 +52,15 @@ export function ValveHero({
         >
           <div className={styles["valve-hero__text"]}>
             <div>{breadcrumb}</div>
-            <p className={styles["valve-hero__eyebrow"]}>{eyebrow}</p>
-            <h1 className={styles["valve-hero__title"]}>{title}</h1>
-            <p className={styles["valve-hero__intro"]}>{intro}</p>
+            <p className={styles["valve-hero__eyebrow"]}>{t(eyebrow)}</p>
+            <h1 className={styles["valve-hero__title"]}>{t(title)}</h1>
+            <p className={styles["valve-hero__intro"]}>{t(intro)}</p>
           </div>
           {media && <div className={styles["valve-hero__media"]}>{media}</div>}
         </div>
         <span className={styles["valve-hero__stamp"]} aria-hidden="true">
           <ValveWheel />
-          Valve · Archivado
+          {t("Valve · Archivado")}
         </span>
       </div>
     </header>

@@ -1,7 +1,9 @@
-import type {
-  EntryDifficulty,
-  EntryFact,
+import {
+  localizeNumbers,
+  type EntryDifficulty,
+  type EntryFact,
 } from "@/features/catalog/get-entry-facts";
+import { getLocale, getT } from "@/lib/i18n/server";
 import styles from "./entry-facts.module.css";
 
 type EntryFactsProps = {
@@ -17,7 +19,9 @@ const levels = [
 
 // Hoja de datos de una ficha: cada dato en su casilla y, si la ficha tiene cifras por dificultad (daño de un arma,
 // salud de un enemigo), tres barras comparables en lugar de una cadena «10 / 10 / 10»
-export function EntryFacts({ facts, difficulty }: EntryFactsProps) {
+export async function EntryFacts({ facts, difficulty }: EntryFactsProps) {
+  const t = await getT();
+  const locale = await getLocale();
   const max = difficulty
     ? Math.max(...levels.map(({ key }) => difficulty.values[key]), 1)
     : 1;
@@ -28,8 +32,10 @@ export function EntryFacts({ facts, difficulty }: EntryFactsProps) {
         <dl className={styles["entry-facts__grid"]}>
           {facts.map((fact) => (
             <div key={fact.label} className={styles["entry-facts__cell"]}>
-              <dt className={styles["entry-facts__label"]}>{fact.label}</dt>
-              <dd className={styles["entry-facts__value"]}>{fact.value}</dd>
+              <dt className={styles["entry-facts__label"]}>{t(fact.label)}</dt>
+              <dd className={styles["entry-facts__value"]}>
+                {localizeNumbers(t(fact.value), locale)}
+              </dd>
             </div>
           ))}
         </dl>
@@ -38,7 +44,7 @@ export function EntryFacts({ facts, difficulty }: EntryFactsProps) {
       {difficulty && (
         <div className={styles["entry-facts__difficulty"]}>
           <h3 className={styles["entry-facts__label"]}>
-            {difficulty.label} por dificultad
+            {t("{label} por dificultad", { label: t(difficulty.label) })}
           </h3>
           <ul className={styles["entry-facts__bars"]}>
             {levels.map(({ key, name }) => {
@@ -47,7 +53,7 @@ export function EntryFacts({ facts, difficulty }: EntryFactsProps) {
               return (
                 <li key={key} className={styles["entry-facts__bar-row"]}>
                   <span className={styles["entry-facts__bar-name"]}>
-                    {name}
+                    {t(name)}
                   </span>
                   <span
                     className={styles["entry-facts__bar"]}
@@ -61,7 +67,7 @@ export function EntryFacts({ facts, difficulty }: EntryFactsProps) {
                     />
                   </span>
                   <span className={styles["entry-facts__bar-value"]}>
-                    {value.toLocaleString("es")}
+                    {value.toLocaleString(locale)}
                   </span>
                 </li>
               );

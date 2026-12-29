@@ -1,9 +1,11 @@
 "use client";
 
 import styles from "./back-to-top.module.css";
+import { useT } from "@/lib/i18n/client";
 
 // Botón del pie para volver arriba con un desplazamiento suave (instantáneo con movimiento reducido)
 export function BackToTop() {
+  const t = useT();
   return (
     <button
       type="button"
@@ -18,7 +20,7 @@ export function BackToTop() {
       <span className={styles["back-to-top__arrow"]} aria-hidden="true">
         ↑
       </span>
-      Volver arriba
+      {t("Volver arriba")}
     </button>
   );
 }
