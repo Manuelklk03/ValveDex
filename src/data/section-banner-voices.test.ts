@@ -14,7 +14,7 @@ const css = readFileSync(
 const sectionIds = gameSections
   .map((section) => section.id)
   // «Modos» y «Equipos» solo los nombran los juegos multijugador; la voz de serie sí los tiene
-  .filter((id) => id !== "lore" && id !== "modes" && id !== "teams");
+  .filter((id) => !["lore", "modes", "teams", "gloves"].includes(id));
 
 describe("voces de la cabecera de apartado", () => {
   it("cada voz nombra los seis apartados", () => {

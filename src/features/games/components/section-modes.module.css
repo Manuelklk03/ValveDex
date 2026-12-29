@@ -1,0 +1,23 @@
+.section-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-modes__button {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-bottom: 3px solid transparent;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.section-modes__button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}

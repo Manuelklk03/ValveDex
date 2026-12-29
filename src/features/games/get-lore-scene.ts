@@ -1,5 +1,5 @@
 import { entries } from "@/data/entries";
-import { entryGallery } from "@/data/entry-gallery";
+import { getEntryGallery } from "@/data/entry-gallery";
 
 export type LoreScene = {
   src: string;
@@ -27,7 +27,7 @@ export function getLoreScene(
   const image =
     chapter && chapter.width >= MIN_WIDTH
       ? chapter
-      : entryGallery[entry.id]?.[0]?.image;
+      : getEntryGallery(entry.id, gameId)[0]?.image;
   if (!image) return undefined;
   return { src: image.src, alt: image.alt, name: entry.name, slug: entry.slug };
 }

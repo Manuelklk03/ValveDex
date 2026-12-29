@@ -39,6 +39,7 @@ const roomNumbers: Record<BannerSection, string> = {
   "easter-eggs": "07",
   modes: "08",
   teams: "09",
+  gloves: "10",
 };
 
 // «Modos» y «Equipos» no tienen composición propia: toman la de los planos y la de los expedientes
@@ -51,6 +52,7 @@ const compositions: Record<BannerSection, BannerSection> = {
   "easter-eggs": "easter-eggs",
   modes: "maps",
   teams: "characters",
+  gloves: "weapons",
 };
 
 // Cabecera baja de un apartado de un mundo: no repite el arte del hub, sino que monta una pieza de su sala con los

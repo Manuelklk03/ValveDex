@@ -254,3 +254,9 @@ html.has-game-cursor,
 html.has-game-cursor * {
   cursor: none !important;
 }
+
+/* Con un diálogo modal abierto, la página de detrás no se desplaza (ni con la rueda sobre el fondo) */
+html:has(dialog:modal),
+html:has([role="dialog"][aria-modal="true"]) {
+  overflow: hidden;
+}

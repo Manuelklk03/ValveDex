@@ -6,6 +6,28 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ## Sin publicar
 
+## [1.1.0] — 2026-12-29
+
+### Añadido
+
+- Inspección en primera persona de las armas de Counter-Strike y Team Fortress 2, con skins, mangas por bando y variantes australium, matabots y festivizadas.
+- Apartado de guantes en Global Offensive, con siete modelos puestos y trece mangas.
+- Selector de campaña y cooperativo en los mapas de Portal 2, e intro propia de Valve.
+- Ayuda de controles en los visores 3D, con texto para ratón y para táctil.
+- README con capturas.
+
+### Cambiado
+
+- Entradas a cada sala de la portada; los juegos se abren por su carátula, a 600 × 900, y la lista de universos desde los cajones del archivero.
+- StatTrak, llaveros y etiquetas colocados con los huesos de cada arma; visor 3D con zoom, desplazamiento y reinicio.
+- Toda la web ajustada de 320 px a 2560 px, móvil apaisado incluido.
+
+### Corregido
+
+- Cada ficha enseña solo capturas y escenas del juego que se está viendo.
+- La manga Phoenix era la del Phoenix blindado; poses de zombis, del Médico y del Backburner.
+- Página 404 propia en los dos idiomas.
+
 ## [1.0.0] — 2026-12-29
 
 ### Añadido

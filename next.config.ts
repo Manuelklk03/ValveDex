@@ -25,12 +25,22 @@ const nextConfig: NextConfig = {
         },
       ],
       afterFiles: [],
-      fallback: [],
+      // Lo que no encaja con ninguna página
+      fallback: ["es", "en"].map((lang) => ({
+        source: `/${lang}/:path*`,
+        destination: `/${lang}/no-encontrado`,
+      })),
     };
   },
   // Fichas que cambiaron de dirección: la antigua sigue llevando a su contenido
   async redirects() {
     return [
+      // Los guantes salieron de Armas: tienen apartado propio
+      ...["", "/en", "/es"].map((lang) => ({
+        source: `${lang}/fichas/arma-guantes`,
+        destination: `${lang}/universos/counter-strike/counter-strike-global-offensive/guantes`,
+        permanent: true,
+      })),
       // Team Fortress ya no tiene apartado de clases: se llega a ellas desde cada equipo
       {
         source: "/universos/team-fortress/:game/personajes",

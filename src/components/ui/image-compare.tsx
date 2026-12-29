@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { MediaAsset } from "@/domain/media-asset";
+import { ViewerHelp } from "@/components/ui/viewer-help";
 import styles from "./image-compare.module.css";
 import { useT } from "@/lib/i18n/client";
 
@@ -84,22 +85,25 @@ export function ImageCompare({
       )}
 
       {models && is3d ? (
-        <ModelCompare
-          before={models.original}
-          after={models.hd}
-          position={after && models.hd ? position : 100}
-          label={t(
-            "Modelo 3D: {name}. Arrastra o usa las flechas para girarlo",
-            {
-              name: after
-                ? t("{a} y {b}", {
-                    a: t(beforeLabel),
-                    b: t(afterLabel ?? ""),
-                  })
-                : t(beforeLabel),
-            },
-          )}
-        />
+        <>
+          <ModelCompare
+            before={models.original}
+            after={models.hd}
+            position={after && models.hd ? position : 100}
+            label={t(
+              "Modelo 3D: {name}. Arrastra o usa las flechas para girarlo",
+              {
+                name: after
+                  ? t("{a} y {b}", {
+                      a: t(beforeLabel),
+                      b: t(afterLabel ?? ""),
+                    })
+                  : t(beforeLabel),
+              },
+            )}
+          />
+          <ViewerHelp />
+        </>
       ) : (
         <div className={styles["image-compare__frame"]}>
           <Image

@@ -1,0 +1,76 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useState } from "react";
+import { csDefaultGloves, csSleeves, type ArmsTeam } from "@/data/cs-arms";
+import { csModels } from "@/data/cs-skins";
+import { useT } from "@/lib/i18n/client";
+import { ChipRadios } from "./chip-radios";
+import styles from "./skin-viewer.module.css";
+
+// Three.js y los modelos solo se descargan al pedir la inspección
+const InspectCanvas = dynamic(() => import("./inspect-canvas"), { ssr: false });
+
+type InspectViewerProps = {
+  weapon: string;
+  entryName: string;
+  skin?: string;
+};
+
+const file = (path: string) => `/models/inspect/${path}.glb`;
+
+export function InspectViewer({ weapon, entryName, skin }: InspectViewerProps) {
+  const t = useT();
+  const [team, setTeam] = useState<ArmsTeam>("t");
+  const [sleeve, setSleeve] = useState(0);
+  const [play, setPlay] = useState(0);
+  const [material] = csModels[weapon];
+  const arms = [
+    file(`arms/${csSleeves[team][sleeve][0]}`),
+    file(`arms/${csDefaultGloves[team]}`),
+  ];
+
+  return (
+    <div className={styles["skin-viewer"]}>
+      <div
+        className={styles["skin-viewer__eye"]}
+        role="img"
+        aria-label={`${t("Inspección en primera persona de")} ${t(entryName)}`}
+      >
+        <InspectCanvas
+          driver={file(weapon)}
+          followers={arms}
+          clip="inspect"
+          material={material}
+          skin={skin}
+          play={play}
+        />
+      </div>
+      <button
+        type="button"
+        className={styles["skin-viewer__chip"]}
+        onClick={() => setPlay((times) => times + 1)}
+      >
+        {t("Repetir inspección")}
+      </button>
+      <ChipRadios
+        legend={t("Bando")}
+        options={[
+          ["t", t("Terroristas")],
+          ["ct", t("Antiterroristas")],
+        ]}
+        selected={team}
+        onSelect={(value) => setTeam(value as ArmsTeam)}
+      />
+      <ChipRadios
+        legend={t("Brazos")}
+        options={csSleeves[team].map(([, label], index) => [
+          String(index),
+          t(label),
+        ])}
+        selected={String(sleeve)}
+        onSelect={(value) => setSleeve(Number(value))}
+      />
+    </div>
+  );
+}

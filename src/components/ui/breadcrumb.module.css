@@ -79,3 +79,11 @@
     white-space: normal;
   }
 }
+
+/* Por debajo de la composición en columnas, las migas no pueden ensanchar su caja */
+@media (max-width: 55.99rem) {
+  .breadcrumb {
+    width: auto;
+    max-width: 100%;
+  }
+}

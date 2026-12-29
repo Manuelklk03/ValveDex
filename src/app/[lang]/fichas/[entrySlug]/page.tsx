@@ -20,8 +20,9 @@ import { ammoBoxes, weaponAmmo, weaponAmmoAlso } from "@/data/ammo";
 import { VideoList } from "@/components/ui/video-list";
 import { dossierArt } from "@/data/dossier-art";
 import { meetTheTeam } from "@/data/videos";
-import { entryGallery } from "@/data/entry-gallery";
+import { getEntryGallery, type GalleryShot } from "@/data/entry-gallery";
 import { EntryHero } from "@/features/catalog/components/entry-hero";
+import { GloveInventory } from "@/features/catalog/components/glove-inventory";
 import { EntryMedia } from "@/features/catalog/components/entry-media";
 import {
   EntryExpediente,
@@ -555,8 +556,7 @@ export default async function EntryPage({
     </ul>
   );
 
-  const gallery = entryGallery[entry.id] ?? [];
-  const galleryBody = (
+  const galleryBody = (gallery: GalleryShot[]) => (
     <ul className={styles["entry-page__gallery"]}>
       {gallery.map(({ image, caption }) => (
         <li key={image.src}>
@@ -583,7 +583,7 @@ export default async function EntryPage({
   const meet = meetTheTeam[entry.id];
 
   // Secciones del expediente, todas a la vista: lo que la ficha sabe está en la página, no tras botones
-  const sections: ExpedienteSection[] = [
+  const sections = (gallery: GalleryShot[]): ExpedienteSection[] => [
     ...(levelsBody
       ? [
           {
@@ -607,7 +607,13 @@ export default async function EntryPage({
         ]
       : []),
     ...(gallery.length > 0
-      ? [{ id: "en-el-juego", label: t("En el juego"), content: galleryBody }]
+      ? [
+          {
+            id: "en-el-juego",
+            label: t("En el juego"),
+            content: galleryBody(gallery),
+          },
+        ]
       : []),
     ...(plainFacts.length > 0 || difficulty
       ? [{ id: "datos", label: t("Datos"), content: factsBody }]
@@ -784,10 +790,11 @@ export default async function EntryPage({
   // La ficha de un equipo es su página: sus clases y personajes van los primeros
   const teamId = getTeamIdOfEntry(entry.id);
   const sectionsFor = (at?: Origin): ExpedienteSection[] => {
-    if (!teamId || !at) return sections;
+    const own = sections(at ? getEntryGallery(entry.id, at.game.id) : []);
+    if (!teamId || !at) return own;
 
     const members = getTeamRoster(at.game.id, teamId);
-    if (members.length === 0) return sections;
+    if (members.length === 0) return own;
 
     return [
       {
@@ -796,7 +803,7 @@ export default async function EntryPage({
         count: members.length,
         content: <TeamRoster items={members} teamId={teamId} game={at.game} />,
       },
-      ...sections,
+      ...own,
     ];
   };
 
@@ -806,6 +813,8 @@ export default async function EntryPage({
         {renderHero(category, at)}
 
         <div className={styles["entry-page__content"]}>
+          {entry.category === "gloves" && <GloveInventory />}
+
           <EntryExpediente
             sections={sectionsFor(at)}
             variant={worldLookOf(at)?.variant}

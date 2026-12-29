@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import { ChromeScroll } from "@/components/ui/chrome-scroll";
 import { CoverDive } from "@/components/ui/cover-dive";
 import { ElevatorTransition } from "@/components/ui/elevator-transition";
@@ -54,6 +55,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       <body className="min-h-full flex flex-col">
         <LocaleProvider locale={locale}>
           <ChromeScroll />
+          <SmoothScroll />
           <SiteHeader nav={<MainNav />} search={<SearchPalette />} />
           {children}
           <SiteFooter />

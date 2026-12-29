@@ -3,8 +3,10 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
+import { ViewerHelp } from "@/components/ui/viewer-help";
 import { csModels, type Skin } from "@/data/cs-skins";
 import { useLocale, useT } from "@/lib/i18n/client";
+import { InspectViewer } from "./inspect-viewer";
 import styles from "./skin-viewer.module.css";
 import type { Sticker } from "./weapon-canvas";
 
@@ -43,6 +45,7 @@ export function SkinViewer({
   const [sticker, setSticker] = useState<Skin>();
   const [placed, setPlaced] = useState<Sticker[]>([]);
   const [tab, setTab] = useState("skin");
+  const [inspecting, setInspecting] = useState(false);
   const tabs = [
     ["skin", "Skin"],
     ...(keychains.length > 0 ? [["keychain", t("Llavero")]] : []),
@@ -50,7 +53,7 @@ export function SkinViewer({
     ["name", t("Nombre")],
   ];
   const name = ([en, es]: Skin) => (locale === "en" ? en : es);
-  const [material, anchor] = csModels[weapon];
+  const [material] = csModels[weapon];
   const still = skin ? (
     <Image
       src={skin[2]}
@@ -65,31 +68,52 @@ export function SkinViewer({
 
   return (
     <div className={styles["skin-viewer"]}>
-      <div className={styles["skin-viewer__stage"]}>
-        <WeaponCanvas
-          model={`/models/skins/${weapon}.glb`}
-          material={material}
-          anchor={anchor}
-          skin={skin?.[5]}
-          keychain={chain?.[2]}
-          stattrak={stattrak}
-          nametag={nametag.trim()}
-          stickers={placed}
-          sticker={sticker?.[2]}
-          onStick={(next) =>
-            setPlaced((all) => [...all, next].slice(-MAX_STICKERS))
-          }
-          label={`${t("Modelo 3D de")} ${t(entryName)}`}
-          fallback={still}
-        />
-      </div>
-      <p className={styles["skin-viewer__hint"]}>
-        {sticker
-          ? t("Haz clic en el arma (o pulsa Intro) para pegarla")
-          : t("Arrastra para girar el arma")}
-      </p>
+      <button
+        type="button"
+        className={styles["skin-viewer__tab"]}
+        aria-pressed={inspecting}
+        onClick={() => {
+          setInspecting((on) => !on);
+          setSticker(undefined);
+        }}
+      >
+        {t("Inspeccionar")}
+      </button>
 
-      <div className={styles["skin-viewer__tabs"]}>
+      {inspecting && (
+        <InspectViewer weapon={weapon} entryName={entryName} skin={skin?.[5]} />
+      )}
+
+      <div className={styles["skin-viewer__stage"]} hidden={inspecting}>
+        {!inspecting && (
+          <WeaponCanvas
+            model={`/models/skins/${weapon}.glb`}
+            material={material}
+            weapon={weapon}
+            skin={skin?.[5]}
+            keychain={chain?.[2]}
+            stattrak={stattrak}
+            nametag={nametag.trim()}
+            stickers={placed}
+            sticker={sticker?.[2]}
+            onStick={(next) =>
+              setPlaced((all) => [...all, next].slice(-MAX_STICKERS))
+            }
+            label={`${t("Modelo 3D de")} ${t(entryName)}`}
+            fallback={still}
+          />
+        )}
+      </div>
+      {!inspecting &&
+        (sticker ? (
+          <p className={styles["skin-viewer__hint"]}>
+            {t("Haz clic en el arma (o pulsa Intro) para pegarla")}
+          </p>
+        ) : (
+          <ViewerHelp />
+        ))}
+
+      <div className={styles["skin-viewer__tabs"]} hidden={inspecting}>
         {tabs.map(([id, label]) => (
           <button
             key={id}
@@ -115,7 +139,7 @@ export function SkinViewer({
         </label>
       </div>
 
-      {tab === "name" && (
+      {tab === "name" && !inspecting && (
         <input
           className={styles["skin-viewer__name"]}
           value={nametag}
@@ -126,7 +150,10 @@ export function SkinViewer({
         />
       )}
 
-      <fieldset className={styles["skin-viewer__row"]} hidden={tab !== "skin"}>
+      <fieldset
+        className={styles["skin-viewer__row"]}
+        hidden={!inspecting && tab !== "skin"}
+      >
         <legend className="sr-only">Skin</legend>
         {[undefined, ...skins].map((option) => (
           <label
@@ -147,7 +174,7 @@ export function SkinViewer({
       {keychains.length > 0 && (
         <fieldset
           className={styles["skin-viewer__row"]}
-          hidden={tab !== "keychain"}
+          hidden={inspecting || tab !== "keychain"}
         >
           <legend className="sr-only">{t("Llavero")}</legend>
           {[undefined, ...keychains].map((option) => (
@@ -169,7 +196,7 @@ export function SkinViewer({
 
       <fieldset
         className={styles["skin-viewer__row"]}
-        hidden={tab !== "stickers"}
+        hidden={inspecting || tab !== "stickers"}
       >
         <legend className="sr-only">{t("Pegatinas")}</legend>
         {stickers.map((option) => (

@@ -4,7 +4,9 @@ import { writeFileSync } from "node:fs";
 import sharp from "sharp";
 
 // extras: datos propios que se guardan en el nodo (three.js los deja en userData); morphs: objetivos de morfado por grupo
-export async function writeGlb(output, groups, generator, extras) {
+// skin = { bones: [{ name, parent, pos, quat, inverseBind }], rotation, clips: [{ name, times, pos, quat }] }:
+// esqueleto y animaciones de glTF; cada grupo trae entonces joints y weights (cuatro por vértice)
+export async function writeGlb(output, groups, generator, extras, skin) {
   const chunks = [];
   let byteLength = 0;
   const bufferViews = [],
@@ -25,12 +27,13 @@ export async function writeGlb(output, groups, generator, extras) {
     return bufferViews.length - 1;
   };
   const addAccessor = (array, type, componentType, target, minMax) => {
-    const typed =
-      componentType === 5126 ? new Float32Array(array) : new Uint32Array(array);
+    const Typed = { 5121: Uint8Array, 5125: Uint32Array, 5126: Float32Array };
+    const typed = new Typed[componentType](array);
     const accessor = {
       bufferView: addView(Buffer.from(typed.buffer), target),
       componentType,
-      count: array.length / { SCALAR: 1, VEC2: 2, VEC3: 3 }[type],
+      count:
+        array.length / { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 }[type],
       type,
     };
     if (minMax) {
@@ -89,16 +92,75 @@ export async function writeGlb(output, groups, generator, extras) {
         POSITION: addAccessor(g.pos, "VEC3", 5126, 34962, true),
         NORMAL: addAccessor(g.nrm, "VEC3", 5126, 34962),
         TEXCOORD_0: addAccessor(g.uv, "VEC2", 5126, 34962),
+        ...(g.joints && {
+          JOINTS_0: addAccessor(g.joints, "VEC4", 5121, 34962),
+          WEIGHTS_0: addAccessor(g.weights, "VEC4", 5126, 34962),
+        }),
       },
       indices: addAccessor(g.idx, "SCALAR", 5125, 34963),
       material: materials.length - 1,
     });
   }
+  // Nodos: 0 la malla; con esqueleto, 1 la raíz que pasa de Z arriba a Y arriba y desde 2 un nodo por hueso
+  const nodes = [{ mesh: 0, ...(extras && { extras }) }];
+  let skins, animations;
+  if (skin) {
+    nodes[0].skin = 0;
+    const children = (parent) =>
+      skin.bones.flatMap((b, i) => (b.parent === parent ? [i + 2] : []));
+    nodes.push({
+      name: "root",
+      rotation: skin.rotation,
+      children: children(-1),
+    });
+    skin.bones.forEach((b, i) => {
+      const kids = children(i);
+      nodes.push({
+        name: b.name,
+        translation: b.pos,
+        rotation: b.quat,
+        ...(kids.length && { children: kids }),
+      });
+    });
+    skins = [
+      {
+        joints: skin.bones.map((_, i) => i + 2),
+        inverseBindMatrices: addAccessor(
+          skin.bones.flatMap((b) => b.inverseBind),
+          "MAT4",
+          5126,
+        ),
+      },
+    ];
+    if (skin.clips.length)
+      animations = skin.clips.map((clip) => {
+        const input = addAccessor(clip.times, "SCALAR", 5126);
+        accessors[input].min = [clip.times[0]];
+        accessors[input].max = [clip.times.at(-1)];
+        const samplers = [];
+        const channels = [];
+        skin.bones.forEach((_, i) => {
+          for (const [path, data, type] of [
+            ["translation", clip.pos[i], "VEC3"],
+            ["rotation", clip.quat[i], "VEC4"],
+          ]) {
+            channels.push({
+              sampler: samplers.length,
+              target: { node: i + 2, path },
+            });
+            samplers.push({ input, output: addAccessor(data, type, 5126) });
+          }
+        });
+        return { name: clip.name, samplers, channels };
+      });
+  }
   const gltf = {
     asset: { version: "2.0", generator },
     scene: 0,
-    scenes: [{ nodes: [0] }],
-    nodes: [{ mesh: 0, ...(extras && { extras }) }],
+    scenes: [{ nodes: skin ? [0, 1] : [0] }],
+    nodes,
+    ...(skins && { skins }),
+    ...(animations && { animations }),
     meshes: [
       {
         primitives,
@@ -149,7 +211,7 @@ export async function writeGlb(output, groups, generator, extras) {
   );
   return {
     triangles: accessors
-      .filter((a) => a.type === "SCALAR")
+      .filter((a) => a.type === "SCALAR" && a.componentType === 5125)
       .reduce((n, a) => n + a.count / 3, 0),
     kilobytes: Math.round(byteLength / 1024),
   };

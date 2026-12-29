@@ -2,7 +2,9 @@ import Image from "next/image";
 import { ImageCompare } from "@/components/ui/image-compare";
 import { ModelSwitch } from "@/components/ui/model-switch";
 import { csKeychains, csSkins, csStickers } from "@/data/cs-skins";
+import { tf2Weapons } from "@/data/tf2-weapons";
 import { SkinViewer } from "./skin-viewer";
+import { Tf2Viewer } from "./tf2-viewer";
 import type { EntryAppearance } from "@/domain/entry";
 import { getT } from "@/lib/i18n/server";
 import { translateDeep } from "@/lib/i18n/content";
@@ -49,6 +51,9 @@ export async function EntryMedia({
       ([id, gameId]) => single.src === `/images/entries/${id}-${gameId}.webp`,
     ) ?? [];
 
+  // Las armas de Team Fortress 2 con variantes e inspección
+  const tf2 = single.src.match(/\/(tf-[a-z-]+)-team-fortress-2\.webp$/)?.[1];
+
   const main =
     original && hd ? (
       <ImageCompare
@@ -94,6 +99,10 @@ export async function EntryMedia({
         >
           {main}
         </SkinViewer>
+      ) : tf2 && tf2 in tf2Weapons ? (
+        <Tf2Viewer weapon={tf2Weapons[tf2]} entryName={entryName}>
+          {main}
+        </Tf2Viewer>
       ) : poses.length === 0 ? (
         main
       ) : (

@@ -6,11 +6,13 @@ import Link from "@/components/ui/link";
 import { notFound } from "next/navigation";
 import { isEntryCategory } from "@/domain/entry";
 import type { GameSection } from "@/domain/game-section";
+import { csGloves } from "@/data/cs-arms";
 import { dossierArt } from "@/data/dossier-art";
 import { engineerBuildings } from "@/data/team-fortress-buildings";
 import { TeamEntryCount } from "@/components/ui/team-entry-count";
 import { TeamPicker } from "@/components/ui/team-picker";
 import { getSelectableTeams } from "@/data/game-teams";
+import { GloveInventory } from "@/features/catalog/components/glove-inventory";
 import { BuildingList } from "@/features/catalog/components/building-list";
 import { EntryTile } from "@/features/catalog/components/entry-tile";
 import {
@@ -22,6 +24,7 @@ import {
 import { getTileFacts } from "@/features/catalog/get-entry-facts";
 import { ChamberPanel } from "@/features/games/components/chamber-panel";
 import { ChapterRegister } from "@/features/games/components/chapter-register";
+import { SectionModes } from "@/features/games/components/section-modes";
 import { GameHero } from "@/features/games/components/game-hero";
 import { SectionBanner } from "@/features/games/components/section-banner";
 import { WorldHero } from "@/features/games/components/world-hero";
@@ -209,6 +212,13 @@ export default async function SectionPage({
       entry.category === "maps" && entry.details.chapter === undefined,
   );
   const campaign = items.filter((item) => !multiplayer.includes(item));
+  // Portal 2 tiene, además de la campaña, cursos cooperativos: van en una vista aparte
+  const coop = campaign.filter(
+    ({ entry }) =>
+      entry.category === "maps" &&
+      entry.details.mapFiles[0]?.startsWith("mp_coop"),
+  );
+  const solo = campaign.filter((item) => !coop.includes(item));
   const presentation = getSectionPresentation(game.id, section.id);
   const titles = groupTitles[section.id === "enemies" ? "rival" : "own"];
   const groups = groupOrder
@@ -334,9 +344,13 @@ export default async function SectionPage({
           title={t(section.name)}
           summary={t(section.description)}
           label={t(game.name)}
-          count={t(items.length === 1 ? "{n} ficha" : "{n} fichas", {
-            n: items.length,
-          })}
+          count={
+            section.id === "gloves"
+              ? t("{n} guantes", { n: csGloves.length })
+              : t(items.length === 1 ? "{n} ficha" : "{n} fichas", {
+                  n: items.length,
+                })
+          }
           breadcrumb={breadcrumb}
           tone={theme.banner}
           variant={look.variant}
@@ -492,6 +506,9 @@ export default async function SectionPage({
             <p className={styles["section-page__empty"]}>
               {t("Todavía no hay fichas en este apartado.")}
             </p>
+          ) : section.id === "gloves" ? (
+            // Los guantes no son una lista de fichas: el apartado es el inventario donde se prueban
+            <GloveInventory />
           ) : presentation === "chapter-register" ? (
             // Registro de incidentes por capítulos en lugar de la rejilla de tarjetas (src/data/section-presentations.ts)
             <ChapterRegister
@@ -547,6 +564,21 @@ export default async function SectionPage({
                 </ul>
               </section>
             ))
+          ) : coop.length > 0 && solo.length > 0 ? (
+            <SectionModes
+              label={t("Modo de juego")}
+              modes={[
+                { name: t("Campaña"), items: solo },
+                { name: t("Cooperativo"), items: coop },
+              ].map(({ name, items: modeItems }) => ({
+                name,
+                content: (
+                  <ul className={styles["section-page__entries"]}>
+                    {modeItems.map(renderTile)}
+                  </ul>
+                ),
+              }))}
+            />
           ) : (
             campaign.length > 0 && (
               <ul className={styles["section-page__entries"]}>

@@ -250,13 +250,49 @@ const boneWorld = posedWorld ?? bones.map((bone) => bone.world);
 const skinMatrices = posedWorld
   ? bones.map((bone, b) => mul34(posedWorld[b], bone.poseToBone))
   : null;
+// BONEMERGE="modelo del personaje|secuencia": como hace el motor, cada hueso del arma toma el sitio del hueso del mismo
+// nombre del personaje en el primer fotograma (la medigun tiene uno por mano); sale ya colocada en sus manos
+function mergedMatrices(spec) {
+  const [character, sequence] = spec.split("|");
+  const animator = createAnimator(
+    vpk,
+    character,
+    MOUNTS[mod].map((folder) => `${root}/${folder}`),
+  );
+  const ref = animator.find(sequence);
+  if (!ref) throw new Error(`BONEMERGE: secuencia no encontrada: ${sequence}`);
+  const poses = animator.sample(animator.describe(ref), 0);
+  const world = [];
+  animator.bones.forEach((bone, b) => {
+    const { pos, quat } = poses[b] ?? bone;
+    const [x, y, z, w] = quat;
+    const local = [
+      [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+      [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+    ].map((row, k) => [...row, pos[k]]);
+    world[b] = bone.parent < 0 ? local : mul34(world[bone.parent], local);
+  });
+  const merged = bones.map((bone) => {
+    const found = animator.bones.findIndex((other) => other.name === bone.name);
+    return found < 0 ? null : mul34(world[found], bone.poseToBone);
+  });
+  // Un hueso propio del arma sigue a su padre, o al primero que coincida
+  const any = merged.find(Boolean);
+  if (!any) throw new Error("BONEMERGE: no coincide ningún hueso");
+  bones.forEach((bone, b) => (merged[b] ??= merged[bone.parent] ?? any));
+  return merged;
+}
+const weaponMatrices = process.env.BONEMERGE
+  ? mergedMatrices(process.env.BONEMERGE)
+  : null;
 const apply = (m, v, isNormal) =>
   m.map(
     (row) =>
       row[0] * v[0] + row[1] * v[1] + row[2] * v[2] + (isNormal ? 0 : row[3]),
   );
 
-const vertexAt = (i, matrices = skinMatrices) => {
+const vertexAt = (i, matrices = weaponMatrices ?? skinMatrices) => {
   const o = vertexStart + vertexIndexes[i] * 48;
   let pos = [0, 1, 2].map((k) => vvd.readFloatLE(o + 16 + k * 4));
   let nrm = [0, 1, 2].map((k) => vvd.readFloatLE(o + 28 + k * 4));
@@ -651,6 +687,82 @@ if (process.env.ANIM) {
   }
 }
 
+// SKIN="bind" o "clip=Secuencia,...": en vez de hornear poses, guarda el esqueleto (nombres de hueso del juego), los
+// pesos de cada vértice y las animaciones. Así los brazos pueden seguir por nombre los huesos del arma, como en el juego
+let rig;
+if (process.env.SKIN) {
+  if (posedWorld || process.env.ANIM)
+    throw new Error("SKIN no se combina con [brazos] ni con ANIM");
+  const rest = bones.map((_, b) => {
+    const o = i32(mdl, 160) + b * 216;
+    const at = (from, n) =>
+      Array.from({ length: n }, (_, k) => mdl.readFloatLE(o + from + k * 4));
+    return { pos: at(32, 3), quat: at(44, 4) };
+  });
+  for (const g of groups.values()) {
+    g.joints = new Array((g.pos.length / 3) * 4).fill(0);
+    g.weights = new Array((g.pos.length / 3) * 4).fill(0);
+    for (const [global, index] of g.remap) {
+      const o = vertexStart + vertexIndexes[global] * 48;
+      for (let k = 0; k < vvd[o + 15]; k++) {
+        g.joints[index * 4 + k] = vvd[o + 12 + k];
+        g.weights[index * 4 + k] = vvd.readFloatLE(o + k * 4);
+      }
+    }
+  }
+  const clips = [];
+  if (process.env.SKIN !== "bind") {
+    const folders = MOUNTS[mod].map((folder) => `${root}/${folder}`);
+    const animator = createAnimator(vpk, modelPath, folders);
+    for (const spec of process.env.SKIN.split(",")) {
+      // «clip=A+B+C»: varias secuencias seguidas (TF2 parte la inspección en empezar, sostener y terminar)
+      const [name, sequences] = spec.split("=");
+      const frames = [];
+      const times = [];
+      let end = 0;
+      for (const sequence of sequences.split("+")) {
+        const ref = animator.find(sequence);
+        if (!ref) throw new Error(`secuencia no encontrada: ${sequence}`);
+        const info = animator.describe(ref);
+        for (let f = 0; f < info.frames; f++) {
+          frames.push(animator.sample(info, f));
+          times.push(end + f / info.fps);
+        }
+        end += info.frames / info.fps;
+      }
+      clips.push({
+        name,
+        times,
+        pos: bones.map((_, b) =>
+          frames.flatMap((p) => p[b]?.pos ?? rest[b].pos),
+        ),
+        quat: bones.map((_, b) =>
+          frames.flatMap((p) => p[b]?.quat ?? rest[b].quat),
+        ),
+      });
+    }
+  }
+  // Pose a hueso en el espacio de glTF: la malla ya está girada, así que se deshace el giro antes (x, y, z) -> (x, -z, y)
+  rig = {
+    rotation: [-Math.SQRT1_2, 0, 0, Math.SQRT1_2],
+    clips,
+    bones: bones.map((bone, b) => {
+      const m = bone.poseToBone.map((r) => [r[0], r[2], -r[1], r[3]]);
+      return {
+        name: bone.name,
+        parent: bone.parent,
+        ...rest[b],
+        inverseBind: [0, 1, 2, 3].flatMap((col) => [
+          m[0][col],
+          m[1][col],
+          m[2][col],
+          col === 3 ? 1 : 0,
+        ]),
+      };
+    }),
+  };
+}
+
 // Materiales: .mdl -> nombre y carpetas -> .vmt -> $basetexture -> .vtf
 const textureName = (i) => {
   const o = i32(mdl, 208) + i * 64;
@@ -710,13 +822,17 @@ for (const [texIndex, g] of groups) {
     uv: g.uv,
     idx: g.idx,
     morphs: g.morphs,
+    joints: g.joints,
+    weights: g.weights,
   };
   const material = findMaterial(name);
   // Un material aditivo (el cristal de las gafas de Kleiner) solo suma luz en el juego: glTF no lo puede imitar
   if (material?.["$additive"] === "1") continue;
   const iris = g.eye && material?.["$iris"] && readTexture(material["$iris"]);
+  // BASETEXTURE: textura de color para los materiales que no la traen (los guantes de CS:GO se pintan por código)
   const vtf =
-    material?.["$basetexture"] && readTexture(material["$basetexture"]);
+    (material?.["$basetexture"] && readTexture(material["$basetexture"])) ||
+    (process.env.BASETEXTURE && vpk.read(process.env.BASETEXTURE));
   if (iris) {
     // Ojo: el iris sobre el color medio de la esclerótica. El material EyeRefract trae la esclerótica dentro del iris
     const eye = decodeVtf(iris);
@@ -779,6 +895,7 @@ const { triangles, kilobytes } = await writeGlb(
   output_groups,
   "ValveDex source-mdl-to-glb",
   Object.keys(clipInfo).length ? { clips: clipInfo } : undefined,
+  rig,
 );
 console.log(
   `${output}: ${output_groups.length} texturas, ${triangles} triángulos, ${kilobytes} KB` +

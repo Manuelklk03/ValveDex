@@ -1,0 +1,42 @@
+# Pendientes
+
+Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
+
+**Versiones (decisión delegada por Manuel el 2026-12-29):** la **1.1.0** publica lo ya hecho (visores y armas, inventario de guantes, transiciones, responsive, capturas por juego, brazos, README) en cuanto pase capturas, revisión de Codex y build; la **1.2.0** reúne todo lo que sigue sin marcar.
+
+## Fichas, capturas e imágenes
+
+- [ ] **Capturas «En el juego» de su propio juego**, contrastadas, para cada arma, personaje y juego; nada supuesto. Ya se filtra por juego y se quitaron las mal puestas; solo 72 de 903 pares tienen captura.
+- [ ] **Imágenes principales heredadas** de otro juego (489 apariciones: Condition Zero usa las de 1.6; Sven Co-op y Dreamcast, las de Half-Life).
+- [ ] Todas las fichas con modelo o imagen principal; sin imagen quedan 72 pares.
+- [ ] Fotos para modos, mapas y secciones sin imagen (ningún modo de Team Fortress Classic tiene), con licencia anotada, y assets propios con Codex.
+- [ ] Personajes y enemigos: animaciones de correr y atacar, con su arma.
+
+## Counter-Strike
+
+- [ ] Guantes de CS:GO: las 95 pinturas, vistas puestas.
+- [ ] Guantes de CS2: sección propia, con sus brazos y operadores.
+- [ ] Animación de inspección de guantes del juego (CS:GO y CS2) y de cuchillo; cuchillos con skins.
+- [ ] Desgaste de skins (CS:GO, CS2 y war paints de TF2).
+- [ ] Condition Zero y Deleted Scenes: rehacer por dentro (armas mal puestas, facciones, enemigos, fotos, modelos HD de Condition Zero).
+- [x] Más brazos en CS:GO y Phoenix corregido (llevaba la manga del blindado).
+
+## Portada 3D
+
+- [ ] Archivero con más detalle y cada cajón ambientado en su universo.
+- [ ] La pared del fondo acaba de golpe: que la fábrica continúe.
+- [ ] Válvulas, tuberías, paredes, tornillos, válvula principal y roturas más realistas y fundidas.
+- [ ] Entradas a juegos sin mover la cámara y con la portada nítida; entrada a la lista de universos (hecho, falta que Manuel lo vea).
+
+## Otras páginas
+
+- [ ] `/valve/hardware`: rediseñar (línea de tiempo desubicada y partida; fichas descuadradas).
+- [ ] Ficha de Gabe Newell: entrada especial (corona, billetes, ofertas de Steam) y su voz.
+- [ ] v1.1 de Team Fortress 2: war paints, efectos inusuales, cosméticos y burlas.
+- [ ] README: capturas en `docs/assets/readme/` (el texto está reescrito).
+- [ ] Todo responsive de 320 a 2560 px (en curso; falta probar en un móvil real).
+- [x] Ayuda de controles en los visores 3D que se giran.
+
+## Al final
+
+- [ ] Subdominio de manuelcasinos.es: guiar paso a paso (falta el nombre y el proveedor de DNS). Publicar solo cuando Manuel lo diga.

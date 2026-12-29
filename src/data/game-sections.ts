@@ -55,4 +55,10 @@ export const gameSections: GameSection[] = [
     name: "Equipos",
     description: "Los bandos que se enfrentan.",
   },
+  {
+    id: "gloves",
+    slug: "guantes",
+    name: "Guantes",
+    description: "Elige guantes y brazos e inspecciónalos como en el juego.",
+  },
 ];

@@ -562,7 +562,6 @@ export function ValveStation({
                           data-elevator={universe.entry}
                           data-elevator-title={t(game.name)}
                           data-elevator-label={t("Juego")}
-                          onClick={startEntering}
                         >
                           {t(game.name)} <small>{game.year}</small>
                         </Link>
@@ -634,6 +633,13 @@ export function ValveStation({
               href="/universos"
               className={styles["station__button"]}
               data-dive="universes"
+              data-dive-drawers={JSON.stringify(
+                universes.map((universe) => [
+                  t(universe.name),
+                  universe.accent,
+                  universe.games.map((game) => game.cover).filter(Boolean),
+                ]),
+              )}
               data-dive-title={t("Universos")}
               onClick={startEntering}
             >
