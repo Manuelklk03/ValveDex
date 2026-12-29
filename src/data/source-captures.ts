@@ -604,7 +604,7 @@ const captures: SourceCapture[] = [
     gameId: "team-fortress-2",
     folder: "tf",
     model: "player/medic",
-    width: 736,
+    width: 468,
     height: 930,
   },
   {
@@ -2004,7 +2004,7 @@ const teamCaptures: {
   { entryId: "tf-demoman", team: "blu", width: 505, height: 930 },
   { entryId: "tf-heavy", team: "blu", width: 580, height: 916 },
   { entryId: "tf-engineer", team: "blu", width: 460, height: 930 },
-  { entryId: "tf-medic", team: "blu", width: 736, height: 930 },
+  { entryId: "tf-medic", team: "blu", width: 468, height: 930 },
   { entryId: "tf-sniper", team: "blu", width: 462, height: 930 },
   { entryId: "tf-spy", team: "blu", width: 383, height: 930 },
 ];
