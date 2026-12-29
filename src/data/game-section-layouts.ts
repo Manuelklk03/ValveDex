@@ -164,7 +164,10 @@ export const gameSectionLayouts: Record<string, SectionLayoutItem[]> = {
   "left-4-dead-2": left4Dead,
   "counter-strike": counterStrike("Unidades", false),
   "counter-strike-source": counterStrike("Unidades", false),
-  "counter-strike-global-offensive": counterStrike("Unidades", false),
+  // Los guantes se eligen desde Global Offensive; CS2 tendrá su apartado cuando sus modelos se puedan ver
+  "counter-strike-global-offensive": counterStrike("Unidades", false).flatMap(
+    (item) => (item.id === "weapons" ? [item, { id: "gloves" }] : [item]),
+  ),
   "counter-strike-2": counterStrike("Operadores", false),
   "counter-strike-condition-zero": counterStrike("Unidades", true),
   "counter-strike-condition-zero-deleted-scenes": deletedScenes,

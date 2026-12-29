@@ -6,11 +6,13 @@ import Link from "@/components/ui/link";
 import { notFound } from "next/navigation";
 import { isEntryCategory } from "@/domain/entry";
 import type { GameSection } from "@/domain/game-section";
+import { csGloves } from "@/data/cs-arms";
 import { dossierArt } from "@/data/dossier-art";
 import { engineerBuildings } from "@/data/team-fortress-buildings";
 import { TeamEntryCount } from "@/components/ui/team-entry-count";
 import { TeamPicker } from "@/components/ui/team-picker";
 import { getSelectableTeams } from "@/data/game-teams";
+import { GloveInventory } from "@/features/catalog/components/glove-inventory";
 import { BuildingList } from "@/features/catalog/components/building-list";
 import { EntryTile } from "@/features/catalog/components/entry-tile";
 import {
@@ -342,9 +344,13 @@ export default async function SectionPage({
           title={t(section.name)}
           summary={t(section.description)}
           label={t(game.name)}
-          count={t(items.length === 1 ? "{n} ficha" : "{n} fichas", {
-            n: items.length,
-          })}
+          count={
+            section.id === "gloves"
+              ? t("{n} guantes", { n: csGloves.length })
+              : t(items.length === 1 ? "{n} ficha" : "{n} fichas", {
+                  n: items.length,
+                })
+          }
           breadcrumb={breadcrumb}
           tone={theme.banner}
           variant={look.variant}
@@ -500,6 +506,9 @@ export default async function SectionPage({
             <p className={styles["section-page__empty"]}>
               {t("Todavía no hay fichas en este apartado.")}
             </p>
+          ) : section.id === "gloves" ? (
+            // Los guantes no son una lista de fichas: el apartado es el inventario donde se prueban
+            <GloveInventory />
           ) : presentation === "chapter-register" ? (
             // Registro de incidentes por capítulos en lugar de la rejilla de tarjetas (src/data/section-presentations.ts)
             <ChapterRegister

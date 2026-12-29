@@ -807,7 +807,7 @@ export default async function EntryPage({
         {renderHero(category, at)}
 
         <div className={styles["entry-page__content"]}>
-          {entry.id === "cs-weapon-gloves" && <GloveInventory />}
+          {entry.category === "gloves" && <GloveInventory />}
 
           <EntryExpediente
             sections={sectionsFor(at)}
