@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "@/components/ui/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import { universeArt } from "@/data/universe-art";
 import { getGameYear, type Game } from "@/domain/game";
 import { getEntries } from "@/features/catalog/get-entries";
@@ -202,7 +201,6 @@ export default async function UniversePage({
       )}
 
       <DossierMotion />
-      <SmoothScroll />
     </main>
   );
 }

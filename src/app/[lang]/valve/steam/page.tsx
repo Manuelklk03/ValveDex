@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import { STEAM_PATH } from "@/data/steam-logo";
 import { ValveNav } from "@/features/valve/components/valve-nav";
 import { SteamEras } from "@/features/valve/components/steam-eras";
@@ -29,8 +28,6 @@ export default async function SteamPage() {
   const t = await getT();
   return (
     <main className={styles["steam-page"]}>
-      <SmoothScroll />
-
       <div className={styles["steam-page__client"]}>
         <p className={styles["steam-page__menu"]} aria-hidden="true">
           <span>Steam</span>
