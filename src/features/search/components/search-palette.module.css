@@ -174,3 +174,10 @@
   color: var(--muted);
   font-size: 0.75rem;
 }
+
+/* En ancho estrecho el atajo no sirve y empujaba el botón de idioma a otra fila */
+@media (max-width: 39.99rem) {
+  .search-palette__kbd {
+    display: none;
+  }
+}
