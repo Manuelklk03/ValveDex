@@ -2,7 +2,10 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { isEntryCategory } from "@/domain/entry";
 import { EntryRow } from "@/features/catalog/components/entry-row";
-import { getEntriesByCategory } from "@/features/catalog/get-entries";
+import {
+  compareTranslated,
+  getEntriesByCategory,
+} from "@/features/catalog/get-entries";
 import { getGameSections } from "@/features/games/get-game-sections";
 import { ExploreBrowser } from "@/features/catalog/components/explore-browser";
 import { getExploreItems } from "@/features/catalog/explore-items";
@@ -28,7 +31,7 @@ export default async function ExplorePage() {
       return [];
     }
 
-    const entries = getEntriesByCategory(section.id);
+    const entries = getEntriesByCategory(section.id).sort(compareTranslated(t));
 
     return entries.length > 0 ? [{ section, entries }] : [];
   });

@@ -16,6 +16,7 @@ import {
   getEntryAppearance,
   getEntryThumbnail,
   getEntrySummaryForGame,
+  compareTranslated,
 } from "@/features/catalog/get-entries";
 import { getTileFacts } from "@/features/catalog/get-entry-facts";
 import { ChamberPanel } from "@/features/games/components/chamber-panel";
@@ -172,6 +173,10 @@ export default async function SectionPage({
 
   const { universe, game, section } = data;
   const t = await getT();
+  if (data.kind === "entries") {
+    const compare = compareTranslated(t);
+    data.entries.sort((a, b) => compare(a.entry, b.entry));
+  }
   // Los juegos de Half-Life con dossier mantienen su mundo dentro del apartado: cabecera del juego y piezas sin tarjeta
   const theme = resolveTheme({
     universeId: universe.id,

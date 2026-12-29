@@ -3,7 +3,10 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { notFound } from "next/navigation";
 import { isEntryCategory } from "@/domain/entry";
 import { EntryCard } from "@/features/catalog/components/entry-card";
-import { getEntriesByCategory } from "@/features/catalog/get-entries";
+import {
+  compareTranslated,
+  getEntriesByCategory,
+} from "@/features/catalog/get-entries";
 import {
   getGameSectionBySlug,
   getGameSections,
@@ -58,8 +61,9 @@ export default async function CategoryPage({
     notFound();
   }
 
-  const { section, entries } = data;
+  const { section } = data;
   const t = await getT();
+  const entries = [...data.entries].sort(compareTranslated(t));
 
   return (
     <main className={styles["category-page"]}>

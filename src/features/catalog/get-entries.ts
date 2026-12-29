@@ -34,6 +34,12 @@ export function compareEntries(a: Entry, b: Entry): number {
   return a.name.localeCompare(b.name, "es");
 }
 
+// El mismo orden, pero por el nombre que se ve: en inglés la lista queda alfabética en inglés
+export function compareTranslated(t: (text: string) => string) {
+  return (a: Entry, b: Entry) =>
+    compareEntries({ ...a, name: t(a.name) }, { ...b, name: t(b.name) });
+}
+
 export function getEntriesByGameAndCategory(
   gameId: string,
   category: EntryCategory,
