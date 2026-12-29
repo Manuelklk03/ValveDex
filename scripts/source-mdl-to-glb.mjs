@@ -704,6 +704,7 @@ for (const [texIndex, g] of groups) {
   )
     continue;
   const out = {
+    name,
     pos: g.pos,
     nrm: g.nrm,
     uv: g.uv,

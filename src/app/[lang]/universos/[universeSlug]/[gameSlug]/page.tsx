@@ -1,3 +1,4 @@
+import { artVariants } from "@/data/art-variants";
 import type { Metadata } from "next";
 import Link from "@/components/ui/link";
 import { notFound } from "next/navigation";
@@ -179,6 +180,7 @@ export default async function GamePage({
         </WorldHero>
       ) : (
         <GameHero
+          artVariants={artVariants[game.id]}
           name={t(game.name)}
           summary={t(game.description)}
           art={dossierArt[game.id]}

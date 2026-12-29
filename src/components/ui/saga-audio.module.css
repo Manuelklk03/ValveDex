@@ -1,46 +1,184 @@
+/* Música: una válvula que gira mientras suena. Toma los colores del universo que se está viendo */
 .saga-audio {
+  --ring: var(--valve-red);
   position: fixed;
   left: 0.75rem;
   bottom: 0.75rem;
   z-index: 30;
-  display: grid;
-  gap: 0.5rem;
-  width: max-content;
+  display: flex;
+  align-items: center;
   max-width: calc(100vw - 1.5rem);
-  font-family: var(--font-plex-mono), monospace;
-  font-size: 0.75rem;
-  color: #f3efe6;
+  color: var(--chrome-foreground, #f3efe6);
 }
 
-.saga-audio__bar {
+/* En un universo, su color; en Valve, el rojo de la válvula */
+:global(:root:has([data-chrome-theme])) .saga-audio {
+  --ring: var(--chrome-accent);
+}
+
+/* Fuera de la vista, con el tamaño que pide YouTube */
+.saga-audio__video {
+  position: fixed;
+  left: -100vw;
+  bottom: 0;
+  width: 200px;
+  height: 200px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.saga-audio__mute {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0.4rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ring) 55%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--chrome-background, #0f1114) 82%,
+    transparent
+  );
+  backdrop-filter: blur(10px);
+  color: var(--ring);
+  cursor: pointer;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+
+.saga-audio__mute:hover,
+.saga-audio__mute:focus-visible {
+  transform: scale(1.06);
+  box-shadow: 0 0 1.25rem color-mix(in srgb, var(--ring) 55%, transparent);
+}
+
+.saga-audio__mute svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.saga-audio__wheel {
+  transform-origin: 24px 24px;
+  animation: saga-audio-turn 6s linear infinite paused;
+}
+
+.saga-audio--playing .saga-audio__wheel {
+  animation-play-state: running;
+}
+
+.saga-audio__slash {
+  stroke: var(--chrome-foreground, #f3efe6);
+}
+
+/* La ficha de la pista sale de detrás de la válvula */
+.saga-audio__info {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem;
-  background: #15191e;
-  border: 1px solid #39414b;
+  gap: 0.6rem;
+  min-width: 0;
+  margin-left: -1.6rem;
+  padding: 0.3rem 0.5rem 0.3rem 2.2rem;
+  border: 1px solid color-mix(in srgb, var(--ring) 30%, transparent);
+  border-radius: 0 2rem 2rem 0;
+  background: color-mix(
+    in srgb,
+    var(--chrome-background, #0f1114) 72%,
+    transparent
+  );
+  backdrop-filter: blur(10px);
 }
 
 .saga-audio__name {
-  padding: 0 0.4rem;
+  display: grid;
+  max-width: 14rem;
+  overflow: hidden;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.saga-audio__button {
-  min-height: 2rem;
-  padding: 0 0.65rem;
-  background: #232a33;
-  border: 1px solid #4b5663;
+.saga-audio__name small {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ring);
+}
+
+.saga-audio__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 1rem;
+}
+
+.saga-audio__bars i {
+  width: 3px;
+  height: 100%;
+  background: var(--ring);
+  transform: scaleY(0.25);
+  transform-origin: bottom;
+  animation: saga-audio-bar 0.9s ease-in-out infinite alternate paused;
+}
+
+.saga-audio__bars i:nth-child(2) {
+  animation-delay: -0.5s;
+}
+
+.saga-audio__bars i:nth-child(3) {
+  animation-delay: -0.25s;
+}
+
+.saga-audio--playing .saga-audio__bars i {
+  animation-play-state: running;
+}
+
+.saga-audio__next {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 50%;
   cursor: pointer;
 }
 
-.saga-audio__button:hover {
-  background: #39414b;
+.saga-audio__next:hover {
+  background: color-mix(in srgb, var(--ring) 25%, transparent);
 }
 
-.saga-audio__video {
-  width: min(20rem, calc(100vw - 1.5rem));
-  aspect-ratio: 16 / 9;
-  border: 1px solid #39414b;
-  background: #000;
+@keyframes saga-audio-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes saga-audio-bar {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* En móvil solo la válvula y el salto de pista */
+@media (max-width: 40rem) {
+  .saga-audio__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saga-audio__wheel,
+  .saga-audio__bars i {
+    animation: none;
+  }
 }

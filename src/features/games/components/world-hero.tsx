@@ -1,3 +1,4 @@
+import { artVariants } from "@/data/art-variants";
 import type { ReactNode } from "react";
 import { dossierArt } from "@/data/dossier-art";
 import type { Game } from "@/domain/game";
@@ -61,6 +62,7 @@ export async function WorldHero({
       {art && (
         <DossierArt
           art={aside ? { backdrop: art.backdrop, icons: [] } : art}
+          variants={aside ? undefined : artVariants[game.id]}
           corridor
           priority
         />

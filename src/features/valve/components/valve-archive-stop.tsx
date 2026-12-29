@@ -4,7 +4,7 @@ import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { announceSagaHover } from "@/lib/saga-sound";
+import { announceSagaHover, musicKeyFromPath } from "@/lib/saga-sound";
 import { StopLight } from "./valve-light-pool";
 import { Bolts, type Bolt } from "./valve-parts";
 
@@ -83,7 +83,9 @@ function Cover({
   x,
   reduced,
   onPick,
+  href,
 }: {
+  href: string;
   src: string;
   width: number;
   x: number;
@@ -120,6 +122,7 @@ function Cover({
         onPointerOver={(event) => {
           event.stopPropagation();
           setHover(true);
+          announceSagaHover(musicKeyFromPath(href));
         }}
         onPointerOut={() => setHover(false)}
       >
@@ -189,11 +192,9 @@ function Drawer({
           }}
           onPointerOver={() => {
             setHover(true);
-            announceSagaHover(saga.slug);
           }}
           onPointerOut={() => {
             setHover(false);
-            announceSagaHover(null);
           }}
         >
           <Panel
@@ -241,6 +242,7 @@ function Drawer({
                 width={width}
                 x={(i - (covers.length - 1) / 2) * (width + 0.05)}
                 reduced={reduced}
+                href={game.href}
                 onPick={() => onGame(game.id)}
               />
             ))}
@@ -301,6 +303,8 @@ export function ArchiveStop({
   const height = sagas.length * DRAWER;
   const active = sagas.find((saga) => saga.slug === focus);
   const openIndex = active ? sagas.indexOf(active) : sagas.length;
+  // La música cambia al abrir un cajón, no al pasar el ratón; al cerrarlo sigue la que suena
+  useEffect(() => announceSagaHover(focus), [focus]);
   const top = height / 2 + 0.05;
   const bottom = -top - GAP;
   // Remaches en las esquinas de los costados, como los de la pared del pasillo

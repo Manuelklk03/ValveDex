@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { ImageCompare } from "@/components/ui/image-compare";
 import { ModelSwitch } from "@/components/ui/model-switch";
+import { csKeychains, csSkins, csStickers } from "@/data/cs-skins";
+import { SkinViewer } from "./skin-viewer";
 import type { EntryAppearance } from "@/domain/entry";
 import { getT } from "@/lib/i18n/server";
 import { translateDeep } from "@/lib/i18n/content";
@@ -41,6 +43,12 @@ export async function EntryMedia({
 
   if (!single) return null;
 
+  // Las armas de Counter-Strike llevan selector de skin: la ficha se reconoce por su imagen de inventario
+  const [, game, weapon, skins] =
+    csSkins.find(
+      ([id, gameId]) => single.src === `/images/entries/${id}-${gameId}.webp`,
+    ) ?? [];
+
   const main =
     original && hd ? (
       <ImageCompare
@@ -76,7 +84,17 @@ export async function EntryMedia({
           : styles["entry-media"]
       }
     >
-      {poses.length === 0 ? (
+      {skins && weapon ? (
+        <SkinViewer
+          weapon={weapon}
+          entryName={entryName}
+          skins={skins}
+          stickers={csStickers}
+          keychains={game === "counter-strike-2" ? csKeychains : undefined}
+        >
+          {main}
+        </SkinViewer>
+      ) : poses.length === 0 ? (
         main
       ) : (
         <ModelSwitch

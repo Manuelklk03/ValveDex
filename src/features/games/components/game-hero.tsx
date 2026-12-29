@@ -7,6 +7,8 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { DossierArt } from "@/data/dossier-art";
+import type { LineIcon } from "@/data/universe-art";
+import { useRotatingArt } from "./use-rotating-art";
 import { useT } from "@/lib/i18n/client";
 import styles from "./game-hero.module.css";
 
@@ -22,6 +24,8 @@ type GameHeroProps = {
   summary: string;
   specs: { label: string; value: ReactNode }[];
   art?: DossierArt;
+  // Otros dibujos que se turnan con el principal
+  artVariants?: LineIcon[];
   // Migas de pan, que van arriba de la cabecera
   breadcrumb: ReactNode;
   // Datos extra bajo el resumen: juego base, fuentes…
@@ -37,6 +41,7 @@ export function GameHero({
   summary,
   specs,
   art,
+  artVariants,
   breadcrumb,
   children,
   compact = false,
@@ -45,6 +50,7 @@ export function GameHero({
   const root = useRef<HTMLElement>(null);
   const [showModel, setShowModel] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const icons = useRotatingArt(art?.icons ?? [], artVariants);
 
   useGSAP(
     () => {
@@ -125,7 +131,7 @@ export function GameHero({
           style={{ "--hero-icons-width": art.heroWidth } as CSSProperties}
           aria-hidden="true"
         >
-          {art.icons.map((icon) => (
+          {icons.map((icon) => (
             <div
               key={icon.src}
               className={styles["game-hero__icon"]}

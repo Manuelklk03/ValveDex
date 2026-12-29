@@ -4,7 +4,7 @@ import {
   getImageCredits,
   getSourceCredits,
 } from "@/features/credits/get-credits";
-import { sagaMusic } from "@/data/saga-music";
+import { gameTracks } from "@/data/saga-music";
 import styles from "./page.module.css";
 import { getT } from "@/lib/i18n/server";
 
@@ -116,27 +116,31 @@ export default async function CreditsPage() {
           {t("Música")}
         </h2>
         <ul className={styles["credits-page__list"]}>
-          {Object.values(sagaMusic).map((music) => (
-            <li key={music.name} className={styles["credits-page__item"]}>
-              {music.youtube ? (
-                <a
-                  href={`https://www.youtube.com/watch?v=${music.youtube.id}`}
-                  className={styles["credits-page__link"]}
-                >
-                  {music.youtube.title}
-                </a>
-              ) : (
-                music.name
-              )}
-              <p className={styles["credits-page__meta"]}>
-                {music.name} ·{" "}
-                {t("fragmento de 25 segundos de {file}", {
-                  file: music.origin,
-                })}{" "}
-                · © Valve
-              </p>
-            </li>
-          ))}
+          {Object.values(gameTracks)
+            .flat()
+            .map((track) => (
+              <li key={track.title} className={styles["credits-page__item"]}>
+                {"id" in track ? (
+                  <a
+                    href={`https://www.youtube.com/watch?v=${track.id}`}
+                    className={styles["credits-page__link"]}
+                  >
+                    {track.title}
+                  </a>
+                ) : (
+                  track.title
+                )}
+                <p className={styles["credits-page__meta"]}>
+                  {"clip" in track &&
+                    `${t("fragmento de 25 segundos de {file}", { file: track.origin })} · `}
+                  © Valve
+                </p>
+              </li>
+            ))}
+          <li className={styles["credits-page__item"]}>
+            {t("Sonidos de menú de Half-Life e intro de Valve de Portal 2")}
+            <p className={styles["credits-page__meta"]}>© Valve</p>
+          </li>
         </ul>
       </section>
     </main>

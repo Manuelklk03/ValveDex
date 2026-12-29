@@ -678,6 +678,19 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Español e inglés (Claude, 2026-12-29, rama `feature/i18n-base`):** el español conserva sus direcciones y el inglés va en `/en/...` (`app/[lang]`, reescritura en `next.config.ts`). La primera visita pregunta el idioma, se guarda en el navegador y se cambia desde la cabecera. El texto en español es la clave: `src/i18n/en/ui*.json` (interfaz, también en el navegador), `content.json` (datos, solo servidor) y reglas para textos repetitivos en `src/lib/i18n/content.ts`. **Al añadir contenido hay que añadir su inglés**; si falta, se ve en español. Comprobado: 375 pruebas, build (4.583 páginas), 28 páginas en inglés a 1440 y 390 px y revisión de Codex. **Límites cubiertos después:** 115 nombres de ficha coinciden con los archivos de los juegos y los 11 capítulos de Alyx con la wiki (se cambiaron «Combat Rifle» e «Invis Watch»); seis agentes releyeron las 5.162 parejas y se aplicaron 25 correcciones; las listas de armas, mapas y demás se ordenan en inglés por su nombre inglés; las seis paradas de la escena 3D se vieron en inglés; `coverage.test.ts` falla si un texto nuevo queda sin inglés. **Sin cubrir:** móvil real y lector de pantalla; los nombres sin término en los juegos (Alyx no está instalado) salen de wikis o de criterio propio; el índice de créditos conserva el orden de los títulos en español.
 
+**Lista del 2026-12-29 (rama `feature/intro-and-sound`, PR #334 sin fusionar):** pantalla de idioma con intro (YouTube; copia local de reserva); música oficial por universo y juego sin vídeo a la vista, encendida de serie; Colaborar como parte; dibujos de cabecera que rotan; mapas en grande; armas de CS:GO y CS2 en 3D con 5 skins, StatTrak, llaveros, pegatinas y etiqueta; ficha de guantes; entrada a Steam con la piel de su época. **Pendiente:** intro sin barras de YouTube (pide ffmpeg para convertir la de Portal 2), desgaste, cuchillos con skins, móvil real, lector de pantalla y `npm run build` local. Los modelos y pinturas suman unos 40 MB al repositorio.
+
+**`v1.0.0` publicada (2026-12-29):** lo de la rama `feature/intro-and-sound` (PR #334). Límites conocidos: la intro muestra las barras de YouTube; el reproductor de música va oculto, contra las condiciones de YouTube; sin móvil real ni lector de pantalla.
+
+**v1.1.0, pedida por Manuel (2026-12-29), por hacer:**
+
+1. Inspeccionar (animación del juego) en las armas de CS:GO, CS2 y TF2 y en los guantes. Guantes de CS:GO **y** CS2, vistos con brazos de operadores: elegir CT o T y un selector de 5 brazos de ese bando; lo mismo al inspeccionar armas.
+2. Llevar a CS:GO todo lo de armas de CS2 que se pueda.
+3. TF2, armas: Australium si existe, versión festiva si existe, versión Mata-robots con sus cabezas de bot, 5 skins y 3 efectos inusuales; combinables solo como permita el juego (hay que investigar cómo funcionan sus skins).
+4. TF2, sección de cosméticos: los pintables con 5 pinturas y los que admiten efectos inusuales.
+5. TF2, sección de burlas, con sus efectos inusuales.
+6. Pendiente de antes: intro sin barras de YouTube (convertir la de Portal 2 pide ffmpeg), desgaste de skins y cuchillos.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**

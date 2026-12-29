@@ -1,3 +1,4 @@
+import { artVariants } from "@/data/art-variants";
 import Image from "next/image";
 import Link from "@/components/ui/link";
 import { getT, localize } from "@/lib/i18n/server";
@@ -97,7 +98,13 @@ export async function GameDossier({
         </span>
       </Link>
 
-      {art && <DossierArt art={art} corridor={corridor} />}
+      {art && (
+        <DossierArt
+          art={art}
+          variants={artVariants[game.id]}
+          corridor={corridor}
+        />
+      )}
       {portals && <PortalField />}
       {safehouse && <FlashlightField />}
 

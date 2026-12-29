@@ -1,35 +1,176 @@
-﻿.contribute-page {
-  width: min(100% - 2rem, 44rem);
+.contribute-page {
+  width: min(100% - 2rem, 68rem);
   margin: 0 auto;
-  padding: 2rem 0 4rem;
+  padding: 2rem 0 5rem;
   flex: 1;
+}
+
+.contribute-page__columns {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 56rem) {
+  .contribute-page__columns {
+    grid-template-columns: 1fr 1.15fr;
+    align-items: start;
+  }
+}
+
+.contribute-page__wheel {
+  width: 6rem;
+  color: var(--valve-red);
 }
 
 .contribute-page__title {
   margin: 1.5rem 0 1rem;
-  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1;
 }
 
 .contribute-page__text {
-  margin-bottom: 0.75rem;
   color: var(--muted);
 }
 
-.contribute-page__actions {
-  display: flex;
-  flex-wrap: wrap;
+.contribute-page__steps {
+  display: grid;
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
+  list-style: none;
+  counter-reset: step;
 }
 
-.contribute-page__action {
-  border: 2px solid var(--foreground);
-  padding: 0.75rem 1.25rem;
+.contribute-page__steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  counter-increment: step;
+}
+
+.contribute-page__steps li::before {
+  content: counter(step);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--valve-red);
+  border-radius: 50%;
+  font-family: var(--font-plex-mono), monospace;
   font-weight: 700;
 }
 
-.contribute-page__action:hover {
-  border-color: var(--valve-red);
+/* El parte: papel de archivo, como las carpetas de la sección de Valve */
+.contribute-form {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-top: 0.5rem solid var(--valve-red);
+  background: #ece5d3;
+  color: #1b1916;
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.45);
+}
+
+.contribute-form__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #1b1916;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.contribute-form__kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.contribute-form__kinds legend,
+.contribute-form__field {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contribute-form__kinds legend {
+  margin-bottom: 0.5rem;
+}
+
+.contribute-form__kind {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #6b6357;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.contribute-form__kind:has(input:checked) {
+  background: #1b1916;
+  color: #ece5d3;
+}
+
+.contribute-form__kind input {
+  accent-color: #d63a2a;
+}
+
+.contribute-form__field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.contribute-form__field input,
+.contribute-form__field textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 0;
+  border-bottom: 2px solid #6b6357;
+  background: #f8f4e8;
+  color: #1b1916;
+  font: inherit;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  resize: vertical;
+}
+
+.contribute-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.contribute-form__action {
+  padding: 0.8rem 1.4rem;
+  border: 2px solid #1b1916;
+  font-weight: 700;
+}
+
+.contribute-form__action:first-child {
+  background: #a82a1c;
+  border-color: #a82a1c;
+  color: #fff;
+}
+
+.contribute-form__action:hover {
+  background: #1b1916;
+  border-color: #1b1916;
+  color: #ece5d3;
+}
+
+.contribute-form__note {
+  font-size: 0.85rem;
+  color: #5c554a;
 }

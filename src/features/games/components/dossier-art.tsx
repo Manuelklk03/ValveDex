@@ -13,7 +13,9 @@ import {
   type CSSProperties,
 } from "react";
 import type { DossierArt as DossierArtData } from "@/data/dossier-art";
+import type { LineIcon } from "@/data/universe-art";
 import styles from "./dossier-art.module.css";
+import { useRotatingArt } from "./use-rotating-art";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -25,10 +27,13 @@ const ModelSpinner = dynamic(() => import("@/components/ui/model-spinner"), {
 // Va dentro del <article> del dossier (que es de servidor), así que escucha ratón y foco en él.
 export function DossierArt({
   art,
+  variants,
   corridor = false,
   priority = false,
 }: {
   art: DossierArtData;
+  // Otros dibujos que se turnan con el principal
+  variants?: LineIcon[];
   // Pasillo de Half-Life: el arte es la escena, a gran escala y siempre visible
   corridor?: boolean;
   // La escena de fondo es la imagen más grande de la página (LCP): se carga con prioridad en las cabeceras
@@ -42,6 +47,7 @@ export function DossierArt({
   const [modelReady, setModelReady] = useState(false);
   const handleReady = useCallback(() => setModelReady(true), []);
   const active = pointerOver || focused;
+  const icons = useRotatingArt(art.icons, variants);
 
   // Ratón y foco son orígenes distintos: salir de uno no apaga el otro
   useEffect(() => {
@@ -202,7 +208,7 @@ export function DossierArt({
       {/* Primer plano: iconos y modelo se mueven juntos con el scroll, aunque el modelo se monte más tarde */}
       <div className={styles["dossier-art__front"]} data-art-front>
         <div className={styles["dossier-art__icons"]}>
-          {art.icons.map((icon) => (
+          {icons.map((icon) => (
             <div
               key={icon.src}
               className={styles["dossier-art__icon"]}

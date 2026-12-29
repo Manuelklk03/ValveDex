@@ -87,6 +87,7 @@ import { portalEntries } from "./portal-expansion";
 import { counterStrikeConditionZeroEntries } from "./counter-strike-condition-zero";
 import { expansionAppearances } from "./expansion-appearances";
 import { withSourceCaptures } from "./source-captures";
+import { gloveEntry } from "./cs-gloves";
 import { withInventoryCaptures } from "./inventory-captures";
 import { withModelPoses } from "./model-poses";
 import { withDecayCaptures } from "./decay-captures";
@@ -170,6 +171,7 @@ const baseEntries: Entry[] = [
   ...halfLifeDreamcastEntries,
   ...halfLifeSourceExtras,
   ...counterStrikeEntries,
+  gloveEntry,
   ...portalEntries,
   ...counterStrikeConditionZeroEntries,
   {
