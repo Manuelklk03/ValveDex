@@ -35,5 +35,10 @@
   "Nada con «{query}». Prueba con otra palabra o explora las fichas por categoría.": "Nothing for “{query}”. Try another word or browse the entries by category.",
   "moverse": "move",
   "abrir": "open",
-  "cerrar": "close"
+  "cerrar": "close",
+  "El bando que coloca la bomba": "The side that plants the bomb",
+  "El bando que la desactiva y rescata rehenes": "The side that defuses it and rescues hostages",
+  "El ejército de robots de Gray Mann (Mann vs. Machine)": "Gray Mann's robot army (Mann vs. Machine)",
+  "Terroristas": "Terrorists",
+  "Antiterroristas": "Counter-Terrorists"
 }
