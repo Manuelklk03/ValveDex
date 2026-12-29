@@ -22,6 +22,8 @@ import {
 import { SampleMotion } from "./sample-motion";
 import { ValveWheel } from "@/components/ui/valve-wheel";
 import styles from "./page.module.css";
+import { getT } from "@/lib/i18n/server";
+import { getGameYear } from "@/domain/game";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -44,10 +46,13 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
 });
 
-export const metadata: Metadata = {
-  title: "Muestra de diseños",
-  robots: { index: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    robots: { index: false },
+    title: t("Muestra de diseños"),
+  };
+}
 
 // shortcut: página de prueba de la fase D1b; se borra o se integra al terminar D2
 const dossiers = [
@@ -77,7 +82,7 @@ const dossiers = [
 // Nombres que se ven al desplegar un apartado; el resto se resume en «y N más»
 const PREVIEW_COUNT = 3;
 
-function getSectors(gameId: string) {
+function getSectors(gameId: string, t: Awaited<ReturnType<typeof getT>>) {
   return getGameSections().map((section) => {
     const entryNames = isEntryCategory(section.id)
       ? getEntriesByGameAndCategory(gameId, section.id).map(
@@ -87,16 +92,17 @@ function getSectors(gameId: string) {
     const count = entryNames.length;
     const hasLore = section.id === "lore" && getGameLore(gameId) !== undefined;
     const status = hasLore
-      ? "Disponible"
+      ? t("Disponible")
       : count > 0
-        ? `${count} ${count === 1 ? "ficha" : "fichas"}`
-        : "Próximamente";
+        ? t(count === 1 ? "{n} ficha" : "{n} fichas", { n: count })
+        : t("Próximamente");
 
     return { section, status, entryNames, isAvailable: hasLore || count > 0 };
   });
 }
 
-export default function DesignSamplePage() {
+export default async function DesignSamplePage() {
+  const t = await getT();
   const games = dossiers.flatMap((dossier) => {
     const game = getGameById(dossier.gameId);
     const universe = game ? getUniverseById(game.universeId) : undefined;
@@ -105,9 +111,9 @@ export default function DesignSamplePage() {
   });
 
   const stats = [
-    { label: "Sagas", value: getUniverses().length },
-    { label: "Fichas", value: getEntries().length },
-    { label: "Apartados por juego", value: getGameSections().length },
+    { label: t("Sagas"), value: getUniverses().length },
+    { label: t("Fichas"), value: getEntries().length },
+    { label: t("Apartados por juego"), value: getGameSections().length },
   ];
 
   return (
@@ -121,21 +127,22 @@ export default function DesignSamplePage() {
         <div className={styles["valve-hero__inner"]}>
           <div className={styles["valve-hero__content"]}>
             <p className={styles["valve-hero__eyebrow"]}>
-              Enciclopedia de fans
+              {t("Enciclopedia de fans")}
             </p>
             <h1 id="valve-hero-title" className={styles["valve-hero__title"]}>
-              Valve, de Black Mesa a Steam
+              {t("Valve, de Black Mesa a Steam")}
             </h1>
             <p className={styles["valve-hero__intro"]}>
-              Juegos, personajes, armas, mapas y lore de las sagas de Valve.
-              Empezamos por Half-Life.
+              {t(
+                "Juegos, personajes, armas, mapas y lore de las sagas de Valve. Empezamos por Half-Life.",
+              )}
             </p>
             <div className={styles["valve-hero__actions"]}>
               <Link href="/universos" className={styles["valve-hero__button"]}>
-                Ver universos
+                {t("Ver universos")}
               </Link>
               <Link href="/explorar" className={styles["valve-hero__link"]}>
-                Explorar fichas
+                {t("Explorar fichas")}
               </Link>
             </div>
           </div>
@@ -154,7 +161,7 @@ export default function DesignSamplePage() {
 
       <div className={styles["design-sample__dossiers"]}>
         {games.map(({ game, universe, variant, label, stamp, edge }) => {
-          const sectors = getSectors(game.id);
+          const sectors = getSectors(game.id, t);
           const availableCount = sectors.filter(
             (sector) => sector.isAvailable,
           ).length;
@@ -167,52 +174,63 @@ export default function DesignSamplePage() {
               data-reveal
             >
               <span className={styles["dossier__tab"]} aria-hidden="true">
-                {universe.name}
+                {t(universe.name)}
               </span>
               <span className={styles["dossier__stamp"]} aria-hidden="true">
-                {stamp}
+                {t(stamp)}
               </span>
               <span className={styles["dossier__edge"]} aria-hidden="true">
-                {edge}
+                {t(edge)}
               </span>
 
               <header className={styles["dossier__header"]}>
                 <div className={styles["dossier__heading"]}>
-                  <p className={styles["dossier__label"]}>{label}</p>
+                  <p className={styles["dossier__label"]}>{t(label)}</p>
                   <h2
                     id={`${game.id}-title`}
                     className={styles["dossier__title"]}
                   >
-                    {game.name}
+                    {t(game.name)}
                   </h2>
                   <p className={styles["dossier__summary"]}>
-                    {game.description}
+                    {t(game.description)}
                   </p>
                 </div>
                 <dl className={styles["dossier__specs"]}>
                   <div className={styles["dossier__spec"]}>
-                    <dt className={styles["dossier__spec-label"]}>Año</dt>
+                    <dt className={styles["dossier__spec-label"]}>
+                      {t("Año")}
+                    </dt>
                     <dd className={styles["dossier__spec-value"]}>
-                      {getGameYearLabel(game)}
+                      {game.status === "released"
+                        ? getGameYearLabel(game, t)
+                        : t("Cancelado en {year}", { year: getGameYear(game) })}
                     </dd>
                   </div>
                   <div className={styles["dossier__spec"]}>
-                    <dt className={styles["dossier__spec-label"]}>Estudio</dt>
+                    <dt className={styles["dossier__spec-label"]}>
+                      {t("Estudio")}
+                    </dt>
                     <dd className={styles["dossier__spec-value"]}>
-                      {game.developer}
+                      {t(game.developer)}
                     </dd>
                   </div>
                   <div className={styles["dossier__spec"]}>
-                    <dt className={styles["dossier__spec-label"]}>Apartados</dt>
+                    <dt className={styles["dossier__spec-label"]}>
+                      {t("Apartados")}
+                    </dt>
                     <dd className={styles["dossier__spec-value"]}>
                       <meter
                         className={styles["dossier__meter"]}
                         min={0}
                         max={sectors.length}
                         value={availableCount}
-                        aria-label="Apartados con contenido"
+                        aria-label={t("Apartados con contenido")}
                       />
-                      {availableCount} de {sectors.length}
+                      {t("{n} de {total}", {
+                        n: availableCount,
+                        total: sectors.length,
+                      })}
                     </dd>
                   </div>
                 </dl>
@@ -237,11 +255,11 @@ export default function DesignSamplePage() {
                           href={`/universos/${universe.slug}/${game.slug}/${section.slug}`}
                           className={styles["dossier__sector-link"]}
                         >
-                          {section.name}
+                          {t(section.name)}
                         </Link>
                       ) : (
                         <span className={styles["dossier__sector-name"]}>
-                          {section.name}
+                          {t(section.name)}
                         </span>
                       )}
                       <span className={styles["dossier__sector-status"]}>
@@ -259,7 +277,7 @@ export default function DesignSamplePage() {
                       {isAvailable && (
                         <div className={styles["dossier__sector-panel"]}>
                           <p className={styles["dossier__sector-description"]}>
-                            {section.description}
+                            {t(section.description)}
                           </p>
                           {entryNames.length > 0 && (
                             <ul className={styles["dossier__sector-entries"]}>
@@ -270,12 +288,14 @@ export default function DesignSamplePage() {
                                     key={name}
                                     className={styles["dossier__sector-entry"]}
                                   >
-                                    {name}
+                                    {t(name)}
                                   </li>
                                 ))}
                               {entryNames.length > PREVIEW_COUNT && (
                                 <li className={styles["dossier__sector-entry"]}>
-                                  y {entryNames.length - PREVIEW_COUNT} más
+                                  {t("y {n} más", {
+                                    n: entryNames.length - PREVIEW_COUNT,
+                                  })}
                                 </li>
                               )}
                             </ul>
@@ -292,10 +312,13 @@ export default function DesignSamplePage() {
                   className={styles["dossier__barcode"]}
                   aria-hidden="true"
                 />
-                <p>Registro {game.id}</p>
+                <p>
+                  {t("Registro")} {game.id}
+                </p>
                 <p className={styles["dossier__sources"]}>
-                  {game.sources.length}{" "}
-                  {game.sources.length === 1 ? "fuente" : "fuentes"}
+                  {t(game.sources.length === 1 ? "{n} fuente" : "{n} fuentes", {
+                    n: game.sources.length,
+                  })}
                 </p>
               </footer>
             </article>

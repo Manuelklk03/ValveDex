@@ -1,5 +1,7 @@
 "use client";
 
+import type { Translate } from "@/lib/i18n/translate";
+import { useT } from "@/lib/i18n/client";
 import { useTexture } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
@@ -223,7 +225,7 @@ export function StickyNote({
 }
 
 // Recorte de prensa: titular y columnas
-function makeClipping() {
+function makeClipping(t: Translate) {
   const canvas = document.createElement("canvas");
   canvas.width = 384;
   canvas.height = 256;
@@ -234,10 +236,10 @@ function makeClipping() {
     g.fillStyle = "#26231c";
     g.font = "bold 22px Georgia, serif";
     g.textAlign = "left";
-    g.fillText("VALVE NACE EN 1996", 18, 40);
+    g.fillText(t("VALVE NACE EN 1996"), 18, 40);
     g.font = "13px Georgia, serif";
-    g.fillText("Dos antiguos de Microsoft fundan", 18, 62);
-    g.fillText("una empresa de videojuegos.", 18, 80);
+    g.fillText(t("Dos antiguos de Microsoft fundan"), 18, 62);
+    g.fillText(t("una empresa de videojuegos."), 18, 80);
     for (let col = 0; col < 2; col += 1) {
       for (let i = 0; i < 9; i += 1) {
         const w = 120 + ((i * 37 + col * 19) % 50);
@@ -254,7 +256,8 @@ function makeClipping() {
 }
 
 export function Clipping() {
-  const map = useMemo(() => makeClipping(), []);
+  const t = useT();
+  const map = useMemo(() => makeClipping(t), [t]);
   useEffect(() => () => map.dispose(), [map]);
   return (
     <group>

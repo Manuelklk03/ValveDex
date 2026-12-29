@@ -62,6 +62,9 @@ import {
   getUniverseById,
 } from "@/features/universes/get-universes";
 import styles from "./page.module.css";
+import { getT } from "@/lib/i18n/server";
+import { translateDeep } from "@/lib/i18n/content";
+import { getGameYear } from "@/domain/game";
 
 // Next 16.4 avisa en desarrollo de que `params` se lee fuera de Suspense; la página se genera entera
 // en el build, así que se excluye de la validación de navegación instantánea
@@ -80,9 +83,11 @@ export async function generateMetadata({
 
   const entry = getEntryBySlug(entrySlug);
 
+  const t = await getT();
+
   return {
-    title: entry?.name ?? "Ficha no encontrada",
-    description: entry?.summary,
+    title: t(entry?.name ?? "Ficha no encontrada"),
+    description: entry && t(entry.summary),
   };
 }
 
@@ -96,6 +101,7 @@ export default async function EntryPage({
   if (!entry) {
     notFound();
   }
+  const t = await getT();
   const facts = getEntryFacts(entry);
 
   const section = getGameSectionById(entry.category);
@@ -231,12 +237,12 @@ export default async function EntryPage({
               <EntryTile
                 key={other.id}
                 href={hrefFor(other, teamId)}
-                name={other.name}
-                summary={getEntrySummaryForGame(other, first.game.id)}
+                name={t(other.name)}
+                summary={t(getEntrySummaryForGame(other, first.game.id))}
                 image={teamImage ?? getEntryThumbnail(other, first.game.id)}
                 isCapture={other.category === "maps"}
                 model={images?.models?.original}
-                facts={getEntryFacts(other).slice(0, 2)}
+                facts={translateDeep(t, getEntryFacts(other).slice(0, 2))}
                 world={Boolean(moreLook)}
               />
             );
@@ -244,7 +250,7 @@ export default async function EntryPage({
         </ul>
         <nav
           className={styles["entry-page__pager"]}
-          aria-label="Fichas anterior y siguiente"
+          aria-label={t("Fichas anterior y siguiente")}
         >
           {siblings.previous ? (
             <Link
@@ -252,7 +258,7 @@ export default async function EntryPage({
               className={styles["entry-page__pager-link"]}
               rel="prev"
             >
-              <span aria-hidden="true">←</span> {siblings.previous.name}
+              <span aria-hidden="true">←</span> {t(siblings.previous.name)}
             </Link>
           ) : (
             <span />
@@ -263,7 +269,7 @@ export default async function EntryPage({
               className={styles["entry-page__pager-link"]}
               rel="next"
             >
-              {siblings.next.name} <span aria-hidden="true">→</span>
+              {t(siblings.next.name)} <span aria-hidden="true">→</span>
             </Link>
           )}
         </nav>
@@ -275,7 +281,10 @@ export default async function EntryPage({
         aria-labelledby="more-title"
       >
         <h2 id="more-title" className={styles["entry-page__section-title"]}>
-          Más de {origin?.name ?? "Clases"} en {first.game.name}
+          {t("Más de {section} en {game}", {
+            section: t(origin?.name ?? "Clases"),
+            game: t(first.game.name),
+          })}
         </h2>
         {teams.length > 0 ? (
           <TeamSkinSwitch
@@ -340,7 +349,7 @@ export default async function EntryPage({
     <ul className={styles["entry-page__notes"]}>
       {entry.notes.map((note) => (
         <li key={note} className={styles["entry-page__note"]}>
-          {note}
+          {t(note)}
         </li>
       ))}
     </ul>
@@ -373,16 +382,20 @@ export default async function EntryPage({
                   href={`/universos/${universe.slug}/${game.slug}`}
                   className={styles["entry-page__game-link"]}
                 >
-                  {game.name}
+                  {t(game.name)}
                 </Link>{" "}
                 <span className={styles["entry-page__game-year"]}>
-                  ({getGameYearLabel(game)})
+                  (
+                  {game.status === "released"
+                    ? getGameYearLabel(game, t)
+                    : t("Cancelado en {year}", { year: getGameYear(game) })}
+                  )
                 </span>
               </div>
 
               {appearance.summary && (
                 <p className={styles["entry-page__game-summary"]}>
-                  {appearance.summary}
+                  {t(appearance.summary)}
                 </p>
               )}
 
@@ -392,7 +405,7 @@ export default async function EntryPage({
                   href={`?juego=${game.slug}`}
                   className={styles["entry-page__game-link"]}
                 >
-                  Ver su modelo en este juego ↑
+                  {t("Ver su modelo en este juego ↑")}
                 </Link>
               )}
             </li>
@@ -406,12 +419,14 @@ export default async function EntryPage({
     <ul className={styles["entry-page__related"]}>
       {relatedEntries.map(({ label, entry: related }) => (
         <li key={`${label}-${related.id}`}>
-          <span className={styles["entry-page__related-label"]}>{label}:</span>{" "}
+          <span className={styles["entry-page__related-label"]}>
+            {t(label)}:
+          </span>{" "}
           <Link
             href={`/fichas/${related.slug}`}
             className={styles["entry-page__related-link"]}
           >
-            {related.name}
+            {t(related.name)}
           </Link>
         </li>
       ))}
@@ -423,13 +438,13 @@ export default async function EntryPage({
       {entry.sources.map((source) => (
         <li key={source.url}>
           <a href={source.url} className={styles["entry-page__source-link"]}>
-            {source.title}
+            {t(source.title)}
           </a>
           {/* Decisión de Manuel: lo que viene de foros y comunidades se distingue a simple vista */}
           {source.kind === "community" && (
             <span className={styles["entry-page__source-kind"]}>
               {" "}
-              (comunidad)
+              {t("(comunidad)")}
             </span>
           )}
         </li>
@@ -454,7 +469,9 @@ export default async function EntryPage({
       {sourcesBody}
       {imageCredits.length > 0 && (
         <>
-          <h3 className={styles["entry-page__subsection-title"]}>Imágenes</h3>
+          <h3 className={styles["entry-page__subsection-title"]}>
+            {t("Imágenes")}
+          </h3>
           <ul className={styles["entry-page__sources"]}>
             {imageCredits.map((image) => (
               <li key={image.src}>
@@ -462,10 +479,10 @@ export default async function EntryPage({
                   href={image.source.url}
                   className={styles["entry-page__source-link"]}
                 >
-                  {image.source.title}
+                  {t(image.source.title)}
                 </a>
-                {image.credit && ` · ${image.credit}`}
-                {image.license && ` · ${image.license}`}
+                {image.credit && ` · ${t(image.credit)}`}
+                {image.license && ` · ${t(image.license)}`}
               </li>
             ))}
           </ul>
@@ -490,14 +507,16 @@ export default async function EntryPage({
               href={`/fichas/${entry.slug}/${level.mapFile}`}
               className={styles["entry-page__level-link"]}
             >
-              {level.title}
+              {level.detail?.name
+                ? t(level.detail.name)
+                : t("Nivel {n}", { n: level.order })}
             </Link>
             <span className={styles["entry-page__level-file"]}>
               {level.mapFile}
             </span>
             {level.detail && (
               <p className={styles["entry-page__level-summary"]}>
-                {level.detail.summary}
+                {t(level.detail.summary)}
               </p>
             )}
           </div>
@@ -517,17 +536,17 @@ export default async function EntryPage({
         <li key={image.src} className={styles["entry-page__ammo-box"]}>
           <Image
             src={image.src}
-            alt={image.alt}
+            alt={t(image.alt)}
             width={image.width}
             height={image.height}
             sizes="14rem"
             className={styles["entry-page__ammo-image"]}
           />
           <span>
-            {name}
+            {t(name)}
             {also && (
               <small className={styles["entry-page__ammo-note"]}>
-                También sirve
+                {t("También sirve")}
               </small>
             )}
           </span>
@@ -544,16 +563,16 @@ export default async function EntryPage({
           <figure>
             <Image
               src={image.src}
-              alt={image.alt}
+              alt={t(image.alt)}
               width={image.width}
               height={image.height}
               sizes="(min-width: 60rem) 24rem, 100vw"
               className={styles["entry-page__gallery-image"]}
             />
             <figcaption className={styles["entry-page__gallery-caption"]}>
-              {caption}
+              {t(caption)}
               <small className={styles["entry-page__ammo-note"]}>
-                {image.credit} · {image.license}
+                {t(image.credit ?? "")} · {t(image.license ?? "")}
               </small>
             </figcaption>
           </figure>
@@ -569,35 +588,35 @@ export default async function EntryPage({
       ? [
           {
             id: "niveles",
-            label: "Niveles del capítulo",
+            label: t("Niveles del capítulo"),
             count: levels.length,
             content: levelsBody,
           },
         ]
       : []),
     ...(ammo.length > 0
-      ? [{ id: "municion", label: "Munición", content: ammoBody }]
+      ? [{ id: "municion", label: t("Munición"), content: ammoBody }]
       : []),
     ...(meet
       ? [
           {
             id: "video",
-            label: "Vídeo",
+            label: t("Vídeo"),
             content: <VideoList youtube={[meet]} />,
           },
         ]
       : []),
     ...(gallery.length > 0
-      ? [{ id: "en-el-juego", label: "En el juego", content: galleryBody }]
+      ? [{ id: "en-el-juego", label: t("En el juego"), content: galleryBody }]
       : []),
     ...(plainFacts.length > 0 || difficulty
-      ? [{ id: "datos", label: "Datos", content: factsBody }]
+      ? [{ id: "datos", label: t("Datos"), content: factsBody }]
       : []),
     ...(notesBody
       ? [
           {
             id: "desarrollo",
-            label: "Desarrollo y curiosidades",
+            label: t("Desarrollo y curiosidades"),
             count: entry.notes?.length,
             content: notesBody,
           },
@@ -605,7 +624,7 @@ export default async function EntryPage({
       : []),
     {
       id: "apariciones",
-      label: "Aparece en",
+      label: t("Aparece en"),
       count: gameAppearances.length,
       content: appearancesBody,
     },
@@ -613,7 +632,7 @@ export default async function EntryPage({
       ? [
           {
             id: "relacionado",
-            label: "Relacionado",
+            label: t("Relacionado"),
             count: relatedEntries.length,
             content: relatedBody,
           },
@@ -621,7 +640,7 @@ export default async function EntryPage({
       : []),
     {
       id: "fuentes",
-      label: "Fuentes",
+      label: t("Fuentes"),
       count: entry.sources.length,
       content: worldSourcesBody,
     },
@@ -685,13 +704,16 @@ export default async function EntryPage({
 
       return (
         <EntryHero
-          name={entry.name}
-          summary={entry.summary}
-          sectionName={section?.name}
+          name={t(entry.name)}
+          summary={t(entry.summary)}
+          sectionName={section && t(section.name)}
           sectionId={section?.id}
           backdrop={heroImage?.src}
           gameIcon={first ? dossierArt[first.game.id]?.icons[0] : undefined}
-          specs={[{ label: "Registro", value: entry.id }, ...facts]}
+          specs={[
+            { label: t("Registro"), value: entry.id },
+            ...translateDeep(t, facts),
+          ]}
           breadcrumb={breadcrumb}
           media={
             shown?.appearance.images
@@ -709,21 +731,24 @@ export default async function EntryPage({
         game={at.game}
         look={look}
         compact
-        title={entry.name}
-        summary={entry.summary}
-        label={getGameSectionById(category, at.game.id)?.name ?? look.label}
+        title={t(entry.name)}
+        summary={t(entry.summary)}
+        label={t(getGameSectionById(category, at.game.id)?.name ?? look.label)}
         // Los datos clave de la ficha (ranura, munición, afiliación…) se ven desde el primer momento
-        specs={[{ label: "Registro", value: entry.id }, ...facts]}
+        specs={[
+          { label: t("Registro"), value: entry.id },
+          ...translateDeep(t, facts),
+        ]}
         breadcrumb={breadcrumb}
         aside={
           <EntryStage
             category={category}
             variant={look.variant}
-            plaque={
+            plaque={t(
               (bannerVoices[look.variant] ?? defaultBannerVoice).sections[
                 category
-              ]?.sign ?? defaultBannerVoice.sections[category].sign
-            }
+              ]?.sign ?? defaultBannerVoice.sections[category].sign,
+            )}
           >
             {at.appearance.images ? (
               heroMedia(at.appearance, at.game.id, {
@@ -745,7 +770,7 @@ export default async function EntryPage({
             ) : (
               // El icono del juego es el protagonista del juego, no de un arma o una criatura (sí vale para personajes, modos y equipos)
               <p className={stageStyles["entry-stage__empty"]}>
-                Sin imagen todavía
+                {t("Sin imagen todavía")}
               </p>
             )}
           </EntryStage>
@@ -767,7 +792,7 @@ export default async function EntryPage({
     return [
       {
         id: "miembros",
-        label: "Clases y personajes",
+        label: t("Clases y personajes"),
         count: members.length,
         content: <TeamRoster items={members} teamId={teamId} game={at.game} />,
       },

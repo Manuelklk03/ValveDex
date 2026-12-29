@@ -4,14 +4,20 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ValveHero } from "@/features/valve/components/valve-hero";
 import { ValveRooms } from "@/features/valve/components/valve-rooms";
 import { getValveRooms } from "@/features/valve/get-valve-rooms";
+import { getT } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Valve",
-  description:
-    "La empresa detrás de Half-Life y Steam: su historia, la plataforma, su hardware y las personas que la hicieron.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    title: t("Valve"),
+    description: t(
+      "La empresa detrás de Half-Life y Steam: su historia, la plataforma, su hardware y las personas que la hicieron.",
+    ),
+  };
+}
 
-export default function ValvePage() {
+export default async function ValvePage() {
+  const t = await getT();
   const rooms = getValveRooms();
 
   return (
@@ -24,7 +30,9 @@ export default function ValvePage() {
         }
         eyebrow="Valve"
         title="Valve"
-        intro="La empresa de Bellevue que hizo Half-Life, Team Fortress, Portal y Steam. Elige una sala."
+        intro={t(
+          "La empresa de Bellevue que hizo Half-Life, Team Fortress, Portal y Steam. Elige una sala.",
+        )}
       />
       <ValveRooms rooms={rooms} />
     </main>

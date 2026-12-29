@@ -6,15 +6,20 @@ import { universeArt, officialLogos } from "@/data/universe-art";
 import { getUniverseOverview } from "@/features/universes/get-universe-overview";
 import { getUniverses } from "@/features/universes/get-universes";
 import styles from "./page.module.css";
+import { getT } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Universos",
-  description: "Todas las sagas de Valve y los juegos que las forman.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    title: t("Universos"),
+    description: t("Todas las sagas de Valve y los juegos que las forman."),
+  };
+}
 
 // Lista de sagas para quien prefiere no usar el archivero 3D (o no puede: móvil flojo, lector de pantalla). El archivero vive en la
 // portada. Cada saga lleva sus cifras, la composición de su catálogo y una línea de tiempo con cada juego
-export default function UniversesPage() {
+export default async function UniversesPage() {
+  const t = await getT();
   const universes = getUniverses();
   const available = universes.filter((u) => u.status === "available");
 
@@ -22,23 +27,28 @@ export default function UniversesPage() {
     <main className={styles["universes-page"]}>
       <header className={styles["universes-page__header"]}>
         <p className={styles["universes-page__eyebrow"]}>
-          Archivo de Valve · {available.length} de {universes.length} sagas
-          abiertas
+          {t("Archivo de Valve · {open} de {total} sagas abiertas", {
+            open: available.length,
+            total: universes.length,
+          })}
         </p>
-        <h1 className={styles["universes-page__title"]}>Universos de Valve</h1>
+        <h1 className={styles["universes-page__title"]}>
+          {t("Universos de Valve")}
+        </h1>
         <p className={styles["universes-page__intro"]}>
-          Cada saga es un mundo con sus juegos, personajes y mapas. Entra en una
-          desde la lista o míralas todas en el archivero.
+          {t(
+            "Cada saga es un mundo con sus juegos, personajes y mapas. Entra en una desde la lista o míralas todas en el archivero.",
+          )}
         </p>
         <Link
           href="/?universo=archivo"
           className={styles["universes-page__map-link"]}
         >
-          Abrir el archivero
+          {t("Abrir el archivero")}
           <span aria-hidden="true"> →</span>
         </Link>
         <nav
-          aria-label="Ir a una saga"
+          aria-label={t("Ir a una saga")}
           className={styles["universes-page__index"]}
         >
           <ol className={styles["universes-page__index-list"]}>
@@ -56,7 +66,7 @@ export default function UniversesPage() {
                   <span aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>{" "}
-                  {universe.name}
+                  {t(universe.name)}
                 </a>
               </li>
             ))}
@@ -104,7 +114,7 @@ export default function UniversesPage() {
 
                 <div className={styles["universes-page__head"]}>
                   <p className={styles["universes-page__code"]}>
-                    Saga {String(universeIndex + 1).padStart(2, "0")}
+                    {t("Saga")} {String(universeIndex + 1).padStart(2, "0")}
                     {overview && (
                       <>
                         {" · "}
@@ -130,7 +140,7 @@ export default function UniversesPage() {
                         >
                           <Image
                             src={logo.lightSrc ?? logo.src}
-                            alt={universe.name}
+                            alt={t(universe.name)}
                             width={640}
                             height={Math.round(640 * logo.aspect)}
                             className={
@@ -141,11 +151,11 @@ export default function UniversesPage() {
                           />
                         </span>
                       ) : (
-                        universe.name
+                        t(universe.name)
                       )}
                     </h2>
                     <p className={styles["universes-page__summary"]}>
-                      {universe.description}
+                      {t(universe.description)}
                     </p>
                   </div>
                 </div>
@@ -154,15 +164,15 @@ export default function UniversesPage() {
                   <>
                     <dl className={styles["universes-page__stats"]}>
                       <div className={styles["universes-page__stat"]}>
-                        <dt>Juegos</dt>
+                        <dt>{t("Juegos")}</dt>
                         <dd>{overview.games.length}</dd>
                       </div>
                       <div className={styles["universes-page__stat"]}>
-                        <dt>Fichas</dt>
+                        <dt>{t("Fichas")}</dt>
                         <dd>{overview.entryCount}</dd>
                       </div>
                       <div className={styles["universes-page__stat"]}>
-                        <dt>Años</dt>
+                        <dt>{t("Años")}</dt>
                         <dd>
                           {overview.firstYear === overview.lastYear
                             ? overview.firstYear
@@ -173,7 +183,9 @@ export default function UniversesPage() {
 
                     <ul
                       className={styles["universes-page__categories"]}
-                      aria-label={`Contenido de ${universe.name}`}
+                      aria-label={t("Contenido de {name}", {
+                        name: t(universe.name),
+                      })}
                     >
                       {overview.categories.map((category) => (
                         <li
@@ -184,9 +196,14 @@ export default function UniversesPage() {
                             href={`/explorar?categoria=${category.category}&universo=${universe.id}`}
                             prefetch={false}
                             className={styles["universes-page__category-link"]}
-                            aria-label={`${category.value} ${category.label} de ${universe.name}`}
+                            aria-label={t("{n} {category} de {name}", {
+                              n: category.value,
+                              category: t(category.label),
+                              name: t(universe.name),
+                            })}
                           >
-                            <strong>{category.value}</strong> {category.label}
+                            <strong>{category.value}</strong>{" "}
+                            {t(category.label)}
                           </Link>
                         </li>
                       ))}
@@ -194,7 +211,9 @@ export default function UniversesPage() {
 
                     <ol
                       className={styles["universes-page__games"]}
-                      aria-label={`Juegos de ${universe.name} por año`}
+                      aria-label={t("Juegos de {name} por año", {
+                        name: t(universe.name),
+                      })}
                     >
                       {overview.games.map((game) => (
                         <li
@@ -236,11 +255,15 @@ export default function UniversesPage() {
                             <span
                               className={styles["universes-page__game-name"]}
                             >
-                              {game.name}
+                              {t(game.name)}
                             </span>
                             <span className={styles["universes-page__count"]}>
-                              {game.entryCount}{" "}
-                              {game.entryCount === 1 ? "ficha" : "fichas"}
+                              {t(
+                                game.entryCount === 1
+                                  ? "{n} ficha"
+                                  : "{n} fichas",
+                                { n: game.entryCount },
+                              )}
                             </span>
                           </Link>
                         </li>
@@ -252,18 +275,20 @@ export default function UniversesPage() {
                         href={`/universos/${universe.slug}`}
                         className={styles["universes-page__enter"]}
                       >
-                        Entrar en {universe.name}
+                        {t("Entrar en {name}", { name: t(universe.name) })}
                       </Link>
                       <Link
                         href={`/?universo=${universe.slug}`}
                         className={styles["universes-page__on-map"]}
                       >
-                        Ver en el archivero
+                        {t("Ver en el archivero")}
                       </Link>
                     </p>
                   </>
                 ) : (
-                  <p className={styles["universes-page__soon"]}>Próximamente</p>
+                  <p className={styles["universes-page__soon"]}>
+                    {t("Próximamente")}
+                  </p>
                 )}
               </li>
             );

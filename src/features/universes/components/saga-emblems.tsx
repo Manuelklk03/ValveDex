@@ -3,16 +3,21 @@ import Link from "@/components/ui/link";
 import { lineIcons } from "@/data/universe-art";
 import { universePalettes } from "@/data/universe-palettes";
 import { getUniverses } from "@/features/universes/get-universes";
+import { getT } from "@/lib/i18n/server";
 import styles from "./saga-emblems.module.css";
 
 // Entrada rápida a cada saga desde la portada: su emblema de un trazo teñido con el color de su marca
-export function SagaEmblems() {
+export async function SagaEmblems() {
+  const t = await getT();
   const sagas = getUniverses().filter(
     (universe) => universe.status === "available",
   );
 
   return (
-    <nav className={styles["saga-emblems"]} aria-label="Entrar en una saga">
+    <nav
+      className={styles["saga-emblems"]}
+      aria-label={t("Entrar en una saga")}
+    >
       <ul className={styles["saga-emblems__list"]}>
         {sagas.map((universe) => {
           const emblem =
@@ -38,7 +43,7 @@ export function SagaEmblems() {
                   aria-hidden="true"
                 />
                 <span className={styles["saga-emblems__name"]}>
-                  {universe.name}
+                  {t(universe.name)}
                 </span>
               </Link>
             </li>

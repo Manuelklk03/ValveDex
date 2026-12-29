@@ -6,6 +6,8 @@ import Link from "@/components/ui/link";
 import type { ReactNode } from "react";
 import { useTeam } from "@/components/ui/team-scope";
 import { useHoverFocus } from "@/components/ui/use-hover-focus";
+import { localizeNumbers } from "@/features/catalog/get-entry-facts";
+import { useLocale, useT } from "@/lib/i18n/client";
 import styles from "./entry-tile.module.css";
 
 // El modelo 3D se descarga la primera vez que se activa una ficha; después, solo gira mientras está activa
@@ -61,6 +63,8 @@ export function EntryTile({
 }: EntryTileProps) {
   const { active, everActive, reduceMotion, handlers } = useHoverFocus();
   const team = useTeam()?.team;
+  const t = useT();
+  const locale = useLocale();
   const shownImage = (team && teamImages?.[team.id]) || image;
   // Un solo lienzo WebGL activo a la vez: se desmonta al soltar la ficha
   const showModel = Boolean(model) && active && everActive;
@@ -105,7 +109,7 @@ export function EntryTile({
         )}
         {!shownImage && !fallbackIcon && !model && (
           <span className={styles["entry-tile__plate"]}>
-            {getInitials(name)}
+            {getInitials(t(name))}
           </span>
         )}
         {showModel && model && (
@@ -119,22 +123,23 @@ export function EntryTile({
       <div className={styles["entry-tile__body"]}>
         <h2 className={styles["entry-tile__title"]}>
           <Link href={href} className={styles["entry-tile__link"]}>
-            {name}
+            {t(name)}
           </Link>
         </h2>
         {facts.length > 0 && (
           <ul className={styles["entry-tile__facts"]}>
             {facts.map((fact) => (
               <li key={fact.label} className={styles["entry-tile__fact"]}>
-                <span>{fact.label}</span> {fact.value}
+                <span>{t(fact.label)}</span>{" "}
+                {localizeNumbers(t(fact.value), locale)}
               </li>
             ))}
           </ul>
         )}
-        <p className={styles["entry-tile__summary"]}>{summary}</p>
+        <p className={styles["entry-tile__summary"]}>{t(summary)}</p>
         {children}
         <span className={styles["entry-tile__open"]} aria-hidden="true">
-          Abrir ficha →
+          {t("Abrir ficha →")}
         </span>
       </div>
     </li>

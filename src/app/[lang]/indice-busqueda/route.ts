@@ -1,4 +1,5 @@
-import { createTranslator, isLocale, locales } from "@/lib/i18n/translate";
+import { isLocale, locales } from "@/lib/i18n/translate";
+import { createContentTranslator } from "@/lib/i18n/content";
 import { buildSearchIndex } from "@/features/search/search-index";
 
 // Para qué sirve: el buscador (Ctrl+K) descarga este JSON la primera vez que se abre, en lugar de llevar
@@ -13,13 +14,7 @@ export async function GET(
   { params }: RouteContext<"/[lang]/indice-busqueda">,
 ) {
   const { lang } = await params;
-  const t = createTranslator(isLocale(lang) ? lang : "es");
+  const t = createContentTranslator(isLocale(lang) ? lang : "es");
 
-  return Response.json(
-    buildSearchIndex().map((item) => ({
-      ...item,
-      name: t(item.name),
-      detail: t(item.detail),
-    })),
-  );
+  return Response.json(buildSearchIndex(t));
 }

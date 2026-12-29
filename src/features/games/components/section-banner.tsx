@@ -5,6 +5,7 @@ import type { BannerSection } from "@/data/section-banner-voices";
 import type { LineIcon } from "@/data/universe-art";
 import type { BannerTone } from "@/domain/theme";
 import type { MediaAsset } from "@/domain/media-asset";
+import { getT } from "@/lib/i18n/server";
 import styles from "./section-banner.module.css";
 
 type SectionBannerProps = {
@@ -55,7 +56,7 @@ const compositions: Record<BannerSection, BannerSection> = {
 // Cabecera baja de un apartado de un mundo: no repite el arte del hub, sino que monta una pieza de su sala con los
 // objetos reales del apartado. La composición depende del apartado y el vocabulario, el material y el detalle, del
 // juego. Es un componente de servidor, sin JavaScript
-export function SectionBanner({
+export async function SectionBanner({
   sectionId,
   title,
   summary,
@@ -68,6 +69,7 @@ export function SectionBanner({
   variant,
   backdrop,
 }: SectionBannerProps) {
+  const t = await getT();
   const voice = (variant && bannerVoices[variant]) || defaultBannerVoice;
   const room =
     voice.sections[sectionId] ?? defaultBannerVoice.sections[sectionId];
@@ -100,7 +102,7 @@ export function SectionBanner({
         <div className={styles["section-banner__text"]}>
           <div className={styles["section-banner__crumbs"]}>{breadcrumb}</div>
           <p className={styles["section-banner__label"]}>
-            {label} · {voice.roomWord} {roomNumbers[sectionId]}
+            {t(label)} · {t(voice.roomWord)} {roomNumbers[sectionId]}
           </p>
           <h1 id={titleId} className={styles["section-banner__title"]}>
             {title}
@@ -116,7 +118,7 @@ export function SectionBanner({
               style={{ maskImage: `url(${glyph.src})` }}
             />
           )}
-          <span className={styles["section-banner__sign"]}>{room.sign}</span>
+          <span className={styles["section-banner__sign"]}>{t(room.sign)}</span>
           <ul className={styles["section-banner__pieces"]}>
             {shown.map((image, index) => (
               <li key={image.src} className={styles["section-banner__piece"]}>
@@ -135,7 +137,7 @@ export function SectionBanner({
               </li>
             ))}
           </ul>
-          <span className={styles["section-banner__note"]}>{room.note}</span>
+          <span className={styles["section-banner__note"]}>{t(room.note)}</span>
         </div>
       </div>
     </section>

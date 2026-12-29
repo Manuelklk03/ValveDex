@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, type CSSProperties, type ReactNode } from "react";
 import type { Team } from "@/domain/team";
 import styles from "./team-skin-switch.module.css";
+import { useT } from "@/lib/i18n/client";
 
 type TeamSkinSwitchProps = {
   teams: Team[];
@@ -26,6 +27,7 @@ function Switch({
   options = true,
   chosen,
 }: TeamSkinSwitchProps & { chosen: string | null }) {
+  const t = useT();
   const current = teams.find((team) => team.id === chosen) ?? teams[0];
 
   if (!options) return variants[current.id];
@@ -36,7 +38,7 @@ function Switch({
       <div
         className={styles["team-skin__options"]}
         role="group"
-        aria-label="Color de equipo"
+        aria-label={t("Color de equipo")}
       >
         {teams.map((team) => (
           <button
@@ -47,7 +49,7 @@ function Switch({
             aria-pressed={team.id === current.id}
             onClick={() => choose(team.id)}
           >
-            {team.name}
+            {t(team.name)}
           </button>
         ))}
       </div>

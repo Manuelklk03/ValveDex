@@ -1,5 +1,6 @@
 import Link from "@/components/ui/link";
 import styles from "./breadcrumb.module.css";
+import { getT } from "@/lib/i18n/server";
 
 export type BreadcrumbItem = {
   label: string;
@@ -13,9 +14,10 @@ type BreadcrumbProps = {
 };
 
 // Ruta de navegación: siempre en el mismo sitio; el último elemento es la página actual
-export function Breadcrumb({ items, mapHref }: BreadcrumbProps) {
+export async function Breadcrumb({ items, mapHref }: BreadcrumbProps) {
+  const t = await getT();
   return (
-    <nav aria-label="Ruta de navegación" className={styles["breadcrumb"]}>
+    <nav aria-label={t("Ruta de navegación")} className={styles["breadcrumb"]}>
       <ol className={styles["breadcrumb__list"]}>
         {items.map((item, index) => {
           const isCurrent = index === items.length - 1;
@@ -26,14 +28,14 @@ export function Breadcrumb({ items, mapHref }: BreadcrumbProps) {
             >
               {item.href && !isCurrent ? (
                 <Link href={item.href} className={styles["breadcrumb__link"]}>
-                  {item.label}
+                  {t(item.label)}
                 </Link>
               ) : (
                 <span
                   className={styles["breadcrumb__current"]}
                   aria-current={isCurrent ? "page" : undefined}
                 >
-                  {item.label}
+                  {t(item.label)}
                 </span>
               )}
             </li>
@@ -43,7 +45,7 @@ export function Breadcrumb({ items, mapHref }: BreadcrumbProps) {
       {mapHref && (
         <Link href={mapHref} className={styles["breadcrumb__map"]}>
           <span aria-hidden="true">← </span>
-          Volver al archivero
+          {t("Volver al archivero")}
         </Link>
       )}
     </nav>

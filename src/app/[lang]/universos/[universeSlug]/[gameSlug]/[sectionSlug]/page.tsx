@@ -56,6 +56,9 @@ import {
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import worldTheme from "@/features/games/world-theme.module.css";
 import styles from "./page.module.css";
+import { getT, localize } from "@/lib/i18n/server";
+import { translateDeep } from "@/lib/i18n/content";
+import { getGameYear } from "@/domain/game";
 
 function hasSectionContent(gameId: string, section: GameSection): boolean {
   return isEntryCategory(section.id)
@@ -119,11 +122,13 @@ export async function generateMetadata({
   const { universeSlug, gameSlug, sectionSlug } = await params;
   const data = getSectionPageData(universeSlug, gameSlug, sectionSlug);
 
+  const t = await getT();
+
   return {
     title: data
-      ? `${data.section.name} · ${data.game.name}`
-      : "Apartado no encontrado",
-    description: data?.section.description,
+      ? `${t(data.section.name)} · ${t(data.game.name)}`
+      : t("Apartado no encontrado"),
+    description: data && t(data.section.description),
   };
 }
 
@@ -166,6 +171,7 @@ export default async function SectionPage({
   }
 
   const { universe, game, section } = data;
+  const t = await getT();
   // Los juegos de Half-Life con dossier mantienen su mundo dentro del apartado: cabecera del juego y piezas sin tarjeta
   const theme = resolveTheme({
     universeId: universe.id,
@@ -239,8 +245,8 @@ export default async function SectionPage({
       <EntryTile
         key={entry.id}
         href={entryHref(entry)}
-        name={entry.name}
-        summary={getEntrySummaryForGame(entry, game.id)}
+        name={t(entry.name)}
+        summary={t(getEntrySummaryForGame(entry, game.id))}
         image={getEntryThumbnail(entry, game.id)}
         fallbackIcon={
           section.id === "characters" ||
@@ -252,7 +258,7 @@ export default async function SectionPage({
         teamImages={isRival ? rivalImages : images?.teams}
         isCapture={section.id === "maps"}
         model={images?.models?.original}
-        facts={getTileFacts(entry)}
+        facts={translateDeep(t, getTileFacts(entry))}
         teams={visibleTeams?.join(" ")}
         world={Boolean(look)}
       >
@@ -262,12 +268,15 @@ export default async function SectionPage({
   }
 
   const specs = [
-    { label: "Juego", value: game.name },
+    { label: t("Juego"), value: t(game.name) },
     {
-      label: "Contenido",
+      label: t("Contenido"),
       value:
         data.kind === "lore" ? (
-          `${data.lore.paragraphs.length} ${data.lore.paragraphs.length === 1 ? "párrafo" : "párrafos"}`
+          t(
+            data.lore.paragraphs.length === 1 ? "{n} párrafo" : "{n} párrafos",
+            { n: data.lore.paragraphs.length },
+          )
         ) : (
           <TeamEntryCount
             total={items.length}
@@ -316,10 +325,12 @@ export default async function SectionPage({
               section.id
             ]
           }
-          title={section.name}
-          summary={section.description}
-          label={game.name}
-          count={`${items.length} ${items.length === 1 ? "ficha" : "fichas"}`}
+          title={t(section.name)}
+          summary={t(section.description)}
+          label={t(game.name)}
+          count={t(items.length === 1 ? "{n} ficha" : "{n} fichas", {
+            n: items.length,
+          })}
           breadcrumb={breadcrumb}
           tone={theme.banner}
           variant={look.variant}
@@ -335,9 +346,9 @@ export default async function SectionPage({
           look={look}
           compact
           backdrop={backdrop}
-          title={section.name}
-          summary={section.description}
-          label={game.name}
+          title={t(section.name)}
+          summary={t(section.description)}
+          label={t(game.name)}
           specs={specs}
           breadcrumb={breadcrumb}
         />
@@ -348,8 +359,8 @@ export default async function SectionPage({
         >
           <GameHero
             compact
-            name={section.name}
-            summary={section.description}
+            name={t(section.name)}
+            summary={t(section.description)}
             art={backdrop ? { backdrop, icons: [] } : undefined}
             specs={specs}
             breadcrumb={breadcrumb}
@@ -360,7 +371,7 @@ export default async function SectionPage({
       <div className={styles["section-page__content"]}>
         {/* El selector solo tiene sentido si alguna ficha de esta página depende del equipo (no en el lore, mapas ni armas) */}
         {items.some((item) => item.teams?.length) && (
-          <TeamPicker leaders={getTeamLeaders(game.id)} />
+          <TeamPicker leaders={await localize(getTeamLeaders(game.id))} />
         )}
 
         {data.kind === "lore" && (
@@ -385,8 +396,10 @@ export default async function SectionPage({
                 <details className={styles["section-page__spoilers"]}>
                   <summary className={styles["section-page__spoilers-toggle"]}>
                     {look
-                      ? "Material clasificado, contiene spoilers: desclasificar el resto de la historia"
-                      : "Contiene spoilers: mostrar el resto de la historia"}
+                      ? t(
+                          "Material clasificado, contiene spoilers: desclasificar el resto de la historia",
+                        )
+                      : t("Contiene spoilers: mostrar el resto de la historia")}
                   </summary>
                   {data.lore.paragraphs
                     .filter((paragraph) => paragraph.spoiler)
@@ -400,7 +413,7 @@ export default async function SectionPage({
                 </details>
               )}
               <p className={styles["section-page__sources"]}>
-                Fuente:{" "}
+                {t("Fuente:")}{" "}
                 {data.lore.sources.map((source, index) => (
                   <span key={source.url}>
                     {index > 0 && ", "}
@@ -408,7 +421,7 @@ export default async function SectionPage({
                       href={source.url}
                       className={styles["section-page__source-link"]}
                     >
-                      {source.title}
+                      {t(source.title)}
                     </a>
                   </span>
                 ))}
@@ -416,35 +429,39 @@ export default async function SectionPage({
             </article>
             <aside
               className={styles["section-page__lore-card"]}
-              aria-label={`Ficha de ${game.name}`}
+              aria-label={t("Ficha de {name}", { name: t(game.name) })}
             >
               <h2 className={styles["section-page__lore-card-title"]}>
-                Ficha del juego
+                {t("Ficha del juego")}
               </h2>
               <dl className={styles["section-page__lore-card-facts"]}>
                 <div>
-                  <dt>Juego</dt>
-                  <dd>{game.name}</dd>
+                  <dt>{t("Juego")}</dt>
+                  <dd>{t(game.name)}</dd>
                 </div>
                 <div>
-                  <dt>Año</dt>
-                  <dd>{getGameYearLabel(game)}</dd>
+                  <dt>{t("Año")}</dt>
+                  <dd>
+                    {game.status === "released"
+                      ? getGameYearLabel(game, t)
+                      : t("Cancelado en {year}", { year: getGameYear(game) })}
+                  </dd>
                 </div>
                 <div>
-                  <dt>Desarrollo</dt>
-                  <dd>{game.developer}</dd>
+                  <dt>{t("Desarrollo")}</dt>
+                  <dd>{t(game.developer)}</dd>
                 </div>
                 {stage && (
                   <div>
-                    <dt>Motor</dt>
-                    <dd>{stage.name}</dd>
+                    <dt>{t("Motor")}</dt>
+                    <dd>{t(stage.name)}</dd>
                   </div>
                 )}
               </dl>
               {otherSections.length > 0 && (
-                <nav aria-label="Otros apartados del juego">
+                <nav aria-label={t("Otros apartados del juego")}>
                   <p className={styles["section-page__lore-card-title"]}>
-                    Seguir leyendo
+                    {t("Seguir leyendo")}
                   </p>
                   <ul className={styles["section-page__lore-card-links"]}>
                     {otherSections.map((other) => (
@@ -452,7 +469,7 @@ export default async function SectionPage({
                         <Link
                           href={`/universos/${universe.slug}/${game.slug}/${other.slug}`}
                         >
-                          {other.name}
+                          {t(other.name)}
                         </Link>
                       </li>
                     ))}
@@ -466,7 +483,7 @@ export default async function SectionPage({
         {data.kind === "entries" &&
           (data.entries.length === 0 ? (
             <p className={styles["section-page__empty"]}>
-              Todavía no hay fichas en este apartado.
+              {t("Todavía no hay fichas en este apartado.")}
             </p>
           ) : presentation === "chapter-register" ? (
             // Registro de incidentes por capítulos en lugar de la rejilla de tarjetas (src/data/section-presentations.ts)
@@ -476,9 +493,9 @@ export default async function SectionPage({
                   ? [
                       {
                         id: entry.id,
-                        name: entry.name,
+                        name: t(entry.name),
                         href: entryHref(entry),
-                        summary: getEntrySummaryForGame(entry, game.id),
+                        summary: t(getEntrySummaryForGame(entry, game.id)),
                         chapter: entry.details.chapter,
                         mapFiles: entry.details.mapFiles,
                         image: getEntryThumbnail(entry, game.id),
@@ -495,9 +512,9 @@ export default async function SectionPage({
                   ? [
                       {
                         id: entry.id,
-                        name: entry.name,
+                        name: t(entry.name),
                         href: entryHref(entry),
-                        summary: getEntrySummaryForGame(entry, game.id),
+                        summary: t(getEntrySummaryForGame(entry, game.id)),
                         mapFiles: entry.details.mapFiles,
                       },
                     ]
@@ -516,7 +533,7 @@ export default async function SectionPage({
                   id={`group-${group}`}
                   className={styles["section-page__group-title"]}
                 >
-                  {titles[group]}
+                  {t(titles[group])}
                 </h2>
                 <ul className={styles["section-page__entries"]}>
                   {groupItems.map(renderTile)}
@@ -540,7 +557,7 @@ export default async function SectionPage({
               id="multiplayer-maps"
               className={styles["section-page__group-title"]}
             >
-              Multijugador
+              {t("Multijugador")}
             </h2>
             {/* Rejilla compacta: pueden ser cientos y sus miniaturas son pequeñas */}
             <ul className={styles["section-page__maps"]}>
@@ -563,12 +580,12 @@ export default async function SectionPage({
                           />
                         ) : (
                           <span className={styles["section-page__map-missing"]}>
-                            Sin imagen
+                            {t("Sin imagen")}
                           </span>
                         )}
                       </span>
                       <span className={styles["section-page__map-name"]}>
-                        {entry.name}
+                        {t(entry.name)}
                       </span>
                       {entry.category === "maps" && (
                         <span className={styles["section-page__map-file"]}>

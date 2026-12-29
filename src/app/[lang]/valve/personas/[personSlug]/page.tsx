@@ -19,6 +19,7 @@ import {
   getMilestonesMentioning,
 } from "@/features/valve/get-valve-links";
 import styles from "../../valve-page.module.css";
+import { getT } from "@/lib/i18n/server";
 
 // Next 16.4 avisa en desarrollo de que `params` se lee fuera de Suspense; la página se genera entera
 // en el build, así que se excluye de la validación de navegación instantánea
@@ -36,9 +37,10 @@ export async function generateMetadata({
   const { personSlug } = await params;
 
   const person = getValvePersonBySlug(personSlug);
+  const t = await getT();
   return {
-    title: person?.name ?? "Persona no encontrada",
-    description: person?.summary ?? "Descripción no encontrada",
+    title: person?.name ?? t("Persona no encontrada"),
+    description: t(person?.summary ?? "Descripción no encontrada"),
   };
 }
 
@@ -51,6 +53,7 @@ export default async function ValvePersonPage({
 
   if (!person) return notFound();
 
+  const t = await getT();
   const milestones = getMilestonesMentioning(person.name);
   const credits = getEntryCreditsFor(person.name);
   const roles = (["Diseño", "Voz"] as const)
@@ -77,27 +80,27 @@ export default async function ValvePersonPage({
             ]}
           />
         }
-        eyebrow={`${person.role} · ${personAreaLabels[getPersonArea(person)]}`}
+        eyebrow={`${t(person.role)} · ${t(personAreaLabels[getPersonArea(person)])}`}
         title={person.name}
-        intro={person.summary}
+        intro={t(person.summary)}
         media={
           person.image ? (
             <figure className={styles["valve-page__portrait"]}>
               <Image
                 src={person.image.src}
-                alt={person.image.alt}
+                alt={t(person.image.alt)}
                 width={person.image.width}
                 height={person.image.height}
                 priority
                 className={styles["valve-page__portrait-image"]}
               />
               <figcaption className={styles["valve-page__portrait-credit"]}>
-                Foto:{" "}
+                {t("Foto:")}{" "}
                 <a
                   href={person.image.source.url}
                   className={styles["valve-page__source-link"]}
                 >
-                  {person.image.credit}
+                  {t(person.image.credit ?? "")}
                 </a>
                 {person.image.license && (
                   <>
@@ -107,10 +110,10 @@ export default async function ValvePersonPage({
                         href={person.image.licenseUrl}
                         className={styles["valve-page__source-link"]}
                       >
-                        {person.image.license}
+                        {t(person.image.license)}
                       </a>
                     ) : (
-                      person.image.license
+                      t(person.image.license)
                     )}
                   </>
                 )}
@@ -140,7 +143,7 @@ export default async function ValvePersonPage({
               id="history-title"
               className={styles["valve-page__section-title"]}
             >
-              En la historia de Valve
+              {t("En la historia de Valve")}
             </h2>
             <ul className={styles["valve-page__related"]}>
               {milestones.map((milestone) => (
@@ -156,10 +159,10 @@ export default async function ValvePersonPage({
                       href="/valve/historia"
                       className={styles["valve-page__related-link"]}
                     >
-                      {milestone.title}
+                      {t(milestone.title)}
                     </Link>
                     <p className={styles["valve-page__related-text"]}>
-                      {milestone.description}
+                      {t(milestone.description)}
                     </p>
                   </div>
                 </li>
@@ -177,12 +180,12 @@ export default async function ValvePersonPage({
               id="credits-title"
               className={styles["valve-page__section-title"]}
             >
-              Fichas donde figura
+              {t("Fichas donde figura")}
             </h2>
             {roles.map((group) => (
               <div key={group.role} className={styles["valve-page__credits"]}>
                 <p className={styles["valve-page__credits-role"]}>
-                  {group.role} · {group.entries.length}
+                  {t(group.role)} · {group.entries.length}
                 </p>
                 <div className={styles["valve-page__cards"]}>
                   {group.entries.map((entry) => (
@@ -201,7 +204,7 @@ export default async function ValvePersonPage({
             id="sources-title"
             className={styles["valve-page__section-title"]}
           >
-            Fuentes
+            {t("Fuentes")}
           </h2>
           <ul className={styles["valve-page__sources"]}>
             {person.sources.map((source) => (
@@ -210,14 +213,14 @@ export default async function ValvePersonPage({
                   href={source.url}
                   className={styles["valve-page__source-link"]}
                 >
-                  {source.title}
+                  {t(source.title)}
                 </a>
               </li>
             ))}
           </ul>
         </section>
         <nav
-          aria-label="Otras personas"
+          aria-label={t("Otras personas")}
           className={styles["valve-page__pager"]}
         >
           {[neighbour(-1), neighbour(1)].map((other, i) => (

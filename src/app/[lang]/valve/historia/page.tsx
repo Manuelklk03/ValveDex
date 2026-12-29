@@ -11,13 +11,18 @@ import {
 } from "@/features/valve/get-valve-links";
 import { HistoryLine } from "@/features/valve/components/history-line";
 import { ValveHero } from "@/features/valve/components/valve-hero";
+import { getT, localize } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Historia de Valve",
-  description: "Cronología de Valve, desde su fundación en 1996",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    title: t("Historia de Valve"),
+    description: t("Cronología de Valve, desde su fundación en 1996"),
+  };
+}
 
-export default function ValveHistoryPage() {
+export default async function ValveHistoryPage() {
+  const t = await getT();
   // Imagen de cada dispositivo y persona, por la ruta de su página
   const pictures = new Map(
     [
@@ -58,10 +63,10 @@ export default function ValveHistoryPage() {
           />
         }
         eyebrow="Valve"
-        title="Historia de Valve"
-        intro="Los momentos clave de Valve, desde su fundación en 1996"
+        title={t("Historia de Valve")}
+        intro={t("Los momentos clave de Valve, desde su fundación en 1996")}
       />
-      <HistoryLine milestones={milestones} />
+      <HistoryLine milestones={await localize(milestones)} />
     </main>
   );
 }

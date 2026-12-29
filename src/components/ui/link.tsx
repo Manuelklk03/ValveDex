@@ -13,7 +13,14 @@ export default function Link({
   const locale = useLocale();
   return (
     <NextLink
-      href={typeof href === "string" ? localePath(locale, href) : href}
+      href={
+        typeof href === "string"
+          ? localePath(locale, href)
+          : {
+              ...href,
+              pathname: href.pathname && localePath(locale, href.pathname),
+            }
+      }
       {...props}
     />
   );

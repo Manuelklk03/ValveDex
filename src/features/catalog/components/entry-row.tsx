@@ -1,6 +1,7 @@
 import Link from "@/components/ui/link";
 import type { Entry } from "@/domain/entry";
 import { EntryCard } from "./entry-card";
+import { getT } from "@/lib/i18n/server";
 import styles from "./entry-row.module.css";
 
 type EntryRowProps = {
@@ -13,7 +14,7 @@ type EntryRowProps = {
   total?: number;
 };
 
-export function EntryRow({
+export async function EntryRow({
   id,
   index,
   title,
@@ -22,6 +23,7 @@ export function EntryRow({
   total = entries.length,
 }: EntryRowProps) {
   const titleId = `${id}-title`;
+  const t = await getT();
 
   return (
     <section
@@ -34,13 +36,17 @@ export function EntryRow({
           {String(index).padStart(2, "0")}
         </span>
         <h2 id={titleId} className={styles["entry-row__title"]}>
-          {title}
+          {t(title)}
         </h2>
         <span className={styles["entry-row__count"]}>
-          {total} {total === 1 ? "ficha" : "fichas"}
+          {t(total === 1 ? "{n} ficha" : "{n} fichas", { n: total })}
         </span>
         <Link href={href} className={styles["entry-row__more"]}>
-          Ver todo<span className="sr-only"> en {title}</span>
+          {t("Ver todo")}
+          <span className="sr-only">
+            {" "}
+            {t("en {title}", { title: t(title) })}
+          </span>
         </Link>
       </div>
       <ul className={styles["entry-row__list"]}>

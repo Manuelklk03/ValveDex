@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { getT } from "@/lib/i18n/server";
 import styles from "./entry-expediente.module.css";
 
 export type ExpedienteSection = {
@@ -17,14 +18,19 @@ type EntryExpedienteProps = {
 
 // Cuerpo de una ficha: un índice que salta a cada sección y todas las secciones siempre visibles, una tras otra.
 // Nada se esconde tras botones: lo que la ficha sabe está en la página
-export function EntryExpediente({ sections, variant }: EntryExpedienteProps) {
+export async function EntryExpediente({
+  sections,
+  variant,
+}: EntryExpedienteProps) {
+  const t = await getT();
+
   return (
     <div className={styles["expediente"]} data-variant={variant}>
       <nav
         className={styles["expediente__index"]}
-        aria-label="Secciones de la ficha"
+        aria-label={t("Secciones de la ficha")}
       >
-        <p className={styles["expediente__index-title"]}>Expediente</p>
+        <p className={styles["expediente__index-title"]}>{t("Expediente")}</p>
         <ol className={styles["expediente__index-list"]}>
           {sections.map((section) => (
             <li key={section.id}>
@@ -32,7 +38,7 @@ export function EntryExpediente({ sections, variant }: EntryExpedienteProps) {
                 href={`#${section.id}`}
                 className={styles["expediente__index-link"]}
               >
-                {section.label}
+                {t(section.label)}
                 {section.count !== undefined && (
                   <span className={styles["expediente__count"]}>
                     {section.count}
@@ -56,7 +62,7 @@ export function EntryExpediente({ sections, variant }: EntryExpedienteProps) {
               id={`${section.id}-title`}
               className={styles["expediente__title"]}
             >
-              {section.label}
+              {t(section.label)}
             </h2>
             {section.content}
           </section>

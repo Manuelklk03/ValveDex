@@ -3,7 +3,7 @@ import catalog from "@/i18n/en/ui-catalog.json";
 import games from "@/i18n/en/ui-games.json";
 import pages from "@/i18n/en/ui-pages.json";
 
-const english: Record<string, string> = {
+export const english: Record<string, string> = {
   ...ui,
   ...pages,
   ...games,

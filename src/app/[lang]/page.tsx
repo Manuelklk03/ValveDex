@@ -17,6 +17,7 @@ import { getValvePeople } from "@/features/valve/get-valve-people";
 import { getValveRooms } from "@/features/valve/get-valve-rooms";
 import { findMentions, getMentionTerms } from "@/features/valve/valve-mentions";
 import styles from "./page.module.css";
+import { getT, localize } from "@/lib/i18n/server";
 
 // Imagen del retablo de la parada Personal: si el archivo está en public/images/people, se usa tal cual; si no, la escena
 // dibuja su propia versión
@@ -30,7 +31,8 @@ const PORTRAIT_FILES = [
 
 // La portada es el propio mundo de Valve (ver docs/world-journey-plan.md): una sola escena que se recorre con el scroll
 // y, al llegar al final, la página termina; no hay contenido debajo
-export default function HomePage() {
+export default async function HomePage() {
+  const t = await getT();
   const universes = getUniverses();
   const portraitFile = PORTRAIT_FILES.find((name) =>
     existsSync(path.join(process.cwd(), "public", "images", "people", name)),
@@ -41,18 +43,18 @@ export default function HomePage() {
     // Solo se buscan nombres en lo que el pergamino escribe (el título), para que cada tarjeta tenga su texto
     return {
       year: String(milestone.year),
-      text: milestone.title,
+      text: t(milestone.title),
       mentions: findMentions(milestone.title, terms),
     };
   });
   const stats = [
-    { label: "Sagas", value: universes.length },
+    { label: t("Sagas"), value: universes.length },
     {
-      label: "Juegos",
+      label: t("Juegos"),
       value: universes.flatMap((u) => getOfficialGamesByUniverse(u.id)).length,
     },
-    { label: "Fichas", value: getEntries().length },
-    { label: "Apartados por juego", value: getGameSections().length },
+    { label: t("Fichas"), value: getEntries().length },
+    { label: t("Apartados por juego"), value: getGameSections().length },
   ];
 
   return (
@@ -60,19 +62,19 @@ export default function HomePage() {
       <ValveStation
         eras={getSteamEras().map((era) => ({
           id: era.id,
-          name: era.name,
+          name: t(era.name),
           years: era.yearTo
             ? `${era.yearFrom}–${era.yearTo}`
-            : `${era.yearFrom}–hoy`,
-          summary: era.summary,
+            : `${era.yearFrom}–${t("hoy")}`,
+          summary: t(era.summary),
         }))}
-        rooms={getValveRooms()}
+        rooms={await localize(getValveRooms())}
         history={history}
         portraitSrc={portraitFile && `/images/people/${portraitFile}`}
         people={getValvePeople().map((person) => ({
           name: person.name,
           slug: person.slug,
-          role: person.role,
+          role: t(person.role),
           photo: person.image?.src,
         }))}
         universes={universes.flatMap((universe) => {
@@ -83,7 +85,7 @@ export default function HomePage() {
                 {
                   id: universe.id,
                   slug: universe.slug,
-                  name: universe.name,
+                  name: t(universe.name),
                   accent: universeArt[universe.id].accent,
                   emblem: emblem.src,
                   logo: officialLogos[universe.id] && {
@@ -95,7 +97,7 @@ export default function HomePage() {
                   games: getOfficialGamesByUniverse(universe.id).map(
                     (game) => ({
                       id: game.id,
-                      name: game.name,
+                      name: t(game.name),
                       year: String(getGameYear(game)),
                       href: `/universos/${universe.slug}/${game.slug}`,
                       cover: getGameCover(game.id)?.src,

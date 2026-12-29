@@ -13,6 +13,8 @@ import type {
 } from "@/features/games/get-section-entries";
 import { BuildingList } from "./building-list";
 import { EntryTile } from "./entry-tile";
+import { getT } from "@/lib/i18n/server";
+import { translateDeep } from "@/lib/i18n/content";
 import styles from "./team-roster.module.css";
 
 const groupNames: Record<SectionGroup, string> = {
@@ -31,7 +33,8 @@ type TeamRosterProps = {
 };
 
 // Miembros de un equipo, cada uno con la imagen de ese equipo; el enlace recuerda con qué color se abrió
-export function TeamRoster({ items, teamId, game }: TeamRosterProps) {
+export async function TeamRoster({ items, teamId, game }: TeamRosterProps) {
+  const t = await getT();
   const groups = [...new Set(items.map((item) => item.group))];
 
   return (
@@ -39,7 +42,7 @@ export function TeamRoster({ items, teamId, game }: TeamRosterProps) {
       {/* Cambio de equipo sin volver atrás: cada equipo es su página */}
       <nav
         className={styles["team-roster__switch"]}
-        aria-label="Cambiar de equipo"
+        aria-label={t("Cambiar de equipo")}
       >
         {getSelectableTeams(game.id).map((team) => (
           <Link
@@ -49,13 +52,15 @@ export function TeamRoster({ items, teamId, game }: TeamRosterProps) {
             style={{ borderColor: team.accent }}
             aria-current={team.id === teamId ? "page" : undefined}
           >
-            {team.name}
+            {t(team.name)}
           </Link>
         ))}
       </nav>
       {groups.map((group) => (
         <section key={group}>
-          <h3 className={styles["team-roster__title"]}>{groupNames[group]}</h3>
+          <h3 className={styles["team-roster__title"]}>
+            {t(groupNames[group])}
+          </h3>
           <ul className={styles["team-roster__list"]}>
             {items
               .filter((item) => item.group === group)
@@ -72,13 +77,13 @@ export function TeamRoster({ items, teamId, game }: TeamRosterProps) {
                   <EntryTile
                     key={entry.id}
                     href={`/fichas/${entry.slug}?juego=${game.slug}&equipo=${teamId}`}
-                    name={entry.name}
-                    summary={getEntrySummaryForGame(entry, game.id)}
+                    name={t(entry.name)}
+                    summary={t(getEntrySummaryForGame(entry, game.id))}
                     image={
                       images?.teams?.[teamId] ??
                       getEntryThumbnail(entry, game.id)
                     }
-                    facts={getEntryFacts(entry).slice(0, 2)}
+                    facts={translateDeep(t, getEntryFacts(entry).slice(0, 2))}
                   >
                     {buildings.length > 0 && (
                       <BuildingList buildings={buildings} />

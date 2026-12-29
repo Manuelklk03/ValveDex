@@ -22,6 +22,7 @@ import {
   getUniverses,
 } from "@/features/universes/get-universes";
 import styles from "./page.module.css";
+import { getT } from "@/lib/i18n/server";
 
 // Next 16.4 avisa en desarrollo de que `params` se lee fuera de Suspense; la página se genera entera
 // en el build, así que se excluye de la validación de navegación instantánea
@@ -42,9 +43,11 @@ export async function generateMetadata({
 
   const universe = getUniverseBySlug(universeSlug);
 
+  const t = await getT();
+
   return {
-    title: universe?.name ?? "Universo no encontrado",
-    description: universe?.description ?? "Descripción no encontrada",
+    title: t(universe?.name ?? "Universo no encontrado"),
+    description: t(universe?.description ?? "Descripción no encontrada"),
   };
 }
 
@@ -59,6 +62,7 @@ export default async function UniversePage({
     notFound();
   }
 
+  const t = await getT();
   const stages = getStagesByUniverse(universe.id);
   const officialGames = getOfficialGamesByUniverse(universe.id);
   const gameIds = new Set(officialGames.map((game) => game.id));
@@ -84,14 +88,14 @@ export default async function UniversePage({
     <GameShelf
       games={games.map((game) => ({
         id: game.id,
-        name: game.name,
+        name: t(game.name),
         year: getGameYear(game),
         entryCount: overviewByGame.get(game.id)?.entryCount ?? 0,
         cover: overviewByGame.get(game.id)?.cover,
         dossier: (
           <GameDossier
             game={game}
-            universeName={universe.name}
+            universeName={t(universe.name)}
             universeSlug={universe.slug}
             look={getDossierLook(game.id)}
           />
@@ -103,8 +107,8 @@ export default async function UniversePage({
   return (
     <main className={styles["universe-page"]}>
       <GameHero
-        name={universe.name}
-        summary={`${universe.description}${stages.length > 0 ? " Elige una etapa y abre el dossier de cada juego." : ""}`}
+        name={t(universe.name)}
+        summary={`${t(universe.description)}${stages.length > 0 ? ` ${t("Elige una etapa y abre el dossier de cada juego.")}` : ""}`}
         art={
           art && {
             backdrop: art.backdrop,
@@ -115,9 +119,9 @@ export default async function UniversePage({
           }
         }
         specs={[
-          { label: "Juegos", value: String(officialGames.length) },
-          { label: "Etapas", value: String(stages.length) },
-          { label: "Fichas", value: String(entryCount) },
+          { label: t("Juegos"), value: String(officialGames.length) },
+          { label: t("Etapas"), value: String(stages.length) },
+          { label: t("Fichas"), value: String(entryCount) },
         ]}
         breadcrumb={
           <Breadcrumb
@@ -133,12 +137,12 @@ export default async function UniversePage({
           className={styles["universe-page__map-link"]}
         >
           <span aria-hidden="true">← </span>
-          Volver al archivero
+          {t("Volver al archivero")}
         </Link>
         {stages.length > 0 && (
           <nav
             className={styles["universe-page__nav"]}
-            aria-label={`Etapas de ${universe.name}`}
+            aria-label={t("Etapas de {name}", { name: t(universe.name) })}
           >
             <ul className={styles["universe-page__stages"]}>
               {stages.map((stage) => {
@@ -150,15 +154,15 @@ export default async function UniversePage({
                       className={`${styles["universe-page__stage-link"]} ${styles[`universe-page__stage-link--${stage.id}`] ?? ""}`}
                     >
                       <span className={styles["universe-page__stage-name"]}>
-                        {stage.name}
+                        {t(stage.name)}
                       </span>
                       <span className={styles["universe-page__stage-subtitle"]}>
-                        {stage.subtitle}
+                        {t(stage.subtitle)}
                       </span>
                       <span className={styles["universe-page__stage-meta"]}>
                         {stageGames.length > 0
-                          ? `${stageYears(stageGames)} · ${stageGames.length} ${stageGames.length === 1 ? "juego" : "juegos"}`
-                          : "En preparación"}
+                          ? `${stageYears(stageGames)} · ${t(stageGames.length === 1 ? "{n} juego" : "{n} juegos", { n: stageGames.length })}`
+                          : t("En preparación")}
                       </span>
                     </a>
                   </li>

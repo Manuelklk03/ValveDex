@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
+import { useT } from "@/lib/i18n/client";
 import type { MediaAsset } from "@/domain/media-asset";
 import styles from "./game-shelf.module.css";
 
@@ -18,13 +19,14 @@ export type ShelfGame = {
 // Estantería de una etapa: las portadas de sus juegos y, debajo, el dossier del elegido.
 // Se ve el universo entero de un vistazo y los dossiers no se repiten uno tras otro.
 export function GameShelf({ games }: { games: ShelfGame[] }) {
+  const t = useT();
   const [selectedId, setSelectedId] = useState(games[0]?.id);
 
   return (
     <div className={styles["game-shelf"]}>
       <ul
         className={styles["game-shelf__list"]}
-        aria-label="Juegos de la etapa"
+        aria-label={t("Juegos de la etapa")}
       >
         {games.map((game) => {
           const isSelected = game.id === selectedId;
@@ -56,9 +58,13 @@ export function GameShelf({ games }: { games: ShelfGame[] }) {
                   )}
                 </span>
                 <span className={styles["game-shelf__year"]}>{game.year}</span>
-                <span className={styles["game-shelf__name"]}>{game.name}</span>
+                <span className={styles["game-shelf__name"]}>
+                  {t(game.name)}
+                </span>
                 <span className={styles["game-shelf__count"]}>
-                  {game.entryCount} {game.entryCount === 1 ? "ficha" : "fichas"}
+                  {t(game.entryCount === 1 ? "{n} ficha" : "{n} fichas", {
+                    n: game.entryCount,
+                  })}
                 </span>
               </button>
             </li>

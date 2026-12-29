@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "@/components/ui/link";
 import type { PersonArea } from "../get-person-area";
 import { personAreaLabels } from "../get-person-area";
+import { useT } from "@/lib/i18n/client";
 import styles from "./people-wall.module.css";
 
 export type WallPerson = {
@@ -29,6 +30,7 @@ function initialsOf(name: string) {
 
 export function PeopleWall({ people }: { people: WallPerson[] }) {
   const [filter, setFilter] = useState<Filter>("all");
+  const t = useT();
 
   // Solo se ofrecen las áreas que tienen gente
   const areas = (Object.keys(personAreaLabels) as PersonArea[]).filter((area) =>
@@ -38,11 +40,14 @@ export function PeopleWall({ people }: { people: WallPerson[] }) {
     filter === "all" ? people : people.filter((p) => p.area === filter);
 
   return (
-    <section className={styles["people-wall"]} aria-label="Personas de Valve">
+    <section
+      className={styles["people-wall"]}
+      aria-label={t("Personas de Valve")}
+    >
       <div
         className={styles["people-wall__filters"]}
         role="group"
-        aria-label="Filtrar por área"
+        aria-label={t("Filtrar por área")}
       >
         {(["all", ...areas] as Filter[]).map((option) => (
           <button
@@ -52,12 +57,14 @@ export function PeopleWall({ people }: { people: WallPerson[] }) {
             className={styles["people-wall__filter"]}
             onClick={() => setFilter(option)}
           >
-            {option === "all" ? "Todos" : personAreaLabels[option]}
+            {t(option === "all" ? "Todos" : personAreaLabels[option])}
           </button>
         ))}
       </div>
       <p className={styles["people-wall__count"]} role="status">
-        {visible.length} {visible.length === 1 ? "persona" : "personas"}
+        {t(visible.length === 1 ? "{n} persona" : "{n} personas", {
+          n: visible.length,
+        })}
       </p>
 
       <ul className={styles["people-wall__grid"]}>
@@ -67,7 +74,7 @@ export function PeopleWall({ people }: { people: WallPerson[] }) {
             <p className={styles["people-wall__company"]}>
               Valve Corporation
               <span className={styles["people-wall__area"]}>
-                {personAreaLabels[person.area]}
+                {t(personAreaLabels[person.area])}
               </span>
             </p>
             {person.photo ? (
@@ -95,10 +102,10 @@ export function PeopleWall({ people }: { people: WallPerson[] }) {
                 {person.name}
               </Link>
             </h2>
-            <p className={styles["people-wall__role"]}>{person.role}</p>
+            <p className={styles["people-wall__role"]}>{t(person.role)}</p>
             {person.credit && (
               <p className={styles["people-wall__credit"]}>
-                Foto: {person.credit}
+                {t("Foto:")} {t(person.credit)}
               </p>
             )}
             <p className={styles["people-wall__id"]} aria-hidden="true">

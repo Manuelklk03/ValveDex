@@ -30,7 +30,8 @@ export function getValveRooms(): ValveRoom[] {
       title: "Historia",
       summary:
         "De los antiguos empleados de Microsoft a Half-Life, Steam y Steam Deck: los hitos de la empresa, año a año, con su fuente.",
-      meta: `${milestones.length} hitos`,
+      meta: "{n} hitos",
+      count: milestones.length,
       href: "/valve/historia",
       visual: { kind: "timeline", shots },
     },
@@ -40,7 +41,8 @@ export function getValveRooms(): ValveRoom[] {
       title: "Gente",
       summary:
         "Fundadores, guionistas y diseñadores: las personas clave de Valve y lo que hicieron.",
-      meta: `${people.length} personas`,
+      meta: "{n} personas",
+      count: people.length,
       href: "/valve/personas",
       visual: {
         kind: "badges",
@@ -54,7 +56,8 @@ export function getValveRooms(): ValveRoom[] {
       title: "Hardware",
       summary:
         "Mandos, realidad virtual y ordenadores portátiles: los dispositivos que Valve ha diseñado, con su ficha técnica.",
-      meta: `${getValveHardware().length} dispositivos`,
+      meta: "{n} dispositivos",
+      count: getValveHardware().length,
       href: "/valve/hardware",
       visual: { kind: "device", image: device!.image! },
     },
@@ -64,7 +67,8 @@ export function getValveRooms(): ValveRoom[] {
       title: "Steam",
       summary:
         "Cómo una herramienta de actualizaciones se convirtió en la mayor tienda de juegos de PC, en sus tres épocas.",
-      meta: `${getSteamEras().length} épocas`,
+      meta: "{n} épocas",
+      count: getSteamEras().length,
       href: "/valve/steam",
       visual: {
         kind: "steam",

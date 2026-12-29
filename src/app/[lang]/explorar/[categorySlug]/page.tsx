@@ -9,6 +9,7 @@ import {
   getGameSections,
 } from "@/features/games/get-game-sections";
 import styles from "./page.module.css";
+import { getT } from "@/lib/i18n/server";
 
 // Next 16.4 avisa en desarrollo de que `params` se lee fuera de Suspense; la página se genera entera
 // en el build, así que se excluye de la validación de navegación instantánea
@@ -39,10 +40,11 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/explorar/[categorySlug]">): Promise<Metadata> {
   const { categorySlug } = await params;
   const data = getCategoryPageData(categorySlug);
+  const t = await getT();
 
   return {
-    title: data ? data.section.name : "Categoría no encontrada",
-    description: data?.section.description,
+    title: t(data ? data.section.name : "Categoría no encontrada"),
+    description: data && t(data.section.description),
   };
 }
 
@@ -57,6 +59,7 @@ export default async function CategoryPage({
   }
 
   const { section, entries } = data;
+  const t = await getT();
 
   return (
     <main className={styles["category-page"]}>
@@ -68,16 +71,20 @@ export default async function CategoryPage({
       />
 
       <header className={styles["category-page__header"]}>
-        <h1 className={styles["category-page__title"]}>{section.name}</h1>
+        <h1 className={styles["category-page__title"]}>{t(section.name)}</h1>
         <p className={styles["category-page__intro"]}>
-          {entries.length} {entries.length === 1 ? "ficha" : "fichas"} de todos
-          los juegos.
+          {t(
+            entries.length === 1
+              ? "{n} ficha de todos los juegos."
+              : "{n} fichas de todos los juegos.",
+            { n: entries.length },
+          )}
         </p>
       </header>
 
       {entries.length === 0 ? (
         <p className={styles["category-page__empty"]}>
-          Todavía no hay fichas en esta categoría.
+          {t("Todavía no hay fichas en esta categoría.")}
         </p>
       ) : (
         <ul className={styles["category-page__grid"]}>

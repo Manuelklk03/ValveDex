@@ -7,18 +7,20 @@ import {
   type SteamEventKind,
 } from "@/data/steam-event-kinds";
 import type { SteamEra, SteamEvent } from "@/domain/steam-era";
+import { useT } from "@/lib/i18n/client";
 import { SteamKindFilter, type SteamFilter } from "./steam-kind-filter";
 import styles from "@/app/[lang]/valve/steam/steam-page.module.css";
 
 // Espera antes de abrir al pasar el ratón: cruzar otros hechos de camino a la ficha no cambia la selección
 const HOVER_DELAY = 120;
 
-const period = (era: SteamEra) =>
-  `${era.yearFrom}${era.yearTo ? `–${era.yearTo}` : " – hoy"}`;
+const period = (era: SteamEra, today: string) =>
+  `${era.yearFrom}${era.yearTo ? `–${era.yearTo}` : ` – ${today}`}`;
 
 // Una época como una ventana del cliente de entonces: la lista de hechos a un lado y la ficha del elegido al otro
 function SteamWindow({ era, events }: { era: SteamEra; events: SteamEvent[] }) {
   const [picked, setPicked] = useState("");
+  const t = useT();
   const timer = useRef<number>(undefined);
   const tabs = useRef(new Map<string, HTMLButtonElement>());
   const active = events.find((e) => e.id === picked) ?? events[0];
@@ -49,14 +51,14 @@ function SteamWindow({ era, events }: { era: SteamEra; events: SteamEvent[] }) {
   return (
     <div className={styles["steam-window"]}>
       <div className={styles["steam-window__bar"]} aria-hidden="true">
-        <span>Steam — {era.name}</span>
+        <span>Steam — {t(era.name)}</span>
         <span className={styles["steam-window__buttons"]}>_ □ ×</span>
       </div>
       <div className={styles["steam-window__body"]}>
         <div
           className={styles["steam-window__list"]}
           role="tablist"
-          aria-label={`Hechos de ${era.name}`}
+          aria-label={t("Hechos de {name}", { name: t(era.name) })}
           onKeyDown={onKeyDown}
         >
           {events.map((event) => (
@@ -88,7 +90,7 @@ function SteamWindow({ era, events }: { era: SteamEra; events: SteamEvent[] }) {
               <span className={styles["steam-window__item-year"]}>
                 {event.year}
               </span>
-              {event.title}
+              {t(event.title)}
             </button>
           ))}
         </div>
@@ -107,13 +109,15 @@ function SteamWindow({ era, events }: { era: SteamEra; events: SteamEvent[] }) {
             </p>
             <p className={styles["steam-window__meta"]}>
               {[steamEventKindLabels[steamEventKinds[event.id]], event.date]
-                .filter(Boolean)
+                .flatMap((part) => (part ? [t(part)] : []))
                 .join(" · ")}
             </p>
-            <h3 className={styles["steam-window__title"]}>{event.title}</h3>
-            <p className={styles["steam-window__text"]}>{event.description}</p>
+            <h3 className={styles["steam-window__title"]}>{t(event.title)}</h3>
+            <p className={styles["steam-window__text"]}>
+              {t(event.description)}
+            </p>
             <p className={styles["steam-window__sources"]}>
-              Fuente:{" "}
+              {t("Fuente:")}{" "}
               {event.sources.map((source, i) => (
                 <span key={source.url}>
                   {i > 0 && ", "}
@@ -121,7 +125,7 @@ function SteamWindow({ era, events }: { era: SteamEra; events: SteamEvent[] }) {
                     href={source.url}
                     className={styles["steam-page__source-link"]}
                   >
-                    {source.title}
+                    {t(source.title)}
                   </a>
                 </span>
               ))}
@@ -156,10 +160,12 @@ function Chrome({
   items: readonly string[];
   className: string;
 }) {
+  const t = useT();
+
   return (
     <p className={styles[className]} aria-hidden="true">
       {items.map((item) => (
-        <span key={item}>{item}</span>
+        <span key={item}>{t(item)}</span>
       ))}
     </p>
   );
@@ -168,6 +174,7 @@ function Chrome({
 // Filtro por función, índice de épocas y una ventana por época. Las épocas sin hechos del tipo elegido no salen
 export function SteamEras({ eras }: { eras: SteamEra[] }) {
   const [filter, setFilter] = useState<SteamFilter>("all");
+  const t = useT();
   const counts: Record<SteamEventKind, number> = {
     store: 0,
     community: 0,
@@ -190,7 +197,7 @@ export function SteamEras({ eras }: { eras: SteamEra[] }) {
     <>
       <div className={styles["steam-page__controls"]}>
         <SteamKindFilter counts={counts} value={filter} onChange={setFilter} />
-        <nav aria-label="Épocas de Steam">
+        <nav aria-label={t("Épocas de Steam")}>
           <ol className={styles["steam-page__nav"]}>
             {shown.map(({ era }) => (
               <li key={era.id}>
@@ -199,9 +206,9 @@ export function SteamEras({ eras }: { eras: SteamEra[] }) {
                   className={`${styles["steam-page__nav-link"]} ${styles[`steam-page__nav-link--${era.id}`]}`}
                 >
                   <span className={styles["steam-page__nav-years"]}>
-                    {period(era)}
+                    {period(era, t("hoy"))}
                   </span>
-                  {era.name}
+                  {t(era.name)}
                 </a>
               </li>
             ))}
@@ -219,21 +226,25 @@ export function SteamEras({ eras }: { eras: SteamEra[] }) {
           {index > 0 && (
             <p className={styles["steam-page__update"]} aria-hidden="true">
               <span>
-                Actualizando el cliente: {shown[index - 1].era.yearFrom} →{" "}
-                {era.yearFrom}
+                {t("Actualizando el cliente:")} {shown[index - 1].era.yearFrom}{" "}
+                → {era.yearFrom}
               </span>
             </p>
           )}
           <div className={styles["steam-page__era-inner"]}>
             <header className={styles["steam-page__era-header"]}>
-              <p className={styles["steam-page__era-years"]}>{period(era)}</p>
+              <p className={styles["steam-page__era-years"]}>
+                {period(era, t("hoy"))}
+              </p>
               <h2
                 id={`era-title-${era.id}`}
                 className={styles["steam-page__era-name"]}
               >
-                {era.name}
+                {t(era.name)}
               </h2>
-              <p className={styles["steam-page__era-summary"]}>{era.summary}</p>
+              <p className={styles["steam-page__era-summary"]}>
+                {t(era.summary)}
+              </p>
               <ul className={styles["steam-page__tally"]}>
                 {Object.entries(steamEventKindLabels).map(([kind, label]) => {
                   const total = events.filter(
@@ -241,7 +252,7 @@ export function SteamEras({ eras }: { eras: SteamEra[] }) {
                   ).length;
                   return total ? (
                     <li key={kind}>
-                      <strong>{total}</strong> {label}
+                      <strong>{total}</strong> {t(label)}
                     </li>
                   ) : null;
                 })}

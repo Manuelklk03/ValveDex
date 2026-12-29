@@ -12,6 +12,7 @@ import { valvePeople } from "@/data/valve-people";
 import { valveHardware } from "@/data/valve-hardware";
 import type { MediaAsset } from "@/domain/media-asset";
 import type { Source } from "@/domain/source";
+import { createTranslator, type Translate } from "@/lib/i18n/translate";
 
 export type SourceCredit = {
   source: Source;
@@ -29,50 +30,56 @@ function getGameName(gameId: string): string {
   return gameNames.get(gameId) ?? gameId;
 }
 
-function collectSourceUses(): { source: Source; usedIn: string }[] {
+// Sin traductor, «usada en» sale en español; la página pasa el de su idioma
+const spanish = createTranslator("es");
+
+function collectSourceUses(t: Translate): { source: Source; usedIn: string }[] {
   return [
     ...games.flatMap((game) =>
-      game.sources.map((source) => ({ source, usedIn: game.name })),
+      game.sources.map((source) => ({ source, usedIn: t(game.name) })),
     ),
     ...gameLore.flatMap((lore) =>
       lore.sources.map((source) => ({
         source,
-        usedIn: `Lore de ${getGameName(lore.gameId)}`,
+        usedIn: t("Lore de {game}", { game: t(getGameName(lore.gameId)) }),
       })),
     ),
     ...entries.flatMap((entry) =>
-      entry.sources.map((source) => ({ source, usedIn: entry.name })),
+      entry.sources.map((source) => ({ source, usedIn: t(entry.name) })),
     ),
     ...valveMilestones.flatMap((milestone) =>
       milestone.sources.map((source) => ({
         source,
-        usedIn: `Historia de Valve (${milestone.year})`,
+        usedIn: t("Historia de Valve ({year})", { year: milestone.year }),
       })),
     ),
     ...steamEras.flatMap((era) =>
       era.events.flatMap((event) =>
         event.sources.map((source) => ({
           source,
-          usedIn: `Historia de Steam (${event.year})`,
+          usedIn: t("Historia de Steam ({year})", { year: event.year }),
         })),
       ),
     ),
     ...valvePeople.flatMap((person) =>
-      person.sources.map((source) => ({ source, usedIn: person.name })),
+      person.sources.map((source) => ({ source, usedIn: t(person.name) })),
     ),
     ...valveHardware.flatMap((hardware) =>
-      hardware.sources.map((source) => ({ source, usedIn: hardware.name })),
+      hardware.sources.map((source) => ({ source, usedIn: t(hardware.name) })),
     ),
     ...Object.entries(engineNotes).flatMap(([engine, note]) =>
-      note.sources.map((source) => ({ source, usedIn: `Motor ${engine}` })),
+      note.sources.map((source) => ({
+        source,
+        usedIn: t("Motor {engine}", { engine }),
+      })),
     ),
   ];
 }
 
-export function getSourceCredits(): SourceCredit[] {
+export function getSourceCredits(t: Translate = spanish): SourceCredit[] {
   const credits = new Map<string, SourceCredit>();
 
-  for (const { source, usedIn } of collectSourceUses()) {
+  for (const { source, usedIn } of collectSourceUses(t)) {
     const credit = credits.get(source.url);
 
     if (!credit) {
@@ -87,7 +94,7 @@ export function getSourceCredits(): SourceCredit[] {
   );
 }
 
-export function getImageCredits(): ImageCredit[] {
+export function getImageCredits(t: Translate = spanish): ImageCredit[] {
   // Una imagen que sirve a varios juegos de la misma ficha (los operadores de Counter-Strike 2 y Global Offensive)
   // se acredita una sola vez, con todos sus juegos
   const entryImages = entries.flatMap((entry) => {
@@ -104,45 +111,49 @@ export function getImageCredits(): ImageCredit[] {
       ]) {
         if (!image) continue;
         const item = bySrc.get(image.src) ?? { image, games: [] };
-        item.games.push(getGameName(appearance.gameId));
+        item.games.push(t(getGameName(appearance.gameId)));
         bySrc.set(image.src, item);
       }
     }
 
     return [...bySrc.values()].map(({ image, games }) => ({
       image,
-      usedIn: `${entry.name} · ${games.join(", ")}`,
+      usedIn: `${t(entry.name)} · ${games.join(", ")}`,
     }));
   });
 
   const personImages = valvePeople.flatMap((person) =>
-    person.image ? [{ image: person.image, usedIn: person.name }] : [],
+    person.image ? [{ image: person.image, usedIn: t(person.name) }] : [],
   );
 
   const milestoneImages = valveMilestones.flatMap((milestone) =>
     milestone.image
-      ? [{ image: milestone.image, usedIn: milestone.title }]
+      ? [{ image: milestone.image, usedIn: t(milestone.title) }]
       : [],
   );
 
   const hardwareImages = valveHardware.flatMap((hardware) =>
-    hardware.image ? [{ image: hardware.image, usedIn: hardware.name }] : [],
+    hardware.image ? [{ image: hardware.image, usedIn: t(hardware.name) }] : [],
   );
 
   const coverImages = Object.entries(gameCovers).map(([gameId, image]) => ({
     image,
-    usedIn: `Portada en la lista de universos · ${getGameName(gameId)}`,
+    usedIn: t("Portada en la lista de universos · {game}", {
+      game: t(getGameName(gameId)),
+    }),
   }));
 
   const galleryImages = galleryShots.map(({ image, ids }) => ({
     image,
-    usedIn: `En el juego · ${ids
-      .map((id) => entries.find((e) => e.id === id)?.name ?? id)
-      .join(", ")}`,
+    usedIn: t("En el juego · {names}", {
+      names: ids
+        .map((id) => t(entries.find((e) => e.id === id)?.name ?? id))
+        .join(", "),
+    }),
   }));
   const ammoImages = Object.values(ammoBoxes).map(({ name, image }) => ({
     image,
-    usedIn: `Munición · ${name}`,
+    usedIn: t("Munición · {name}", { name: t(name) }),
   }));
 
   return [

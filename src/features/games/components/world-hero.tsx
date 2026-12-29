@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { dossierArt } from "@/data/dossier-art";
 import type { Game } from "@/domain/game";
+import { getT } from "@/lib/i18n/server";
 import type { DossierLook } from "../dossier-looks";
 import { DossierArt } from "./dossier-art";
 import styles from "./game-dossier.module.css";
@@ -27,19 +28,20 @@ type WorldHeroProps = {
 
 // Cabecera del hub de un juego de Half-Life: es el mismo mundo del dossier (material, escena, cartel de techo,
 // suelo, detalles y protagonista) a todo el ancho y sin las puertas, que pasan a ser las salas de la página
-export function WorldHero({
+export async function WorldHero({
   game,
   look,
   specs,
   breadcrumb,
   children,
-  title = game.name,
-  summary = game.description,
-  label = look.label,
+  title,
+  summary,
+  label,
   compact = false,
   aside,
   backdrop,
 }: WorldHeroProps) {
+  const t = await getT();
   const base = dossierArt[game.id];
   const art = base && backdrop ? { ...base, backdrop } : base;
   const titleId = `${game.id}-world-title`;
@@ -65,20 +67,24 @@ export function WorldHero({
       )}
 
       <span className={styles["game-dossier__stamp"]} aria-hidden="true">
-        {look.stamp}
+        {t(look.stamp)}
       </span>
       <span className={styles["game-dossier__edge"]} aria-hidden="true">
-        {look.edge}
+        {t(look.edge)}
       </span>
 
       <header className={styles["game-dossier__header"]}>
         <div className={styles["game-dossier__heading"]}>
           <div className={styles["game-dossier__crumbs"]}>{breadcrumb}</div>
-          <p className={styles["game-dossier__label"]}>{label}</p>
+          <p className={styles["game-dossier__label"]}>
+            {label ?? t(look.label)}
+          </p>
           <h1 id={titleId} className={styles["game-dossier__title"]}>
-            {title}
+            {title ?? t(game.name)}
           </h1>
-          <p className={styles["game-dossier__summary"]}>{summary}</p>
+          <p className={styles["game-dossier__summary"]}>
+            {summary ?? t(game.description)}
+          </p>
           {children}
         </div>
 

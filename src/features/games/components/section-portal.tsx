@@ -1,8 +1,12 @@
 import Image from "next/image";
 import Link from "@/components/ui/link";
+import { getT } from "@/lib/i18n/server";
 import type { LineIcon } from "@/data/universe-art";
 import type { SectionPreview } from "../get-game-overview";
-import type { SectionStatus } from "../get-section-statuses";
+import {
+  translateStatusLabel,
+  type SectionStatus,
+} from "../get-section-statuses";
 import styles from "./section-portal.module.css";
 
 // Nombres que se ven bajo el título; el resto se resume en «y N más»
@@ -18,14 +22,15 @@ type SectionPortalProps = {
 };
 
 // Apartado de un juego como una puerta: miniatura real de sus fichas, color del sector y los primeros nombres
-export function SectionPortal({
+export async function SectionPortal({
   index,
   status,
   href,
   preview,
   gameIcon,
 }: SectionPortalProps) {
-  const { section, entryNames, isAvailable, label } = status;
+  const t = await getT();
+  const { section, entryNames, isAvailable } = status;
   const className = [
     styles["section-portal"],
     styles[`section-portal--${section.id}`],
@@ -68,22 +73,27 @@ export function SectionPortal({
         <h3 className={styles["section-portal__title"]}>
           {isAvailable ? (
             <Link href={href} className={styles["section-portal__link"]}>
-              {section.name}
+              {t(section.name)}
             </Link>
           ) : (
-            section.name
+            t(section.name)
           )}
         </h3>
-        <p className={styles["section-portal__label"]}>{label}</p>
+        <p className={styles["section-portal__label"]}>
+          {translateStatusLabel(status, t)}
+        </p>
         {isAvailable && entryNames.length > 0 ? (
           <p className={styles["section-portal__names"]}>
-            {entryNames.slice(0, PREVIEW_COUNT).join(" · ")}
+            {entryNames
+              .slice(0, PREVIEW_COUNT)
+              .map((name) => t(name))
+              .join(" · ")}
             {entryNames.length > PREVIEW_COUNT &&
-              ` · y ${entryNames.length - PREVIEW_COUNT} más`}
+              ` · ${t("y {n} más", { n: entryNames.length - PREVIEW_COUNT })}`}
           </p>
         ) : (
           <p className={styles["section-portal__names"]}>
-            {isAvailable ? section.description : "Todavía sin fichas."}
+            {isAvailable ? t(section.description) : t("Todavía sin fichas.")}
           </p>
         )}
         {isAvailable && (

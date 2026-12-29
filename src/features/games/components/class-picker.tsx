@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "@/components/ui/link";
 import { TeamScope, useTeam } from "@/components/ui/team-scope";
+import { useT } from "@/lib/i18n/client";
 import type { Team } from "@/domain/team";
 import type { Tf2Class } from "../get-tf2-classes";
 import styles from "./class-picker.module.css";
@@ -20,6 +21,7 @@ function Picker({
   classes,
   elevator,
 }: Pick<ClassPickerProps, "classes" | "elevator">) {
+  const t = useT();
   const scope = useTeam();
   if (!scope) return null;
   const { team, teams, setTeam } = scope;
@@ -27,11 +29,11 @@ function Picker({
   return (
     <div className={styles["class-picker"]}>
       <div className={styles["class-picker__bar"]}>
-        <p className={styles["class-picker__title"]}>Elige tu clase</p>
+        <p className={styles["class-picker__title"]}>{t("Elige tu clase")}</p>
         <div
           className={styles["class-picker__teams"]}
           role="group"
-          aria-label="Equipo"
+          aria-label={t("Equipo")}
         >
           {teams.map((option) => (
             <button
@@ -46,7 +48,7 @@ function Picker({
               onClick={() => setTeam(option.id)}
               data-team={option.id}
             >
-              {option.name}
+              {t(option.name)}
             </button>
           ))}
         </div>
@@ -61,7 +63,7 @@ function Picker({
               <Link
                 href={`${item.href}&equipo=${team.id}`}
                 className={styles["class-picker__link"]}
-                aria-label={item.name}
+                aria-label={t(item.name)}
                 {...elevator}
               >
                 <Image

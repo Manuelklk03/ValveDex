@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "@/components/ui/link";
+import { getT, localize } from "@/lib/i18n/server";
 import { dossierArt } from "@/data/dossier-art";
 import { getGameTeams } from "@/data/game-teams";
 import type { Game } from "@/domain/game";
@@ -9,7 +10,10 @@ import { getSectionPreviews } from "../get-game-overview";
 import { getSectionGlyphs } from "../get-section-glyphs";
 import { getGameYearLabel } from "../get-game-year-label";
 import { getTf2Classes } from "../get-tf2-classes";
-import { getSectionStatuses } from "../get-section-statuses";
+import {
+  getSectionStatuses,
+  translateStatusLabel,
+} from "../get-section-statuses";
 import { ClassPicker } from "./class-picker";
 import { DossierArt } from "./dossier-art";
 import { FlashlightField } from "./flashlight-field";
@@ -27,12 +31,13 @@ type GameDossierProps = {
 };
 
 // Dossier de un juego: todo él abre el hub y cada apartado lleva a su categoría
-export function GameDossier({
+export async function GameDossier({
   game,
   universeName,
   universeSlug,
   look,
 }: GameDossierProps) {
+  const t = await getT();
   const statuses = getSectionStatuses(game.id);
   const availableCount = statuses.filter((status) => status.isAvailable).length;
   const hubHref = `/universos/${universeSlug}/${game.slug}`;
@@ -68,8 +73,8 @@ export function GameDossier({
   const transitionProps = transition
     ? {
         "data-elevator": transition,
-        "data-elevator-title": game.name,
-        "data-elevator-label": look?.label,
+        "data-elevator-title": t(game.name),
+        "data-elevator-label": look && t(look.label),
       }
     : {};
   const baseClass = corridor
@@ -87,7 +92,9 @@ export function GameDossier({
         className={styles["game-dossier__open"]}
         {...transitionProps}
       >
-        <span className="sr-only">Abrir el dossier de {game.name}</span>
+        <span className="sr-only">
+          {t("Abrir el dossier de {name}", { name: t(game.name) })}
+        </span>
       </Link>
 
       {art && <DossierArt art={art} corridor={corridor} />}
@@ -95,15 +102,15 @@ export function GameDossier({
       {safehouse && <FlashlightField />}
 
       <span className={styles["game-dossier__tab"]} aria-hidden="true">
-        {universeName}
+        {t(universeName)}
       </span>
       {look && (
         <>
           <span className={styles["game-dossier__stamp"]} aria-hidden="true">
-            {look.stamp}
+            {t(look.stamp)}
           </span>
           <span className={styles["game-dossier__edge"]} aria-hidden="true">
-            {look.edge}
+            {t(look.edge)}
           </span>
         </>
       )}
@@ -111,42 +118,51 @@ export function GameDossier({
       <header className={styles["game-dossier__header"]}>
         <div className={styles["game-dossier__heading"]}>
           {look && (
-            <p className={styles["game-dossier__label"]}>{look.label}</p>
+            <p className={styles["game-dossier__label"]}>{t(look.label)}</p>
           )}
           <h3 id={titleId} className={styles["game-dossier__title"]}>
-            {game.name}
+            {t(game.name)}
           </h3>
-          <p className={styles["game-dossier__summary"]}>{game.description}</p>
+          <p className={styles["game-dossier__summary"]}>
+            {t(game.description)}
+          </p>
           <span className={styles["game-dossier__cue"]} aria-hidden="true">
-            Abrir dossier
+            {t("Abrir dossier")}
             <span className={styles["game-dossier__cue-arrow"]}>→</span>
           </span>
         </div>
 
         <dl className={styles["game-dossier__specs"]}>
           <div className={styles["game-dossier__spec"]}>
-            <dt className={styles["game-dossier__spec-label"]}>Año</dt>
+            <dt className={styles["game-dossier__spec-label"]}>{t("Año")}</dt>
             <dd className={styles["game-dossier__spec-value"]}>
-              {getGameYearLabel(game)}
+              {getGameYearLabel(game, t)}
             </dd>
           </div>
           <div className={styles["game-dossier__spec"]}>
-            <dt className={styles["game-dossier__spec-label"]}>Estudio</dt>
+            <dt className={styles["game-dossier__spec-label"]}>
+              {t("Estudio")}
+            </dt>
             <dd className={styles["game-dossier__spec-value"]}>
               {game.developer}
             </dd>
           </div>
           <div className={styles["game-dossier__spec"]}>
-            <dt className={styles["game-dossier__spec-label"]}>Apartados</dt>
+            <dt className={styles["game-dossier__spec-label"]}>
+              {t("Apartados")}
+            </dt>
             <dd className={styles["game-dossier__spec-value"]}>
               <meter
                 className={styles["game-dossier__meter"]}
                 min={0}
                 max={statuses.length}
                 value={availableCount}
-                aria-label="Apartados con contenido"
+                aria-label={t("Apartados con contenido")}
               />
-              {availableCount} de {statuses.length}
+              {t("{n} de {total}", {
+                n: availableCount,
+                total: statuses.length,
+              })}
             </dd>
           </div>
         </dl>
@@ -155,7 +171,7 @@ export function GameDossier({
       {tf2Classes.length > 0 && (
         <ClassPicker
           gameId={game.id}
-          classes={tf2Classes}
+          classes={await localize(tf2Classes)}
           elevator={transitionProps}
           teams={getGameTeams(game.id).filter((team) => team.id !== "gray")}
         />
@@ -163,9 +179,10 @@ export function GameDossier({
 
       <ul
         className={styles["game-dossier__sectors"]}
-        aria-label={`Apartados de ${game.name}`}
+        aria-label={t("Apartados de {name}", { name: t(game.name) })}
       >
-        {statuses.map(({ section, entryNames, isAvailable, label }, index) => {
+        {statuses.map((status, index) => {
+          const { section, entryNames, isAvailable } = status;
           const preview = previews[section.id];
           const doorSrc = preview?.thumbnail?.src;
           const glyph = doorSrc ? undefined : glyphs[section.id];
@@ -213,15 +230,15 @@ export function GameDossier({
                   className={styles["game-dossier__sector-link"]}
                   {...transitionProps}
                 >
-                  {section.name}
+                  {t(section.name)}
                 </Link>
               ) : (
                 <span className={styles["game-dossier__sector-name"]}>
-                  {section.name}
+                  {t(section.name)}
                 </span>
               )}
               <span className={styles["game-dossier__sector-status"]}>
-                {label}
+                {translateStatusLabel(status, t)}
               </span>
 
               {isAvailable && (
@@ -235,7 +252,7 @@ export function GameDossier({
                   {/* Solo los apartados con enlace despliegan: así el teclado llega con :focus-within */}
                   <div className={styles["game-dossier__sector-panel"]}>
                     <p className={styles["game-dossier__sector-description"]}>
-                      {section.description}
+                      {t(section.description)}
                     </p>
                     {entryNames.length > 0 && (
                       <ul className={styles["game-dossier__sector-entries"]}>
@@ -244,12 +261,14 @@ export function GameDossier({
                             key={name}
                             className={styles["game-dossier__sector-entry"]}
                           >
-                            {name}
+                            {t(name)}
                           </li>
                         ))}
                         {entryNames.length > PREVIEW_COUNT && (
                           <li className={styles["game-dossier__sector-entry"]}>
-                            y {entryNames.length - PREVIEW_COUNT} más
+                            {t("y {n} más", {
+                              n: entryNames.length - PREVIEW_COUNT,
+                            })}
                           </li>
                         )}
                       </ul>
@@ -264,10 +283,10 @@ export function GameDossier({
 
       <footer className={styles["game-dossier__footer"]}>
         <span className={styles["game-dossier__barcode"]} aria-hidden="true" />
-        <p>Registro {game.id}</p>
+        <p>{t("Registro {id}", { id: game.id })}</p>
         <p className={styles["game-dossier__sources"]}>
           {game.sources.length}{" "}
-          {game.sources.length === 1 ? "fuente" : "fuentes"}
+          {game.sources.length === 1 ? t("fuente") : t("fuentes")}
         </p>
       </footer>
     </article>

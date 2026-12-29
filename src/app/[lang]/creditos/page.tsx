@@ -5,15 +5,20 @@ import {
   getSourceCredits,
 } from "@/features/credits/get-credits";
 import styles from "./page.module.css";
+import { getT } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Créditos y fuentes",
-  description: "Fuentes de los textos e imagenes de ValveDex.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    title: t("Créditos y fuentes"),
+    description: t("Fuentes de los textos e imagenes de ValveDex."),
+  };
+}
 
-export default function CreditsPage() {
-  const sourceCredits = getSourceCredits();
-  const imageCredits = getImageCredits();
+export default async function CreditsPage() {
+  const t = await getT();
+  const sourceCredits = getSourceCredits(t);
+  const imageCredits = getImageCredits(t);
 
   return (
     <main className={styles["credits-page"]}>
@@ -25,10 +30,13 @@ export default function CreditsPage() {
       />
 
       <header className={styles["credits-page__header"]}>
-        <h1 className={styles["credits-page__title"]}>Créditos y fuentes</h1>
+        <h1 className={styles["credits-page__title"]}>
+          {t("Créditos y fuentes")}
+        </h1>
         <p className={styles["credits-page__intro"]}>
-          Los textos de ValveDex se basan en estas fuentes. Las imágenes y las
-          marcas pertenecen a sus propietarios.
+          {t(
+            "Los textos de ValveDex se basan en estas fuentes. Las imágenes y las marcas pertenecen a sus propietarios.",
+          )}
         </p>
       </header>
 
@@ -40,16 +48,16 @@ export default function CreditsPage() {
           id="sources-title"
           className={styles["credits-page__section-title"]}
         >
-          Fuentes ({sourceCredits.length})
+          {t("Fuentes")} ({sourceCredits.length})
         </h2>
         <ul className={styles["credits-page__list"]}>
           {sourceCredits.map(({ source, usedIn }) => (
             <li key={source.url} className={styles["credits-page__item"]}>
               <a href={source.url} className={styles["credits-page__link"]}>
-                {source.title}
+                {t(source.title)}
               </a>
               <p className={styles["credits-page__meta"]}>
-                Usada en: {usedIn.join(", ")}
+                {t("Usada en:")} {usedIn.join(", ")}
               </p>
             </li>
           ))}
@@ -61,7 +69,7 @@ export default function CreditsPage() {
         aria-labelledby="images-title"
       >
         <h2 id="images-title" className={styles["credits-page__section-title"]}>
-          Imágenes ({imageCredits.length})
+          {t("Imágenes")} ({imageCredits.length})
         </h2>
         {imageCredits.length > 0 ? (
           <ul className={styles["credits-page__list"]}>
@@ -71,11 +79,11 @@ export default function CreditsPage() {
                   href={image.source.url}
                   className={styles["credits-page__link"]}
                 >
-                  {image.source.title}
+                  {t(image.source.title)}
                 </a>
                 <p className={styles["credits-page__meta"]}>
-                  {usedIn}
-                  {image.credit && ` · ${image.credit}`}
+                  {t(usedIn)}
+                  {image.credit && ` · ${t(image.credit)}`}
                   {image.license && " · "}
                   {image.license &&
                     (image.licenseUrl ? (
@@ -83,10 +91,10 @@ export default function CreditsPage() {
                         href={image.licenseUrl}
                         className={styles["credits-page__link"]}
                       >
-                        {image.license}
+                        {t(image.license)}
                       </a>
                     ) : (
-                      image.license
+                      t(image.license)
                     ))}
                 </p>
               </li>
@@ -94,7 +102,7 @@ export default function CreditsPage() {
           </ul>
         ) : (
           <p className={styles["credits-page__meta"]}>
-            Todavía no hay imágenes.
+            {t("Todavía no hay imágenes.")}
           </p>
         )}
       </section>

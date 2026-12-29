@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import styles from "./model-switch.module.css";
+import { useT } from "@/lib/i18n/client";
 
 // Varios modelos o poses de la misma ficha: se enseña uno y se pasa a los otros con las flechas o el deslizador
 export function ModelSwitch({
@@ -13,7 +14,10 @@ export function ModelSwitch({
   labels?: string[];
   name?: string;
 }) {
+  const t = useT();
   const [index, setIndex] = useState(0);
+  const title = t(name);
+  const label = labels?.[index] === undefined ? undefined : t(labels[index]);
   const last = models.length - 1;
   const step = (by: number) =>
     setIndex((current) => (current + by + models.length) % models.length);
@@ -24,12 +28,16 @@ export function ModelSwitch({
       <div
         className={styles["model-switch__controls"]}
         role="group"
-        aria-label={`Cambiar de ${name.toLowerCase()}`}
+        aria-label={t("Cambiar de {name}", { name: title.toLowerCase() })}
       >
         <span className={styles["model-switch__title"]} aria-hidden="true">
-          {name}
+          {title}
         </span>
-        <button type="button" onClick={() => step(-1)} aria-label="Anterior">
+        <button
+          type="button"
+          onClick={() => step(-1)}
+          aria-label={t("Anterior")}
+        >
           ←
         </button>
         <input
@@ -38,15 +46,24 @@ export function ModelSwitch({
           max={last}
           value={index}
           onChange={(event) => setIndex(Number(event.target.value))}
-          aria-label={name}
+          aria-label={title}
           aria-valuetext={
-            labels?.[index] ?? `${name} ${index + 1} de ${models.length}`
+            label ??
+            t("{name} {n} de {total}", {
+              name: title,
+              n: index + 1,
+              total: models.length,
+            })
           }
         />
-        <button type="button" onClick={() => step(1)} aria-label="Siguiente">
+        <button
+          type="button"
+          onClick={() => step(1)}
+          aria-label={t("Siguiente")}
+        >
           →
         </button>
-        <output>{labels?.[index] ?? `${index + 1} / ${models.length}`}</output>
+        <output>{label ?? `${index + 1} / ${models.length}`}</output>
       </div>
     </div>
   );

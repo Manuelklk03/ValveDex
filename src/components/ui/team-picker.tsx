@@ -4,6 +4,7 @@ import Link from "@/components/ui/link";
 import type { CSSProperties } from "react";
 import { useTeam } from "./team-scope";
 import styles from "./team-picker.module.css";
+import { useT } from "@/lib/i18n/client";
 
 type TeamPickerProps = {
   // Líder de cada equipo, si el juego los tiene (id de equipo → ficha)
@@ -13,6 +14,7 @@ type TeamPickerProps = {
 // Selector de equipo del juego: botones de radio nativos (las flechas cambian de opción) con el color de cada equipo
 // y, al lado, la ficha del equipo elegido: su nombre, qué es y quién lo dirige
 export function TeamPicker({ leaders }: TeamPickerProps) {
+  const t = useT();
   const scope = useTeam();
 
   if (!scope) {
@@ -26,7 +28,7 @@ export function TeamPicker({ leaders }: TeamPickerProps) {
     <section className={styles["team-picker"]} aria-labelledby="team-title">
       <div className={styles["team-picker__choice"]}>
         <h2 id="team-title" className={styles["team-picker__title"]}>
-          Elige equipo
+          {t("Elige equipo")}
         </h2>
         <div
           className={styles["team-picker__options"]}
@@ -52,7 +54,7 @@ export function TeamPicker({ leaders }: TeamPickerProps) {
                   className={styles["team-picker__swatch"]}
                   aria-hidden="true"
                 />
-                {option.name}
+                {t(option.name)}
               </span>
             </label>
           ))}
@@ -60,21 +62,21 @@ export function TeamPicker({ leaders }: TeamPickerProps) {
       </div>
 
       <div className={styles["team-picker__team"]} aria-live="polite">
-        <p className={styles["team-picker__team-name"]}>{team.name}</p>
-        <p className={styles["team-picker__summary"]}>{team.summary}</p>
+        <p className={styles["team-picker__team-name"]}>{t(team.name)}</p>
+        <p className={styles["team-picker__summary"]}>{t(team.summary)}</p>
         {leader && (
           <p className={styles["team-picker__leader"]}>
-            Líder:{" "}
+            {t("Líder:")}{" "}
             <Link
               href={`/fichas/${leader.slug}`}
               className={styles["team-picker__leader-link"]}
             >
-              {leader.name}
+              {t(leader.name)}
             </Link>
           </p>
         )}
         <p className={styles["team-picker__hint"]}>
-          El apartado de personajes muestra a tu equipo.
+          {t("El apartado de personajes muestra a tu equipo.")}
         </p>
       </div>
     </section>

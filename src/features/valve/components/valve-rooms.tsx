@@ -3,6 +3,8 @@ import Link from "@/components/ui/link";
 import { ValveWheel } from "@/components/ui/valve-wheel";
 import { STEAM_PATH } from "@/data/steam-logo";
 import type { MediaAsset } from "@/domain/media-asset";
+import { getT } from "@/lib/i18n/server";
+import type { Translate } from "@/lib/i18n/translate";
 import styles from "./valve-rooms.module.css";
 
 // Lo que enseña cada sala junto a su texto: un solo elemento propio de su tema
@@ -24,8 +26,9 @@ export type ValveRoom = {
   title: string;
   kicker: string;
   summary: string;
-  // Dato corto que se lee de un vistazo («11 hitos», «3 épocas»…)
+  // Dato corto que se lee de un vistazo («{n} hitos», «{n} épocas»…) y su cifra
   meta: string;
+  count: number;
   href: string;
   visual: ValveRoomVisual;
 };
@@ -35,10 +38,10 @@ type ValveRoomsProps = {
 };
 
 // Autor y licencia de cada foto, en pequeño
-const credit = (image: MediaAsset) =>
-  `${image.credit?.split(";")[0]} · ${image.license}`;
+const credit = (image: MediaAsset, t: Translate) =>
+  `${t(image.credit?.split(";")[0] ?? "")} · ${t(image.license ?? "")}`;
 
-function Visual({ visual }: { visual: ValveRoomVisual }) {
+function Visual({ visual, t }: { visual: ValveRoomVisual; t: Translate }) {
   if (visual.kind === "timeline") {
     return (
       <ol className={styles["valve-room__timeline"]} aria-hidden="true">
@@ -61,13 +64,13 @@ function Visual({ visual }: { visual: ValveRoomVisual }) {
               <span className={styles["valve-room__badge-brand"]}>VALVE</span>
               <Image src={image.src} alt="" width={96} height={96} />
               <strong>{name}</strong>
-              <span>{role}</span>
-              <small>{credit(image)}</small>
+              <span>{t(role)}</span>
+              <small>{credit(image, t)}</small>
             </li>
           ))}
         </ul>
         <p className={styles["valve-room__more"]}>
-          + {visual.more} expedientes más
+          {t("+ {n} expedientes más", { n: visual.more })}
         </p>
       </>
     );
@@ -80,12 +83,12 @@ function Visual({ visual }: { visual: ValveRoomVisual }) {
       <figure className={styles["valve-room__device"]}>
         <Image
           src={image.src}
-          alt={image.alt}
+          alt={t(image.alt)}
           width={image.width}
           height={image.height}
           sizes="(min-width: 64rem) 34rem, 100vw"
         />
-        <figcaption>{credit(image)}</figcaption>
+        <figcaption>{credit(image, t)}</figcaption>
       </figure>
     );
   }
@@ -100,8 +103,8 @@ function Visual({ visual }: { visual: ValveRoomVisual }) {
             </svg>
             Steam
           </span>
-          <strong>{era.years}</strong>
-          {era.name}
+          <strong>{era.years.replace("hoy", t("hoy"))}</strong>
+          {t(era.name)}
         </li>
       ))}
     </ol>
@@ -110,7 +113,9 @@ function Visual({ visual }: { visual: ValveRoomVisual }) {
 
 // Las cuatro salas de Valve como carpetas del archivo: la hoja asoma por arriba y sube al pasar el ratón. El enlace
 // cubre toda la carpeta
-export function ValveRooms({ rooms }: ValveRoomsProps) {
+export async function ValveRooms({ rooms }: ValveRoomsProps) {
+  const t = await getT();
+
   return (
     <ol className={styles["valve-rooms"]}>
       {rooms.map((room) => (
@@ -120,22 +125,22 @@ export function ValveRooms({ rooms }: ValveRoomsProps) {
         >
           <div className={styles["valve-room__body"]}>
             <ValveWheel className={styles["valve-room__wheel"]} />
-            <p className={styles["valve-room__kicker"]}>{room.kicker}</p>
+            <p className={styles["valve-room__kicker"]}>{t(room.kicker)}</p>
             <h2 className={styles["valve-room__title"]}>
               <Link href={room.href} className={styles["valve-room__link"]}>
-                {room.title}
+                {t(room.title)}
               </Link>
             </h2>
-            <p className={styles["valve-room__summary"]}>{room.summary}</p>
+            <p className={styles["valve-room__summary"]}>{t(room.summary)}</p>
             <p className={styles["valve-room__meta"]}>
-              <span>{room.meta}</span>
+              <span>{t(room.meta, { n: room.count })}</span>
               <span className={styles["valve-room__enter"]} aria-hidden="true">
-                Entrar →
+                {t("Entrar →")}
               </span>
             </p>
           </div>
           <div className={styles["valve-room__paper"]}>
-            <Visual visual={room.visual} />
+            <Visual visual={room.visual} t={t} />
           </div>
         </li>
       ))}

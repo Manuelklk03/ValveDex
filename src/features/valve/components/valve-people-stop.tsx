@@ -4,6 +4,7 @@ import { useTexture } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { useT } from "@/lib/i18n/client";
 import { STEAM_PATH } from "./valve-props";
 import { Clipping, MapCard, Pinned, Polaroid, StickyNote } from "./valve-board";
 import { Steam, hash, type Vent } from "./valve-parts";
@@ -418,7 +419,7 @@ function makePortrait() {
 
 // Hoja de expediente de una persona: papel con cabecera, número de registro, retrato (silueta si no hay foto), nombre,
 // cargo, líneas de texto, código de barras, firma y sello rojo
-function makeContract(person: StationPerson, index: number) {
+function makeContract(person: StationPerson, index: number, stamp: string) {
   const w = 512;
   const h = 680;
   const canvas = document.createElement("canvas");
@@ -523,7 +524,7 @@ function makeContract(person: StationPerson, index: number) {
     g.strokeRect(-78, -26, 156, 52);
     g.font = "bold 24px sans-serif";
     g.textAlign = "center";
-    g.fillText("CONFIDENCIAL", 0, 9);
+    g.fillText(stamp, 0, 9);
     g.restore();
   }
   const texture = new THREE.CanvasTexture(canvas);
@@ -544,7 +545,12 @@ function PhotoPatch({ src }: { src: string }) {
 }
 
 function Contract({ person, index }: { person: StationPerson; index: number }) {
-  const texture = useMemo(() => makeContract(person, index), [person, index]);
+  const t = useT();
+  const stamp = t("CONFIDENCIAL");
+  const texture = useMemo(
+    () => makeContract(person, index, stamp),
+    [person, index, stamp],
+  );
   useEffect(() => () => texture.dispose(), [texture]);
   return (
     <group>
@@ -853,6 +859,7 @@ export function PeopleStop({
   reduced,
   onPerson,
 }: PeopleStopProps) {
+  const t = useT();
   const wallMap = useMemo(() => makeCorkTexture(), []);
   const root = useRef<THREE.Group>(null);
   const spot = useRef<THREE.PointLight>(null);
@@ -1068,7 +1075,7 @@ export function PeopleStop({
         rotation={[0, 0, -0.12]}
         hit={[0.7, 0.7]}
       >
-        <StickyNote text={"Pulsa una\nfoto para\nabrir su ficha"} />
+        <StickyNote text={t("Pulsa una\nfoto para\nabrir su ficha")} />
       </Pinned>
       <Pinned
         index={12}
@@ -1079,7 +1086,7 @@ export function PeopleStop({
       >
         <StickyNote
           color="#f5a8c4"
-          text={`${people.length} personas\nen la sala`}
+          text={t("{n} personas\nen la sala", { n: people.length })}
         />
       </Pinned>
       <Pinned

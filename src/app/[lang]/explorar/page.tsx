@@ -8,16 +8,21 @@ import { ExploreBrowser } from "@/features/catalog/components/explore-browser";
 import { getExploreItems } from "@/features/catalog/explore-items";
 import { getUniverses } from "@/features/universes/get-universes";
 import styles from "./page.module.css";
+import { getT, localize } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Explorar",
-  description: "Todas las fichas de ValveDex agrupadas por categoría.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    title: t("Explorar"),
+    description: t("Todas las fichas de ValveDex agrupadas por categoría."),
+  };
+}
 
 // Cada fila enseña solo las primeras: con todas, la página pesaba más de 350 KB de HTML; el resto, en «Ver todo»
 const ROW_LIMIT = 20;
 
-export default function ExplorePage() {
+export default async function ExplorePage() {
+  const t = await getT();
   const rows = getGameSections().flatMap((section) => {
     if (!isEntryCategory(section.id)) {
       return [];
@@ -32,7 +37,10 @@ export default function ExplorePage() {
   const rowsView = (
     <>
       {/* Índice del archivo: salta a cada fila, con el color de su sector */}
-      <nav aria-label="Categorías" className={styles["explore-page__index"]}>
+      <nav
+        aria-label={t("Categorías")}
+        className={styles["explore-page__index"]}
+      >
         <ul className={styles["explore-page__index-list"]}>
           {rows.map(({ section, entries }) => (
             <li key={section.id}>
@@ -40,7 +48,7 @@ export default function ExplorePage() {
                 href={`#${section.id}`}
                 className={`${styles["explore-page__index-link"]} ${styles[`explore-page__index-link--${section.id}`]}`}
               >
-                {section.name}
+                {t(section.name)}
                 <span className={styles["explore-page__index-count"]}>
                   {entries.length}
                 </span>
@@ -56,7 +64,7 @@ export default function ExplorePage() {
             key={section.id}
             id={section.id}
             index={index + 1}
-            title={section.name}
+            title={t(section.name)}
             href={`/explorar/${section.slug}`}
             entries={entries.slice(0, ROW_LIMIT)}
             total={entries.length}
@@ -70,25 +78,29 @@ export default function ExplorePage() {
     <main className={styles["explore-page"]}>
       <header className={styles["explore-page__header"]}>
         <p className={styles["explore-page__eyebrow"]}>
-          {entryCount} fichas · {rows.length} categorías
+          {t("{n} fichas · {categories} categorías", {
+            n: entryCount,
+            categories: rows.length,
+          })}
         </p>
-        <h1 className={styles["explore-page__title"]}>Explorar</h1>
+        <h1 className={styles["explore-page__title"]}>{t("Explorar")}</h1>
         <p className={styles["explore-page__intro"]}>
-          Todas las fichas de ValveDex, de todos los juegos, agrupadas por
-          categoría.
+          {t(
+            "Todas las fichas de ValveDex, de todos los juegos, agrupadas por categoría.",
+          )}
         </p>
       </header>
 
       <Suspense fallback={rowsView}>
         <ExploreBrowser
-          items={getExploreItems()}
+          items={await localize(getExploreItems())}
           categories={rows.map(({ section }) => ({
             id: section.id,
-            name: section.name,
+            name: t(section.name),
           }))}
           universes={getUniverses()
             .filter((universe) => universe.status === "available")
-            .map((universe) => ({ id: universe.id, name: universe.name }))}
+            .map((universe) => ({ id: universe.id, name: t(universe.name) }))}
         >
           {rowsView}
         </ExploreBrowser>

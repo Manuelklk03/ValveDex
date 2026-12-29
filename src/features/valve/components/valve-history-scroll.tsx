@@ -4,6 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Emblem } from "@/components/ui/space-parts";
+import { useT } from "@/lib/i18n/client";
 import { hash } from "./valve-parts";
 import { VrHeadset } from "./valve-devices";
 import {
@@ -95,6 +96,7 @@ function draw(
   chars: number,
   paper: HTMLCanvasElement,
   cursor: boolean,
+  title: string,
 ): number {
   // El papel se pinta una sola vez (en paper) y aquí solo se copia: lo caro no se repite con cada letra
   g.drawImage(paper, 0, 0);
@@ -102,7 +104,7 @@ function draw(
   g.fillStyle = "#3a2410";
   g.textAlign = "center";
   g.font = "bold 46px Georgia, 'Times New Roman', serif";
-  g.fillText("HISTORIA DE VALVE", W / 2, 130);
+  g.fillText(title, W / 2, 130);
   g.fillStyle = "#7a1f12";
   g.fillRect(MARGIN, 160, W - MARGIN * 2, 4);
   g.textAlign = "left";
@@ -161,6 +163,8 @@ export function HistoryScroll({
   onLine,
   lambdaSrc,
 }: HistoryScrollProps) {
+  const t = useT();
+  const title = t("HISTORIA DE VALVE");
   const floaters = useRef<THREE.Group>(null);
   const typed = useRef(0);
   const drawn = useRef(-1);
@@ -225,6 +229,7 @@ export function HistoryScroll({
         shown,
         sheet.paper,
         !reduced && active && shown < total,
+        title,
       );
       refresh(sheet.texture);
       const next = shown === 0 ? -1 : index;

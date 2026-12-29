@@ -37,6 +37,8 @@ import {
 
 import worldTheme from "@/features/games/world-theme.module.css";
 import styles from "./page.module.css";
+import { getT } from "@/lib/i18n/server";
+import { getGameYear } from "@/domain/game";
 
 // Next 16.4 avisa en desarrollo de que `params` se lee fuera de Suspense; la página se genera entera
 // en el build, así que se excluye de la validación de navegación instantánea
@@ -60,9 +62,11 @@ export async function generateMetadata({
 
   const result = getUniverseAndGame(universeSlug, gameSlug);
 
+  const t = await getT();
+
   return {
-    title: result?.game.name ?? "Juego no encontrado",
-    description: result?.game.description ?? "Descripción no encontrada",
+    title: t(result?.game.name ?? "Juego no encontrado"),
+    description: t(result?.game.description ?? "Descripción no encontrada"),
   };
 }
 
@@ -78,6 +82,11 @@ export default async function GamePage({
   }
 
   const { universe, game } = result;
+  const t = await getT();
+  const yearLabel = (item: typeof game) =>
+    item.status === "released"
+      ? getGameYearLabel(item, t)
+      : t("Cancelado en {year}", { year: getGameYear(item) });
   const statuses = getSectionStatuses(game.id);
   const previews = getSectionPreviews(game.id, statuses);
   const stats = getGameStats(game.id, statuses);
@@ -100,9 +109,15 @@ export default async function GamePage({
   const transitionName = look ? transitionByLook[look.variant] : undefined;
 
   const specs = [
-    { label: "Año", value: getGameYearLabel(game) },
-    { label: "Estudio", value: game.developer },
-    { label: "Apartados", value: `${availableCount} de ${statuses.length}` },
+    { label: t("Año"), value: yearLabel(game) },
+    { label: t("Estudio"), value: t(game.developer) },
+    {
+      label: t("Apartados"),
+      value: t("{n} de {total}", {
+        n: availableCount,
+        total: statuses.length,
+      }),
+    },
   ];
   const breadcrumb = (
     <Breadcrumb
@@ -119,23 +134,23 @@ export default async function GamePage({
       {baseGame && (
         <p className={styles["game-page__meta"]}>
           {game.status === "cancelled"
-            ? "Proyecto cancelado basado en"
-            : "Mod de"}{" "}
+            ? t("Proyecto cancelado basado en")
+            : t("Mod de")}{" "}
           <Link
             href={`/universos/${universe.slug}/${baseGame.slug}`}
             className={styles["game-page__mod-link"]}
           >
-            {baseGame.name}
+            {t(baseGame.name)}
           </Link>
         </p>
       )}
       <p className={styles["game-page__sources"]}>
-        Fuente:{" "}
+        {t("Fuente:")}{" "}
         {game.sources.map((source, index) => (
           <span key={source.url}>
             {index > 0 && ", "}
             <a href={source.url} className={styles["game-page__source-link"]}>
-              {source.title}
+              {t(source.title)}
             </a>
           </span>
         ))}
@@ -164,8 +179,8 @@ export default async function GamePage({
         </WorldHero>
       ) : (
         <GameHero
-          name={game.name}
-          summary={game.description}
+          name={t(game.name)}
+          summary={t(game.description)}
           art={dossierArt[game.id]}
           specs={specs}
           breadcrumb={breadcrumb}
@@ -180,14 +195,14 @@ export default async function GamePage({
           className={styles["game-page__videos"]}
           aria-labelledby="videos"
         >
-          <h2 id="videos">Vídeos</h2>
+          <h2 id="videos">{t("Vídeos")}</h2>
           <VideoList trailers={trailers} youtube={youtube} />
         </section>
       )}
 
       {look && (
         <WorldRooms
-          gameName={game.name}
+          gameName={t(game.name)}
           hubHref={hubHref}
           statuses={statuses}
           previews={previews}
@@ -202,7 +217,11 @@ export default async function GamePage({
           tone={theme.rooms}
           transition={
             transitionName
-              ? { name: transitionName, title: game.name, label: look.label }
+              ? {
+                  name: transitionName,
+                  title: t(game.name),
+                  label: t(look.label),
+                }
               : undefined
           }
         />
@@ -220,7 +239,7 @@ export default async function GamePage({
               id="sections-title"
               className={styles["game-page__section-title"]}
             >
-              Apartados
+              {t("Apartados")}
             </h2>
             <ul className={styles["game-page__sections"]}>
               {statuses.map((status, index) => (
@@ -245,7 +264,7 @@ export default async function GamePage({
             aria-labelledby="mods-title"
           >
             <h2 id="mods-title" className={styles["game-page__section-title"]}>
-              Mods
+              {t("Mods")}
             </h2>
             <ul className={styles["game-page__mods"]}>
               {mods.map((mod) => (
@@ -254,10 +273,10 @@ export default async function GamePage({
                     href={`/universos/${universe.slug}/${mod.slug}`}
                     className={styles["game-page__mod-link"]}
                   >
-                    {mod.name}
+                    {t(mod.name)}
                   </Link>{" "}
                   <span className={styles["game-page__meta-muted"]}>
-                    ({getGameYearLabel(mod)} · {mod.developer})
+                    ({yearLabel(mod)} · {t(mod.developer)})
                   </span>
                 </li>
               ))}
@@ -274,7 +293,7 @@ export default async function GamePage({
               id="cancelled-title"
               className={styles["game-page__section-title"]}
             >
-              Proyectos cancelados
+              {t("Proyectos cancelados")}
             </h2>
             <ul className={styles["game-page__cancelled"]}>
               {cancelledGames.map((cancelled) => (
@@ -283,10 +302,10 @@ export default async function GamePage({
                     href={`/universos/${universe.slug}/${cancelled.slug}`}
                     className={styles["game-page__cancelled-link"]}
                   >
-                    {cancelled.name}
+                    {t(cancelled.name)}
                   </Link>{" "}
                   <span className={styles["game-page__meta-muted"]}>
-                    ({getGameYearLabel(cancelled)} · {cancelled.developer})
+                    ({yearLabel(cancelled)} · {t(cancelled.developer)})
                   </span>
                 </li>
               ))}
