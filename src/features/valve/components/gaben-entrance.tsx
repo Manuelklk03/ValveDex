@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  useSyncExternalStore,
+} from "react";
 import { createPortal } from "react-dom";
 import { INTRO_EVENT } from "@/components/ui/valve-intro";
 import { readSound, subscribeSound } from "@/lib/sound-preference";
@@ -142,6 +148,8 @@ type GabenEntranceProps = {
 export function GabenEntrance({ labels, children }: GabenEntranceProps) {
   const [raining, setRaining] = useState(false);
   const voice = useRef<HTMLAudioElement | null>(null);
+  // Silenciado no hay voz: tampoco se ofrece el botón
+  const sound = useSyncExternalStore(subscribeSound, readSound, () => false);
 
   const speak = useRef(() => {
     const clip = voice.current;
@@ -194,13 +202,15 @@ export function GabenEntrance({ labels, children }: GabenEntranceProps) {
         {children}
         <Crown />
       </div>
-      <button
-        type="button"
-        className={styles["gaben-entrance__listen"]}
-        onClick={() => speak.current()}
-      >
-        {labels.listen}
-      </button>
+      {sound && (
+        <button
+          type="button"
+          className={styles["gaben-entrance__listen"]}
+          onClick={() => speak.current()}
+        >
+          {labels.listen}
+        </button>
+      )}
       <p className={styles["gaben-entrance__source"]}>{labels.source}</p>
       {raining &&
         createPortal(
