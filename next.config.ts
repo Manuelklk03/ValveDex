@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Los guantes salieron de Armas: tienen apartado propio
-      ...["", "/en"].map((lang) => ({
+      ...["", "/en", "/es"].map((lang) => ({
         source: `${lang}/fichas/arma-guantes`,
         destination: `${lang}/universos/counter-strike/counter-strike-global-offensive/guantes`,
         permanent: true,
