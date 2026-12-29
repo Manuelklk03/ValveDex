@@ -6,6 +6,7 @@ import { SceneBoundary } from "@/components/ui/scene-boundary";
 import type { Tf2Weapon } from "@/data/tf2-weapons";
 import { useT } from "@/lib/i18n/client";
 import { ChipRadios } from "./chip-radios";
+import { ViewerHelp } from "@/components/ui/viewer-help";
 import styles from "./skin-viewer.module.css";
 
 const InspectCanvas = dynamic(() => import("./inspect-canvas"), { ssr: false });
@@ -88,6 +89,7 @@ export function Tf2Viewer({ children, weapon, entryName }: Tf2ViewerProps) {
               />
             </SceneBoundary>
           </div>
+          {!inspecting && <ViewerHelp />}
           {/* Una sola barra: vista, variante y luces */}
           <div className={styles["skin-viewer__bar"]}>
             {weapon.slot !== null && (

@@ -1,0 +1,23 @@
+﻿.viewer-help {
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.viewer-help__touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .viewer-help__mouse {
+    display: none;
+  }
+
+  .viewer-help__touch {
+    display: inline;
+  }
+}

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
+import { ViewerHelp } from "@/components/ui/viewer-help";
 import { csModels, type Skin } from "@/data/cs-skins";
 import { useLocale, useT } from "@/lib/i18n/client";
 import { InspectViewer } from "./inspect-viewer";
@@ -103,11 +104,14 @@ export function SkinViewer({
           />
         )}
       </div>
-      <p className={styles["skin-viewer__hint"]} hidden={inspecting}>
-        {sticker
-          ? t("Haz clic en el arma (o pulsa Intro) para pegarla")
-          : t("Arrastra para girar el arma")}
-      </p>
+      {!inspecting &&
+        (sticker ? (
+          <p className={styles["skin-viewer__hint"]}>
+            {t("Haz clic en el arma (o pulsa Intro) para pegarla")}
+          </p>
+        ) : (
+          <ViewerHelp />
+        ))}
 
       <div className={styles["skin-viewer__tabs"]} hidden={inspecting}>
         {tabs.map(([id, label]) => (

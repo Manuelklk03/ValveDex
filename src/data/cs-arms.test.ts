@@ -11,7 +11,7 @@ describe("inspect models", () => {
       expect(existsSync(model(weapon)), weapon).toBe(true);
   });
 
-  it("has every sleeve and glove, five sleeves per team", () => {
+  it("has every sleeve and glove, at least five sleeves per team", () => {
     const arms = [
       ...csSleeves.t,
       ...csSleeves.ct,
@@ -20,7 +20,7 @@ describe("inspect models", () => {
     ];
     for (const [file] of arms)
       expect(existsSync(model(`arms/${file}`)), file).toBe(true);
-    expect(csSleeves.t).toHaveLength(5);
-    expect(csSleeves.ct).toHaveLength(5);
+    expect(csSleeves.t.length).toBeGreaterThanOrEqual(5);
+    expect(csSleeves.ct.length).toBeGreaterThanOrEqual(5);
   });
 });

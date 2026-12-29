@@ -1,4 +1,7 @@
 {
+  "Gendarmería": "Gendarmerie",
+  "Pirata": "Pirate",
+  "Phoenix blindado": "Armoured Phoenix",
   "Inicio": "Home",
   "Colaborar": "Contribute",
   "Principal": "Main",
@@ -69,7 +72,8 @@
   "De serie": "Default",
   "Llavero": "Keychain",
   "Sin llavero": "No keychain",
-  "Arrastra para girar el arma": "Drag to rotate the weapon",
+  "Clic izquierdo: girar · Clic derecho: mover · Rueda: acercar · Doble clic: volver": "Left click: rotate · Right click: move · Wheel: zoom · Double click: reset",
+  "Un dedo: girar · Dos dedos: mover y acercar": "One finger: rotate · Two fingers: move and zoom",
   "Modelo 3D de": "3D model of",
   "Pegatinas": "Stickers",
   "Quitar pegatinas": "Remove stickers",

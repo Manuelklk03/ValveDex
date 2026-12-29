@@ -20,10 +20,10 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 150px;
-  height: 225px;
+  width: 600px;
+  height: 900px;
   overflow: hidden;
-  box-shadow: 0 20px 45px rgb(0 0 0 / 70%);
+  box-shadow: 0 60px 130px rgb(0 0 0 / 70%);
 }
 
 .cover-dive__image {
