@@ -22,11 +22,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ValveHardwarePage() {
   const t = await getT();
   const hardwareList = getValveHardware();
+  // Al cliente solo viaja lo que el escaparate pinta
   const devices = hardwareList.map(({ category, image, ...device }) => ({
-    ...device,
+    id: device.id,
+    slug: device.slug,
+    year: device.year,
     name: t(device.name),
     tagline: t(device.tagline),
-    specs: device.specs.map((spec) => ({
+    specs: device.specs.slice(0, 3).map((spec) => ({
       label: t(spec.label),
       value: t(spec.value),
     })),
@@ -34,7 +37,8 @@ export default async function ValveHardwarePage() {
     image: image && {
       ...image,
       alt: t(image.alt),
-      credit: t(image.credit?.split(";")[0] ?? ""),
+      // Con la licencia CC se indica también qué se ha cambiado en la foto
+      credit: t(image.credit ?? ""),
       license: t(image.license ?? ""),
     },
   }));

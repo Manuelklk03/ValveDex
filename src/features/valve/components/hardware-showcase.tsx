@@ -6,7 +6,10 @@ import Link from "@/components/ui/link";
 import type { ValveHardware } from "@/domain/valve-hardware";
 import styles from "./hardware-showcase.module.css";
 
-export type ShowcaseDevice = Omit<ValveHardware, "category"> & {
+export type ShowcaseDevice = Pick<
+  ValveHardware,
+  "id" | "slug" | "name" | "year" | "tagline" | "specs" | "image"
+> & {
   categoryLabel: string;
 };
 
@@ -45,7 +48,7 @@ export function HardwareShowcase({ devices, labels }: HardwareShowcaseProps) {
   const { image } = device;
 
   return (
-    <div ref={top} className={styles["hardware-showcase"]}>
+    <div ref={top} tabIndex={-1} className={styles["hardware-showcase"]}>
       <article
         key={device.id}
         className={styles["hardware-showcase__stage"]}
@@ -63,7 +66,7 @@ export function HardwareShowcase({ devices, labels }: HardwareShowcaseProps) {
             {device.tagline}
           </p>
           <dl className={styles["hardware-showcase__specs"]}>
-            {device.specs.slice(0, 3).map((spec) => (
+            {device.specs.map((spec) => (
               <div key={spec.label}>
                 <dt>{spec.label}</dt>
                 <dd>{spec.value}</dd>
@@ -119,9 +122,14 @@ export function HardwareShowcase({ devices, labels }: HardwareShowcaseProps) {
               aria-pressed={index === selected}
               onClick={() => {
                 setSelected(index);
+                // El enlace queda compartible y se conserva al recargar
+                window.history.replaceState(null, "", `#${item.slug}`);
                 // En pantallas bajas la tira queda lejos del dispositivo: se vuelve a él
-                if (window.matchMedia("(max-width: 55.99rem)").matches)
+                if (window.matchMedia("(max-width: 55.99rem)").matches) {
                   top.current?.scrollIntoView({ block: "start" });
+                  // El foco acompaña a la vista: si no, se queda en un botón fuera de pantalla
+                  top.current?.focus({ preventScroll: true });
+                }
               }}
             >
               {item.image && (
