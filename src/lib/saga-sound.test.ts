@@ -16,6 +16,7 @@ describe("saga sound", () => {
     expect(sagaFromTarget("portal", "/")).toBe("portal");
     expect(sagaFromTarget(undefined, "/universos/half-life")).toBe("half-life");
     expect(sagaFromTarget(undefined, "/universos/half-life/decay")).toBeNull();
+    expect(sagaFromTarget(undefined, "/en/universos/portal")).toBe("portal");
     expect(sagaFromTarget("nope", undefined)).toBeNull();
   });
 });

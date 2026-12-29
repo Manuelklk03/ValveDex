@@ -12,6 +12,7 @@ export function sagaFromTarget(
   marked: string | undefined,
   pathname: string | undefined,
 ): string | null {
-  const slug = marked ?? pathname?.match(/^\/universos\/([^/]+)\/?$/)?.[1];
+  const slug =
+    marked ?? pathname?.match(/^(?:\/en)?\/universos\/([^/]+)\/?$/)?.[1];
   return slug && slug in sagaMusic ? slug : null;
 }
