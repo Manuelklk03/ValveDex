@@ -6,7 +6,7 @@
   display: grid;
   place-items: center;
   /* El negro del propio vídeo, para que no se vea el borde */
-  background: #0b0b0b;
+  background: #000;
   animation: valve-intro-in 0.5s var(--ease-out, ease-out) both;
 }
 
@@ -20,25 +20,6 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.valve-intro__screen {
-  width: min(100vw, 177.78vh);
-  aspect-ratio: 16 / 9;
-  opacity: 0;
-  /* No se puede pinchar: el teclado y el ratón se quedan en «Saltar» */
-  pointer-events: none;
-  transition: opacity 0.6s ease;
-}
-
-.valve-intro__screen--on {
-  opacity: 1;
-}
-
-.valve-intro__screen iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
 }
 
 .valve-intro__skip {
