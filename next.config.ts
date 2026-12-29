@@ -25,7 +25,11 @@ const nextConfig: NextConfig = {
         },
       ],
       afterFiles: [],
-      fallback: [],
+      // Lo que no encaja con ninguna página
+      fallback: ["es", "en"].map((lang) => ({
+        source: `/${lang}/:path*`,
+        destination: `/${lang}/no-encontrado`,
+      })),
     };
   },
   // Fichas que cambiaron de dirección: la antigua sigue llevando a su contenido
