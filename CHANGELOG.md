@@ -6,10 +6,19 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ## Sin publicar
 
+## [1.0.0] — 2026-12-29
+
+### Añadido
+
+- Web en español e inglés, con pantalla de idioma e intro de Valve en la primera visita.
+- Música por universo y por juego, y botón para silenciarla.
+- Armas de CS:GO y Counter-Strike 2 en 3D con skins, StatTrak, llaveros, pegatinas y etiqueta de nombre; ficha de guantes.
+- Página para colaborar y dibujos de cabecera que se turnan.
+
 ### Cambiado
 
-- Cursor animado propio en toda la web, con el símbolo de cada saga.
-- Glifos propios por saga y apartado, Alyx nueva, archivero más fácil de usar, cursor por saga, fondo por equipo en Team Fortress y equipo «Robots» en lugar de GRAY.
+- Imágenes grandes de los mapas, entrada propia a Steam y cursor animado con el símbolo de cada saga.
+- Glifos propios por saga y apartado, archivero más fácil de usar y equipo «Robots» en Team Fortress.
 
 ## [0.9.0] — 2026-12-24
 
