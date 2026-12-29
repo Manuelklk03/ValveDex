@@ -23,8 +23,8 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 
 ## Portada 3D
 
-- [ ] Archivero con más detalle y cada cajón ambientado en su universo.
-- [ ] La pared del fondo acaba de golpe: que la fábrica continúe.
+- [x] Cada cajón del archivero ambientado en su universo (1.2.0, falta que Manuel lo vea).
+- [x] La fábrica continúa detrás del archivero, con pórticos y lámparas.
 - [ ] Válvulas, tuberías, paredes, tornillos, válvula principal y roturas más realistas y fundidas.
 - [ ] Entradas a juegos sin mover la cámara y con la portada nítida; entrada a la lista de universos (hecho, falta que Manuel lo vea).
 
