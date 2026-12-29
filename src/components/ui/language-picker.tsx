@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/lib/i18n/client";
 import { localePath, stripLocale, type Locale } from "@/lib/i18n/translate";
-import { writeSound } from "@/lib/sound-preference";
 import { ValveIntro, rememberIntro } from "./valve-intro";
 import { ValveWheel } from "./valve-wheel";
 import styles from "./language-picker.module.css";
@@ -45,6 +44,9 @@ export function LanguagePicker() {
   const locale = useLocale();
   const dialog = useRef<HTMLDialogElement>(null);
   const [step, setStep] = useState<Step>({ name: "ask" });
+  const timer = useRef(0);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   const other: Locale = locale === "es" ? "en" : "es";
 
   useEffect(() => {
@@ -58,8 +60,6 @@ export function LanguagePicker() {
     rememberIntro();
     dialog.current?.close();
     setStep({ name: "ask" });
-    // Con la intro vista, la web entra con música
-    writeSound(true);
     go(chosen, locale);
   }
 
@@ -68,7 +68,10 @@ export function LanguagePicker() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
       return finish(chosen);
     setStep({ name: "fade", locale: chosen });
-    window.setTimeout(() => setStep({ name: "intro", locale: chosen }), FADE);
+    timer.current = window.setTimeout(
+      () => setStep({ name: "intro", locale: chosen }),
+      FADE,
+    );
   }
 
   return (

@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 import { gameTracks, sagaNames, valveTracks } from "@/data/saga-music";
 import { games } from "@/data/games";
 import { universes } from "@/data/universes";
-import { musicKeyFromPath, shuffle, tracksFor } from "./saga-sound";
+import {
+  musicKeyFromPath,
+  shuffle,
+  tracksFor,
+  sameUniverse,
+} from "./saga-sound";
 
 describe("saga sound", () => {
   it("every track list belongs to a real game and has YouTube ids", () => {
@@ -36,5 +41,10 @@ describe("saga sound", () => {
   it("uses the universe for a game without music and shuffles without loss", () => {
     expect(tracksFor("half-life/decay").length).toBeGreaterThan(0);
     expect(shuffle([1, 2, 3], () => 0).sort()).toEqual([1, 2, 3]);
+  });
+
+  it("keeps the song inside a universe", () => {
+    expect(sameUniverse("half-life", "half-life/alyx")).toBe(true);
+    expect(sameUniverse("half-life/decay", "portal")).toBe(false);
   });
 });

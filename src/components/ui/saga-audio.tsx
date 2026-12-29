@@ -8,6 +8,7 @@ import {
   SAGA_HOVER_EVENT,
   musicKeyFromPath,
   musicName,
+  sameUniverse,
   shuffle,
   tracksFor,
 } from "@/lib/saga-sound";
@@ -43,6 +44,8 @@ type Deck = {
   youtube: YouTubePlayer | null;
   // El navegador no ha dejado empezar: se reintenta con el primer clic
   waiting: boolean;
+  // Mientras suena la intro no puede sonar nada más
+  hold: boolean;
 };
 
 // La siguiente pista de una lista; al acabarse se vuelve a barajar
@@ -69,6 +72,7 @@ export function SagaAudio() {
     clip: null,
     youtube: null,
     waiting: false,
+    hold: false,
   });
 
   const start = useRef((track: Track) => {
@@ -84,14 +88,16 @@ export function SagaAudio() {
     const clip = new Audio(track.clip);
     clip.volume = VOLUME;
     clip.onplay = () => {
+      if (state.hold) return clip.pause();
       state.waiting = false;
       setPlaying(true);
     };
     clip.onpause = () => {
       if (state.clip === clip) setPlaying(false);
     };
-    // Los fragmentos se repiten: no hay otra pista a la que saltar
-    clip.loop = true;
+    clip.onended = () => {
+      if (state.clip === clip && state.key) play.current(state.key);
+    };
     state.clip = clip;
     void clip.play().catch(() => {});
   });
@@ -105,12 +111,21 @@ export function SagaAudio() {
     start.current(track);
   });
 
-  // La página manda: al cambiar de universo o de juego cambia la lista
+  // Otra lista: dentro del mismo universo entra cuando acabe la canción; si no, ya
+  const request = useRef((key: string) => {
+    const state = deck.current;
+    if (key === state.key) return;
+    if (state.track && state.key && sameUniverse(state.key, key))
+      state.key = key;
+    else play.current(key);
+  });
+
+  // La página manda: al entrar en un universo o en un juego cambia la lista
   useEffect(() => {
     // Una página sin música propia deja la que suena; si no suena nada, empieza la de Valve
     const next =
       musicKeyFromPath(pathname) ?? (deck.current.key ? null : "valve");
-    if (enabled && next && next !== deck.current.key) play.current(next);
+    if (enabled && next) request.current(next);
   }, [enabled, pathname]);
 
   useEffect(() => {
@@ -123,21 +138,30 @@ export function SagaAudio() {
         if (state.track && "id" in state.track) youtube.load(state.track.id);
       },
       playing: (value) => {
+        if (value && state.hold) return state.youtube?.pause();
         if (value) state.waiting = false;
         if (!state.clip) setPlaying(value);
       },
-      ended: () => state.key && play.current(state.key),
+      ended: (videoId) => {
+        const { key, track } = state;
+        if (key && track && "id" in track && track.id === videoId)
+          play.current(key);
+      },
     });
 
     let timer = 0;
     let pointed: string | null = null;
     let lastHover: Element | null = null;
 
+    // Señalar solo cambia la música si es de otro universo
+    const other = (next: string) =>
+      !state.key || !sameUniverse(state.key, next);
+
     const point = (next: string | null) => {
       if (next === pointed) return;
       pointed = next;
       window.clearTimeout(timer);
-      if (next && next !== state.key)
+      if (next && other(next))
         timer = window.setTimeout(() => play.current(next), DELAY);
     };
     const keyOf = (target: Element) => {
@@ -164,19 +188,21 @@ export function SagaAudio() {
     const click = (event: Event) => {
       if (!(event.target instanceof Element)) return;
       if (event.target.closest("a, button, summary")) blip("select");
-      if (!state.waiting) return;
+      // En la pantalla de idioma no: detrás viene la intro
+      if (!state.waiting || event.target.closest("dialog[open]")) return;
       if (state.clip) void state.clip.play().catch(() => {});
       else state.youtube?.play();
     };
     const custom = (event: Event) => {
       const next = (event as CustomEvent<string | null>).detail;
       window.clearTimeout(timer);
-      if (next && next !== state.key) play.current(next);
+      if (next && other(next)) play.current(next);
     };
 
     // Mientras suena la intro de Valve, la música se calla y luego sigue
     const intro = (event: Event) => {
-      if ((event as CustomEvent<boolean>).detail) {
+      state.hold = (event as CustomEvent<boolean>).detail;
+      if (state.hold) {
         state.clip?.pause();
         state.youtube?.pause();
       } else if (state.clip) void state.clip.play().catch(() => {});
@@ -204,72 +230,77 @@ export function SagaAudio() {
     };
   }, [enabled]);
 
-  if (!enabled) {
-    return (
-      <div className={styles["saga-audio"]}>
-        <button
-          type="button"
-          className={styles["saga-audio__button"]}
-          onClick={() => writeSound(true)}
-        >
-          <span aria-hidden="true">♪ </span>
-          {t("Activar sonido")}
-        </button>
-      </div>
-    );
-  }
-
-  const toggle = () => {
-    const { clip, youtube } = deck.current;
-    if (clip) {
-      if (clip.paused) void clip.play();
-      else clip.pause();
-      return;
-    }
-    if (playing) youtube?.pause();
-    else youtube?.play();
-  };
+  const label = enabled ? t("Silenciar") : t("Activar sonido");
 
   return (
-    <section className={styles["saga-audio"]} aria-label={t("Música")}>
-      {/* YouTube exige que su reproductor se vea */}
-      <div
-        className={styles["saga-audio__video"]}
-        hidden={!!now && "clip" in now.track}
-      >
+    <section
+      className={`${styles["saga-audio"]} ${playing && enabled ? styles["saga-audio--playing"] : ""}`}
+      aria-label={t("Música")}
+    >
+      {/* El reproductor de YouTube suena sin verse */}
+      <div className={styles["saga-audio__video"]} aria-hidden="true" inert>
         <div ref={frame} />
       </div>
-      <div className={styles["saga-audio__bar"]}>
-        <p className={styles["saga-audio__name"]} role="status">
-          <span aria-hidden="true">♪ </span>
-          {now ? `${musicName(now.key)} · ${now.track.title}` : t("Música")}
-        </p>
-        <button
-          type="button"
-          className={styles["saga-audio__button"]}
-          onClick={toggle}
-        >
-          {playing ? t("Pausar") : t("Oír")}
-        </button>
-        <button
-          type="button"
-          className={styles["saga-audio__button"]}
-          onClick={() => now && play.current(now.key)}
-        >
-          {t("Siguiente")}
-        </button>
-        <button
-          type="button"
-          className={styles["saga-audio__button"]}
-          onClick={() => {
+      <button
+        type="button"
+        className={styles["saga-audio__mute"]}
+        aria-label={label}
+        title={label}
+        onClick={() => {
+          if (enabled) {
             setNow(null);
             setPlaying(false);
-            writeSound(false);
-          }}
-        >
-          {t("Silenciar")}
-        </button>
-      </div>
+          }
+          writeSound(!enabled);
+        }}
+      >
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <g className={styles["saga-audio__wheel"]}>
+            <circle cx="24" cy="24" r="19" />
+            {[0, 72, 144, 216, 288].map((angle) => (
+              <line
+                key={angle}
+                x1="24"
+                y1="24"
+                x2="24"
+                y2="6"
+                transform={`rotate(${angle} 24 24)`}
+              />
+            ))}
+          </g>
+          {!enabled && (
+            <line
+              className={styles["saga-audio__slash"]}
+              x1="8"
+              y1="40"
+              x2="40"
+              y2="8"
+            />
+          )}
+        </svg>
+      </button>
+      {enabled && now && (
+        <div className={styles["saga-audio__info"]}>
+          <span className={styles["saga-audio__bars"]} aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <p className={styles["saga-audio__name"]} role="status">
+            <small>{musicName(now.key)}</small>
+            {now.track.title}
+          </p>
+          <button
+            type="button"
+            className={styles["saga-audio__next"]}
+            aria-label={t("Siguiente")}
+            title={t("Siguiente")}
+            onClick={() => play.current(now.key)}
+          >
+            ⏭
+          </button>
+        </div>
+      )}
     </section>
   );
 }

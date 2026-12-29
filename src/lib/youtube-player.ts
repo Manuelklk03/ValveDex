@@ -9,7 +9,8 @@ export type YouTubePlayer = {
 type Events = {
   ready: (player: YouTubePlayer) => void;
   playing: (value: boolean) => void;
-  ended: () => void;
+  // El vídeo que ha terminado o fallado, para no confundirlo con el que ya se ha pedido después
+  ended: (videoId: string) => void;
 };
 
 type ApiPlayer = {
@@ -19,6 +20,7 @@ type ApiPlayer = {
   getPlayerState: () => number;
   setVolume: (volume: number) => void;
   destroy: () => void;
+  getVideoData: () => { video_id: string };
 };
 
 type Api = {
@@ -40,6 +42,7 @@ function loadApi() {
     script.src = "https://www.youtube.com/iframe_api";
     script.onerror = () => {
       loading = undefined;
+      script.remove();
       reject(new Error("YouTube no responde"));
     };
     document.head.append(script);
@@ -82,15 +85,21 @@ export function createYouTubePlayer(
             });
           },
           onStateChange: ({ data }: { data: number }) => {
+            if (removed || !player) return;
             events.playing(data === 1);
-            if (data === 0) events.ended();
+            if (data === 0) events.ended(player.getVideoData().video_id);
           },
           // Un vídeo retirado o no incrustable: se pasa al siguiente
-          onError: () => events.ended(),
+          onError: () => {
+            if (!removed && player)
+              events.ended(player.getVideoData().video_id);
+          },
         },
       });
     },
-    () => events.playing(false),
+    () => {
+      if (!removed) events.playing(false);
+    },
   );
 
   return () => {

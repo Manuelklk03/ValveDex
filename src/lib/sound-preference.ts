@@ -1,11 +1,11 @@
-// Preferencia de sonido: apagado hasta que se elige idioma o se activa. Si no se puede guardar, vale para la visita
+// Preferencia de sonido: encendido de serie; quien silencia se queda silenciado. Si no se puede guardar, vale para la visita
 const KEY = "valvedex-sound";
-let memory = false;
+let memory = true;
 const listeners = new Set<() => void>();
 
 export function readSound() {
   try {
-    return localStorage.getItem(KEY) === "on";
+    return localStorage.getItem(KEY) !== "off";
   } catch {
     return memory;
   }

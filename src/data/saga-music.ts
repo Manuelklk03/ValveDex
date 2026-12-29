@@ -12,18 +12,14 @@ export const sagaNames: Record<string, string> = {
   "counter-strike": "Counter-Strike",
 };
 
+// En la portada y en Valve solo suena el tema de Valve
 export const valveTracks: Track[] = [
   { id: "4xzCroUOj2U", title: "Valve Theme (Extended)" },
-  { id: "SqZvMbLOkgo", title: "Triage at Dawn" },
-  { id: "-JZLqTnZZlY", title: "Still Alive" },
-  { id: "rEaWZ2DDJ8k", title: "Team Fortress 2" },
-  { id: "Wae5dgajn1E", title: "Counter-Strike 2" },
 ];
 
 // Clave: «universo/juego» como en la dirección. Un juego sin lista oye las de su universo
 export const gameTracks: Record<string, Track[]> = {
   "half-life/half-life": [
-    { id: "4xzCroUOj2U", title: "Valve Theme (Extended)" },
     { id: "--ZtPjR0NjM", title: "Klaxon Beat" },
     { id: "2ZwDAGPx1fA", title: "CP Violation" },
     { id: "dfZ-InbGuFQ", title: "Nuclear Mission Jam" },

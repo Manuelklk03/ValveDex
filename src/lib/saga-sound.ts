@@ -35,6 +35,11 @@ export function tracksFor(key: string): Track[] {
     .flatMap(([, tracks]) => tracks);
 }
 
+// Dentro del mismo universo no se corta la canción que suena: la lista nueva espera a que acabe
+export function sameUniverse(a: string, b: string): boolean {
+  return a.split("/")[0] === b.split("/")[0];
+}
+
 export function musicName(key: string): string {
   return key === "valve" ? "Valve" : (sagaNames[key.split("/")[0]] ?? "");
 }

@@ -33,6 +33,7 @@ type ValveIntroProps = {
 export function ValveIntro({ onDone }: ValveIntroProps) {
   const skip = useRef<HTMLButtonElement>(null);
   const frame = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
   const t = useT();
   const [source, setSource] = useState<"youtube" | "local">("youtube");
   const [visible, setVisible] = useState(false);
@@ -67,6 +68,11 @@ export function ValveIntro({ onDone }: ValveIntroProps) {
       window.dispatchEvent(new CustomEvent(INTRO_EVENT, { detail: false }));
     };
   }, []);
+
+  // Si el navegador no deja reproducir la copia local, se entra directamente
+  useEffect(() => {
+    if (source === "local") video.current?.play().catch(() => done.current());
+  }, [source]);
 
   useEffect(() => {
     if (source !== "youtube" || !frame.current) return;
@@ -108,9 +114,9 @@ export function ValveIntro({ onDone }: ValveIntroProps) {
         />
       ) : (
         <video
+          ref={video}
           className={styles["valve-intro__video"]}
           src={FALLBACK_SRC}
-          autoPlay
           playsInline
           onEnded={onDone}
           onError={onDone}

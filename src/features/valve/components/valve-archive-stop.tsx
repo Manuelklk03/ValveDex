@@ -303,8 +303,8 @@ export function ArchiveStop({
   const height = sagas.length * DRAWER;
   const active = sagas.find((saga) => saga.slug === focus);
   const openIndex = active ? sagas.indexOf(active) : sagas.length;
-  // La música cambia al abrir un cajón, no al pasar el ratón; al cerrarlo vuelve la de Valve
-  useEffect(() => announceSagaHover(focus ?? "valve"), [focus]);
+  // La música cambia al abrir un cajón, no al pasar el ratón; al cerrarlo sigue la que suena
+  useEffect(() => announceSagaHover(focus), [focus]);
   const top = height / 2 + 0.05;
   const bottom = -top - GAP;
   // Remaches en las esquinas de los costados, como los de la pared del pasillo
