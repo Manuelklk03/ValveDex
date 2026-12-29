@@ -1,3 +1,4 @@
+import { artVariants } from "@/data/art-variants";
 import type { Metadata } from "next";
 import Link from "@/components/ui/link";
 import { notFound } from "next/navigation";
@@ -107,6 +108,7 @@ export default async function UniversePage({
   return (
     <main className={styles["universe-page"]}>
       <GameHero
+        artVariants={artVariants[`universe:${universe.id}`]}
         name={t(universe.name)}
         summary={`${t(universe.description)}${stages.length > 0 ? ` ${t("Elige una etapa y abre el dossier de cada juego.")}` : ""}`}
         art={

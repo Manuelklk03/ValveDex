@@ -1,3 +1,4 @@
+import { artVariants } from "@/data/art-variants";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Image from "next/image";
@@ -363,6 +364,7 @@ export default async function SectionPage({
           style={{ "--accent": `var(--sector-${section.id})` } as CSSProperties}
         >
           <GameHero
+            artVariants={artVariants[game.id]}
             compact
             name={t(section.name)}
             summary={t(section.description)}

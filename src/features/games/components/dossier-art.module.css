@@ -272,3 +272,16 @@
     translate: calc(var(--px, 0) * 38px) calc(var(--py, 0) * 20px);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dossier-art__icon {
+    animation: dossier-art-swap 1.2s ease both;
+  }
+}
+
+@keyframes dossier-art-swap {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}

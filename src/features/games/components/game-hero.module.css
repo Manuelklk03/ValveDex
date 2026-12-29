@@ -227,3 +227,16 @@
 .game-hero--compact .game-hero__inner {
   padding-bottom: 2.25rem;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .game-hero__icon {
+    animation: game-hero-swap 1.2s ease both;
+  }
+}
+
+@keyframes game-hero-swap {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
