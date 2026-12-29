@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { announceSagaHover, musicKeyFromPath } from "@/lib/saga-sound";
 import { StopLight } from "./valve-light-pool";
 import { Bolts, type Bolt } from "./valve-parts";
+import { makeDrawerFront } from "./drawer-fronts";
 
 export type ArchiveGame = {
   id: string;
@@ -162,6 +163,8 @@ function Drawer({
   const [hover, setHover] = useState(false);
   const plate = useMemo(() => makePlate(saga.name, saga.accent), [saga]);
   useEffect(() => () => plate.dispose(), [plate]);
+  const front = useMemo(() => makeDrawerFront(saga.slug), [saga.slug]);
+  useEffect(() => () => front.dispose(), [front]);
 
   useFrame((_, delta) => {
     if (!group.current) return;
@@ -202,8 +205,25 @@ function Drawer({
             position={[0, 0, 0]}
             color={open ? "#20262e" : hover ? "#4b5663" : STEEL}
           />
+          {/* El frente de su saga; al pasar el puntero se ilumina */}
+          <mesh position={[0, 0, 0.053]}>
+            <planeGeometry args={[WIDTH - 0.14, DRAWER - 0.1]} />
+            <meshStandardMaterial
+              map={front}
+              emissiveMap={front}
+              emissive="#ffffff"
+              emissiveIntensity={open ? 0.1 : hover ? 0.5 : 0.22}
+              roughness={0.6}
+              metalness={0.25}
+            />
+          </mesh>
           {open && saga.logo ? (
             <Suspense fallback={null}>
+              {/* Placa oscura: el logotipo claro se lee sobre cualquier frente */}
+              <mesh position={[0, 0.12, 0.058]}>
+                <planeGeometry args={[2.4, 0.46]} />
+                <meshBasicMaterial color="#12161b" toneMapped={false} />
+              </mesh>
               <Logo logo={saga.logo} />
             </Suspense>
           ) : (
