@@ -1,7 +1,7 @@
 import type { MediaAsset } from "@/domain/media-asset";
 import { games } from "./games";
 
-// Portadas de los juegos: la cápsula vertical de la tienda de Steam (400 × 600 px, WebP).
+// Portadas de los juegos: la cápsula vertical de la tienda de Steam (600 × 900 px, WebP).
 // Counter-Strike: Global Offensive usa la portada de la Wikipedia (Steam ya muestra la de Counter-Strike 2).
 // Half-Life: Decay no está en Steam y no tiene carátula libre: su portada es una composición con arte promocional del juego.
 // Half-Life para Dreamcast no tiene (es un proyecto cancelado y no sale en la lista).
@@ -42,8 +42,8 @@ const steamCovers: Record<keyof typeof steamApps, MediaAsset> =
         {
           src: `/images/covers/${gameId}.webp`,
           alt: `Portada de ${game?.name ?? gameId}`,
-          width: 400,
-          height: 600,
+          width: 600,
+          height: 900,
           source: {
             title: `Cápsula de ${game?.name ?? gameId} en la tienda de Steam`,
             // La tienda del app 100 (Deleted Scenes) redirige a la de Condition Zero: ahí se enlaza la propia cápsula
@@ -53,7 +53,7 @@ const steamCovers: Record<keyof typeof steamApps, MediaAsset> =
                 : `https://store.steampowered.com/app/${app}`,
             kind: "official",
           },
-          credit: `${owner}, cápsula original distribuida en la tienda de Steam, reducida a 400 × 600 px y convertida a WebP`,
+          credit: `${owner}, cápsula original distribuida en la tienda de Steam, a 600 × 900 px y convertida a WebP`,
           license: `Material © ${owner}`,
         },
       ];
