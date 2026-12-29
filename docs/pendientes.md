@@ -1,6 +1,8 @@
 # Pendientes
 
-Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29. Todo lo hecho está en local (rama `preview/local`), sin publicar ni fusionar en `main`.
+Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
+
+**Versiones (decisión delegada por Manuel el 2026-12-29):** la **1.1.0** publica lo ya hecho (visores y armas, inventario de guantes, transiciones, responsive, capturas por juego, brazos, README) en cuanto pase capturas, revisión de Codex y build; la **1.2.0** reúne todo lo que sigue sin marcar.
 
 ## Fichas, capturas e imágenes
 
