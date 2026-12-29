@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
+import { useT } from "@/lib/i18n/client";
 import styles from "./stat-strip.module.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -15,6 +16,7 @@ type StatStripProps = {
 // Franja de cifras reales del juego: cuentan desde cero al entrar en pantalla.
 // El HTML trae ya el valor final, así que sin JavaScript o con movimiento reducido se ve igual.
 export function StatStrip({ stats }: StatStripProps) {
+  const t = useT();
   const root = useRef<HTMLDListElement>(null);
 
   useGSAP(
@@ -50,7 +52,7 @@ export function StatStrip({ stats }: StatStripProps) {
     <dl ref={root} className={styles["stat-strip"]}>
       {stats.map((stat) => (
         <div key={stat.label} className={styles["stat-strip__item"]}>
-          <dt className={styles["stat-strip__label"]}>{stat.label}</dt>
+          <dt className={styles["stat-strip__label"]}>{t(stat.label)}</dt>
           <dd
             className={styles["stat-strip__value"]}
             data-stat-value={stat.value}

@@ -202,7 +202,7 @@ export const games: Game[] = [
     developer: "Valve",
     name: "Team Fortress Classic",
     description:
-      "Adaptación oficial del mod QuakeTeam Fortress a Half-Life: nueve clases, dos equipos y mapas de captura de bandera y control de puntos.",
+      "Adaptación oficial del mod Quake Team Fortress a Half-Life: nueve clases, dos equipos y mapas de captura de bandera y control de puntos.",
     sources: [
       {
         title: "Team Fortress Classic - Combine OverWiki",

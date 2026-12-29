@@ -2,6 +2,8 @@ import Image from "next/image";
 import { ImageCompare } from "@/components/ui/image-compare";
 import { ModelSwitch } from "@/components/ui/model-switch";
 import type { EntryAppearance } from "@/domain/entry";
+import { getT } from "@/lib/i18n/server";
+import { translateDeep } from "@/lib/i18n/content";
 import styles from "./entry-media.module.css";
 
 type EntryMediaProps = {
@@ -16,13 +18,16 @@ type EntryMediaProps = {
 };
 
 // Imagen de una aparición con su crédito: comparador original/HD, visor 3D o imagen sola
-export function EntryMedia({
-  appearance,
+export async function EntryMedia({
+  appearance: raw,
   entryName,
   start3d = false,
   hideCredit = false,
   hero = false,
 }: EntryMediaProps) {
+  const t = await getT();
+  // Los textos alternativos viajan al comparador, que es de navegador
+  const appearance = translateDeep(t, raw);
   const original = appearance.images?.original;
   const hd = appearance.images?.hd;
   const single = hd ?? original;
@@ -41,22 +46,22 @@ export function EntryMedia({
       <ImageCompare
         before={original}
         after={hd}
-        beforeLabel="Original"
-        afterLabel="HD Pack"
+        beforeLabel={t("Original")}
+        afterLabel={t("HD Pack")}
         models={models}
         start3d={start3d}
       />
     ) : models ? (
       <ImageCompare
         before={single}
-        beforeLabel={entryName}
+        beforeLabel={t(entryName)}
         models={models}
         start3d={start3d}
       />
     ) : (
       <Image
         src={single.src}
-        alt={single.alt}
+        alt={t(single.alt)}
         width={single.width}
         height={single.height}
         className={styles["entry-media__image"]}
@@ -75,8 +80,8 @@ export function EntryMedia({
         main
       ) : (
         <ModelSwitch
-          name="Pose"
-          labels={["Reposo", ...poses.map((pose) => pose.label)]}
+          name={t("Pose")}
+          labels={[t("Reposo"), ...poses.map((pose) => t(pose.label))]}
           models={[
             <div key="reposo">{main}</div>,
             ...poses.map((pose) =>
@@ -85,14 +90,14 @@ export function EntryMedia({
                   key={pose.label}
                   before={pose.original}
                   after={pose.hd}
-                  beforeLabel="Original"
-                  afterLabel="HD Pack"
+                  beforeLabel={t("Original")}
+                  afterLabel={t("HD Pack")}
                 />
               ) : (
                 <Image
                   key={pose.label}
                   src={pose.original.src}
-                  alt={pose.original.alt}
+                  alt={t(pose.original.alt)}
                   width={pose.original.width}
                   height={pose.original.height}
                   className={styles["entry-media__image"]}
@@ -106,12 +111,12 @@ export function EntryMedia({
       {!hideCredit &&
         credits.map((image) => (
           <figcaption key={image.src} className={styles["entry-media__credit"]}>
-            Imagen:{" "}
+            {t("Imagen:")}{" "}
             <a href={image.source.url} className={styles["entry-media__link"]}>
-              {image.source.title}
+              {t(image.source.title)}
             </a>
-            {image.credit && ` · ${image.credit}`}
-            {image.license && ` · ${image.license}`}
+            {image.credit && ` · ${t(image.credit)}`}
+            {image.license && ` · ${t(image.license)}`}
           </figcaption>
         ))}
     </figure>

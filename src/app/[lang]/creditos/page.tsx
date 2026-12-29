@@ -1,0 +1,111 @@
+import type { Metadata } from "next";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
+import {
+  getImageCredits,
+  getSourceCredits,
+} from "@/features/credits/get-credits";
+import styles from "./page.module.css";
+import { getT } from "@/lib/i18n/server";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    title: t("Créditos y fuentes"),
+    description: t("Fuentes de los textos e imagenes de ValveDex."),
+  };
+}
+
+export default async function CreditsPage() {
+  const t = await getT();
+  const sourceCredits = getSourceCredits(t);
+  const imageCredits = getImageCredits(t);
+
+  return (
+    <main className={styles["credits-page"]}>
+      <Breadcrumb
+        items={[
+          { label: "Inicio", href: "/" },
+          { label: "Créditos y fuentes" },
+        ]}
+      />
+
+      <header className={styles["credits-page__header"]}>
+        <h1 className={styles["credits-page__title"]}>
+          {t("Créditos y fuentes")}
+        </h1>
+        <p className={styles["credits-page__intro"]}>
+          {t(
+            "Los textos de ValveDex se basan en estas fuentes. Las imágenes y las marcas pertenecen a sus propietarios.",
+          )}
+        </p>
+      </header>
+
+      <section
+        className={styles["credits-page__section"]}
+        aria-labelledby="sources-title"
+      >
+        <h2
+          id="sources-title"
+          className={styles["credits-page__section-title"]}
+        >
+          {t("Fuentes")} ({sourceCredits.length})
+        </h2>
+        <ul className={styles["credits-page__list"]}>
+          {sourceCredits.map(({ source, usedIn }) => (
+            <li key={source.url} className={styles["credits-page__item"]}>
+              <a href={source.url} className={styles["credits-page__link"]}>
+                {t(source.title)}
+              </a>
+              <p className={styles["credits-page__meta"]}>
+                {t("Usada en:")} {usedIn.join(", ")}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section
+        className={styles["credits-page__section"]}
+        aria-labelledby="images-title"
+      >
+        <h2 id="images-title" className={styles["credits-page__section-title"]}>
+          {t("Imágenes")} ({imageCredits.length})
+        </h2>
+        {imageCredits.length > 0 ? (
+          <ul className={styles["credits-page__list"]}>
+            {imageCredits.map(({ image, usedIn }) => (
+              <li key={image.src} className={styles["credits-page__item"]}>
+                <a
+                  href={image.source.url}
+                  className={styles["credits-page__link"]}
+                >
+                  {t(image.source.title)}
+                </a>
+                <p className={styles["credits-page__meta"]}>
+                  {t(usedIn)}
+                  {image.credit && ` · ${t(image.credit)}`}
+                  {image.license && " · "}
+                  {image.license &&
+                    (image.licenseUrl ? (
+                      <a
+                        href={image.licenseUrl}
+                        className={styles["credits-page__link"]}
+                      >
+                        {t(image.license)}
+                      </a>
+                    ) : (
+                      t(image.license)
+                    ))}
+                </p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={styles["credits-page__meta"]}>
+            {t("Todavía no hay imágenes.")}
+          </p>
+        )}
+      </section>
+    </main>
+  );
+}

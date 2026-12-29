@@ -2,12 +2,13 @@
 
 import {
   useEffect,
+  useMemo,
   useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { useSearchParams } from "next/navigation";
 import {
   filterExploreItems,
@@ -15,6 +16,7 @@ import {
   type ExploreFilters,
 } from "../explore-filter";
 import type { ExploreItem } from "../explore-items";
+import { useT } from "@/lib/i18n/client";
 import styles from "./explore-browser.module.css";
 
 type Option = { id: string; name: string };
@@ -55,6 +57,17 @@ export function ExploreBrowser({
     window.dispatchEvent(new Event(URL_EVENT));
   }, [nextSearch]);
   const [shown, setShown] = useState(PAGE_SIZE);
+  const t = useT();
+  // Se busca sobre el texto que se ve
+  const translated = useMemo(
+    () =>
+      items.map((item) => ({
+        ...item,
+        name: t(item.name),
+        summary: t(item.summary),
+      })),
+    [items, t],
+  );
 
   // La URL es la única fuente y se lee de la dirección real del navegador: se actualiza al instante al escribir
   // (replaceState) y con atrás, adelante o un enlace. Un valor que no existe (?categoria=foo) se ignora.
@@ -87,7 +100,7 @@ export function ExploreBrowser({
   }
 
   const active = hasFilters(filters);
-  const results = active ? filterExploreItems(items, filters) : [];
+  const results = active ? filterExploreItems(translated, filters) : [];
   const categoryName = (id: string) =>
     categories.find((category) => category.id === id)?.name ?? id;
 
@@ -96,29 +109,29 @@ export function ExploreBrowser({
       <div className={styles["explore-browser__bar"]}>
         <label className={styles["explore-browser__search"]}>
           <span className={styles["explore-browser__label"]}>
-            Buscar en las fichas
+            {t("Buscar en las fichas")}
           </span>
           <input
             type="text"
             inputMode="search"
             autoComplete="off"
             value={filters.q}
-            placeholder="Nombre o palabra del resumen"
+            placeholder={t("Nombre o palabra del resumen")}
             className={styles["explore-browser__input"]}
             onChange={(event) => update({ q: event.target.value })}
           />
         </label>
 
         <FilterGroup
-          label="Categoría"
-          allLabel="Todas"
+          label={t("Categoría")}
+          allLabel={t("Todas")}
           options={categories}
           value={filters.category}
           onChange={(category) => update({ category })}
         />
         <FilterGroup
-          label="Universo"
-          allLabel="Todos"
+          label={t("Universo")}
+          allLabel={t("Todos")}
           options={universes}
           value={filters.universe}
           onChange={(universe) => update({ universe })}
@@ -128,27 +141,32 @@ export function ExploreBrowser({
       {/* Región viva siempre montada: así el primer resultado también se anuncia */}
       <p className="sr-only" role="status">
         {active
-          ? `${results.length} ${results.length === 1 ? "ficha" : "fichas"}`
+          ? t(results.length === 1 ? "{n} ficha" : "{n} fichas", {
+              n: results.length,
+            })
           : ""}
       </p>
 
       {active ? (
-        <section aria-label="Resultados">
+        <section aria-label={t("Resultados")}>
           <p className={styles["explore-browser__count"]}>
-            {results.length} {results.length === 1 ? "ficha" : "fichas"}
+            {t(results.length === 1 ? "{n} ficha" : "{n} fichas", {
+              n: results.length,
+            })}
             <button
               type="button"
               className={styles["explore-browser__clear"]}
               onClick={() => update({ q: "", category: "", universe: "" })}
             >
-              Quitar filtros
+              {t("Quitar filtros")}
             </button>
           </p>
 
           {results.length === 0 ? (
             <p className={styles["explore-browser__empty"]}>
-              Ninguna ficha coincide. Prueba con otra palabra o quita algún
-              filtro.
+              {t(
+                "Ninguna ficha coincide. Prueba con otra palabra o quita algún filtro.",
+              )}
             </p>
           ) : (
             <ul className={styles["explore-browser__grid"]}>
@@ -172,12 +190,12 @@ export function ExploreBrowser({
                         className={styles["explore-browser__placeholder"]}
                         aria-hidden="true"
                       >
-                        Sin imagen
+                        {t("Sin imagen")}
                       </span>
                     )}
                   </div>
                   <p className={styles["explore-browser__category"]}>
-                    {categoryName(item.category)}
+                    {t(categoryName(item.category))}
                   </p>
                   <h3 className={styles["explore-browser__name"]}>
                     <Link
@@ -191,7 +209,9 @@ export function ExploreBrowser({
                     {item.summary}
                   </p>
                   <p className={styles["explore-browser__meta"]}>
-                    {item.gameCount} {item.gameCount === 1 ? "juego" : "juegos"}
+                    {t(item.gameCount === 1 ? "{n} juego" : "{n} juegos", {
+                      n: item.gameCount,
+                    })}
                   </p>
                 </li>
               ))}
@@ -204,7 +224,7 @@ export function ExploreBrowser({
               className={styles["explore-browser__more"]}
               onClick={() => setShown(shown + PAGE_SIZE)}
             >
-              Mostrar más ({results.length - shown})
+              {t("Mostrar más")} ({results.length - shown})
             </button>
           )}
         </section>
@@ -228,6 +248,8 @@ function FilterGroup({
   value: string;
   onChange: (value: string) => void;
 }) {
+  const t = useT();
+
   return (
     <div
       className={styles["explore-browser__group"]}
@@ -244,7 +266,7 @@ function FilterGroup({
             className={styles["explore-browser__chip"]}
             onClick={() => onChange(option.id)}
           >
-            {option.name}
+            {t(option.name)}
           </button>
         ))}
       </div>

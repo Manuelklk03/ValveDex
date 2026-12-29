@@ -1,5 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
+import { getT } from "@/lib/i18n/server";
 import type { ChapterShot } from "../get-game-overview";
 import styles from "./chapter-strip.module.css";
 
@@ -8,7 +9,8 @@ type ChapterStripProps = {
 };
 
 // Tira horizontal con las capturas propias de los capítulos del juego, que enlazan a su ficha
-export function ChapterStrip({ shots: allShots }: ChapterStripProps) {
+export async function ChapterStrip({ shots: allShots }: ChapterStripProps) {
+  const t = await getT();
   // Solo capítulos: los mapas multijugador pueden ser cientos y no van en la tira
   const shots = allShots.filter(
     ({ entry }) =>
@@ -23,13 +25,13 @@ export function ChapterStrip({ shots: allShots }: ChapterStripProps) {
       className={styles["chapter-strip"]}
     >
       <h2 id="chapters-title" className={styles["chapter-strip__title"]}>
-        Capítulos
+        {t("Capítulos")}
       </h2>
       {/* tabIndex: el carrusel se puede desplazar con las flechas del teclado */}
       <ul
         className={styles["chapter-strip__list"]}
         tabIndex={0}
-        aria-label="Capítulos con captura, desplazable"
+        aria-label={t("Capítulos con captura, desplazable")}
       >
         {shots.map(({ entry, image }) => (
           <li key={entry.id} className={styles["chapter-strip__item"]}>
@@ -53,7 +55,7 @@ export function ChapterStrip({ shots: allShots }: ChapterStripProps) {
                   )}
               </span>
               <span className={styles["chapter-strip__name"]}>
-                {entry.name}
+                {t(entry.name)}
               </span>
             </Link>
           </li>

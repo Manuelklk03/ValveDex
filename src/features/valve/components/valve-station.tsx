@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import {
   useCallback,
   useEffect,
@@ -14,6 +14,8 @@ import { SceneBoundary } from "@/components/ui/scene-boundary";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useScrollTravel } from "@/components/ui/use-scroll-travel";
 import type { DossierTransition } from "@/domain/dossier-transition";
+import { useLocale, useT } from "@/lib/i18n/client";
+import { localePath } from "@/lib/i18n/translate";
 import type { Mention } from "../valve-mentions";
 import { ValveIntro } from "./valve-intro";
 import type { StationPerson } from "./valve-people-stop";
@@ -97,6 +99,8 @@ export function ValveStation({
   universes,
   stats,
 }: ValveStationProps) {
+  const t = useT();
+  const locale = useLocale();
   const [steamEra, setSteamEra] = useState(0);
   // Saga con el cajón abierto (con su botón o pulsando el cajón)
   const [focus, setFocus] = useState<string | null>(null);
@@ -109,7 +113,9 @@ export function ValveStation({
   const { section, target, entering, active, reduced, goTo, startEntering } =
     useScrollTravel(stopCount);
   const room = active >= 1 && active <= rooms.length ? rooms[active - 1] : null;
-  const names = ["Valve", ...rooms.map((item) => item.title), "Universos"];
+  const names = ["Valve", ...rooms.map((item) => item.title), "Universos"].map(
+    (name) => t(name),
+  );
   const [intro, setIntro] = useState(false);
 
   // Universos ordenados para navegar con flechas (los que no estén en la lista van al final)
@@ -192,8 +198,12 @@ export function ValveStation({
     return () => window.removeEventListener("keydown", onKey, true);
   }, [focus, active, lastStop, section, stepFocus]);
   const historyLines = useMemo(
-    () => history.map(({ year, text }) => ({ year, text })),
-    [history],
+    () => history.map(({ year, text }) => ({ year, text: t(text) })),
+    [history, t],
+  );
+  const stationPeople = useMemo(
+    () => people.map((person) => ({ ...person, role: t(person.role) })),
+    [people, t],
   );
   // Tarjetas de los nombres del pergamino: aparecen según se escribe (las tres últimas); con movimiento reducido ya está
   // todo escrito y salen las tres primeras
@@ -276,7 +286,7 @@ export function ValveStation({
     <section
       ref={section}
       className={styles["station"]}
-      aria-label="Entrada a ValveDex"
+      aria-label={t("Entrada a ValveDex")}
       tabIndex={-1}
       data-world-home
       style={
@@ -286,7 +296,9 @@ export function ValveStation({
         } as CSSProperties
       }
     >
-      <h1 className={styles["station__sr"]}>Valve, de Black Mesa a Steam</h1>
+      <h1 className={styles["station__sr"]}>
+        {t("Valve, de Black Mesa a Steam")}
+      </h1>
       <div className={styles["station__stage"]}>
         <div className={styles["station__canvas"]} aria-hidden="true">
           <SceneBoundary>
@@ -298,7 +310,7 @@ export function ValveStation({
               onSelect={select}
               onStart={begin}
               historyLines={historyLines}
-              people={people}
+              people={stationPeople}
               portraitSrc={portraitSrc}
               steamEra={steamEra}
               steamPicked={steamPicked}
@@ -314,7 +326,7 @@ export function ValveStation({
                   new CustomEvent<RoomDiveDetail>(ROOM_DIVE_EVENT, {
                     detail: {
                       room: "people",
-                      href: `/valve/personas/${slug}`,
+                      href: localePath(locale, `/valve/personas/${slug}`),
                       title:
                         people.find((person) => person.slug === slug)?.name ??
                         "",
@@ -331,7 +343,7 @@ export function ValveStation({
         {active === 1 && cards.length > 0 && (
           <ul
             className={styles["station__cards"]}
-            aria-label="Menciones de la historia"
+            aria-label={t("Menciones de la historia")}
           >
             {cards.map((card, index) => (
               <li
@@ -341,10 +353,10 @@ export function ValveStation({
               >
                 <Link href={card.href} className={styles["station__card"]}>
                   <span className={styles["station__card-kind"]}>
-                    {card.kind}
+                    {t(card.kind)}
                   </span>
                   <span className={styles["station__card-name"]}>
-                    {card.label}
+                    {t(card.label)}
                   </span>
                   <span
                     className={styles["station__card-go"]}
@@ -364,8 +376,9 @@ export function ValveStation({
           >
             {/* Región viva estable (no se remonta): anuncia la época nueva a los lectores de pantalla */}
             <p className={styles["station__sr"]} role="status">
-              {eras[steamEra].name}, {eras[steamEra].years}.{" "}
-              {eras[steamEra].summary}
+              {t(eras[steamEra].name)},{" "}
+              {eras[steamEra].years.replace("hoy", t("hoy"))}.{" "}
+              {t(eras[steamEra].summary)}
             </p>
             {/* El texto se remonta al cambiar de época para animarse; los botones no, para no perder el foco */}
             <div
@@ -373,19 +386,19 @@ export function ValveStation({
               className={styles["station__era-body"]}
             >
               <p className={styles["station__era-years"]}>
-                {eras[steamEra].years}
+                {eras[steamEra].years.replace("hoy", t("hoy"))}
               </p>
               <p className={styles["station__era-name"]}>
-                {eras[steamEra].name}
+                {t(eras[steamEra].name)}
               </p>
               <p className={styles["station__era-text"]}>
-                {eras[steamEra].summary}
+                {t(eras[steamEra].summary)}
               </p>
             </div>
             <div
               className={styles["station__era-pick"]}
               role="group"
-              aria-label="Elegir época de Steam"
+              aria-label={t("Elegir época de Steam")}
             >
               {eras.map((era, index) => (
                 <button
@@ -394,7 +407,7 @@ export function ValveStation({
                   aria-pressed={index === steamEra}
                   onClick={() => pickEra(index)}
                 >
-                  {era.name}
+                  {t(era.name)}
                 </button>
               ))}
             </div>
@@ -405,12 +418,12 @@ export function ValveStation({
           {active === 2 && (
             <ul
               className={styles["station__people"]}
-              aria-label="Personal de Valve: abrir su ficha"
+              aria-label={t("Personal de Valve: abrir su ficha")}
             >
               {people.map((person) => (
                 <li key={person.name}>
                   <Link href={`/valve/personas/${person.slug}`}>
-                    {person.name}: {person.role}
+                    {person.name}: {t(person.role)}
                   </Link>
                 </li>
               ))}
@@ -419,11 +432,11 @@ export function ValveStation({
           {active === 1 && (
             <ol
               className={styles["station__sr"]}
-              aria-label="Historia de Valve, año a año"
+              aria-label={t("Historia de Valve, año a año")}
             >
               {history.map((line) => (
                 <li key={line.year + line.text}>
-                  {line.year}: {line.text}
+                  {line.year}: {t(line.text)}
                 </li>
               ))}
             </ol>
@@ -432,23 +445,23 @@ export function ValveStation({
             {active === 0 && (
               <>
                 <p className={styles["station__kicker"]}>
-                  Enciclopedia de fans
+                  {t("Enciclopedia de fans")}
                 </p>
                 <p
                   className={`${styles["station__title"]} ${styles["station__title--hero"]}`}
                   aria-hidden="true"
                 >
-                  Valve, de Black Mesa a Steam
+                  {t("Valve, de Black Mesa a Steam")}
                 </p>
                 <p className={styles["station__summary"]}>
-                  Juegos, personajes, armas, mapas y lore de las sagas de Valve.
-                  Entra al mundo de Valve: su historia, su gente, su hardware,
-                  Steam y cinco universos.
+                  {t(
+                    "Juegos, personajes, armas, mapas y lore de las sagas de Valve. Entra al mundo de Valve: su historia, su gente, su hardware, Steam y cinco universos.",
+                  )}
                 </p>
                 <dl className={styles["station__stats"]}>
                   {stats.map((stat) => (
                     <div key={stat.label}>
-                      <dt>{stat.label}</dt>
+                      <dt>{t(stat.label)}</dt>
                       <dd>{stat.value}</dd>
                     </div>
                   ))}
@@ -457,24 +470,31 @@ export function ValveStation({
             )}
             {room && (
               <>
-                <p className={styles["station__kicker"]}>{room.kicker}</p>
-                <h2 className={styles["station__title"]}>{room.title}</h2>
-                <p className={styles["station__summary"]}>{room.summary}</p>
-                <p className={styles["station__meta"]}>{room.meta}</p>
+                <p className={styles["station__kicker"]}>{t(room.kicker)}</p>
+                <h2 className={styles["station__title"]}>{t(room.title)}</h2>
+                <p className={styles["station__summary"]}>{t(room.summary)}</p>
+                <p className={styles["station__meta"]}>
+                  {t(room.meta, { n: room.count })}
+                </p>
               </>
             )}
             {active === stopCount - 1 && (
               <>
-                <p className={styles["station__kicker"]}>Archivo de sagas</p>
-                <h2 className={styles["station__title"]}>Universos de Valve</h2>
+                <p className={styles["station__kicker"]}>
+                  {t("Archivo de sagas")}
+                </p>
+                <h2 className={styles["station__title"]}>
+                  {t("Universos de Valve")}
+                </h2>
                 <p className={styles["station__summary"]}>
-                  Half-Life, Portal, Team Fortress, Left 4 Dead y
-                  Counter-Strike: abre un cajón para ver sus juegos.
+                  {t(
+                    "Half-Life, Portal, Team Fortress, Left 4 Dead y Counter-Strike: abre un cajón para ver sus juegos.",
+                  )}
                 </p>
                 <div
                   className={styles["station__sagas"]}
                   role="group"
-                  aria-label="Elegir universo"
+                  aria-label={t("Elegir universo")}
                 >
                   {universes.map((universe) => (
                     <button
@@ -486,7 +506,7 @@ export function ValveStation({
                       }
                       style={{ "--dot": universe.accent } as CSSProperties}
                     >
-                      {universe.name}
+                      {t(universe.name)}
                     </button>
                   ))}
                   {focus && (
@@ -494,7 +514,7 @@ export function ValveStation({
                       <button
                         type="button"
                         className={styles["station__sagas-reset"]}
-                        aria-label="Universo anterior"
+                        aria-label={t("Universo anterior")}
                         onClick={() => stepFocus(-1)}
                       >
                         ←
@@ -502,7 +522,7 @@ export function ValveStation({
                       <button
                         type="button"
                         className={styles["station__sagas-reset"]}
-                        aria-label="Universo siguiente"
+                        aria-label={t("Universo siguiente")}
                         onClick={() => stepFocus(1)}
                       >
                         →
@@ -512,21 +532,28 @@ export function ValveStation({
                         className={styles["station__sagas-reset"]}
                         onClick={() => setFocus(null)}
                       >
-                        Cerrar el cajón (Esc)
+                        {t("Cerrar el cajón (Esc)")}
                       </button>
                     </>
                   )}
                 </div>
                 <p className={styles["station__sr"]} role="status">
                   {universes.find((universe) => universe.slug === focus)
-                    ? `Cajón de ${universes.find((universe) => universe.slug === focus)?.name} abierto`
-                    : "Archivero cerrado"}
+                    ? t("Cajón de {name} abierto", {
+                        name: t(
+                          universes.find((universe) => universe.slug === focus)!
+                            .name,
+                        ),
+                      })
+                    : t("Archivero cerrado")}
                 </p>
                 {universes.map((universe) => (
                   <ul
                     key={universe.id}
                     className={styles["station__games"]}
-                    aria-label={`Juegos de ${universe.name}`}
+                    aria-label={t("Juegos de {name}", {
+                      name: t(universe.name),
+                    })}
                     hidden={focus !== universe.slug}
                   >
                     {universe.games.map((game) => (
@@ -536,11 +563,11 @@ export function ValveStation({
                           href={game.href}
                           data-cover={game.cover}
                           data-elevator={universe.entry}
-                          data-elevator-title={game.name}
-                          data-elevator-label="Juego"
+                          data-elevator-title={t(game.name)}
+                          data-elevator-label={t("Juego")}
                           onClick={startEntering}
                         >
-                          {game.name} <small>{game.year}</small>
+                          {t(game.name)} <small>{game.year}</small>
                         </Link>
                       </li>
                     ))}
@@ -554,12 +581,12 @@ export function ValveStation({
                     hidden={focus !== universe.slug}
                     className={styles["station__button"]}
                     data-elevator={universe.entry}
-                    data-elevator-title={universe.name}
-                    data-elevator-label="Universo"
+                    data-elevator-title={t(universe.name)}
+                    data-elevator-label={t("Universo")}
                     onClick={startEntering}
                     style={{ "--dot": universe.accent } as CSSProperties}
                   >
-                    Entrar a {universe.name}
+                    {t("Entrar a {name}", { name: t(universe.name) })}
                     <span aria-hidden="true">→</span>
                   </Link>
                 ))}
@@ -575,7 +602,7 @@ export function ValveStation({
                 id="station-start"
                 onClick={begin}
               >
-                Entrar al mundo
+                {t("Entrar al mundo")}
                 <span aria-hidden="true">↓</span>
               </button>
               <Link
@@ -583,7 +610,7 @@ export function ValveStation({
                 prefetch={false}
                 className={styles["station__link"]}
               >
-                Explorar fichas
+                {t("Explorar fichas")}
               </Link>
             </div>
           )}
@@ -593,10 +620,10 @@ export function ValveStation({
               href={room.href}
               className={styles["station__button"]}
               data-dive={room.id}
-              data-dive-title={room.title}
+              data-dive-title={t(room.title)}
               onClick={startEntering}
             >
-              Entrar a la sala
+              {t("Entrar a la sala")}
               <span aria-hidden="true">→</span>
             </Link>
           )}
@@ -606,19 +633,23 @@ export function ValveStation({
               href="/universos"
               className={styles["station__button"]}
               data-dive="universes"
-              data-dive-title="Universos"
+              data-dive-title={t("Universos")}
               onClick={startEntering}
             >
-              Ver todos los universos
+              {t("Ver todos los universos")}
               <span aria-hidden="true">→</span>
             </Link>
           )}
           <p className={styles["station__sr"]} role="status">
-            {names[active]}, parada {active + 1} de {stopCount}
+            {names[active]},{" "}
+            {t("parada {n} de {total}", { n: active + 1, total: stopCount })}
           </p>
         </div>
 
-        <nav className={styles["station__dots"]} aria-label="Ir a una parada">
+        <nav
+          className={styles["station__dots"]}
+          aria-label={t("Ir a una parada")}
+        >
           <ul>
             {names.map((name, index) => (
               <li key={name}>
@@ -639,7 +670,7 @@ export function ValveStation({
           </ul>
         </nav>
         <p className={styles["station__hint"]} aria-hidden="true">
-          Desplaza para avanzar · ← →
+          {t("Desplaza para avanzar · ← →")}
         </p>
       </div>
       {intro && <ValveIntro onDone={finishIntro} />}

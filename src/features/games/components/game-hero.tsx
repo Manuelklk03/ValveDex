@@ -7,6 +7,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { DossierArt } from "@/data/dossier-art";
+import { useT } from "@/lib/i18n/client";
 import styles from "./game-hero.module.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -40,6 +41,7 @@ export function GameHero({
   children,
   compact = false,
 }: GameHeroProps) {
+  const t = useT();
   const root = useRef<HTMLElement>(null);
   const [showModel, setShowModel] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -174,7 +176,7 @@ export function GameHero({
               aria-pressed={showModel}
               onClick={toggleModel}
             >
-              {showModel ? "Ocultar el modelo 3D" : "Ver un modelo 3D"}
+              {showModel ? t("Ocultar el modelo 3D") : t("Ver un modelo 3D")}
             </button>
           )}
           {children}

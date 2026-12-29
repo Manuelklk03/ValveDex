@@ -3,6 +3,7 @@ import { getGameSectionById } from "@/features/games/get-game-sections";
 import { getGameYearLabel } from "@/features/games/get-game-year-label";
 import { getUniverses } from "@/features/universes/get-universes";
 import { getValvePeople } from "@/features/valve/get-valve-people";
+import { createTranslator, type Translate } from "@/lib/i18n/translate";
 import { games } from "@/data/games";
 import { gameSections } from "@/data/game-sections";
 
@@ -70,7 +71,9 @@ const pages: SearchItem[] = [
 
 // Índice de búsqueda: una entrada por universo, juego, ficha, persona y página. Se sirve como JSON estático
 // (app/indice-busqueda) y el buscador lo descarga la primera vez que se abre
-export function buildSearchIndex(): SearchItem[] {
+export function buildSearchIndex(
+  t: Translate = createTranslator("es"),
+): SearchItem[] {
   const universes = getUniverses().filter(
     (universe) => universe.status === "available",
   );
@@ -80,15 +83,17 @@ export function buildSearchIndex(): SearchItem[] {
     .filter((section) => section.id !== "lore")
     .map((section) => ({
       type: "page" as const,
-      name: `Explorar ${section.name.toLowerCase()}`,
-      detail: "Todas las fichas de la categoría",
+      name: t("Explorar {category}", {
+        category: t(section.name).toLowerCase(),
+      }),
+      detail: t("Todas las fichas de la categoría"),
       href: `/explorar/${section.slug}`,
     }));
 
   const universeItems: SearchItem[] = universes.map((universe) => ({
     type: "universe",
-    name: universe.name,
-    detail: "Saga",
+    name: t(universe.name),
+    detail: t("Saga"),
     href: `/universos/${universe.slug}`,
   }));
 
@@ -99,8 +104,8 @@ export function buildSearchIndex(): SearchItem[] {
     return [
       {
         type: "game" as const,
-        name: game.name,
-        detail: `${universe.name} · ${getGameYearLabel(game)}`,
+        name: t(game.name),
+        detail: `${t(universe.name)} · ${getGameYearLabel(game, t)}`,
         href: `/universos/${universe.slug}/${game.slug}`,
       },
     ];
@@ -113,8 +118,11 @@ export function buildSearchIndex(): SearchItem[] {
 
     return {
       type: "entry",
-      name: entry.name,
-      detail: [section?.name, firstGame].filter(Boolean).join(" · "),
+      name: t(entry.name),
+      detail: [section?.name, firstGame]
+        .filter((part) => part !== undefined)
+        .map((part) => t(part))
+        .join(" · "),
       href: `/fichas/${entry.slug}`,
     };
   });
@@ -122,12 +130,16 @@ export function buildSearchIndex(): SearchItem[] {
   const personItems: SearchItem[] = getValvePeople().map((person) => ({
     type: "person",
     name: person.name,
-    detail: person.role,
+    detail: t(person.role),
     href: `/valve/personas/${person.slug}`,
   }));
 
   return [
-    ...pages,
+    ...pages.map((page) => ({
+      ...page,
+      name: t(page.name),
+      detail: t(page.detail),
+    })),
     ...categoryPages,
     ...universeItems,
     ...gameItems,

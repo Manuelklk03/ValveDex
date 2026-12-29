@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { EngineNote } from "@/domain/engine-note";
 import type { UniverseStage as UniverseStageData } from "@/domain/universe-stage";
+import { getT } from "@/lib/i18n/server";
 import styles from "./universe-stage.module.css";
 
 type UniverseStageProps = {
@@ -19,7 +20,7 @@ type UniverseStageProps = {
 };
 
 // Etapa de un universo: su placa y sus dossiers, o un expediente cerrado si aún no tiene juegos
-export function UniverseStage({
+export async function UniverseStage({
   stage,
   engineNote,
   gameCount,
@@ -30,6 +31,7 @@ export function UniverseStage({
   next,
   children,
 }: UniverseStageProps) {
+  const t = await getT();
   const titleId = `${stage.id}-title`;
   const isAvailable = stage.status === "available";
   const plannedGames = stage.plannedGames ?? [];
@@ -47,43 +49,47 @@ export function UniverseStage({
       <div className={styles["universe-stage__motes"]} aria-hidden="true" />
       <div className={styles["universe-stage__rail"]} aria-hidden="true">
         <span className={styles["universe-stage__year"]}>
-          {years ?? "Próximamente"}
+          {years ?? t("Próximamente")}
         </span>
       </div>
 
       <header className={styles["universe-stage__plate"]}>
         {total > 1 && (
           <p className={styles["universe-stage__chapter"]}>
-            Capítulo {String(number).padStart(2, "0")} de{" "}
-            {String(total).padStart(2, "0")}
+            {t("Capítulo {n} de {total}", {
+              n: String(number).padStart(2, "0"),
+              total: String(total).padStart(2, "0"),
+            })}
           </p>
         )}
         <h2 id={titleId} className={styles["universe-stage__name"]}>
-          {stage.name}
+          {t(stage.name)}
         </h2>
-        <p className={styles["universe-stage__subtitle"]}>{stage.subtitle}</p>
-        <p className={styles["universe-stage__summary"]}>{stage.summary}</p>
+        <p className={styles["universe-stage__subtitle"]}>
+          {t(stage.subtitle)}
+        </p>
+        <p className={styles["universe-stage__summary"]}>{t(stage.summary)}</p>
         {engineNote && (
           <p className={styles["universe-stage__engine"]}>
             <span className={styles["universe-stage__engine-label"]}>
-              El motor
+              {t("El motor")}
             </span>
-            {engineNote.text}{" "}
+            {t(engineNote.text)}{" "}
             {engineNote.sources.map((source) => (
               <a
                 key={source.url}
                 href={source.url}
                 className={styles["universe-stage__engine-source"]}
               >
-                {source.title}
+                {t(source.title)}
               </a>
             ))}
           </p>
         )}
         <p className={styles["universe-stage__meta"]}>
           {isAvailable
-            ? `${years ? `${years} · ` : ""}${gameCount} ${gameCount === 1 ? "juego" : "juegos"}`
-            : "En preparación"}
+            ? `${years ? `${years} · ` : ""}${t(gameCount === 1 ? "{n} juego" : "{n} juegos", { n: gameCount })}`
+            : t("En preparación")}
         </p>
       </header>
 
@@ -93,10 +99,10 @@ export function UniverseStage({
           {plannedGames.map((name) => (
             <p key={name} className={styles["universe-stage__pending-row"]}>
               <span className={styles["universe-stage__pending-name"]}>
-                {name}
+                {t(name)}
               </span>
               <span className={styles["universe-stage__pending-status"]}>
-                En preparación
+                {t("En preparación")}
               </span>
             </p>
           ))}
@@ -104,17 +110,17 @@ export function UniverseStage({
       ) : (
         <div className={styles["universe-stage__sealed"]}>
           <p className={styles["universe-stage__sealed-status"]}>
-            Expediente en preparación
+            {t("Expediente en preparación")}
           </p>
           <ul className={styles["universe-stage__planned"]}>
             {plannedGames.map((name) => (
               <li key={name} className={styles["universe-stage__planned-game"]}>
-                {name}
+                {t(name)}
               </li>
             ))}
           </ul>
           <p className={styles["universe-stage__sealed-note"]}>
-            Sus dossiers se abrirán cuando tengan fichas con fuentes.
+            {t("Sus dossiers se abrirán cuando tengan fichas con fuentes.")}
           </p>
         </div>
       )}
@@ -122,19 +128,19 @@ export function UniverseStage({
       {(previous || next) && (
         <nav
           className={styles["universe-stage__jump"]}
-          aria-label={`Saltar desde ${stage.name}`}
+          aria-label={t("Saltar desde {name}", { name: t(stage.name) })}
         >
           {previous ? (
             <a href={`#${previous.id}`}>
               <span aria-hidden="true">← </span>
-              {previous.name}
+              {t(previous.name)}
             </a>
           ) : (
             <span />
           )}
           {next && (
             <a href={`#${next.id}`}>
-              {next.name}
+              {t(next.name)}
               <span aria-hidden="true"> →</span>
             </a>
           )}

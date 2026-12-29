@@ -1,14 +1,16 @@
 import type { Trailer, YoutubeVideo } from "@/data/videos";
 import styles from "./video-list.module.css";
+import { getT } from "@/lib/i18n/server";
 
 // Vídeos oficiales: los de YouTube se cargan al acercarse; los de Steam no descargan nada hasta darle a reproducir
-export function VideoList({
+export async function VideoList({
   trailers = [],
   youtube = [],
 }: {
   trailers?: Trailer[];
   youtube?: YoutubeVideo[];
 }) {
+  const t = await getT();
   return (
     <ul className={styles["video-list"]}>
       {youtube.map(({ title, youtubeId }) => (
@@ -16,12 +18,12 @@ export function VideoList({
           <iframe
             className={styles["video-list__player"]}
             src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
-            title={title}
+            title={t(title)}
             loading="lazy"
             allow="encrypted-media; picture-in-picture; fullscreen"
           />
           <p className={styles["video-list__caption"]}>
-            {title} · Vídeo de Valve en YouTube
+            {t(title)} · {t("Vídeo de Valve en YouTube")}
           </p>
         </li>
       ))}
@@ -33,11 +35,13 @@ export function VideoList({
             poster={poster}
             controls
             preload="none"
-            aria-label={title}
+            aria-label={t(title)}
           />
           <p className={styles["video-list__caption"]}>
-            {title} ·{" "}
-            <a href={page}>Si no se reproduce, míralo en la tienda de Steam</a>
+            {t(title)} ·{" "}
+            <a href={page}>
+              {t("Si no se reproduce, míralo en la tienda de Steam")}
+            </a>
           </p>
         </li>
       ))}

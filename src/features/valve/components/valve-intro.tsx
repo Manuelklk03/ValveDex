@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useT } from "@/lib/i18n/client";
 import styles from "./valve-intro.module.css";
 
 type ValveIntroProps = {
@@ -18,6 +19,7 @@ export const INTRO_SRC = "/videos/valve-intro.mp4";
 export function ValveIntro({ onDone }: ValveIntroProps) {
   const skip = useRef<HTMLButtonElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const t = useT();
   // La última versión de onDone, sin reiniciar los efectos cada vez que cambia
   const done = useRef(onDone);
 
@@ -59,7 +61,7 @@ export function ValveIntro({ onDone }: ValveIntroProps) {
       className={styles["valve-intro"]}
       role="dialog"
       aria-modal="true"
-      aria-label="Introducción de Valve"
+      aria-label={t("Introducción de Valve")}
     >
       <video
         ref={video}
@@ -75,7 +77,7 @@ export function ValveIntro({ onDone }: ValveIntroProps) {
         className={styles["valve-intro__skip"]}
         onClick={onDone}
       >
-        Saltar introducción
+        {t("Saltar introducción")}
       </button>
     </div>
   );

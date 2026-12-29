@@ -1,5 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
+import { getT } from "@/lib/i18n/server";
 import styles from "./chapter-register.module.css";
 
 export type ChapterRegisterItem = {
@@ -22,21 +23,23 @@ function chapterLabel(chapter: number) {
 
 // Mapas de Half-Life 1 como registro de incidentes de Black Mesa: un capítulo por fila, en orden de juego,
 // con su captura, sus archivos de mapa completos y un índice para saltar de uno a otro
-export function ChapterRegister({ items }: ChapterRegisterProps) {
+export async function ChapterRegister({ items }: ChapterRegisterProps) {
+  const t = await getT();
+
   return (
     <div className={styles["chapter-register"]}>
       <nav
         className={styles["chapter-register__index"]}
-        aria-label="Saltar a un capítulo"
+        aria-label={t("Saltar a un capítulo")}
       >
         <p className={styles["chapter-register__index-title"]}>
-          Registro de incidentes
+          {t("Registro de incidentes")}
         </p>
         <a
           href="#registro-capitulos"
           className={styles["chapter-register__skip"]}
         >
-          Saltar el índice
+          {t("Saltar el índice")}
         </a>
         <ol className={styles["chapter-register__ticks"]}>
           {items.map((item) => (
@@ -44,7 +47,7 @@ export function ChapterRegister({ items }: ChapterRegisterProps) {
               <a
                 href={`#cap-${item.chapter}`}
                 className={styles["chapter-register__tick"]}
-                aria-label={`${item.chapter === 0 ? "Entrenamiento" : `Capítulo ${item.chapter}`}: ${item.name}`}
+                aria-label={`${item.chapter === 0 ? t("Entrenamiento") : t("Capítulo {n}", { n: item.chapter })}: ${t(item.name)}`}
               >
                 {chapterLabel(item.chapter)}
               </a>
@@ -66,7 +69,7 @@ export function ChapterRegister({ items }: ChapterRegisterProps) {
           >
             <div className={styles["chapter-register__rail"]}>
               <span className={styles["chapter-register__label"]}>
-                {item.chapter === 0 ? "Entrenamiento" : "Capítulo"}
+                {item.chapter === 0 ? t("Entrenamiento") : t("Capítulo")}
               </span>
               <span
                 className={styles["chapter-register__number"]}
@@ -82,7 +85,7 @@ export function ChapterRegister({ items }: ChapterRegisterProps) {
                   href={item.href}
                   className={styles["chapter-register__link"]}
                 >
-                  {item.name}
+                  {t(item.name)}
                 </Link>
               </h2>
               <ul className={styles["chapter-register__files"]}>
@@ -93,13 +96,13 @@ export function ChapterRegister({ items }: ChapterRegisterProps) {
                 ))}
               </ul>
               <p className={styles["chapter-register__summary"]}>
-                {item.summary}
+                {t(item.summary)}
               </p>
               <span
                 className={styles["chapter-register__open"]}
                 aria-hidden="true"
               >
-                Abrir expediente
+                {t("Abrir expediente")}
               </span>
             </div>
 
@@ -117,7 +120,7 @@ export function ChapterRegister({ items }: ChapterRegisterProps) {
                 />
               ) : (
                 <span className={styles["chapter-register__empty"]}>
-                  Sin captura
+                  {t("Sin captura")}
                 </span>
               )}
             </div>
