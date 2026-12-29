@@ -135,10 +135,14 @@ function Weapon({
   useEffect(() => () => counter.dispose(), [counter]);
 
   // Encuadre: el arma entera cabe en cualquier ángulo
-  const scale = useMemo(() => {
-    const box = new Box3().setFromObject(own);
-    return 1.35 / (box.getBoundingSphere(new Sphere()).radius || 1);
-  }, [own]);
+  const radius = useMemo(
+    () =>
+      new Box3().setFromObject(own).getBoundingSphere(new Sphere()).radius || 1,
+    [own],
+  );
+  const scale = 1.35 / radius;
+  // El contador y el llavero, a escala del arma: en una pistola no pueden medir como en un fusil
+  const fit = Math.min(1, radius / 20);
   const group = useRef<Group>(null);
   const spot = anchor ?? new Box3().setFromObject(own).getCenter(new Vector3());
   const [x, y, z] = Array.isArray(spot) ? spot : spot.toArray();
@@ -149,14 +153,23 @@ function Weapon({
         <group ref={group}>
           <primitive object={own} />
           {stattrak && (
-            <mesh position={[x + 0.45, y, z]} rotation={[0, Math.PI / 2, 0]}>
+            <mesh
+              position={[x + 0.45, y, z]}
+              rotation={[0, Math.PI / 2, 0]}
+              scale={fit}
+            >
               <boxGeometry args={[4.6, 1.75, 0.35]} />
               <meshBasicMaterial map={counter} toneMapped={false} />
             </mesh>
           )}
           {keychain && (
             <Suspense fallback={null}>
-              <Keychain src={keychain} at={[x + 0.4, y - 1.4, z + 3]} />
+              <group
+                position={[x + 0.4, y - 1.4 * fit, z + 3 * fit]}
+                scale={fit}
+              >
+                <Keychain src={keychain} at={[0, 0, 0]} />
+              </group>
             </Suspense>
           )}
         </group>
