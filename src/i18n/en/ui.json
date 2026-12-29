@@ -65,5 +65,8 @@
   "Nada se envía solo: se abre tu correo o GitHub con el texto ya escrito.": "Nothing is sent automatically: your email or GitHub opens with the text filled in.",
   "Rellenas el parte y lo envías.": "You fill in the work order and send it.",
   "Se comprueba contra el juego o la fuente.": "It is checked against the game or the source.",
-  "Si cuadra, se publica.": "If it matches, it gets published."
+  "Si cuadra, se publica.": "If it matches, it gets published.",
+  "De serie": "Default",
+  "Llavero": "Keychain",
+  "Sin llavero": "No keychain"
 }

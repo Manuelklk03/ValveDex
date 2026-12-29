@@ -1,0 +1,110 @@
+.skin-viewer {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+}
+
+.skin-viewer__stage {
+  position: relative;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+}
+
+.skin-viewer__image {
+  width: 100%;
+  max-width: 36rem;
+  height: auto;
+}
+
+/* Sitio para que el llavero no tape los botones */
+.skin-viewer__stage:has(.skin-viewer__keychain) {
+  padding-bottom: 4rem;
+}
+
+/* El llavero cuelga del arma y se balancea */
+.skin-viewer__keychain {
+  position: absolute;
+  left: 58%;
+  top: 56%;
+  width: clamp(3rem, 16%, 5.5rem);
+  height: auto;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 0.4rem 0.4rem rgb(0 0 0 / 0.5));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skin-viewer__keychain {
+    animation: skin-viewer-swing 2.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes skin-viewer-swing {
+  from {
+    rotate: -9deg;
+  }
+
+  to {
+    rotate: 9deg;
+  }
+}
+
+/* Contador como el módulo del arma */
+.skin-viewer__counter {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.25rem;
+  display: grid;
+  padding: 0.3rem 0.6rem;
+  border: 2px solid #2b2b2b;
+  background: #0d0d0d;
+  color: #ff8a1f;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-shadow: 0 0 0.5rem rgb(255 138 31 / 0.8);
+}
+
+.skin-viewer__counter small {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+}
+
+.skin-viewer__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.skin-viewer__row legend {
+  width: 100%;
+  margin-bottom: 0.3rem;
+  text-align: center;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.skin-viewer__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.skin-viewer__chip:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.skin-viewer__chip input {
+  accent-color: var(--accent);
+}

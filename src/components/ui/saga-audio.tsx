@@ -74,6 +74,8 @@ export function SagaAudio() {
     waiting: false,
     hold: false,
   });
+  // Cambio pendiente por tener algo señalado
+  const timer = useRef(0);
 
   const start = useRef((track: Track) => {
     const state = deck.current;
@@ -114,6 +116,8 @@ export function SagaAudio() {
   // Otra lista: dentro del mismo universo entra cuando acabe la canción; si no, ya
   const request = useRef((key: string) => {
     const state = deck.current;
+    // Lo que se estuviera señalando ya no manda
+    window.clearTimeout(timer.current);
     if (key === state.key) return;
     if (state.track && state.key && sameUniverse(state.key, key))
       state.key = key;
@@ -149,7 +153,6 @@ export function SagaAudio() {
       },
     });
 
-    let timer = 0;
     let pointed: string | null = null;
     let lastHover: Element | null = null;
 
@@ -160,9 +163,9 @@ export function SagaAudio() {
     const point = (next: string | null) => {
       if (next === pointed) return;
       pointed = next;
-      window.clearTimeout(timer);
+      window.clearTimeout(timer.current);
       if (next && other(next))
-        timer = window.setTimeout(() => play.current(next), DELAY);
+        timer.current = window.setTimeout(() => play.current(next), DELAY);
     };
     const keyOf = (target: Element) => {
       const link = target.closest("a");
@@ -195,7 +198,7 @@ export function SagaAudio() {
     };
     const custom = (event: Event) => {
       const next = (event as CustomEvent<string | null>).detail;
-      window.clearTimeout(timer);
+      window.clearTimeout(timer.current);
       if (next && other(next)) play.current(next);
     };
 
@@ -215,7 +218,7 @@ export function SagaAudio() {
     document.addEventListener("click", click, true);
     window.addEventListener(SAGA_HOVER_EVENT, custom);
     return () => {
-      window.clearTimeout(timer);
+      window.clearTimeout(timer.current);
       window.removeEventListener(INTRO_EVENT, intro);
       document.removeEventListener("pointerover", over);
       document.removeEventListener("focusin", over);
