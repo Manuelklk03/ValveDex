@@ -1,0 +1,36 @@
+// Brazos de primera persona de CS:GO para inspeccionar (public/models/inspect/arms). © Valve
+export type ArmsTeam = "t" | "ct";
+
+export const csSleeves: Record<ArmsTeam, [file: string, label: string][]> = {
+  t: [
+    ["phoenix", "Phoenix"],
+    ["balkan", "Balkan"],
+    ["anarchist", "Anarquista"],
+    ["separatist", "Separatista"],
+    ["professional", "Profesional"],
+  ],
+  ct: [
+    ["sas", "SAS"],
+    ["st6", "ST6"],
+    ["swat", "SWAT"],
+    ["gign", "GIGN"],
+    ["fbi", "FBI"],
+  ],
+};
+
+// Los guantes que trae cada bando de serie
+export const csDefaultGloves: Record<ArmsTeam, string> = {
+  t: "glove-fingerless",
+  ct: "glove-hardknuckle",
+};
+
+// Los que tienen textura de color propia. Deportivos y de especialista solo se pintan por código
+export const csGloves: [file: string, label: string][] = [
+  ["glove-fingerless", "Sin dedos"],
+  ["glove-hardknuckle", "Nudillos duros"],
+  ["glove-fullfinger", "Dedos completos"],
+  ["glove-slick", "De conductor"],
+  ["glove-motorcycle", "De motorista"],
+  ["glove-handwrap", "Vendas"],
+  ["glove-bloodhound", "De sabueso"],
+];

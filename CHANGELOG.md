@@ -6,6 +6,9 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ## Sin publicar
 
+- Inspeccionar en primera persona las armas de Counter-Strike (animación de CS:GO), con la skin elegida, bando T o CT y cinco mangas por bando.
+- La ficha de guantes permite verlos puestos: siete modelos con su textura de serie.
+
 ## [1.0.0] — 2026-12-29
 
 ### Añadido

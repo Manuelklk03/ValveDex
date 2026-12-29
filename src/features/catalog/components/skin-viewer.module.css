@@ -1,4 +1,7 @@
 .skin-viewer {
+  /* Por encima de las franjas decorativas de la cabecera */
+  position: relative;
+  z-index: 1;
   width: 100%;
   min-width: 0;
   grid-template-columns: minmax(0, 1fr);
@@ -119,4 +122,16 @@
   border: 1px solid var(--border);
   background: transparent;
   text-align: center;
+}
+
+.skin-viewer__eye {
+  width: 100%;
+  height: clamp(14rem, 36vh, 20rem);
+  background: radial-gradient(circle at 50% 40%, #4a5058, #171a1e 75%);
+}
+
+.skin-viewer__stage[hidden],
+.skin-viewer__hint[hidden],
+.skin-viewer__tabs[hidden] {
+  display: none;
 }

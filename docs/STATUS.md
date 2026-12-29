@@ -1234,3 +1234,6 @@ Describe el estado vigente sin acumular sesiones antiguas. Registra fecha y fuen
 ## Para continuar en otra IA
 
 Comparte el repositorio o, como mÃƒÆ’Ã‚Â­nimo, `AGENTS.md`, `CLAUDE.md`, este archivo, `workflow.md`, `architecture.md`, `roadmap.md` y los archivos de cÃƒÆ’Ã‚Â³digo afectados.
+
+
+**v1.1, paso 1: inspeccionar en Counter-Strike (Claude, 2026-12-29, rama `feature/weapon-inspect`, PR sin fusionar):** `source-mdl-to-glb.mjs` gana el modo `SKIN` (esqueleto y animaciones de glTF); en `public/models/inspect` hay 32 armas y 17 brazos (unos 55 MB) y los brazos siguen por nombre los huesos del arma. En CS2 se ve la animación y el modelo de CS:GO. Sin guantes deportivos ni de especialista (solo se pintan por código), sin StatTrak, llavero ni pegatinas al inspeccionar y sin cuchillos. Comprobado: `npm run check` (383 pruebas), Codex y Chromium a 1280 y 390 px. Sin móvil real. **Siguiente:** armas de TF2 (inspeccionar, skins, australium, festivizadas, matabots, inusuales), cosméticos y burlas.

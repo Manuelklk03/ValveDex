@@ -785,8 +785,10 @@ for (const [texIndex, g] of groups) {
   // Un material aditivo (el cristal de las gafas de Kleiner) solo suma luz en el juego: glTF no lo puede imitar
   if (material?.["$additive"] === "1") continue;
   const iris = g.eye && material?.["$iris"] && readTexture(material["$iris"]);
+  // BASETEXTURE: textura de color para los materiales que no la traen (los guantes de CS:GO se pintan por código)
   const vtf =
-    material?.["$basetexture"] && readTexture(material["$basetexture"]);
+    (material?.["$basetexture"] && readTexture(material["$basetexture"])) ||
+    (process.env.BASETEXTURE && vpk.read(process.env.BASETEXTURE));
   if (iris) {
     // Ojo: el iris sobre el color medio de la esclerótica. El material EyeRefract trae la esclerótica dentro del iris
     const eye = decodeVtf(iris);

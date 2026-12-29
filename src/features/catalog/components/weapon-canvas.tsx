@@ -31,9 +31,9 @@ import {
   Vector3,
   type Group,
   type Sprite,
-  type Texture,
 } from "three";
 import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
+import { useWeaponPaint } from "./use-weapon-paint";
 
 // Una pegatina puesta: su imagen, la pieza del arma y dónde (en coordenadas de la escena)
 export type Sticker = {
@@ -220,23 +220,7 @@ function Weapon({
     if (!mesh.userData.weapon) return;
     onStick({ src: sticker, ...stick(mesh, event.point, event.face.normal) });
   }
-  const paint = useTexture(skin ?? "/models/skins/blank.webp", (loaded) => {
-    loaded.colorSpace = SRGBColorSpace;
-    loaded.flipY = false;
-  });
-  const original = useRef(new Map<MeshStandardMaterial, Texture | null>());
-
-  useEffect(() => {
-    own.traverse((node) => {
-      if (!(node instanceof Mesh)) return;
-      const target = node.material as MeshStandardMaterial;
-      if (target.name !== material) return;
-      if (!original.current.has(target))
-        original.current.set(target, target.map);
-      target.map = skin ? paint : (original.current.get(target) ?? null);
-      target.needsUpdate = true;
-    });
-  }, [own, material, skin, paint]);
+  useWeaponPaint(own, material, skin);
 
   const counter = useMemo(() => counterTexture(), []);
   useEffect(() => () => counter.dispose(), [counter]);

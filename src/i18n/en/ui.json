@@ -76,5 +76,21 @@
   "Haz clic en el arma (o pulsa Intro) para pegarla": "Click on the weapon (or press Enter) to stick it",
   "Nombre": "Name",
   "Etiqueta de nombre": "Name tag",
-  "Ponle nombre al arma": "Name your weapon"
+  "Ponle nombre al arma": "Name your weapon",
+  "Inspeccionar": "Inspect",
+  "Repetir inspección": "Inspect again",
+  "Inspección en primera persona de": "First-person inspection of",
+  "Bando": "Side",
+  "Brazos": "Arms",
+  "Guantes": "Gloves",
+  "Anarquista": "Anarchist",
+  "Separatista": "Separatist",
+  "Profesional": "Professional",
+  "Sin dedos": "Fingerless",
+  "Nudillos duros": "Hard knuckle",
+  "Dedos completos": "Full finger",
+  "De conductor": "Driver",
+  "De motorista": "Moto",
+  "Vendas": "Hand wraps",
+  "De sabueso": "Bloodhound"
 }
