@@ -8,6 +8,9 @@ export const csSleeves: Record<ArmsTeam, [file: string, label: string][]> = {
     ["anarchist", "Anarquista"],
     ["separatist", "Separatista"],
     ["professional", "Profesional"],
+    ["leet", "Leet"],
+    ["pirate", "Pirata"],
+    ["phoenix-heavy", "Phoenix blindado"],
   ],
   ct: [
     ["sas", "SAS"],
@@ -15,6 +18,9 @@ export const csSleeves: Record<ArmsTeam, [file: string, label: string][]> = {
     ["swat", "SWAT"],
     ["gign", "GIGN"],
     ["fbi", "FBI"],
+    ["gsg9", "GSG-9"],
+    ["idf", "IDF"],
+    ["gendarmerie", "Gendarmería"],
   ],
 };
 

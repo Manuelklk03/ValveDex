@@ -4,8 +4,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
 import styles from "./cover-dive.module.css";
 
-const WIDTH = 150;
-const HEIGHT = 225;
+// Tamaño real al que se pinta la carátula: se reduce para verla y no se amplía desde pequeña (saldría borrosa)
+const WIDTH = 600;
+const HEIGHT = 900;
 
 // Entrar en un juego «a través» de su carátula: al pulsar un enlace con `data-cover`, la portada crece desde el punto
 // pulsado hasta llenar la pantalla y se desvanece sobre la página del juego. Con «reducir movimiento» no hace nada.
@@ -105,19 +106,19 @@ export function CoverDive() {
       const place = (x: number, y: number, size: number, turn = 0) =>
         `translate(${x - WIDTH / 2}px, ${y - HEIGHT / 2}px) perspective(900px) rotateY(${turn}deg) scale(${size})`;
       const centre = (size: number) => place(vw / 2, vh / 2, size);
-      const total = 1250;
+      const total = 1600;
       shade.animate({ opacity: [0, 1] }, { duration: 320, fill: "forwards" });
-      // Sale del cajón girando, se planta un instante en el centro y la cámara se mete dentro
+      // Sale del cajón girando, se planta en el centro para que se vea la portada y después se entra en ella
       const flight = card.animate(
         [
           {
-            transform: place(from.x, from.y, 0.8, -55),
+            transform: place(from.x, from.y, 0.2, -55),
             easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
           },
-          { transform: centre(poster), offset: 0.42 },
+          { transform: centre(poster), offset: 0.34 },
           {
-            transform: centre(poster * 1.05),
-            offset: 0.62,
+            transform: centre(poster * 1.04),
+            offset: 0.68,
             easing: "cubic-bezier(0.7, 0, 0.9, 0.5)",
           },
           { transform: centre(full) },
@@ -127,8 +128,8 @@ export function CoverDive() {
       image.animate(
         [
           { filter: "brightness(1) blur(0)" },
-          { filter: "brightness(1) blur(0)", offset: 0.7 },
-          { filter: "brightness(1.5) blur(3px)" },
+          { filter: "brightness(1) blur(0)", offset: 0.82 },
+          { filter: "brightness(1.4) blur(2px)" },
         ],
         { duration: total, fill: "forwards" },
       );

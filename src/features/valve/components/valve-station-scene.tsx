@@ -188,7 +188,7 @@ function Rig({
     camPos.set(
       camX + (portrait ? px * 0.4 : px * 0.7),
       focus.y * 0.4 + (portrait ? 1.3 : 0.3) + py * 0.35,
-      camZ - (room ? 0 : lift * 5.6),
+      camZ - (room || stop === STOP_COUNT - 1 ? 0 : lift * 5.6),
     );
     look.set(lookX(i) + (lookX(next) - lookX(i)) * eased, focus.y, focus.z);
     if (room && lift > 0) {
@@ -197,9 +197,13 @@ function Rig({
       look.lerp(object, lift);
     }
 
+    // Ante el archivero se avanza recto hacia donde ya se mira: sin abrir el campo de visión, que lo hacía parecer girar
+    const straight = stop === STOP_COUNT - 1;
+    if (straight) camPos.lerp(look, lift * 0.4);
+
     camera.position.copy(camPos);
     camera.lookAt(look);
-    camera.fov = room ? 48 - lift * 10 : 48 + lift * 34;
+    camera.fov = room ? 48 - lift * 10 : straight ? 48 : 48 + lift * 34;
     camera.updateProjectionMatrix();
     // Qué paradas se dibujan lo decide la posición real de la cámara, no el destino del scroll
     const here = Math.round(current.current);
