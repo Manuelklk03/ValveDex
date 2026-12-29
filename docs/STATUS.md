@@ -674,6 +674,8 @@ pm run build. **Fotos de hardware:** reintentadas el 2026-12-21 y Wikimedia sigu
 
 **Repaso del 2026-12-29 (Claude, ramas `fix/mobile-overflow` y `feature/lore-l4d-alyx`):** recorridas 197 páginas de universos y secciones y 224 fichas de muestra en producción local; corregidos los desbordes en móvil (fuentes largas en las fichas y migas de Deleted Scenes). El Charger de Left 4 Dead 2 sale en su pose. Lore ampliado en Left 4 Dead, Left 4 Dead 2 y Alyx desde Wikipedia. **Pendiente:** sonido y música por universo (falta que Manuel elija la fuente), lore de Team Fortress y Counter-Strike, 3D de armas de Counter-Strike 2 y Alyx, imágenes de capítulos y enemigos de Alyx, móvil real, teclado y lector de pantalla.
 
+**Sonido por universo (Claude, 2026-12-29, rama `feature/saga-audio`, PR abierta sin fusionar):** apagado de serie («Activar sonido»). Al señalar un universo (menú, lista, enlaces y cajones del archivero) suena un fragmento de 25 s recortado de los juegos de Manuel (`scripts/cut-saga-audio.mjs`, `public/audio/sagas`), con fundido, y un reproductor pequeño permite pausar, silenciar o abrir el tema en YouTube (canales «Topic»; Left 4 Dead no tiene ninguno). Acreditado en `/creditos`. Comprobado: 372 pruebas, Codex (hallazgos corregidos) y Chromium a 1440 y 390 px con el audio silenciado. **Límites:** nadie lo ha escuchado todavía (volumen y elección de pistas por confirmar); sin móvil real ni lector de pantalla; los fragmentos son de Valve y podrían pedir que se retiren.
+
 ## Siguiente paso
 
 **Recomendado (Claude Code, 2026-11-06), por este orden; Manuel decide:**
