@@ -15,7 +15,11 @@ import {
   type MutableRefObject,
   type ReactNode,
 } from "react";
-import { PerformanceMonitor } from "@react-three/drei";
+import {
+  Environment,
+  Lightformer,
+  PerformanceMonitor,
+} from "@react-three/drei";
 import * as THREE from "three";
 import { Stars } from "@/components/ui/space-parts";
 import { ValveCorridor } from "./valve-corridor";
@@ -340,6 +344,29 @@ function Scene({
       <ambientLight intensity={0.55} />
       <directionalLight position={[-5, 4, 6]} intensity={2.2} />
       <directionalLight position={[6, -2, 3]} intensity={0.7} color="#8fa8ff" />
+      <Environment resolution={64} environmentIntensity={0.7}>
+        <Lightformer
+          position={[0, 6, 2]}
+          rotation={[Math.PI / 2, 0, 0]}
+          scale={[12, 3, 1]}
+          color="#ffe3bd"
+          intensity={2.4}
+        />
+        <Lightformer
+          position={[-7, 1, 4]}
+          rotation={[0, Math.PI / 3, 0]}
+          scale={[2, 8, 1]}
+          color="#9fb4ff"
+          intensity={1.4}
+        />
+        <Lightformer
+          position={[7, -1, 3]}
+          rotation={[0, -Math.PI / 3, 0]}
+          scale={[1.5, 6, 1]}
+          color="#ff9a6a"
+          intensity={1.2}
+        />
+      </Environment>
       <Stars count={4200} />
       <LightPool />
       <Rig

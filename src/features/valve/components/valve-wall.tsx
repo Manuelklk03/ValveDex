@@ -142,6 +142,7 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
     () => () => {
       for (const maps of [lowMaps, leftMaps, rightMaps, riserMaps]) {
         maps.map.dispose();
+        maps.roughnessMap.dispose();
       }
     },
     [lowMaps, leftMaps, rightMaps, riserMaps],
@@ -229,20 +230,25 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
 
   const spokes = [0, 1, 2, 3, 4];
   // Tubería oxidada (marrón) y tubería azul grisácea, con su textura y relieve
-  const rustyPipe = (maps: { map: THREE.Texture }) => (
+  const rustyPipe = (maps: {
+    map: THREE.Texture;
+    roughnessMap: THREE.Texture;
+  }) => (
     <meshStandardMaterial
       color="#7a6350"
       map={maps.map}
-      metalness={0.7}
-      roughness={0.5}
+      roughnessMap={maps.roughnessMap}
+      metalness={0.75}
+      roughness={0.95}
     />
   );
   const bluePipe = (
     <meshStandardMaterial
       color="#566871"
       map={riserMaps.map}
-      metalness={0.65}
-      roughness={0.5}
+      roughnessMap={riserMaps.roughnessMap}
+      metalness={0.7}
+      roughness={0.9}
     />
   );
   const upperLeft = BREAK_X - 0.3 - pipeX0;
@@ -360,8 +366,9 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
             <cylinderGeometry args={[0.42, 0.42, 0.16, 24]} />
             <meshStandardMaterial
               color="#6e5a4a"
-              metalness={0.8}
-              roughness={0.4}
+              map={riserMaps.map}
+              metalness={0.85}
+              roughness={0.42}
             />
           </mesh>
         )),
@@ -397,7 +404,13 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
         raycast={() => null}
       >
         <cylinderGeometry args={[0.55, 0.6, 0.5, 28]} />
-        <meshStandardMaterial color="#6e5a4a" metalness={0.8} roughness={0.4} />
+        <meshStandardMaterial
+          color="#4d423a"
+          map={riserMaps.map}
+          roughnessMap={riserMaps.roughnessMap}
+          metalness={0.85}
+          roughness={0.9}
+        />
       </mesh>
       <mesh position={[gx, my, WALL_Z + 0.2]} raycast={() => null}>
         <sphereGeometry args={[0.3, 20, 20]} />
@@ -507,7 +520,7 @@ export function ValveWall({ target, reduced, portrait, onStart }: WallProps) {
               metalness={0.55}
               roughness={0.42}
               emissive="#3a0905"
-              emissiveIntensity={0.5}
+              emissiveIntensity={0.18}
             />
           </mesh>
           {/* Buje central: cuerpo, tapa abombada y tuerca hexagonal */}

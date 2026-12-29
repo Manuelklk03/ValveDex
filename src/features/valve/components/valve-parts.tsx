@@ -273,12 +273,17 @@ function paintWall(
       g.lineWidth = 3;
       g.strokeRect(px + 19, py + 19, P - 38, P - 38);
       // Cordón de soldadura a lo largo de la junta superior
-      for (let i = 0; i < 26; i += 1) {
-        const wx = px + 34 + i * ((P - 68) / 25);
-        const wy = py + 30;
-        g.fillStyle = bump ? "#d6d6d6" : "rgba(95,98,104,0.55)";
+      for (let i = 0; i < 90; i += 1) {
+        const wx = px + 34 + i * ((P - 68) / 89);
+        const wy = py + 30 + (hash(i + x * 31 + y) - 0.5) * 3;
+        const light = hash(i * 3 + x + y * 5) > 0.5;
+        g.fillStyle = bump
+          ? "#c4c4c4"
+          : light
+            ? "rgba(112,114,120,0.34)"
+            : "rgba(8,8,9,0.4)";
         g.beginPath();
-        g.arc(wx, wy, 5.5, 0, Math.PI * 2);
+        g.ellipse(wx, wy, 4, 2 + hash(i + 17) * 2, 0.5, 0, Math.PI * 2);
         g.fill();
       }
       // Remaches con luz, sombra y chorreón de óxido debajo
@@ -305,15 +310,15 @@ function paintWall(
         } else {
           g.fillStyle = "rgba(0,0,0,0.5)";
           g.beginPath();
-          g.arc(cx + 2, cy + 4, 13, 0, Math.PI * 2);
+          g.arc(cx + 2, cy + 3, 9, 0, Math.PI * 2);
           g.fill();
-          g.fillStyle = "#585a5f";
+          const head = g.createRadialGradient(cx - 3, cy - 3, 1, cx, cy, 9);
+          head.addColorStop(0, "#66686d");
+          head.addColorStop(0.65, "#3d3e42");
+          head.addColorStop(1, "#222326");
+          g.fillStyle = head;
           g.beginPath();
-          g.arc(cx, cy, 12, 0, Math.PI * 2);
-          g.fill();
-          g.fillStyle = "rgba(200,203,210,0.55)";
-          g.beginPath();
-          g.arc(cx - 4, cy - 4, 4.5, 0, Math.PI * 2);
+          g.arc(cx, cy, 8, 0, Math.PI * 2);
           g.fill();
           const len = 60 + hash(x * 50 + y * 9 + k * 3) * 170;
           const streak = g.createLinearGradient(0, cy, 0, cy + len);
@@ -369,12 +374,33 @@ function paintWall(
       g.fillRect(mx - r, my - r, r * 2, r * 2);
     }
   }
-  addGrain(g, g.canvas.width, g.canvas.height, bump ? 26 : 14);
+  // Moteado de chapa envejecida: manchas pequeñas, claras y oscuras
+  if (!bump) {
+    for (let i = 0; i < 2600; i += 1) {
+      const shade = hash(i + 7000) > 0.55 ? "190,186,178" : "0,0,0";
+      g.fillStyle = `rgba(${shade},${0.03 + hash(i + 8000) * 0.09})`;
+      g.beginPath();
+      g.ellipse(
+        hash(i + 5000) * W,
+        hash(i + 6000) * H,
+        1 + hash(i + 9000) * 7,
+        1 + hash(i + 9500) * 4,
+        hash(i) * 3,
+        0,
+        Math.PI * 2,
+      );
+      g.fill();
+    }
+  }
+  addGrain(g, g.canvas.width, g.canvas.height, bump ? 26 : 18);
 }
 
 // El relieve (bump) cuesta mucho en relleno de píxeles sobre superficies tan grandes: las texturas llevan el sombreado
 // de juntas, remaches y soldaduras ya pintado en el color, y solo se genera el mapa de color
-type MetalMaps = { map: THREE.CanvasTexture };
+type MetalMaps = {
+  map: THREE.CanvasTexture;
+  roughnessMap?: THREE.CanvasTexture;
+};
 
 let wallBase: MetalMaps | null = null;
 // Las texturas de pared se pintan una vez y se comparten (la pared frontal y el pasillo usan la misma, con otra repetición)
@@ -493,14 +519,22 @@ function pipeMapsBase(): MetalMaps {
     canvas.width = W;
     canvas.height = H;
     const g = canvas.getContext("2d");
-    if (g) paintPipe(g, W, H, bump);
+    if (g) {
+      paintPipe(g, W, H, bump);
+      // El relieve en negativo sirve de rugosidad
+      if (bump) {
+        g.globalCompositeOperation = "difference";
+        g.fillStyle = "#ffffff";
+        g.fillRect(0, 0, W, H);
+      }
+    }
     const texture = new THREE.CanvasTexture(canvas);
     texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
     texture.anisotropy = 2;
     texture.colorSpace = bump ? THREE.NoColorSpace : THREE.SRGBColorSpace;
     return texture;
   };
-  pipeBase = { map: make(false) };
+  pipeBase = { map: make(false), roughnessMap: make(true) };
   return pipeBase;
 }
 
@@ -512,6 +546,7 @@ export function usePipeMaps(length: number) {
     const along = Math.max(1, length / 4);
     return {
       map: repeated(base.map, 1, along),
+      roughnessMap: repeated(base.roughnessMap!, 1, along),
     };
   }, [length]);
 }
@@ -618,47 +653,74 @@ export function ScorchMark({
   );
 }
 
-// Corona de esquirlas de chapa desgarrada alrededor de un agujero: cada una es una punta de longitud, ancho e inclinación
-// distintos, doblada hacia fuera, con su tono de metal quemado u oxidado. Todas fusionadas en una sola malla
-function shardCrown(
+// Chapa desgarrada alrededor de un agujero: una sola lámina continua que se abre hacia fuera y termina en un borde
+// irregular, quemada junto al tubo y con el metal vivo en el filo
+function tornSheet(
   seed: number,
   radius: number,
-  count: number,
   length: number,
-  tiltMin: number,
-  tiltMax: number,
+  flare: number,
 ) {
-  const dark = new THREE.Color("#2e241d");
-  const rust = new THREE.Color("#85502c");
-  const parts: THREE.BufferGeometry[] = [];
-  for (let i = 0; i < count; i += 1) {
-    const a = ((i + (hash(seed + i) - 0.5) * 0.7) / count) * Math.PI * 2;
-    const len = length * (0.45 + hash(seed + i + 30) * 0.95);
-    const width =
-      ((Math.PI * 2 * radius) / count) * (1.3 + hash(seed + i + 60) * 1.1);
-    const tilt = tiltMin + hash(seed + i + 90) * (tiltMax - tiltMin);
-    const geo = new THREE.ConeGeometry(width / 2, len, 3, 1);
-    geo.scale(1, 1, 0.28);
-    geo.translate(0, len / 2, 0);
-    const matrix = new THREE.Matrix4().compose(
-      new THREE.Vector3(Math.cos(a) * radius, Math.sin(a) * radius, 0),
-      new THREE.Quaternion().setFromEuler(
-        new THREE.Euler(tilt, 0, a - Math.PI / 2, "ZXY"),
-      ),
-      new THREE.Vector3(1, 1, 1),
-    );
-    geo.applyMatrix4(matrix);
-    const tone = dark.clone().lerp(rust, hash(seed + i + 120));
-    const colors = new Float32Array(geo.attributes.position.count * 3);
-    for (let k = 0; k < geo.attributes.position.count; k += 1)
-      colors.set([tone.r, tone.g, tone.b], k * 3);
-    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    parts.push(geo.toNonIndexed());
+  const segments = 72;
+  const dark = new THREE.Color("#1d1713");
+  const rust = new THREE.Color("#6e4128");
+  const edge = new THREE.Color("#a39a90");
+  const positions: number[] = [];
+  const colors: number[] = [];
+  const index: number[] = [];
+  for (let i = 0; i <= segments; i += 1) {
+    const k = i % segments;
+    const a = (k / segments) * Math.PI * 2;
+    // Cuatro desgarrones de anchura y largo distintos, en ángulos sueltos; entre ellos, un filo mellado y bajo
+    let tear = 0;
+    let lift = 0;
+    for (let t = 0; t < 4; t += 1) {
+      const at = hash(seed + t * 7) * segments;
+      const gap = Math.abs(k - at);
+      const width = 3 + hash(seed + t * 11) * 8;
+      const pull = 1 - Math.min(gap, segments - gap) / width;
+      if (pull > tear) {
+        tear = pull;
+        lift = hash(seed + t * 13);
+      }
+    }
+    const len =
+      length * (0.1 + tear * (0.6 + lift) + hash(seed + k + 40) * 0.16);
+    const bend = flare * (0.3 + tear * lift + hash(seed + k + 80) * 0.25);
+    const rows = [
+      { r: radius, z: -0.02, c: dark },
+      {
+        r: radius + len * bend * 0.3,
+        z: len * 0.6,
+        c: dark.clone().lerp(rust, hash(seed + k + 120)),
+      },
+      {
+        r: radius + len * bend,
+        z: len,
+        c: rust.clone().lerp(edge, hash(seed + k + 160) * 0.7),
+      },
+    ];
+    for (const row of rows) {
+      positions.push(Math.cos(a) * row.r, Math.sin(a) * row.r, row.z);
+      colors.push(row.c.r, row.c.g, row.c.b);
+    }
   }
-  const merged = mergeGeometries(parts) ?? new THREE.BufferGeometry();
-  parts.forEach((part) => part.dispose());
-  merged.computeVertexNormals();
-  return merged;
+  for (let i = 0; i < segments; i += 1) {
+    for (let row = 0; row < 2; row += 1) {
+      const a = i * 3 + row;
+      const b = a + 3;
+      index.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  return geometry;
 }
 
 // Agujero reventado en una tubería: la chapa desgarrada se abre hacia fuera, la boca tiene fondo y al fondo brilla el calor.
@@ -682,7 +744,7 @@ export function PipeLeak({
     [nx, ny, nz],
   );
   const crown = useMemo(
-    () => shardCrown(position[0] * 7 + 3, 0.2, 9, 0.36, 0.5, 1.15),
+    () => tornSheet(position[0] * 7 + 3, 0.19, 0.24, 0.9),
     [position],
   );
   useEffect(() => () => crown.dispose(), [crown]);
@@ -728,8 +790,9 @@ export function PipeLeak({
         <meshStandardMaterial
           vertexColors
           metalness={0.8}
-          roughness={0.55}
+          roughness={0.5}
           flatShading
+          side={THREE.DoubleSide}
         />
       </mesh>
     </group>
@@ -750,7 +813,7 @@ export function TornEnd({
   seed?: number;
 }) {
   const crown = useMemo(
-    () => shardCrown(seed, radius * 0.95, 11, 0.42, 0.3, 1.05),
+    () => tornSheet(seed, radius, 0.38, 0.45),
     [seed, radius],
   );
   useEffect(() => () => crown.dispose(), [crown]);
@@ -760,8 +823,9 @@ export function TornEnd({
         <meshStandardMaterial
           vertexColors
           metalness={0.8}
-          roughness={0.55}
+          roughness={0.5}
           flatShading
+          side={THREE.DoubleSide}
         />
       </mesh>
       <mesh position={[0, 0, 0.004]} raycast={() => null}>
@@ -799,6 +863,18 @@ export function ringBolts(
 // Todos los tornillos en una sola malla instanciada: cientos de cabezas por el precio de un dibujo
 export function Bolts({ bolts }: { bolts: Bolt[] }) {
   const mesh = useRef<THREE.InstancedMesh>(null);
+  const geometry = useMemo(() => {
+    // Simétrico respecto a su centro: el tornillo vale igual en una cara de la brida que en la otra
+    const parts = [
+      new THREE.CylinderGeometry(0.068, 0.068, 0.028, 20),
+      new THREE.CylinderGeometry(0.046, 0.046, 0.09, 6),
+      new THREE.CylinderGeometry(0.02, 0.02, 0.13, 10),
+    ];
+    const merged = mergeGeometries(parts) ?? new THREE.BufferGeometry();
+    parts.forEach((part) => part.dispose());
+    return merged;
+  }, []);
+  useEffect(() => () => geometry.dispose(), [geometry]);
 
   useLayoutEffect(() => {
     const instanced = mesh.current;
@@ -826,11 +902,10 @@ export function Bolts({ bolts }: { bolts: Bolt[] }) {
   return (
     <instancedMesh
       ref={mesh}
-      args={[undefined, undefined, bolts.length]}
+      args={[geometry, undefined, bolts.length]}
       raycast={() => null}
     >
-      <cylinderGeometry args={[0.055, 0.055, 0.09, 6]} />
-      <meshStandardMaterial color="#9a8b78" metalness={0.85} roughness={0.35} />
+      <meshStandardMaterial color="#8a8078" metalness={0.95} roughness={0.38} />
     </instancedMesh>
   );
 }
@@ -870,12 +945,12 @@ export function makeValvePaint() {
     for (let i = 0; i < 46; i += 1) {
       const x = hash(i + 411) * W;
       const y = hash(i + 511) * H;
-      const r = 3 + hash(i + 611) * 12;
+      const r = 2 + hash(i + 611) * 7;
       g.fillStyle = "rgba(40,6,4,0.55)";
       g.beginPath();
       g.ellipse(x, y, r * 1.5, r * 1.2, hash(i) * 3, 0, Math.PI * 2);
       g.fill();
-      g.fillStyle = hash(i + 711) > 0.4 ? "#8b8379" : "#5d5750";
+      g.fillStyle = hash(i + 711) > 0.4 ? "#5a524c" : "#3c332d";
       g.beginPath();
       g.ellipse(x, y, r, r * 0.8, hash(i) * 3, 0, Math.PI * 2);
       g.fill();
