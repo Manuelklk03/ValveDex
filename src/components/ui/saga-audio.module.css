@@ -1,6 +1,6 @@
 /* Música: una válvula que gira mientras suena. Toma los colores del universo que se está viendo */
 .saga-audio {
-  --ring: var(--chrome-accent, #d63a2a);
+  --ring: var(--valve-red);
   position: fixed;
   left: 0.75rem;
   bottom: 0.75rem;
@@ -9,6 +9,11 @@
   align-items: center;
   max-width: calc(100vw - 1.5rem);
   color: var(--chrome-foreground, #f3efe6);
+}
+
+/* En un universo, su color; en Valve, el rojo de la válvula */
+:global(:root:has([data-chrome-theme])) .saga-audio {
+  --ring: var(--chrome-accent);
 }
 
 /* Fuera de la vista, con el tamaño que pide YouTube */
