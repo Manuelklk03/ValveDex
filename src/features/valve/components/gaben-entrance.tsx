@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { INTRO_EVENT } from "@/components/ui/valve-intro";
-import { readSound } from "@/lib/sound-preference";
+import { readSound, subscribeSound } from "@/lib/sound-preference";
 import styles from "./gaben-entrance.module.css";
 
 const DISCOUNTS = ["-90%", "-75%", "-85%", "-50%", "-66%"];
@@ -43,6 +43,10 @@ export function GabenEntrance({ labels, children }: GabenEntranceProps) {
     clip.onplay = () => quiet(true);
     clip.onpause = () => quiet(false);
     voice.current = clip;
+    // El botón de silenciar también le calla
+    const unsubscribe = subscribeSound(() => {
+      if (!readSound()) clip.pause();
+    });
 
     // Si el navegador no deja sonar al llegar, habla con el primer clic
     const retry = () => {
@@ -55,6 +59,7 @@ export function GabenEntrance({ labels, children }: GabenEntranceProps) {
     window.addEventListener("pointerdown", retry, { once: true });
     return () => {
       window.clearTimeout(id);
+      unsubscribe();
       window.removeEventListener("pointerdown", retry);
       clip.pause();
       voice.current = null;
