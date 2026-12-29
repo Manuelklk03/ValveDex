@@ -17,7 +17,11 @@ import type { DossierTransition } from "@/domain/dossier-transition";
 import { useLocale, useT } from "@/lib/i18n/client";
 import { localePath } from "@/lib/i18n/translate";
 import type { Mention } from "../valve-mentions";
-import { ValveIntro } from "./valve-intro";
+import {
+  INTRO_SEEN_KEY,
+  ValveIntro,
+  rememberIntro,
+} from "@/components/ui/valve-intro";
 import type { StationPerson } from "./valve-people-stop";
 import {
   ROOM_DIVE_EVENT,
@@ -33,9 +37,6 @@ const StationScene = dynamic(() => import("./valve-station-scene"), {
   // Mientras llega Three.js, el escenario es un esqueleto
   loading: () => <Skeleton width="100%" height="100%" />,
 });
-
-// La intro solo se ve la primera vez de cada sesión
-const INTRO_SEEN_KEY = "valvedex-intro-seen";
 
 export type StationUniverse = StationSaga & {
   slug: string;
@@ -255,11 +256,7 @@ export function ValveStation({
   }, [goTo, reduced]);
 
   const finishIntro = useCallback(() => {
-    try {
-      sessionStorage.setItem(INTRO_SEEN_KEY, "1");
-    } catch {
-      // sin almacenamiento: se volverá a mostrar
-    }
+    rememberIntro();
     setIntro(false);
     goTo(1);
     // El botón que abrió la intro desaparece al avanzar: el foco pasa a la sección
