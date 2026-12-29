@@ -112,3 +112,11 @@
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 25%, transparent);
 }
+
+.skin-viewer__name {
+  width: min(100%, 18rem);
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  text-align: center;
+}

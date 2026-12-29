@@ -39,6 +39,7 @@ export function SkinViewer({
   const [skin, setSkin] = useState<Skin>();
   const [chain, setChain] = useState<Skin>();
   const [stattrak, setStattrak] = useState(false);
+  const [nametag, setNametag] = useState("");
   const [sticker, setSticker] = useState<Skin>();
   const [placed, setPlaced] = useState<Sticker[]>([]);
   const [tab, setTab] = useState("skin");
@@ -46,6 +47,7 @@ export function SkinViewer({
     ["skin", "Skin"],
     ...(keychains.length > 0 ? [["keychain", t("Llavero")]] : []),
     ["stickers", `${t("Pegatinas")} ${placed.length}/${MAX_STICKERS}`],
+    ["name", t("Nombre")],
   ];
   const name = ([en, es]: Skin) => (locale === "en" ? en : es);
   const [material, anchor] = csModels[weapon];
@@ -71,6 +73,7 @@ export function SkinViewer({
           skin={skin?.[5]}
           keychain={chain?.[2]}
           stattrak={stattrak}
+          nametag={nametag.trim()}
           stickers={placed}
           sticker={sticker?.[2]}
           onStick={(next) =>
@@ -111,6 +114,17 @@ export function SkinViewer({
           StatTrak™
         </label>
       </div>
+
+      {tab === "name" && (
+        <input
+          className={styles["skin-viewer__name"]}
+          value={nametag}
+          maxLength={20}
+          aria-label={t("Etiqueta de nombre")}
+          placeholder={t("Ponle nombre al arma")}
+          onChange={(event) => setNametag(event.target.value)}
+        />
+      )}
 
       <fieldset className={styles["skin-viewer__row"]} hidden={tab !== "skin"}>
         <legend className="sr-only">Skin</legend>
