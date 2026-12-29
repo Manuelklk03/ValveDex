@@ -47,6 +47,7 @@ export async function writeGlb(output, groups, generator, extras) {
   const clamped = new Set();
   for (const g of groups) {
     const material = {
+      ...(g.name && { name: g.name }),
       pbrMetallicRoughness: { metallicFactor: 0, roughnessFactor: 1 },
       ...(g.alphaMode &&
         g.alphaMode !== "OPAQUE" && { alphaMode: g.alphaMode }),

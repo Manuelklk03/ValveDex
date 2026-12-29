@@ -44,7 +44,7 @@ export async function EntryMedia({
   if (!single) return null;
 
   // Las armas de Counter-Strike llevan selector de skin: la ficha se reconoce por su imagen de inventario
-  const [, game, skins] =
+  const [, game, weapon, skins] =
     csSkins.find(
       ([id, gameId]) => single.src === `/images/entries/${id}-${gameId}.webp`,
     ) ?? [];
@@ -84,8 +84,9 @@ export async function EntryMedia({
           : styles["entry-media"]
       }
     >
-      {skins ? (
+      {skins && weapon ? (
         <SkinViewer
+          weapon={weapon}
           entryName={entryName}
           skins={skins}
           keychains={game === "counter-strike-2" ? csKeychains : undefined}

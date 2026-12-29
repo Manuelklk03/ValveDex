@@ -1,14 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
-import type { Skin } from "@/data/cs-skins";
+import { csModels, type Skin } from "@/data/cs-skins";
 import { useLocale, useT } from "@/lib/i18n/client";
 import styles from "./skin-viewer.module.css";
 
+// Three.js solo se descarga en las fichas que lo usan
+const WeaponCanvas = dynamic(() => import("./weapon-canvas"), { ssr: false });
+
 type SkinViewerProps = {
-  // El arma de serie (imagen o visor 3D)
+  // La imagen de serie, por si no hay 3D
   children: ReactNode;
+  weapon: string;
   entryName: string;
   skins: Skin[];
   // Solo Counter-Strike 2 tiene llaveros
@@ -18,6 +23,7 @@ type SkinViewerProps = {
 // Selector de aspecto de un arma de Counter-Strike: skin, contador StatTrak y llavero
 export function SkinViewer({
   children,
+  weapon,
   entryName,
   skins,
   keychains = [],
@@ -28,37 +34,36 @@ export function SkinViewer({
   const [chain, setChain] = useState<Skin>();
   const [stattrak, setStattrak] = useState(false);
   const name = ([en, es]: Skin) => (locale === "en" ? en : es);
+  const [material, anchor] = csModels[weapon];
+  const still = skin ? (
+    <Image
+      src={skin[2]}
+      alt={`${t(entryName)}, ${name(skin)}`}
+      width={skin[3]}
+      height={skin[4]}
+      className={styles["skin-viewer__image"]}
+    />
+  ) : (
+    children
+  );
 
   return (
     <div className={styles["skin-viewer"]}>
       <div className={styles["skin-viewer__stage"]}>
-        {skin ? (
-          <Image
-            src={skin[2]}
-            alt={`${t(entryName)}, ${name(skin)}`}
-            width={skin[3]}
-            height={skin[4]}
-            className={styles["skin-viewer__image"]}
-          />
-        ) : (
-          children
-        )}
-        {chain && (
-          <Image
-            key={chain[2]}
-            src={chain[2]}
-            alt={`${t("Llavero")}: ${name(chain)}`}
-            width={chain[3]}
-            height={chain[4]}
-            className={styles["skin-viewer__keychain"]}
-          />
-        )}
-        {stattrak && (
-          <p className={styles["skin-viewer__counter"]} aria-hidden="true">
-            <small>StatTrak™</small>001337
-          </p>
-        )}
+        <WeaponCanvas
+          model={`/models/skins/${weapon}.glb`}
+          material={material}
+          anchor={anchor}
+          skin={skin?.[5]}
+          keychain={chain?.[2]}
+          stattrak={stattrak}
+          label={`${t("Modelo 3D de")} ${t(entryName)}`}
+          fallback={still}
+        />
       </div>
+      <p className={styles["skin-viewer__hint"]}>
+        {t("Arrastra para girar el arma")}
+      </p>
 
       <fieldset className={styles["skin-viewer__row"]}>
         <legend>Skin</legend>

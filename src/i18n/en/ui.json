@@ -68,5 +68,7 @@
   "Si cuadra, se publica.": "If it matches, it gets published.",
   "De serie": "Default",
   "Llavero": "Keychain",
-  "Sin llavero": "No keychain"
+  "Sin llavero": "No keychain",
+  "Arrastra para girar el arma": "Drag to rotate the weapon",
+  "Modelo 3D de": "3D model of"
 }
