@@ -10,14 +10,17 @@ import {
   SRGBColorSpace,
   Sphere,
 } from "three";
+import { UnusualEffect, type UnusualKind } from "./unusual-effect";
 
 type CosmeticsCanvasProps = {
   model: string;
   // Material teñible del modelo y su textura con la pintura elegida
   textures: [material: string, url: string][];
+  // Efecto inusual encendido, si hay
+  effect?: UnusualKind;
 };
 
-function Hat({ model, textures }: CosmeticsCanvasProps) {
+function Hat({ model, textures, effect }: CosmeticsCanvasProps) {
   const { scene } = useGLTF(model);
   const maps = useTexture(textures.map(([, url]) => url));
   // En un visor vertical (móvil) se encoge para que no se corte por los lados
@@ -69,6 +72,11 @@ function Hat({ model, textures }: CosmeticsCanvasProps) {
       <group scale={placed.scale} position={placed.position}>
         <primitive object={copy} />
       </group>
+      {effect && (
+        <Suspense fallback={null}>
+          <UnusualEffect key={effect} kind={effect} />
+        </Suspense>
+      )}
     </group>
   );
 }

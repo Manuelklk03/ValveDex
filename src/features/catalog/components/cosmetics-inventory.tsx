@@ -3,9 +3,10 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { tf2Cosmetics, tf2Paints } from "@/data/tf2-cosmetics";
+import { tf2Cosmetics, tf2Effects, tf2Paints } from "@/data/tf2-cosmetics";
 import { useLocale, useT } from "@/lib/i18n/client";
 import styles from "./glove-inventory.module.css";
+import type { UnusualKind } from "./unusual-effect";
 
 // Three.js y los modelos solo se descargan cuando el inventario está en pantalla
 const CosmeticsCanvas = dynamic(() => import("./cosmetics-canvas"), {
@@ -20,16 +21,18 @@ export function CosmeticsInventory() {
   const locale = useLocale();
   const [chosen, setChosen] = useState(tf2Cosmetics[0][0]);
   const [paint, setPaint] = useState("base");
+  const [team, setTeam] = useState("red");
+  const [effect, setEffect] = useState<UnusualKind | "">("");
   const [, cls, en, es, materials] =
     tf2Cosmetics.find(([id]) => id === chosen) ?? tf2Cosmetics[0];
   const name = locale === "en" ? en : es;
   const textures = useMemo(
     () =>
-      materials.map(([index, material]): [string, string] => [
+      materials.map(([index, material, paintable]): [string, string] => [
         material,
-        `${folder}/${chosen}-${index}-${paint}.webp`,
+        `${folder}/${chosen}-${index}-${team}-${paintable ? paint : "base"}.webp`,
       ]),
-    [materials, chosen, paint],
+    [materials, chosen, team, paint],
   );
 
   return (
@@ -69,9 +72,20 @@ export function CosmeticsInventory() {
           <CosmeticsCanvas
             model={`${folder}/${chosen}.glb`}
             textures={textures}
+            effect={effect || undefined}
           />
         </div>
         <div className={styles["glove-inventory__controls"]}>
+          <label>
+            {t("Equipo")}
+            <select
+              value={team}
+              onChange={(event) => setTeam(event.target.value)}
+            >
+              <option value="red">RED</option>
+              <option value="blu">BLU</option>
+            </select>
+          </label>
           <label>
             {t("Pintura")}
             <select
@@ -80,6 +94,22 @@ export function CosmeticsInventory() {
             >
               <option value="base">{t("Sin pintar")}</option>
               {tf2Paints.map(([id, english, spanish]) => (
+                <option key={id} value={id}>
+                  {locale === "en" ? english : spanish}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t("Efecto inusual")}
+            <select
+              value={effect}
+              onChange={(event) =>
+                setEffect(event.target.value as UnusualKind | "")
+              }
+            >
+              <option value="">{t("Ninguno")}</option>
+              {tf2Effects.map(([id, english, spanish]) => (
                 <option key={id} value={id}>
                   {locale === "en" ? english : spanish}
                 </option>
