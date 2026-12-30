@@ -15,6 +15,7 @@ const GAMES = {
   portal2: ["Portal 2", "portal-2"],
   portal: ["Portal", "portal"],
   cstrike: ["Counter-Strike Source", "counter-strike-source"],
+  csgo: ["csgo legacy", "counter-strike-global-offensive"],
 };
 
 // [ficha, juego, modelo, secuencias «reposo|carrera|ataque», arma, grupos de cuerpo]
@@ -241,6 +242,26 @@ NPCS.push([
   "",
   "portal-character-chell-p1",
 ]);
+
+// Bandos de Global Offensive: el juego anima a sus agentes con la marcha debajo y el torso encima
+for (const [name, model, weapon] of [
+  ["phoenix-connexion", "tm_phoenix", "rif_ak47"],
+  ["elite-crew", "tm_leet_varianta", "rif_sg556"],
+  ["seal-team-6", "ctm_st6", "rif_m4a1"],
+  ["gign", "ctm_gign", "rif_famas"],
+  ["gsg9", "ctm_gsg9", "smg_mp7"],
+  ["sas", "ctm_sas", "rif_m4a1"],
+])
+  NPCS.push([
+    `cs-char-${name}`,
+    "csgo",
+    `player/custom_player/legacy/${model}`,
+    // La mezcla 4 es la del centro (mirar al frente)
+    "rifle_aim_idle@4|rifle_aim_run@4^%move_r@4|rifle_aim_idle@4^rifle_fire",
+    `weapons/w_${weapon}`,
+    "",
+    `cs-char-${name}-csgo`,
+  ]);
 
 mkdirSync("public/models/actions", { recursive: true });
 const convert = (game, mod, model, out, skin, bodies = "") =>

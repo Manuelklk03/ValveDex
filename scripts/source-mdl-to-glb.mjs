@@ -722,20 +722,24 @@ if (process.env.SKIN) {
       let end = 0;
       for (const sequence of sequences.split("+")) {
         // «Secuencia@4» elige una mezcla («@auto», la que más se mueve) y «Base^Capa» suma una capa aditiva a la base
+        // «%Capa» solo pone piernas y pelvis: la marcha de CS:GO también trae brazos y soltaría el arma
         const load = (text) => {
-          const [label, blend = 0] = text.split("@");
+          const legs = text.startsWith("%");
+          const [label, blend = 0] = text.replace(/^%/, "").split("@");
           const ref = animator.find(label);
           if (!ref) throw new Error(`secuencia no encontrada: ${label}`);
-          return animator.describe(
+          const found = animator.describe(
             ref,
             blend === "auto" ? animator.bestBlend(ref).blend : Number(blend),
           );
+          return { ...found, legs };
         };
-        // Se ponen todas las capas en orden; la última marca la duración
+        // Se ponen todas las capas en orden. La última que se mueve marca la duración: una capa de una sola pose
+        // (la de correr con el arma en CS:GO) deja que la base avance
         const [first, ...over] = sequence.split("^");
         const base = load(first);
         const layers = over.map(load);
-        const info = layers.at(-1) ?? base;
+        const info = layers.findLast((l) => l.frames > 1) ?? base;
         // SKIN_STEP=2 guarda uno de cada dos fotogramas (el visor interpola): los archivos pesan la mitad
         const step = Number(process.env.SKIN_STEP) || 1;
         for (let f = 0; f < info.frames; f += step) {
@@ -744,7 +748,10 @@ if (process.env.SKIN) {
             const extra = animator.sample(over, f % over.frames, true);
             pose = pose.map((bone, i) => {
               const d = extra[i];
-              if (!d) return bone;
+              const skip =
+                over.legs &&
+                !/pelvis|leg_|ankle|ball_|foot/i.test(animator.bones[i].name);
+              if (!d || skip) return bone;
               if (!d.add) return d;
               const from = bone ?? rest[i];
               const [ax, ay, az, aw] = from.quat;
