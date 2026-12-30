@@ -1204,7 +1204,7 @@ const characters: Entry[] = [
     summary:
       "Facción terrorista sueca que, según la descripción del propio juego, se fundó en 1977 y es conocida por el atentado contra la embajada de Canadá en 1990. Se distingue por el uniforme de camuflaje blanco y el pasamontañas.",
     notes: ["La historia de cada facción es ficción del juego."],
-    appearances: a("cs", "css"),
+    appearances: a("cs", "cz", "css"),
     sources: [
       {
         title:
@@ -1223,7 +1223,7 @@ const characters: Entry[] = [
     summary:
       "Facción terrorista fundada en Oriente Medio que, según la descripción del propio juego, tiene fama de despiadada y mostró su rechazo al modo de vida estadounidense con un atentado en 1982. Lleva camuflaje, chaleco y una cinta roja en la cabeza.",
     notes: ["La historia de cada facción es ficción del juego."],
-    appearances: a("cs", "css"),
+    appearances: a("cs", "cz", "css"),
     sources: [
       {
         title:

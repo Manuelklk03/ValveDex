@@ -94,42 +94,75 @@ const GAMES = [
   ["counter-strike", "cstrike", "cs16"],
   ["counter-strike-condition-zero", "czero", "cz"],
 ];
-const sides = [];
+const armed = [];
+// Jugador con su arma: el torso apunta o dispara y la marcha mueve las piernas
+function bakeArmed(id, game, tag, source, held, hold, gait = "run", env = {}) {
+  const file = `${id}-${tag}`;
+  const run = (args, extra) =>
+    execFileSync("node", ["scripts/goldsrc-anim-to-glb.mjs", ...args], {
+      env: { ...process.env, ...extra },
+      stdio: "pipe",
+    });
+  run([held, `public/models/actions/${file}-weapon.glb`], {});
+  run([source, `public/models/actions/${file}.glb`], {
+    ...env,
+    ATTACH: `Bip01 R Hand|${held}`,
+    ANIM: [
+      `idle=ref_aim_${hold}@0.5:16:loop`,
+      `run=ref_aim_${hold}@0.5+${gait}:16:loop`,
+      `attack=ref_shoot_${hold}@0.5:16:loop`,
+    ].join(","),
+  });
+  armed.push([id, game, file]);
+}
+const player = (folder, model) =>
+  `${common}/Half-Life/${folder}/models/player/${model}/${model}.mdl`;
+
 for (const [game, folder, tag] of GAMES)
   for (const [name, model, weapon, hold] of SIDES) {
-    const source = `${common}/Half-Life/${folder}/models/player/${model}/${model}.mdl`;
+    const source = player(folder, model);
     if (!existsSync(source)) continue;
     const own = `${common}/Half-Life/${folder}/models/p_${weapon}.mdl`;
     const held = existsSync(own)
       ? own
       : `${common}/Half-Life/cstrike/models/p_${weapon}.mdl`;
     const id = `${name.startsWith("midwest") || name === "spetsnaz" ? "cz" : "cs"}-char-${name}`;
-    const out = `public/models/actions/${id}-${tag}`;
-    const run = (args, env) =>
-      execFileSync("node", ["scripts/goldsrc-anim-to-glb.mjs", ...args], {
-        env: { ...process.env, ...env },
-        stdio: "pipe",
-      });
-    run([held, `${out}-weapon.glb`], {});
-    // El torso apunta o dispara y la marcha mueve las piernas
-    run([source, `${out}.glb`], {
-      ATTACH: `Bip01 R Hand|${held}`,
-      ANIM: [
-        `idle=ref_aim_${hold}@0.5:16:loop`,
-        `run=ref_aim_${hold}@0.5+run:16:loop`,
-        `attack=ref_shoot_${hold}@0.5:16:loop`,
-      ].join(","),
-    });
-    sides.push([id, game, `${id}-${tag}`]);
+    bakeArmed(id, game, tag, source, held, hold);
   }
+
+// Clases de Team Fortress Classic, en RED: [ficha, modelo, arma, postura]
+const CLASSES = [
+  ["scout", "scout", "nailgun", "mp5"],
+  ["soldier", "soldier", "rpg", "rpg"],
+  ["sniper", "sniper", "sniper", "autosniper"],
+  ["demoman", "demo", "glauncher", "shotgun"],
+  ["medic", "medic", "snailgun", "mp5"],
+  ["heavy", "hvyweapon", "mini", "AC"],
+  ["pyro", "pyro", "egon", "egon"],
+  ["spy", "spy", "spygun", "onehanded"],
+  ["engineer", "engineer", "spanner", "crowbar"],
+  ["civilian", "civilian", "umbrella", "crowbar"],
+];
+for (const [name, model, weapon, hold] of CLASSES)
+  bakeArmed(
+    `tfc-class-${name}`,
+    "team-fortress-classic",
+    "tfc",
+    player("tfc", model),
+    `${common}/Half-Life/tfc/models/p_${weapon}.mdl`,
+    hold,
+    // En TFC «run» es un relleno de dos fotogramas
+    "run2",
+    { TEAM: "red" },
+  );
 writeFileSync(
   "src/data/goldsrc-actions.ts",
   `// Generado por scripts/bake-goldsrc-actions.mjs. © Valve
 // Ficha y animaciones disponibles en los juegos de Half-Life con motor GoldSrc
 export const goldsrcActions: [entryId: string, clips: string[]][] = ${JSON.stringify(rows, null, 2)};
 
-// Bandos de Counter-Strike: ficha, juego y archivo; todos van armados y con reposo, carrera y ataque
-export const counterStrikeActions: [entryId: string, gameId: string, file: string][] = ${JSON.stringify(sides, null, 2)};
+// Bandos de Counter-Strike y clases de Team Fortress Classic: ficha, juego y archivo; armados y con reposo, carrera y ataque
+export const armedActions: [entryId: string, gameId: string, file: string][] = ${JSON.stringify(armed, null, 2)};
 `,
 );
-console.log(rows.length, "personajes,", sides.length, "bandos");
+console.log(rows.length, "personajes,", armed.length, "armados");

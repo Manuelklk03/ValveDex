@@ -31,12 +31,8 @@ export const goldsrcActions: [entryId: string, clips: string[]][] = [
   ["walter-bennet", ["idle", "run"]],
 ];
 
-// Bandos de Counter-Strike: ficha, juego y archivo; todos van armados y con reposo, carrera y ataque
-export const counterStrikeActions: [
-  entryId: string,
-  gameId: string,
-  file: string,
-][] = [
+// Bandos de Counter-Strike y clases de Team Fortress Classic: ficha, juego y archivo; armados y con reposo, carrera y ataque
+export const armedActions: [entryId: string, gameId: string, file: string][] = [
   ["cs-char-arctic-avengers", "counter-strike", "cs-char-arctic-avengers-cs16"],
   ["cs-char-guerrilla", "counter-strike", "cs-char-guerrilla-cs16"],
   ["cs-char-elite-crew", "counter-strike", "cs-char-elite-crew-cs16"],
@@ -85,4 +81,14 @@ export const counterStrikeActions: [
     "cz-char-midwest-militia-cz",
   ],
   ["cz-char-spetsnaz", "counter-strike-condition-zero", "cz-char-spetsnaz-cz"],
+  ["tfc-class-scout", "team-fortress-classic", "tfc-class-scout-tfc"],
+  ["tfc-class-soldier", "team-fortress-classic", "tfc-class-soldier-tfc"],
+  ["tfc-class-sniper", "team-fortress-classic", "tfc-class-sniper-tfc"],
+  ["tfc-class-demoman", "team-fortress-classic", "tfc-class-demoman-tfc"],
+  ["tfc-class-medic", "team-fortress-classic", "tfc-class-medic-tfc"],
+  ["tfc-class-heavy", "team-fortress-classic", "tfc-class-heavy-tfc"],
+  ["tfc-class-pyro", "team-fortress-classic", "tfc-class-pyro-tfc"],
+  ["tfc-class-spy", "team-fortress-classic", "tfc-class-spy-tfc"],
+  ["tfc-class-engineer", "team-fortress-classic", "tfc-class-engineer-tfc"],
+  ["tfc-class-civilian", "team-fortress-classic", "tfc-class-civilian-tfc"],
 ];
