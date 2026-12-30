@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { cs2Actions } from "@/data/cs2-actions";
 import { npcActions } from "@/data/npc-actions";
 
 // Las rotaciones de cada clip de un .glb: todas juntas y cuántas poses distintas tiene el muslo
@@ -41,7 +42,7 @@ function rotations(file: string) {
 
 describe("action clips", () => {
   it("shoots and runs in Counter-Strike instead of holding the idle pose", () => {
-    const sides = npcActions.filter(([, game]) =>
+    const sides = [...npcActions, ...cs2Actions].filter(([, game]) =>
       game.startsWith("counter-strike"),
     );
     expect(sides.length).toBeGreaterThan(0);

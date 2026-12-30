@@ -1,3 +1,4 @@
+import { cs2Actions } from "@/data/cs2-actions";
 import { armedActions, goldsrcActions } from "@/data/goldsrc-actions";
 import { npcActions } from "@/data/npc-actions";
 import { tf2Actions } from "@/data/tf2-actions";
@@ -35,7 +36,7 @@ export function getActions(entryId: string, gameId: string) {
     if (found) return { file: entryId, armed: false, clips: found[1] };
   }
   // Las secuelas reutilizan las de su primer juego
-  const own = npcActions.filter(([id]) => id === entryId);
+  const own = [...npcActions, ...cs2Actions].filter(([id]) => id === entryId);
   // El juego exacto manda sobre la secuela: cada Portal tiene su Chell
   const found =
     own.find(([, game]) => gameId === game) ??
