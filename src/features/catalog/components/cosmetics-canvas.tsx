@@ -38,6 +38,16 @@ function Hat({ model, textures }: CosmeticsCanvasProps) {
     return { scale, position: sphere.center.multiplyScalar(-scale) };
   }, [copy]);
 
+  // Los materiales copiados son nuestros: se liberan al cambiar de sombrero
+  useEffect(
+    () => () =>
+      copy.traverse((node) => {
+        if (node instanceof Mesh)
+          (node.material as MeshStandardMaterial).dispose();
+      }),
+    [copy],
+  );
+
   useEffect(() => {
     copy.traverse((node) => {
       if (!(node instanceof Mesh)) return;
