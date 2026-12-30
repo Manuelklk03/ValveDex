@@ -26,6 +26,9 @@ export const goldsrcActions: [entryId: string, clips: string[]][] = [
   ["hecu-ally-grunt", ["idle", "run", "attack"]],
   ["hecu-medic", ["idle", "run", "attack"]],
   ["hecu-engineer", ["idle", "run", "attack"]],
+  ["rosenberg", ["idle", "run"]],
+  ["simmons", ["idle", "run"]],
+  ["walter-bennet", ["idle", "run"]],
 ];
 
 // Bandos de Counter-Strike: ficha, juego y archivo; todos van armados y con reposo, carrera y ataque

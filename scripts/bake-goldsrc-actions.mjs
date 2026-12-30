@@ -38,7 +38,17 @@ const NPCS = [
   ["hecu-ally-grunt", "gearbox/hgrunt_opfor", "idle1", "run", "standing_mp5"],
   ["hecu-medic", "gearbox/hgrunt_medic", "idle1", "run", "standing_mp5"],
   ["hecu-engineer", "gearbox/hgrunt_torch", "idle1", "run", "standing_mp5"],
+  // Propios de Blue Shift: el científico con la cabeza de cada uno
+  ["rosenberg", "bshift/scientist", "idle1", "run", ""],
+  ["simmons", "bshift/scientist", "idle1", "run", ""],
+  ["walter-bennet", "bshift/scientist", "idle1", "run", ""],
 ];
+// Cuerpo («tronco,cabeza») y piel de quienes no usan los de serie
+const BODIES = {
+  rosenberg: ["0,3"],
+  simmons: ["0,2", "1"],
+  "walter-bennet": ["0,0"],
+};
 
 mkdirSync("public/models/actions", { recursive: true });
 const rows = [];
@@ -52,6 +62,7 @@ for (const [id, model, ...sequences] of NPCS) {
       "scripts/goldsrc-anim-to-glb.mjs",
       `${common}/Half-Life/${model.includes("/") ? model.replace("/", "/models/") : `valve/models/${model}`}.mdl`,
       `public/models/actions/${id}.glb`,
+      ...(BODIES[id] ?? []),
     ],
     {
       env: {

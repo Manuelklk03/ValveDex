@@ -12,6 +12,7 @@ const GAMES = {
   l4d: ["Left 4 Dead", "left-4-dead"],
   hl2: ["Half-Life 2", "half-life-2"],
   l4d2: ["Left 4 Dead 2", "left-4-dead-2"],
+  portal2: ["Portal 2", "portal-2"],
 };
 
 // [ficha, juego, modelo, secuencias «reposo|carrera|ataque», arma, grupos de cuerpo]
@@ -108,6 +109,34 @@ const NPCS = [
     "weapons/w_annabelle",
   ],
   ["d0g", "hl2", "dog", "idle01|run_all@auto"],
+  // Portal 2: los robots traen además sus gestos
+  [
+    "portal-character-chell",
+    "portal2",
+    "player/chell/player",
+    "portalgun_standing_idle|portalgun_run@auto",
+    "weapons/w_portalgun",
+  ],
+  [
+    "portal-character-atlas",
+    "portal2",
+    "player/ballbot/ballbot",
+    "portalgun_standing_idle|portalgun_run@auto||noGun_standing_idle^layer_taunt_big_wave|noGun_standing_idle^layer_taunt_laugh",
+    "weapons/w_portalgun",
+  ],
+  [
+    "portal-character-p-body",
+    "portal2",
+    "player/eggbot/eggbot",
+    "portalgun_standing_idle|portalgun_run@auto||noGun_standing_idle^layer_taunt_big_wave|noGun_standing_idle^layer_taunt_laugh",
+    "weapons/w_portalgun",
+  ],
+  [
+    "portal-enemy-sentry-turret",
+    "portal2",
+    "npcs/turret/turret",
+    "idlealert||fire",
+  ],
   // Especiales que faltaban
   [
     "l4d-charger",
@@ -200,7 +229,10 @@ for (const [id, mod, model, sequences, weapon, bodies] of NPCS) {
   const engine = mod;
   const clips = sequences
     .split("|")
-    .map((sequence, i) => [["idle", "run", "attack"][i], sequence])
+    .map((sequence, i) => [
+      ["idle", "run", "attack", "taunt1", "taunt2"][i],
+      sequence,
+    ])
     .filter(([, sequence]) => sequence);
   // Si una secuencia falla (no existe), se prueba sin ella
   let kept = clips;

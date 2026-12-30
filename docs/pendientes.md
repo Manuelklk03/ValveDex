@@ -12,7 +12,8 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [ ] Fotos para modos, mapas y secciones sin imagen (ningún modo de Team Fortress Classic tiene), con licencia anotada, y assets propios con Codex.
 - [x] Mercenarios de TF2: reposo, correr, atacar y burlas, en la ficha («En acción»).
 - [x] Correr y atacar: infectados y supervivientes de Left 4 Dead y 2, enemigos y aliados de Half-Life 2, y personajes y enemigos de Half-Life.
-- [ ] Animaciones del resto de personajes (propios de Opposing Force y Blue Shift, Portal, Counter-Strike).
+- [x] Portal 2 (Chell, Atlas, P-body y torreta), Blue Shift (Rosenberg, Simmons, Walter Bennet) y los bandos de Counter-Strike 1.6 y Condition Zero.
+- [ ] Animaciones que faltan: Portal 1, Counter-Strike: Source, Global Offensive y 2, y Team Fortress Classic.
 
 ## Counter-Strike
 
