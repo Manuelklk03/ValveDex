@@ -2,7 +2,7 @@
 
 import { useTexture } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { AdditiveBlending, NormalBlending, type Sprite } from "three";
 
 // Recreación de tres efectos inusuales con las texturas del juego; el movimiento es propio, no el del sistema de
@@ -57,9 +57,14 @@ export function UnusualEffect({ kind }: { kind: UnusualKind }) {
   const map = useTexture(`/models/tf2/effects/${kind}.webp`);
   const sprites = useRef<(Sprite | null)[]>([]);
   const { count, color, additive } = EFFECTS[kind];
+  // Con «reducir movimiento» el efecto se ve parado en un instante
+  const [still] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   useFrame(({ clock }) =>
     sprites.current.forEach(
-      (sprite, i) => sprite && place(kind, i, clock.elapsedTime, sprite),
+      (sprite, i) =>
+        sprite && place(kind, i, still ? 1 : clock.elapsedTime, sprite),
     ),
   );
   return (

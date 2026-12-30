@@ -181,6 +181,9 @@ async function bake(id, model, glb) {
   } catch {
     blue = materialNames(glb);
   }
+  // Los dos equipos se emparejan por posición: si no coinciden en número, BLU usaría texturas de otra pieza
+  if (blue.length !== materialNames(glb).length)
+    throw new Error(`${id}: RED y BLU no tienen los mismos materiales`);
   const folder = model.slice(0, model.lastIndexOf("/"));
   const materials = [];
   for (const [index, name] of materialNames(glb).entries()) {
