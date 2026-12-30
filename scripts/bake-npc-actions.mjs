@@ -13,6 +13,7 @@ const GAMES = {
   hl2: ["Half-Life 2", "half-life-2"],
   l4d2: ["Left 4 Dead 2", "left-4-dead-2"],
   portal2: ["Portal 2", "portal-2"],
+  cstrike: ["Counter-Strike Source", "counter-strike-source"],
 };
 
 // [ficha, juego, modelo, secuencias «reposo|carrera|ataque», arma, grupos de cuerpo]
@@ -204,6 +205,30 @@ const NPCS = [
     "w_models/weapons/w_rifle_m16a2",
   ],
 ];
+
+// Bandos de Counter-Strike: Source, con las piernas y el torso por capas: [ficha, modelo, arma, postura].
+// El reparto de armas es elección de ValveDex
+for (const [name, model, weapon, hold] of [
+  ["arctic-avengers", "t_arctic", "smg_mp5", "MP5"],
+  ["guerrilla", "t_guerilla", "rif_ak47", "AK"],
+  ["elite-crew", "t_leet", "rif_sg552", "SG552"],
+  ["phoenix-connexion", "t_phoenix", "rif_ak47", "AK"],
+  ["seal-team-6", "ct_urban", "rif_m4a1", "M4"],
+  ["gign", "ct_gign", "rif_famas", "FAMAS"],
+  ["gsg9", "ct_gsg9", "smg_mp5", "MP5"],
+  ["sas", "ct_sas", "snip_awp", "AWP"],
+])
+  NPCS.push([
+    `cs-char-${name}`,
+    "cstrike",
+    `player/${model}`,
+    [
+      `Idle_lower^Idle_Upper_${hold}`,
+      `Run_lower@auto^Run_Upper_${hold}`,
+      `Idle_lower^Idle_Upper_${hold}^Idle_Shoot_${hold}`,
+    ].join("|"),
+    `weapons/w_${weapon}`,
+  ]);
 
 mkdirSync("public/models/actions", { recursive: true });
 const convert = (game, mod, model, out, skin, bodies = "") =>

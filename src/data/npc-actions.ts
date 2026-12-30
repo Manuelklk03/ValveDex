@@ -59,4 +59,37 @@ export const npcActions: [
   ["l4d2-ellis", "left-4-dead-2", true, ["idle", "run"]],
   ["l4d2-nick", "left-4-dead-2", true, ["idle", "run"]],
   ["l4d2-rochelle", "left-4-dead-2", true, ["idle", "run"]],
+  [
+    "cs-char-arctic-avengers",
+    "counter-strike-source",
+    true,
+    ["idle", "run", "attack"],
+  ],
+  [
+    "cs-char-guerrilla",
+    "counter-strike-source",
+    true,
+    ["idle", "run", "attack"],
+  ],
+  [
+    "cs-char-elite-crew",
+    "counter-strike-source",
+    true,
+    ["idle", "run", "attack"],
+  ],
+  [
+    "cs-char-phoenix-connexion",
+    "counter-strike-source",
+    true,
+    ["idle", "run", "attack"],
+  ],
+  [
+    "cs-char-seal-team-6",
+    "counter-strike-source",
+    true,
+    ["idle", "run", "attack"],
+  ],
+  ["cs-char-gign", "counter-strike-source", true, ["idle", "run", "attack"]],
+  ["cs-char-gsg9", "counter-strike-source", true, ["idle", "run", "attack"]],
+  ["cs-char-sas", "counter-strike-source", true, ["idle", "run", "attack"]],
 ];
