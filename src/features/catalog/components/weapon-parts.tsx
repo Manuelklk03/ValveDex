@@ -3,12 +3,57 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import {
   CanvasTexture,
+  Euler,
+  Vector3,
   Matrix4,
   Mesh,
   MeshStandardMaterial,
   SRGBColorSpace,
   type Sprite,
 } from "three";
+import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
+
+// Una pegatina puesta: su imagen, la pieza del arma, dónde y de qué tamaño
+export type Sticker = {
+  src: string;
+  mesh: Mesh;
+  position: Vector3;
+  rotation: Euler;
+  size: number;
+  // Vértice tocado: dice de qué hueso cuelga al inspeccionar
+  vertex: number;
+  // La silueta que sigue al puntero antes de pegarla
+  ghost?: boolean;
+};
+
+export function Decal({ sticker }: { sticker: Sticker }) {
+  const texture = useTexture(sticker.src, (loaded) => {
+    loaded.colorSpace = SRGBColorSpace;
+  });
+  const geometry = useMemo(
+    () =>
+      new DecalGeometry(
+        sticker.mesh,
+        sticker.position,
+        sticker.rotation,
+        new Vector3().setScalar(sticker.size),
+      ),
+    [sticker],
+  );
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  return (
+    <mesh geometry={geometry}>
+      <meshStandardMaterial
+        map={texture}
+        transparent
+        opacity={sticker.ghost ? 0.55 : 1}
+        depthWrite={false}
+        polygonOffset
+        polygonOffsetFactor={-4}
+      />
+    </mesh>
+  );
+}
 
 // Las piezas que se cuelgan de un arma de Counter-Strike: StatTrak, etiqueta de nombre y llavero
 // Lo que el juego dibuja sobre cada pieza: el número del StatTrak o el nombre de la etiqueta

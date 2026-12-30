@@ -96,6 +96,7 @@ export function SkinViewer({
             stattrak={stattrak}
             nametag={nametag.trim()}
             keychain={chain?.[2]}
+            stickers={placed}
           />
         )}
         <div className={styles["skin-viewer__stage"]} hidden={inspecting}>

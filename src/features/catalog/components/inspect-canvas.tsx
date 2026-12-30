@@ -271,7 +271,8 @@ function Scene({
     return () => mixer.removeEventListener("finished", rest);
   }, [mixer, animations, clip, play, driver]);
 
-  useFrame((_, delta) => mixer.update(delta));
+  // Antes que todo lo que copia huesos (brazos y piezas): si no, van un fotograma por detrás
+  useFrame((_, delta) => mixer.update(delta), -1);
 
   return (
     <>

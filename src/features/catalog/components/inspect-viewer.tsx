@@ -13,6 +13,7 @@ import { useT } from "@/lib/i18n/client";
 import { ChipRadios } from "./chip-radios";
 import styles from "./skin-viewer.module.css";
 import type { Wear } from "./use-weapon-paint";
+import type { Sticker } from "./weapon-parts";
 
 // Three.js y los modelos solo se descargan al pedir la inspección
 const InspectCanvas = dynamic(() => import("./inspect-canvas"), { ssr: false });
@@ -28,6 +29,7 @@ type InspectViewerProps = {
   stattrak?: boolean;
   nametag?: string;
   keychain?: string;
+  stickers?: Sticker[];
 };
 
 const file = (path: string) => `/models/inspect/${path}.glb`;
@@ -41,6 +43,7 @@ export function InspectViewer({
   stattrak = false,
   nametag = "",
   keychain,
+  stickers = [],
 }: InspectViewerProps) {
   const t = useT();
   const [team, setTeam] = useState<ArmsTeam>("t");
@@ -80,6 +83,7 @@ export function InspectViewer({
                   stattrak,
                   nametag,
                   keychain,
+                  stickers,
                   legacy: Boolean(skin),
                 }
               : undefined
