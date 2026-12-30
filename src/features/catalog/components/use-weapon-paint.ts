@@ -99,3 +99,20 @@ export function useWeaponPaint(
       });
   }, [model, material, skin, paint, mask, amount]);
 }
+
+// Counter-Strike 2 trae dos mallas: la nueva de serie y la antigua («legacy»), que es la que llevan las skins. La que
+// no toca pasa a otra capa: ni se ve ni la alcanza el ratón. En los demás modelos no hace nada
+export function useLegacyMesh(model: Object3D, skin?: string) {
+  useEffect(() => {
+    const meshes: Mesh[] = [];
+    model.traverse((node) => {
+      if (node instanceof Mesh) meshes.push(node);
+    });
+    const old = (mesh: Mesh) =>
+      (mesh.material as MeshStandardMaterial).name.startsWith("legacy");
+    if (meshes.some(old))
+      meshes.forEach((mesh) =>
+        mesh.layers.set(old(mesh) === Boolean(skin) ? 0 : 1),
+      );
+  }, [model, skin]);
+}

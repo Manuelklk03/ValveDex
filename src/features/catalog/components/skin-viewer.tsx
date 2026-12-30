@@ -110,8 +110,9 @@ export function SkinViewer({
       <div className={styles["skin-viewer__stage"]} hidden={inspecting}>
         {!inspecting && (
           <WeaponCanvas
-            model={`/models/skins/${weapon}.glb`}
-            material={material}
+            cs2={cs2}
+            model={`/models/${cs2 ? "cs2" : "skins"}/${weapon}.glb`}
+            material={cs2 ? "legacy" : material}
             weapon={weapon}
             skin={skin?.[5]}
             wear={wear}

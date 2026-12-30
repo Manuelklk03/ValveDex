@@ -21,6 +21,7 @@ import {
   Box3,
   CanvasTexture,
   Euler,
+  Group,
   Matrix4,
   Mesh,
   Object3D,
@@ -30,12 +31,12 @@ import {
   SRGBColorSpace,
   Sphere,
   Vector3,
-  type Group,
   type Sprite,
 } from "three";
 import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
 import { csMounts } from "@/data/cs-mounts";
-import { useWeaponPaint, type Wear } from "./use-weapon-paint";
+import { cs2Mounts } from "@/data/cs2-mounts";
+import { useLegacyMesh, useWeaponPaint, type Wear } from "./use-weapon-paint";
 
 // Una pegatina puesta: su imagen, la pieza del arma y dónde (en coordenadas de la escena)
 export type Sticker = {
@@ -86,6 +87,8 @@ function Decal({ sticker }: { sticker: Sticker }) {
 }
 
 type WeaponCanvasProps = {
+  // Counter-Strike 2: sus modelos, sus piezas y sus puntos de anclaje
+  cs2?: boolean;
   model: string;
   // Material del modelo que se pinta
   material: string;
@@ -131,13 +134,31 @@ const PARTS = {
     model: "/models/skins/parts/stattrack.glb",
     position: [0.24, 0.2, 0],
     size: [1.6, 0.4],
+    turn: Math.PI / 2,
     ink: "#ff8a1f",
     paper: "#101010",
+  },
+  stattrak2: {
+    model: "/models/cs2/stattrak.glb",
+    position: [0, 0.16, -0.21],
+    size: [1.55, 0.4],
+    turn: Math.PI,
+    ink: "#ff8a1f",
+    paper: "#101010",
+  },
+  nametag2: {
+    model: "/models/cs2/nametag.glb",
+    position: [0, 0, -0.04],
+    size: [2.6, 0.3],
+    turn: Math.PI,
+    ink: "#1b1f24",
+    paper: "#c9ced6",
   },
   uid: {
     model: "/models/skins/parts/uid.glb",
     position: [0.04, 0.05, 0],
     size: [2.6, 0.3],
+    turn: Math.PI / 2,
     ink: "#1b1f24",
     paper: "#c9ced6",
   },
@@ -152,7 +173,7 @@ function Part({
   matrix: number[];
   text: string;
 }) {
-  const { model, position, size, ink, paper } = PARTS[kind];
+  const { model, position, size, turn, ink, paper } = PARTS[kind];
   const { scene } = useGLTF(model);
   const own = useMemo(() => {
     const copy = scene.clone(true);
@@ -178,40 +199,12 @@ function Part({
   return (
     <group matrix={transform} matrixAutoUpdate={false}>
       <primitive object={own} />
-      <mesh position={[...position]} rotation={[0, Math.PI / 2, 0]}>
+      <mesh position={[...position]} rotation={[0, turn, 0]}>
         <planeGeometry args={[...size]} />
         <meshBasicMaterial map={texture} toneMapped={false} />
       </mesh>
     </group>
   );
-}
-
-// Punto de la superficie del arma del que cuelga el llavero: CS:GO no guarda hueso para él, así que se busca el lado
-// visible del cuerpo, algo por delante del StatTrak
-function hangPoint(weapon: Object3D, near: Vector3) {
-  const best = near.clone();
-  const fallback = near.clone();
-  let side = -Infinity;
-  let distance = Infinity;
-  const vertex = new Vector3();
-  weapon.updateMatrixWorld(true);
-  weapon.traverse((node) => {
-    if (!(node instanceof Mesh)) return;
-    const { count } = node.geometry.attributes.position;
-    for (let i = 0; i < count; i++) {
-      node.getVertexPosition(i, vertex).applyMatrix4(node.matrixWorld);
-      const away = Math.hypot(vertex.y - near.y, vertex.z - near.z);
-      if (away < distance) {
-        distance = away;
-        fallback.copy(vertex);
-      }
-      if (away < 2.5 && vertex.x > side) {
-        side = vertex.x;
-        best.copy(vertex);
-      }
-    }
-  });
-  return side > -Infinity ? best : fallback;
 }
 
 function Keychain({ src, at }: { src: string; at: [number, number, number] }) {
@@ -220,7 +213,8 @@ function Keychain({ src, at }: { src: string; at: [number, number, number] }) {
   });
   const sprite = useRef<Sprite>(null);
   const image = texture.image as HTMLImageElement;
-  const height = 7;
+  // Como en el juego, un colgante pequeño: más grande tapa el StatTrak
+  const height = 4;
 
   // Se balancea colgando de su anilla
   useFrame(({ clock }) => {
@@ -248,6 +242,7 @@ function Keychain({ src, at }: { src: string; at: [number, number, number] }) {
 }
 
 function Weapon({
+  cs2,
   model,
   material,
   skin,
@@ -262,14 +257,23 @@ function Weapon({
   const { scene } = useGLTF(model);
   // Cada visor pinta su copia: la de la caché se queda como viene
   const own = useMemo(() => {
-    const copy = scene.clone(true);
+    let copy: Object3D = scene.clone(true);
+    if (cs2) {
+      // Los de CS2 son los de la inspección, con esqueleto: aquí el arma va quieta, en su pose de origen
+      const still = new Group();
+      scene.traverse((node) => {
+        if (node instanceof Mesh)
+          still.add(new Mesh(node.geometry, node.material));
+      });
+      copy = still;
+    }
     copy.traverse((node) => {
       if (!(node instanceof Mesh)) return;
       node.material = node.material.clone();
       node.userData.weapon = true;
     });
     return copy;
-  }, [scene]);
+  }, [scene, cs2]);
   // Los materiales copiados son de este visor: se liberan al quitarlo
   useEffect(
     () => () =>
@@ -289,6 +293,7 @@ function Weapon({
     onStick({ src: sticker, ...stick(mesh, event.point, event.face.normal) });
   }
   useWeaponPaint(own, material, skin, wear);
+  useLegacyMesh(own, skin);
 
   // Encuadre: el arma entera cabe en cualquier ángulo
   const radius = useMemo(
@@ -299,32 +304,38 @@ function Weapon({
   const scale = 1.35 / radius;
   // El contador y el llavero, a escala del arma: en una pistola no pueden medir como en un fusil
   const fit = Math.min(1, radius / 20);
-  const group = useRef<Group>(null);
-  const mounts = csMounts[weapon];
-  const hang = useMemo(() => {
-    const at = mounts?.stattrack;
-    const near = at
-      ? new Vector3(at[12], at[13], at[14] + 3 * fit)
-      : new Box3().setFromObject(own).getCenter(new Vector3());
-    return hangPoint(own, near).toArray();
-  }, [own, mounts, fit]);
+  // En CS2 cada malla tiene sus puntos; los llaveros solo existen ahí
+  const points = cs2 ? cs2Mounts[weapon] : undefined;
+  const at = (name: string) => points?.[skin ? `${name}_legacy` : name];
+  const counter = cs2 ? at("stattrak") : csMounts[weapon]?.stattrack;
+  const plate = cs2 ? at("nametag") : csMounts[weapon]?.uid;
+  const hang = at("keychain");
 
   return (
     <group scale={scale}>
       <Center>
-        <group ref={group}>
+        {/* Los de CS2 miran hacia otro lado: se giran como los de CS:GO */}
+        <group rotation-y={cs2 ? -Math.PI / 2 : 0}>
           <primitive object={own} onClick={handleClick} />
           <Suspense fallback={null}>
-            {stattrak && mounts?.stattrack && (
-              <Part kind="stattrack" matrix={mounts.stattrack} text="001337" />
+            {stattrak && counter && (
+              <Part
+                kind={cs2 ? "stattrak2" : "stattrack"}
+                matrix={counter}
+                text="001337"
+              />
             )}
-            {nametag && mounts?.uid && (
-              <Part kind="uid" matrix={mounts.uid} text={nametag} />
+            {nametag && plate && (
+              <Part
+                kind={cs2 ? "nametag2" : "uid"}
+                matrix={plate}
+                text={nametag}
+              />
             )}
           </Suspense>
-          {keychain && (
+          {keychain && hang && (
             <Suspense fallback={null}>
-              <group position={hang} scale={fit}>
+              <group position={[hang[12], hang[13], hang[14]]} scale={fit}>
                 <Keychain src={keychain} at={[0, 0, 0]} />
               </group>
             </Suspense>

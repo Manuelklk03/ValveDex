@@ -80,8 +80,8 @@ for (const mesh of meshes) {
     const [nx, ny, nz] = mesh.nor.subarray(v * 3, v * 3 + 3);
     group.nrm.push(nx, nz, -ny);
   }
-  for (let t = 0; t + 2 < mesh.indices.length; t += 3)
-    group.idx.push(mesh.indices[t], mesh.indices[t + 2], mesh.indices[t + 1]);
+  // El giro de ejes no refleja la malla y Source 2 ya da las caras hacia fuera: el orden se conserva
+  for (const index of mesh.indices) group.idx.push(index);
   if (image?.rgba) {
     Object.assign(group, {
       rgba: image.rgba,

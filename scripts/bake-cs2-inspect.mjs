@@ -2,7 +2,8 @@
 // Genera public/models/cs2/<arma>.glb (el arma sobre el esqueleto de los brazos, con los clips «inspect» e «idle») y
 // public/models/cs2/arms.glb, que sigue esos huesos. © Valve
 // Uso: node scripts/bake-cs2-inspect.mjs "<carpeta game de CS2>" [arma]
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { Matrix4, Quaternion, Vector3 } from "three";
 import { openVpk } from "./lib/vpk.mjs";
 import { writeGlb } from "./lib/glb.mjs";
 
@@ -14,7 +15,7 @@ if (!game)
 
 const entry = import.meta.resolve("@gmvjs/source2");
 const load = (name) => import(new URL(`./${name}.js`, entry).href);
-const { readResource, kvObj, kvArr, kvStr } = await load("resource");
+const { readResource, kvObj, kvArr, kvStr, kvNum } = await load("resource");
 const { modelMeshes } = await load("mesh");
 const { decodeVtex } = await load("texture");
 const { modelSkeleton, nmSkeletonBones, readNmClip } = await load("anim");
@@ -84,7 +85,11 @@ async function read(path, max, legacy) {
       if (type === "DATA") kvObj(data).m_nDefaultMeshGroupMask = 2;
       return data;
     };
-  const { skeleton, names } = modelSkeleton(kvObj(resource.kv("DATA")));
+  // Las piezas sueltas (StatTrak, etiqueta) no traen esqueleto
+  const { skeleton, names } = modelSkeleton(kvObj(resource.kv("DATA"))) ?? {
+    skeleton: { nodes: [], rest: [] },
+    names: [],
+  };
   const meshes = await modelMeshes(
     resource,
     path,
@@ -121,8 +126,8 @@ async function read(path, max, legacy) {
       const [nx, ny, nz] = mesh.nor.subarray(v * 3, v * 3 + 3);
       group.nrm.push(nx, nz, -ny);
     }
-    for (let t = 0; t + 2 < mesh.indices.length; t += 3)
-      group.idx.push(mesh.indices[t], mesh.indices[t + 2], mesh.indices[t + 1]);
+    // El giro de ejes no refleja la malla y Source 2 ya da las caras hacia fuera: el orden se conserva
+    for (const index of mesh.indices) group.idx.push(index);
     if (image?.rgba) {
       for (let a = 3; a < image.rgba.length; a += 4) image.rgba[a] = 255;
       Object.assign(group, {
@@ -163,8 +168,74 @@ async function read(path, max, legacy) {
       ],
     };
   });
-  return { groups, bones, skeleton };
+  return { groups, bones, skeleton, resource };
 }
+
+// Dónde pone el juego el StatTrak, la etiqueta y el llavero: anclajes del modelo, colgados de uno de sus huesos.
+// Salen en las coordenadas del .glb y en columnas, como las lee Three.js; `*_legacy` son los de la malla antigua
+function mounts({ resource, bones, skeleton }) {
+  const world = [];
+  bones.forEach((bone, i) => {
+    const local = new Matrix4().compose(
+      new Vector3(...skeleton.rest[i].t),
+      new Quaternion(...xyzw(skeleton.rest[i].q)),
+      new Vector3(1, 1, 1),
+    );
+    world[i] =
+      bone.parent < 0 ? local : world[bone.parent].clone().multiply(local);
+  });
+  const toGltf = new Matrix4().set(
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+  );
+  const list = (v) => [v[0], v[1], v[2], v[3]].map(Number);
+  const out = {};
+  for (const item of kvArr(kvObj(resource.kv("CTRL"))?.embedded_meshes)) {
+    const mesh = kvObj(item);
+    const data = kvObj(
+      resource.kvAt(kvNum(mesh.m_nDataBlock ?? mesh.data_block, -1)),
+    );
+    for (const attachment of kvArr(data?.m_attachments)) {
+      const own = kvObj(kvObj(attachment).value ?? attachment);
+      const name = kvStr(kvObj(attachment).key ?? own.m_name);
+      if (!/^(stattrak|nametag|keychain)(_legacy)?$/.test(name)) continue;
+      const bone = bones.findIndex(
+        (b) => b.name === kvStr(kvArr(own.m_influenceNames)[0]),
+      );
+      const offset = list(kvArr(own.m_vInfluenceOffsets)[0]);
+      const turn = list(kvArr(own.m_vInfluenceRotations)[0]);
+      const matrix = toGltf
+        .clone()
+        .multiply(bone < 0 ? new Matrix4() : world[bone])
+        .multiply(
+          new Matrix4().compose(
+            new Vector3(...offset.slice(0, 3)),
+            new Quaternion(...turn),
+            new Vector3(1, 1, 1),
+          ),
+        )
+        .multiply(toGltf.clone().invert());
+      out[name] = matrix.elements.map((n) => Math.round(n * 1000) / 1000 || 0);
+    }
+  }
+  return out;
+}
+
+const points = {};
 // gmvjs guarda los giros como (w, x, y, z); glTF, como (x, y, z, w)
 function xyzw([w, x, y, z]) {
   return [x, y, z, w];
@@ -228,6 +299,7 @@ for (const [weapon, [model, anims]] of Object.entries(WEAPONS)) {
     continue;
   }
   const gun = await read(path, 1024);
+  points[weapon] = mounts(gun);
   const old = await read(path, 512, true);
   gun.groups.push(...old.groups);
   // Como en el juego, el hueso raíz del arma se funde con «wpn»: va sin desplazamiento propio (su inversa de reposo
@@ -260,4 +332,43 @@ for (const [weapon, [model, anims]] of Object.entries(WEAPONS)) {
     "KB",
     gun.groups.map((g) => g.name).join(),
   );
+}
+
+if (!only) {
+  writeFileSync(
+    "src/data/cs2-mounts.ts",
+    `// Generado por scripts/bake-cs2-inspect.mjs: matriz (en columnas) del StatTrak, la etiqueta y el llavero en cada arma
+// de Counter-Strike 2; los «_legacy» son los de la malla antigua, la que llevan las skins. © Valve
+export const cs2Mounts: Record<string, Record<string, number[]>> = ${JSON.stringify(points)};
+`,
+  );
+  // Las dos piezas que se cuelgan del arma, quietas
+  for (const part of ["stattrak", "nametag"]) {
+    const piece = await read(
+      `weapons/models/shared/${part}/${part}_module.vmdl_c`,
+      512,
+    );
+    for (const group of piece.groups) {
+      delete group.joints;
+      delete group.weights;
+    }
+    const lo = [1e9, 1e9, 1e9];
+    const hi = [-1e9, -1e9, -1e9];
+    for (const group of piece.groups)
+      group.pos.forEach((value, i) => {
+        lo[i % 3] = Math.min(lo[i % 3], value);
+        hi[i % 3] = Math.max(hi[i % 3], value);
+      });
+    await writeGlb(
+      `public/models/cs2/${part}.glb`,
+      piece.groups,
+      "ValveDex bake-cs2-inspect",
+    );
+    console.log(
+      part,
+      piece.groups.map((g) => g.name).join(),
+      lo.map((n) => n.toFixed(2)).join(),
+      hi.map((n) => n.toFixed(2)).join(),
+    );
+  }
 }
