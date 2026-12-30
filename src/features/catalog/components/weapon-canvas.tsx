@@ -238,7 +238,8 @@ export default function WeaponCanvas({
   const three = useRef<RootState>(null);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const [ghost, setGhost] = useState<Sticker>();
-  const shown = weapon.sticker && ghost ? [...stickers, ghost] : stickers;
+  const shown =
+    ghost && ghost.src === weapon.sticker ? [...stickers, ghost] : stickers;
 
   // Teclado: las flechas giran la cámara alrededor del arma
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
