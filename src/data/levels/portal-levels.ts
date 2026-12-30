@@ -2051,4 +2051,175 @@ export const portalLevels: LevelDetail[] = [
       },
     ],
   },
+  {
+    chapterId: "portal-2-map-coop-6",
+    mapFile: "mp_coop_separation_1",
+    summary:
+      "Según el archivo del mapa, aquí hay cubos, botones de suelo, botones de pulsador, torretas, láseres, rejillas de emancipación y placas de impulso.",
+    weaponIds: [
+      "portal-weapon-weighted-storage-cube",
+      "portal-weapon-thermal-discouragement-beam",
+      "portal-weapon-aerial-faith-plate",
+    ],
+    enemyIds: ["portal-enemy-sentry-turret"],
+    sources: [
+      {
+        title: "Portal 2 (archivos del juego)",
+        url: "https://store.steampowered.com/app/620/Portal_2/",
+        kind: "official",
+      },
+    ],
+  },
+  {
+    chapterId: "portal-2-map-coop-6",
+    mapFile: "mp_coop_tripleaxis",
+    summary:
+      "Según el archivo del mapa, aquí hay cubos, láseres, rejillas de emancipación, puentes de luz y embudos de excursión.",
+    weaponIds: [
+      "portal-weapon-weighted-storage-cube",
+      "portal-weapon-thermal-discouragement-beam",
+      "portal-weapon-hard-light-bridge",
+      "portal-weapon-excursion-funnel",
+    ],
+    sources: [
+      {
+        title: "Portal 2 (archivos del juego)",
+        url: "https://store.steampowered.com/app/620/Portal_2/",
+        kind: "official",
+      },
+    ],
+  },
+  {
+    chapterId: "portal-2-map-coop-6",
+    mapFile: "mp_coop_catapult_catch",
+    summary:
+      "Según el archivo del mapa, aquí hay cubos, botones de suelo, botones de pulsador, rejillas de emancipación y placas de impulso.",
+    weaponIds: [
+      "portal-weapon-weighted-storage-cube",
+      "portal-weapon-aerial-faith-plate",
+    ],
+    sources: [
+      {
+        title: "Portal 2 (archivos del juego)",
+        url: "https://store.steampowered.com/app/620/Portal_2/",
+        kind: "official",
+      },
+    ],
+  },
+  {
+    chapterId: "portal-2-map-coop-6",
+    mapFile: "mp_coop_2paints_1bridge",
+    summary:
+      "Según el archivo del mapa, aquí hay cubos, botones de suelo, rejillas de emancipación, puentes de luz, gel de repulsión y gel de propulsión.",
+    weaponIds: [
+      "portal-weapon-weighted-storage-cube",
+      "portal-weapon-hard-light-bridge",
+      "portal-weapon-repulsion-gel",
+      "portal-weapon-propulsion-gel",
+    ],
+    sources: [
+      {
+        title: "Portal 2 (archivos del juego)",
+        url: "https://store.steampowered.com/app/620/Portal_2/",
+        kind: "official",
+      },
+    ],
+  },
+  {
+    chapterId: "portal-2-map-coop-6",
+    mapFile: "mp_coop_paint_conversion",
+    summary:
+      "Según el archivo del mapa, aquí hay cubos, botones de suelo, torretas, rejillas de emancipación y gel de conversión.",
+    weaponIds: [
+      "portal-weapon-weighted-storage-cube",
+      "portal-weapon-conversion-gel",
+    ],
+    enemyIds: ["portal-enemy-sentry-turret"],
+    sources: [
+      {
+        title: "Portal 2 (archivos del juego)",
+        url: "https://store.steampowered.com/app/620/Portal_2/",
+        kind: "official",
+      },
+    ],
+  },
+  {
+    chapterId: "portal-2-map-coop-6",
+    mapFile: "mp_coop_bridge_catch",
+    summary:
+      "Según el archivo del mapa, aquí hay cubos, botones de pulsador, láseres, rejillas de emancipación, placas de impulso y puentes de luz.",
+    weaponIds: [
+      "portal-weapon-weighted-storage-cube",
+      "portal-weapon-thermal-discouragement-beam",
+      "portal-weapon-aerial-faith-plate",
+      "portal-weapon-hard-light-bridge",
+    ],
+    sources: [
+      {
+        title: "Portal 2 (archivos del juego)",
+        url: "https://store.steampowered.com/app/620/Portal_2/",
+        kind: "official",
+      },
+    ],
+  },
+  {
+    chapterId: "portal-2-map-coop-6",
+    mapFile: "mp_coop_laser_tbeam",
+    summary:
+      "Según el archivo del mapa, aquí hay cubos, botones de suelo, botones de pulsador, torretas, láseres, rejillas de emancipación, placas de impulso y embudos de excursión.",
+    weaponIds: [
+      "portal-weapon-weighted-storage-cube",
+      "portal-weapon-thermal-discouragement-beam",
+      "portal-weapon-aerial-faith-plate",
+      "portal-weapon-excursion-funnel",
+    ],
+    enemyIds: ["portal-enemy-sentry-turret"],
+    sources: [
+      {
+        title: "Portal 2 (archivos del juego)",
+        url: "https://store.steampowered.com/app/620/Portal_2/",
+        kind: "official",
+      },
+    ],
+  },
+  {
+    chapterId: "portal-2-map-coop-6",
+    mapFile: "mp_coop_paint_rat_maze",
+    summary:
+      "Según el archivo del mapa, aquí hay cubos, botones de suelo, botones de pulsador, torretas, láseres, rejillas de emancipación, placas de impulso, gel de repulsión y gel de propulsión.",
+    weaponIds: [
+      "portal-weapon-weighted-storage-cube",
+      "portal-weapon-thermal-discouragement-beam",
+      "portal-weapon-aerial-faith-plate",
+      "portal-weapon-repulsion-gel",
+      "portal-weapon-propulsion-gel",
+    ],
+    enemyIds: ["portal-enemy-sentry-turret"],
+    sources: [
+      {
+        title: "Portal 2 (archivos del juego)",
+        url: "https://store.steampowered.com/app/620/Portal_2/",
+        kind: "official",
+      },
+    ],
+  },
+  {
+    chapterId: "portal-2-map-coop-6",
+    mapFile: "mp_coop_paint_crazy_box",
+    summary:
+      "Según el archivo del mapa, aquí hay cubos, botones de suelo, botones de pulsador, láseres, rejillas de emancipación, placas de impulso y gel de repulsión.",
+    weaponIds: [
+      "portal-weapon-weighted-storage-cube",
+      "portal-weapon-thermal-discouragement-beam",
+      "portal-weapon-aerial-faith-plate",
+      "portal-weapon-repulsion-gel",
+    ],
+    sources: [
+      {
+        title: "Portal 2 (archivos del juego)",
+        url: "https://store.steampowered.com/app/620/Portal_2/",
+        kind: "official",
+      },
+    ],
+  },
 ];

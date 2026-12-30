@@ -5,8 +5,9 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const [portal, portal2] = process.argv.slice(2);
 const roots = {
-  portal: `${portal}/portal/maps`,
-  "portal-2": `${portal2}/portal2/maps`,
+  portal: [`${portal}/portal/maps`],
+  // El cooperativo «Art Therapy» viene en la carpeta del DLC
+  "portal-2": [`${portal2}/portal2/maps`, `${portal2}/portal2_dlc1/maps`],
 };
 
 function entities(file) {
@@ -115,8 +116,11 @@ for (const match of chapters.matchAll(
   const [, chapterId, second, files] = match;
   const game = second ? "portal-2" : "portal";
   for (const [, mapFile] of files.matchAll(/"([^"]+)"/g)) {
-    const file = `${roots[game]}/${mapFile}.bsp`;
-    if (!existsSync(file)) continue;
+    const file = roots[game]
+      .map((root) => `${root}/${mapFile}.bsp`)
+      .find((path) => existsSync(path));
+    // Si falta un mapa del capítulo, mejor parar que dejar su página vacía sin avisar
+    if (!file) throw new Error(`Falta ${mapFile}.bsp`);
     const found = entities(file);
     const elements = ELEMENTS.filter(([, , test]) =>
       found.some((e) => e.classname && test(e)),
