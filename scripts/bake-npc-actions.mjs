@@ -321,7 +321,15 @@ for (const [id, mod, model, sequences, weapon, bodies, file = id] of NPCS) {
         break;
       }
       console.log(id, "sin secuencia", missing);
-      kept = kept.filter(([, sequence]) => sequence.split("@")[0] !== missing);
+      // Fuera todo clip que la use, sea como base o como capa («base@4^%capa»)
+      const rest = kept.filter(
+        ([, sequence]) =>
+          !sequence
+            .split("^")
+            .some((part) => part.replace(/^%/, "").split("@")[0] === missing),
+      );
+      if (rest.length === kept.length) break;
+      kept = rest;
     }
   }
   if (!done) continue;
