@@ -305,7 +305,8 @@ export function createAnimator(vpk, modelPath, folders = []) {
   }
 
   // Pose local de cada hueso del modelo destino en un fotograma: { pos, quat } o null si el hueso no se anima
-  function sample(anim, frame) {
+  // `deltas`: devuelve también los huesos de las capas aditivas, marcados con `add`
+  function sample(anim, frame, deltas = false) {
     const place = locate(anim, Math.max(0, Math.min(anim.frames - 1, frame)));
     const out = target.bones.map(() => null);
     if (!place) return out;
@@ -355,6 +356,33 @@ export function createAnimator(vpk, modelPath, folders = []) {
           });
         }
         out[dst] = { pos, quat };
+      }
+      if (deltas && src && dst !== undefined && flags & ANIM_DELTA) {
+        // Una capa guarda solo la diferencia: se parte de cero en vez de la pose de reposo del hueso
+        const value = (at, k, scale) => {
+          const offset = buf.readInt16LE(at + k * 2);
+          return offset === 0
+            ? 0
+            : extractValue(buf, at + offset, local) * scale[k];
+        };
+        let off = p + 4;
+        let quat = [0, 0, 0, 1];
+        if (flags & ANIM_RAWROT2) quat = quat64(buf, off);
+        else if (flags & ANIM_RAWROT) quat = quat48(buf, off);
+        else if (flags & ANIM_ANIMROT) {
+          const [x, y, z] = [0, 1, 2].map((j) => value(off, j, src.rotScale));
+          quat = eulerToQuat(x, y, z);
+        }
+        off +=
+          (flags & ANIM_RAWROT ? 6 : 0) +
+          (flags & ANIM_RAWROT2 ? 8 : 0) +
+          (flags & ANIM_ANIMROT ? 6 : 0);
+        let pos = [0, 0, 0];
+        if (flags & ANIM_RAWPOS)
+          pos = [0, 1, 2].map((j) => half(buf.readUInt16LE(off + j * 2)));
+        else if (flags & ANIM_ANIMPOS)
+          pos = [0, 1, 2].map((j) => value(off, j, src.posScale));
+        out[dst] = { pos, quat, add: true };
       }
       if (next === 0) break;
       p += next;

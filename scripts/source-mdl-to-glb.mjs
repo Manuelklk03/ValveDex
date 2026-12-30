@@ -721,11 +721,42 @@ if (process.env.SKIN) {
       const times = [];
       let end = 0;
       for (const sequence of sequences.split("+")) {
-        const ref = animator.find(sequence);
-        if (!ref) throw new Error(`secuencia no encontrada: ${sequence}`);
-        const info = animator.describe(ref);
+        // «Secuencia@4» elige una mezcla («@auto», la que más se mueve) y «Base^Capa» suma una capa aditiva a la base
+        const load = (text) => {
+          const [label, blend = 0] = text.split("@");
+          const ref = animator.find(label);
+          if (!ref) throw new Error(`secuencia no encontrada: ${label}`);
+          return animator.describe(
+            ref,
+            blend === "auto" ? animator.bestBlend(ref).blend : Number(blend),
+          );
+        };
+        const [first, layer] = sequence.split("^");
+        const base = load(first);
+        const info = layer ? load(layer) : base;
         for (let f = 0; f < info.frames; f++) {
-          frames.push(animator.sample(info, f));
+          let pose = animator.sample(base, f % base.frames);
+          if (layer) {
+            const extra = animator.sample(info, f, true);
+            pose = pose.map((bone, i) => {
+              const d = extra[i];
+              if (!d) return bone;
+              if (!d.add) return d;
+              const from = bone ?? rest[i];
+              const [ax, ay, az, aw] = from.quat;
+              const [bx, by, bz, bw] = d.quat;
+              return {
+                pos: from.pos.map((v, k) => v + d.pos[k]),
+                quat: [
+                  aw * bx + ax * bw + ay * bz - az * by,
+                  aw * by - ax * bz + ay * bw + az * bx,
+                  aw * bz + ax * by - ay * bx + az * bw,
+                  aw * bw - ax * bx - ay * by - az * bz,
+                ],
+              };
+            });
+          }
+          frames.push(pose);
           times.push(end + f / info.fps);
         }
         end += info.frames / info.fps;

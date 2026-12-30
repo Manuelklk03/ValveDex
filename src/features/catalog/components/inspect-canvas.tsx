@@ -49,7 +49,7 @@ type InspectCanvasProps = {
 
 // Copia propia de un modelo con esqueleto. La cámara va dentro de él: no se descarta nada por salirse del encuadre
 // `driven`: huesos cuya matriz de mundo la pone otro modelo, y three no debe recalcularla
-function useCopy(url: string, driven?: Map<string, Bone>) {
+export function useCopy(url: string, driven?: Map<string, Bone>) {
   const { scene, animations } = useGLTF(url);
   const copy = useMemo(() => {
     const own = clone(scene);
@@ -83,7 +83,7 @@ const bonesOf = (root: Object3D) => {
 };
 
 // Como en el juego: cada hueso sigue al del modelo que manda con su mismo nombre; el resto cuelga de su padre
-function Follower({
+export function Follower({
   url,
   driver,
   environment,

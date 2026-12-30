@@ -22,6 +22,7 @@ import { dossierArt } from "@/data/dossier-art";
 import { meetTheTeam } from "@/data/videos";
 import { getEntryGallery, type GalleryShot } from "@/data/entry-gallery";
 import { EntryHero } from "@/features/catalog/components/entry-hero";
+import { ActionViewer } from "@/features/catalog/components/action-viewer";
 import { GloveInventory } from "@/features/catalog/components/glove-inventory";
 import { EntryMedia } from "@/features/catalog/components/entry-media";
 import {
@@ -791,6 +792,18 @@ export default async function EntryPage({
   const teamId = getTeamIdOfEntry(entry.id);
   const sectionsFor = (at?: Origin): ExpedienteSection[] => {
     const own = sections(at ? getEntryGallery(entry.id, at.game.id) : []);
+    // Los mercenarios de Team Fortress 2 se ven moverse con sus animaciones del juego
+    if (at?.game.id === "team-fortress-2" && entry.id.startsWith("tf-"))
+      own.unshift({
+        id: "en-accion",
+        label: t("En acción"),
+        content: (
+          <ActionViewer
+            model={entry.id.slice(3).replace("demoman", "demo")}
+            name={t(entry.name)}
+          />
+        ),
+      });
     if (!teamId || !at) return own;
 
     const members = getTeamRoster(at.game.id, teamId);

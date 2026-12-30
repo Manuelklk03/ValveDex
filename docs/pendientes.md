@@ -10,7 +10,8 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [ ] **Imágenes principales heredadas** de otro juego (489 apariciones: Condition Zero usa las de 1.6; Sven Co-op y Dreamcast, las de Half-Life).
 - [ ] Todas las fichas con modelo o imagen principal; sin imagen quedan 72 pares.
 - [ ] Fotos para modos, mapas y secciones sin imagen (ningún modo de Team Fortress Classic tiene), con licencia anotada, y assets propios con Codex.
-- [ ] Personajes y enemigos: animaciones de correr y atacar, con su arma.
+- [x] Mercenarios de TF2: reposo, correr, atacar y burlas, en la ficha («En acción»).
+- [ ] Animaciones de correr y atacar del resto de personajes y enemigos.
 
 ## Counter-Strike
 

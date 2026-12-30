@@ -140,5 +140,10 @@
   "AWP": "AWP",
   "Desert Eagle": "Desert Eagle",
   "Glock-18": "Glock-18",
-  "USP-S": "USP-S"
+  "USP-S": "USP-S",
+  "En reposo": "Idle",
+  "Correr": "Run",
+  "Atacar": "Attack",
+  "Burla": "Taunt",
+  "En acción": "In action"
 }
