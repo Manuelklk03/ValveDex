@@ -7,6 +7,7 @@ import { csModels } from "@/data/cs-skins";
 import { useT } from "@/lib/i18n/client";
 import { ChipRadios } from "./chip-radios";
 import styles from "./skin-viewer.module.css";
+import type { Wear } from "./use-weapon-paint";
 
 // Three.js y los modelos solo se descargan al pedir la inspección
 const InspectCanvas = dynamic(() => import("./inspect-canvas"), { ssr: false });
@@ -15,11 +16,17 @@ type InspectViewerProps = {
   weapon: string;
   entryName: string;
   skin?: string;
+  wear?: Wear;
 };
 
 const file = (path: string) => `/models/inspect/${path}.glb`;
 
-export function InspectViewer({ weapon, entryName, skin }: InspectViewerProps) {
+export function InspectViewer({
+  weapon,
+  entryName,
+  skin,
+  wear,
+}: InspectViewerProps) {
   const t = useT();
   const [team, setTeam] = useState<ArmsTeam>("t");
   const [sleeve, setSleeve] = useState(0);
@@ -43,6 +50,7 @@ export function InspectViewer({ weapon, entryName, skin }: InspectViewerProps) {
           clip="inspect"
           material={material}
           skin={skin}
+          wear={wear}
           play={play}
         />
       </div>

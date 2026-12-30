@@ -27,6 +27,15 @@ type SkinViewerProps = {
 // Como en el juego, unas pocas por arma
 const MAX_STICKERS = 5;
 
+// Los cinco estados del juego y cuánta pintura se salta en cada uno
+const WEAR = [
+  ["Recién fabricado", 0],
+  ["Casi nuevo", 0.08],
+  ["Algo desgastado", 0.2],
+  ["Bastante desgastado", 0.36],
+  ["Deplorable", 0.6],
+] as const;
+
 // Selector de aspecto de un arma de Counter-Strike: skin, contador StatTrak y llavero
 export function SkinViewer({
   children,
@@ -39,6 +48,7 @@ export function SkinViewer({
   const t = useT();
   const locale = useLocale();
   const [skin, setSkin] = useState<Skin>();
+  const [state, setState] = useState(0);
   const [chain, setChain] = useState<Skin>();
   const [stattrak, setStattrak] = useState(false);
   const [nametag, setNametag] = useState("");
@@ -54,6 +64,11 @@ export function SkinViewer({
   ];
   const name = ([en, es]: Skin) => (locale === "en" ? en : es);
   const [material] = csModels[weapon];
+  const amount = WEAR[state][1];
+  const wear =
+    skin?.[5] && amount
+      ? { mask: `/models/skins/wear/${weapon}.webp`, amount }
+      : undefined;
   const still = skin ? (
     <Image
       src={skin[2]}
@@ -81,7 +96,12 @@ export function SkinViewer({
       </button>
 
       {inspecting && (
-        <InspectViewer weapon={weapon} entryName={entryName} skin={skin?.[5]} />
+        <InspectViewer
+          weapon={weapon}
+          entryName={entryName}
+          skin={skin?.[5]}
+          wear={wear}
+        />
       )}
 
       <div className={styles["skin-viewer__stage"]} hidden={inspecting}>
@@ -91,6 +111,7 @@ export function SkinViewer({
             material={material}
             weapon={weapon}
             skin={skin?.[5]}
+            wear={wear}
             keychain={chain?.[2]}
             stattrak={stattrak}
             nametag={nametag.trim()}
@@ -170,6 +191,22 @@ export function SkinViewer({
           </label>
         ))}
       </fieldset>
+
+      {skin && (inspecting || tab === "skin") && (
+        <label className={styles["skin-viewer__tab"]}>
+          {t("Desgaste")}
+          <select
+            value={state}
+            onChange={(event) => setState(Number(event.target.value))}
+          >
+            {WEAR.map(([label], index) => (
+              <option key={label} value={index}>
+                {t(label)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
 
       {keychains.length > 0 && (
         <fieldset

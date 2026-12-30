@@ -2287,6 +2287,34 @@
     min-height: 30rem;
   }
 
+  /* Con selectores (skins, brazos, desgaste) el panel es más alto que la cabecera: deja de flotar y la estira */
+  .game-dossier--stage:has(.game-dossier__aside fieldset) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(46%, 38rem);
+    align-content: start;
+    column-gap: 0;
+  }
+
+  .game-dossier--stage:has(.game-dossier__aside fieldset)
+    .game-dossier__header {
+    grid-column: 1;
+  }
+
+  .game-dossier--stage:has(.game-dossier__aside fieldset)
+    .game-dossier__aside {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1 / span 8;
+    inset: auto;
+    width: auto;
+    margin: 1.5rem 0 3.25rem;
+  }
+
+  .game-dossier--stage:has(.game-dossier__aside fieldset)
+    .game-dossier__heading {
+    max-width: none;
+  }
+
   /* El texto ocupa solo su columna: el título largo y las migas no pasan por debajo del visor */
   .game-dossier--stage .game-dossier__heading {
     max-width: calc(100% - min(46%, 38rem) - 2.5rem);

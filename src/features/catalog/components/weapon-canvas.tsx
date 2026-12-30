@@ -35,7 +35,7 @@ import {
 } from "three";
 import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
 import { csMounts } from "@/data/cs-mounts";
-import { useWeaponPaint } from "./use-weapon-paint";
+import { useWeaponPaint, type Wear } from "./use-weapon-paint";
 
 // Una pegatina puesta: su imagen, la pieza del arma y dónde (en coordenadas de la escena)
 export type Sticker = {
@@ -91,6 +91,7 @@ type WeaponCanvasProps = {
   material: string;
   // Textura de la skin; sin ella, la de serie
   skin?: string;
+  wear?: Wear;
   // Imagen del llavero que cuelga del arma
   keychain?: string;
   // Nombre del arma: dice dónde van el StatTrak y la etiqueta
@@ -250,6 +251,7 @@ function Weapon({
   model,
   material,
   skin,
+  wear,
   keychain,
   weapon,
   stattrak,
@@ -286,7 +288,7 @@ function Weapon({
     if (!mesh.userData.weapon) return;
     onStick({ src: sticker, ...stick(mesh, event.point, event.face.normal) });
   }
-  useWeaponPaint(own, material, skin);
+  useWeaponPaint(own, material, skin, wear);
 
   // Encuadre: el arma entera cabe en cualquier ángulo
   const radius = useMemo(

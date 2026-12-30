@@ -27,7 +27,7 @@ import {
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
-import { useWeaponPaint } from "./use-weapon-paint";
+import { useWeaponPaint, type Wear } from "./use-weapon-paint";
 
 type InspectCanvasProps = {
   // El modelo que manda (CS: el arma, con su animación; TF2: los brazos) y los que siguen sus huesos
@@ -38,6 +38,7 @@ type InspectCanvasProps = {
   // Skin: material del modelo que manda que se pinta
   material?: string;
   skin?: string;
+  wear?: Wear;
   // Cada cambio vuelve a reproducir la inspección
   play?: number;
   // Australium: el arma refleja su entorno para que se vea metálica
@@ -190,6 +191,7 @@ function Scene({
   clip,
   material = "",
   skin,
+  wear,
   play = 0,
   shiny,
 }: InspectCanvasProps) {
@@ -198,7 +200,7 @@ function Scene({
   useEffect(() => {
     if (shiny === driver) polish(copy, studio);
   }, [copy, studio, shiny, driver]);
-  useWeaponPaint(copy, material, skin);
+  useWeaponPaint(copy, material, skin, wear);
   const mixer = useMemo(() => new AnimationMixer(copy), [copy]);
   const played = useRef<string>(null);
   const placed = useMemo(

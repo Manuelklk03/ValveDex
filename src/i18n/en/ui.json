@@ -115,5 +115,11 @@
   "Campaña": "Campaign",
   "Inventario de guantes": "Glove inventory",
   "Inspeccionar con": "Inspect with",
-  "{n} guantes": "{n} gloves"
+  "{n} guantes": "{n} gloves",
+  "Desgaste": "Wear",
+  "Recién fabricado": "Factory New",
+  "Casi nuevo": "Minimal Wear",
+  "Algo desgastado": "Field-Tested",
+  "Bastante desgastado": "Well-Worn",
+  "Deplorable": "Battle-Scarred"
 }

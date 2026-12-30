@@ -17,7 +17,8 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [ ] Guantes de CS:GO: las 95 pinturas, vistas puestas.
 - [ ] Guantes de CS2: sección propia, con sus brazos y operadores.
 - [ ] Animación de inspección de guantes del juego (CS:GO y CS2) y de cuchillo; cuchillos con skins.
-- [ ] Desgaste de skins (CS:GO, CS2 y war paints de TF2).
+- [x] Desgaste de skins de CS:GO y CS2.
+- [ ] Desgaste de war paints de TF2.
 - [ ] Condition Zero y Deleted Scenes: rehacer por dentro (armas mal puestas, facciones, enemigos, fotos, modelos HD de Condition Zero).
 - [x] Más brazos en CS:GO y Phoenix corregido (llevaba la manga del blindado).
 
