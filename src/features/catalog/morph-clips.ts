@@ -33,11 +33,29 @@ function measure(geometry: Mesh["geometry"]): Box3 {
 }
 
 type BakedClip = {
+  // Matriz del arma en la mano en cada fotograma, por columnas
+  attach?: number[][];
   start: number;
   count: number;
   loop: boolean;
   seconds: number;
 };
+
+// Dónde está la mano en la pose que se ve ahora (el arma se coloca ahí), si el modelo la guarda
+export function heldMatrix(root: Object3D): number[] | undefined {
+  let clips: Record<string, BakedClip> | undefined;
+  let weights: number[] | undefined;
+  root.traverse((node) => {
+    clips ??= node.userData.clips as Record<string, BakedClip> | undefined;
+    if (node instanceof Mesh) weights ??= node.morphTargetInfluences;
+  });
+  if (!clips || !weights) return;
+  const pose = weights.indexOf(Math.max(...weights));
+  const clip = Object.values(clips).find(
+    ({ start, count }) => pose >= start && pose < start + count,
+  );
+  return clip?.attach?.[pose - clip.start];
+}
 
 // Los modelos de GoldSrc guardan cada pose como objetivo de morfado y la lista de clips en los datos del nodo
 export function morphClips(root: Object3D): AnimationClip[] {

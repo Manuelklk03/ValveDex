@@ -1,4 +1,4 @@
-import { goldsrcActions } from "@/data/goldsrc-actions";
+import { counterStrikeActions, goldsrcActions } from "@/data/goldsrc-actions";
 import { npcActions } from "@/data/npc-actions";
 import { tf2Actions } from "@/data/tf2-actions";
 
@@ -18,6 +18,11 @@ export function getActions(entryId: string, gameId: string) {
     const found = tf2Actions.find(([id]) => id === model);
     return found && { file: `tf2-${model}`, armed: found[1], clips: found[2] };
   }
+  const side = counterStrikeActions.find(
+    ([id, game]) => id === entryId && game === gameId,
+  );
+  if (side)
+    return { file: side[2], armed: true, clips: ["idle", "run", "attack"] };
   if (goldsrcGames.has(gameId)) {
     const found = goldsrcActions.find(([id]) => id === entryId);
     if (found) return { file: entryId, armed: false, clips: found[1] };

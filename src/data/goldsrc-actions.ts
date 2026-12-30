@@ -27,3 +27,59 @@ export const goldsrcActions: [entryId: string, clips: string[]][] = [
   ["hecu-medic", ["idle", "run", "attack"]],
   ["hecu-engineer", ["idle", "run", "attack"]],
 ];
+
+// Bandos de Counter-Strike: ficha, juego y archivo; todos van armados y con reposo, carrera y ataque
+export const counterStrikeActions: [
+  entryId: string,
+  gameId: string,
+  file: string,
+][] = [
+  ["cs-char-arctic-avengers", "counter-strike", "cs-char-arctic-avengers-cs16"],
+  ["cs-char-guerrilla", "counter-strike", "cs-char-guerrilla-cs16"],
+  ["cs-char-elite-crew", "counter-strike", "cs-char-elite-crew-cs16"],
+  [
+    "cs-char-phoenix-connexion",
+    "counter-strike",
+    "cs-char-phoenix-connexion-cs16",
+  ],
+  ["cs-char-seal-team-6", "counter-strike", "cs-char-seal-team-6-cs16"],
+  ["cs-char-gign", "counter-strike", "cs-char-gign-cs16"],
+  ["cs-char-gsg9", "counter-strike", "cs-char-gsg9-cs16"],
+  ["cs-char-sas", "counter-strike", "cs-char-sas-cs16"],
+  ["cs-char-vip", "counter-strike", "cs-char-vip-cs16"],
+  [
+    "cs-char-arctic-avengers",
+    "counter-strike-condition-zero",
+    "cs-char-arctic-avengers-cz",
+  ],
+  [
+    "cs-char-guerrilla",
+    "counter-strike-condition-zero",
+    "cs-char-guerrilla-cz",
+  ],
+  [
+    "cs-char-elite-crew",
+    "counter-strike-condition-zero",
+    "cs-char-elite-crew-cz",
+  ],
+  [
+    "cs-char-phoenix-connexion",
+    "counter-strike-condition-zero",
+    "cs-char-phoenix-connexion-cz",
+  ],
+  [
+    "cs-char-seal-team-6",
+    "counter-strike-condition-zero",
+    "cs-char-seal-team-6-cz",
+  ],
+  ["cs-char-gign", "counter-strike-condition-zero", "cs-char-gign-cz"],
+  ["cs-char-gsg9", "counter-strike-condition-zero", "cs-char-gsg9-cz"],
+  ["cs-char-sas", "counter-strike-condition-zero", "cs-char-sas-cz"],
+  ["cs-char-vip", "counter-strike-condition-zero", "cs-char-vip-cz"],
+  [
+    "cz-char-midwest-militia",
+    "counter-strike-condition-zero",
+    "cz-char-midwest-militia-cz",
+  ],
+  ["cz-char-spetsnaz", "counter-strike-condition-zero", "cz-char-spetsnaz-cz"],
+];

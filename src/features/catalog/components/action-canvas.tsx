@@ -2,18 +2,24 @@
 
 import { OrbitControls, useTexture } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import {
   AnimationMixer,
   Box3,
   Mesh,
+  type Group,
   type MeshStandardMaterial,
+  type Object3D,
   SkinnedMesh,
   Sphere,
   SRGBColorSpace,
   type Texture,
 } from "three";
-import { morphBox, morphClips } from "@/features/catalog/morph-clips";
+import {
+  heldMatrix,
+  morphBox,
+  morphClips,
+} from "@/features/catalog/morph-clips";
 import { Follower, useCopy } from "./inspect-canvas";
 import { UnusualEffect, type UnusualKind } from "./unusual-effect";
 
@@ -30,6 +36,21 @@ type ActionCanvasProps = {
 };
 
 const none: [string, string][] = [];
+
+// GoldSrc no tiene esqueleto en el .glb: el arma se pone donde cada fotograma deja la mano
+function Held({ url, driver }: { url: string; driver: Object3D }) {
+  const { copy } = useCopy(url);
+  const group = useRef<Group>(null);
+  useFrame(() => {
+    const matrix = heldMatrix(driver);
+    if (matrix) group.current?.matrix.fromArray(matrix);
+  });
+  return (
+    <group ref={group} matrixAutoUpdate={false}>
+      <primitive object={copy} />
+    </group>
+  );
+}
 
 function Actor({
   model,
@@ -122,7 +143,11 @@ function Actor({
           <primitive object={copy} />
           {weapon && (
             <Suspense fallback={null}>
-              <Follower url={weapon} driver={copy} />
+              {skeletal.length ? (
+                <Follower url={weapon} driver={copy} />
+              ) : (
+                <Held url={weapon} driver={copy} />
+              )}
             </Suspense>
           )}
         </group>
