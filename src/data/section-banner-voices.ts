@@ -7,14 +7,17 @@ import type { GameSectionId } from "@/domain/game-section";
 export type BannerSection = Exclude<GameSectionId, "lore">;
 
 // «Modos» y «Equipos» solo existen en los juegos multijugador: el resto de voces no los nombra
-type LegacySection = Exclude<BannerSection, "modes" | "teams" | "gloves">;
+type LegacySection = Exclude<
+  BannerSection,
+  "modes" | "teams" | "gloves" | "cosmetics"
+>;
 type Room = { sign: string; note: string };
 
 export type BannerVoice = {
   // Cómo se numera cada sala: «Sala 02», «Anexo 02»…
   roomWord: string;
   sections: Record<LegacySection, Room> &
-    Partial<Record<"modes" | "teams" | "gloves", Room>>;
+    Partial<Record<"modes" | "teams" | "gloves" | "cosmetics", Room>>;
 };
 
 export const defaultBannerVoice: BannerVoice & {
@@ -31,6 +34,7 @@ export const defaultBannerVoice: BannerVoice & {
     modes: { sign: "Reglamento", note: "Cómo se juega cada partida" },
     teams: { sign: "Bandos", note: "Quién se enfrenta a quién" },
     gloves: { sign: "Vestuario", note: "Guantes para probarse" },
+    cosmetics: { sign: "Taquilla", note: "Sombreros para probarse" },
   },
 };
 

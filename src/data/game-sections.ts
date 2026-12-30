@@ -61,4 +61,10 @@ export const gameSections: GameSection[] = [
     name: "Guantes",
     description: "Elige guantes y brazos e inspecciónalos como en el juego.",
   },
+  {
+    id: "cosmetics",
+    slug: "cosmeticos",
+    name: "Cosméticos",
+    description: "Sombreros de cada clase, con las pinturas del juego.",
+  },
 ];

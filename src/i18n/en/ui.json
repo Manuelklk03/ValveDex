@@ -145,5 +145,13 @@
   "Correr": "Run",
   "Atacar": "Attack",
   "Burla": "Taunt",
-  "En acción": "In action"
+  "En acción": "In action",
+  "Cosméticos": "Cosmetics",
+  "Sombreros de cada clase, con las pinturas del juego.": "Hats for every class, with the game's paints.",
+  "{n} sombreros": "{n} hats",
+  "Inventario de cosméticos": "Cosmetics inventory",
+  "Pintura": "Paint",
+  "Sin pintar": "Unpainted",
+  "Taquilla": "Locker",
+  "Sombreros para probarse": "Hats to try on"
 }
