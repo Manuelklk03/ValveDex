@@ -30,7 +30,7 @@ export function ActionViewer({ model, name }: { model: string; name: string }) {
       {clip && (
         <div
           className={styles["action-viewer__stage"]}
-          role="img"
+          role="group"
           aria-label={`${name}: ${label(clip)}`}
         >
           <ActionCanvas

@@ -41,6 +41,15 @@ function Actor({ model, weapon, clip }: ActionCanvasProps) {
     mixer.clipAction(animation).reset().play();
   }, [mixer, animations, clip]);
 
+  // Al cerrar o cambiar de modelo el mezclador suelta lo que retiene
+  useEffect(
+    () => () => {
+      mixer.stopAllAction();
+      mixer.uncacheRoot(copy);
+    },
+    [mixer, copy],
+  );
+
   useFrame((_, delta) => mixer.update(delta));
 
   return (
