@@ -22,7 +22,8 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [ ] Cuchillos con skins; animación propia de guantes de CS2.
 - [x] Desgaste de skins de CS:GO y CS2.
 - [ ] Desgaste de war paints de TF2.
-- [ ] Condition Zero y Deleted Scenes: rehacer por dentro (armas mal puestas, facciones, enemigos, fotos, modelos HD de Condition Zero).
+- [x] Condition Zero: armas con sus propios modelos (imagen y visor 3D); los personajes ya usaban los suyos.
+- [ ] Condition Zero y Deleted Scenes: revisar facciones, enemigos y fotos. Deleted Scenes usa modelos de `czeror`, que no está instalado.
 - [x] Más brazos en CS:GO y Phoenix corregido (llevaba la manga del blindado).
 
 ## Portada 3D

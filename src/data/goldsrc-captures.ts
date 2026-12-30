@@ -50,7 +50,10 @@ const captured = new Map(
   ]),
 );
 
-function ownImages(entry: Entry, gameId: string): EntryImages | undefined {
+export function ownImages(
+  entry: Entry,
+  gameId: string,
+): EntryImages | undefined {
   const size = captured.get(`${entry.id}|${gameId}`);
   if (!size) return undefined;
   const { source, label } = sources[gameId];
