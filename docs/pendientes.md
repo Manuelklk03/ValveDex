@@ -24,7 +24,8 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 
 - [x] Guantes de CS:GO: 74 pinturas puestas en las manos (compuestas desde las máscaras del juego; las 95 definiciones incluyen variantes sin icono ni objeto). Faltan las 5 de Broken Fang y Doppler sin definición.
 - [x] Guantes de CS2: sección propia, con las mangas de nueve facciones y la inspección de guantes del juego.
-- [ ] Intro 3D en móvil: se ve pixelada, apelotonada, se mueve raro y lenta; el sonido parece crisparse (pedido el 2026-12-30).
+- [x] Intro 3D en móvil: más resolución y suavizado, la cámara no sigue al dedo, piezas arriba y texto compacto abajo (falta verlo en un móvil real).
+- [ ] Intro en móvil: fluidez y sonido, que parece crisparse (no reproducible sin el móvil).
 - [x] Inspección con cuchillo en el inventario de guantes (ocho cuchillos).
 - [ ] Cuchillos con skins; animación propia de guantes de CS2.
 - [x] Desgaste de skins de CS:GO y CS2.

@@ -773,3 +773,34 @@
     top: 4.5rem;
   }
 }
+
+/* En el móvil, texto más compacto: la escena es la protagonista y necesita la mitad de arriba */
+@media (max-width: 47.99rem) and (min-height: 34.01rem) {
+  .station__info {
+    gap: 0.75rem;
+    bottom: 2.75rem;
+  }
+
+  .station__title {
+    font-size: 2.25rem;
+    line-height: 1;
+  }
+
+  .station__title--hero {
+    max-width: 13ch;
+    font-size: 2rem;
+  }
+
+  .station__summary {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .station__stats {
+    gap: 0.5rem 1.25rem;
+  }
+
+  .station__stats dd {
+    font-size: 1.25rem;
+  }
+}
