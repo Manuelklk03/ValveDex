@@ -68,7 +68,8 @@ const ELEMENTS = [
   [
     "placas de impulso",
     ["weapons", "portal-weapon-aerial-faith-plate"],
-    is("trigger_catapult"),
+    // El disparador solo no basta: muchos mapas lo usan para lanzar al jugador sin placa
+    (e) => /^faith_plate(_128)?\.mdl$/.test(model(e)),
   ],
   [
     "puentes de luz",
@@ -145,7 +146,7 @@ for (const match of chapters.matchAll(
         name: `${chambers.length > 1 ? "Cámaras" : "Cámara"} ${list(chambers)}${mapFile.endsWith("_advanced") ? " (avanzada)" : ""}`,
       }),
       summary: elements.length
-        ? `Según el archivo del mapa, aquí hay ${list(elements.map(([name]) => name))}.`
+        ? `El archivo del mapa coloca ${list(elements.map(([name]) => name))}.`
         : "El archivo del mapa no coloca ninguno de los elementos de prueba que reconoce ValveDex.",
     };
     for (const [category, key] of [

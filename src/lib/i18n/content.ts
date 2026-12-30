@@ -15,12 +15,12 @@ type Rule = [RegExp, (match: string[], t: Translate) => string];
 const rules: Rule[] = [
   // Niveles de Portal generados desde los mapas
   [
-    /^Según el archivo del mapa, aquí hay (.+)\.$/,
-    ([, names], t) =>
-      `According to the map file, this one has ${names
-        .split(/, | y /)
-        .map((name) => t(name))
-        .join(", ")}.`,
+    /^El archivo del mapa coloca (.+)\.$/,
+    ([, names], t) => {
+      const list = names.split(/, | y /).map((name) => t(name));
+      const last = list.pop();
+      return `The map file places ${list.length ? `${list.join(", ")} and ${last}` : last}.`;
+    },
   ],
   [
     /^Cámaras? (\d\d)(?: y (\d\d))?( \(avanzada\))?$/,
