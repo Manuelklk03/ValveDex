@@ -37,7 +37,7 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 
 - [x] `/valve/hardware`: rediseñar (línea de tiempo desubicada y partida; fichas descuadradas).
 - [x] Ficha de Gabe Newell: entrada especial (corona, billetes, ofertas de Steam) y su voz.
-- [x] Cosméticos de Team Fortress 2: 18 sombreros en 3D con cinco pinturas.
+- [x] Cosméticos de Team Fortress 2: 18 sombreros en 3D, en RED y BLU, con cinco pinturas y tres efectos inusuales recreados.
 - [ ] Team Fortress 2: war paints, efectos inusuales y burlas como sección.
 - [x] README: capturas en `docs/assets/readme/` (el texto está reescrito).
 - [ ] Todo responsive de 320 a 2560 px (en curso; falta probar en un móvil real).

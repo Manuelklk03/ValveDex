@@ -30,11 +30,11 @@ function place(kind: UnusualKind, i: number, time: number, sprite: Sprite) {
     const radius = 0.6 * (1 - life * 0.6);
     sprite.position.set(
       Math.cos(i * 1.7) * radius,
-      0.45 + life * 0.8,
+      0.35 + life * 0.85,
       Math.sin(i * 1.7) * radius,
     );
-    sprite.scale.setScalar(0.62 * (1 - life) + 0.12);
-    sprite.material.opacity = 0.75 * (1 - life);
+    sprite.scale.setScalar(0.75 * (1 - life) + 0.18);
+    sprite.material.opacity = 1 - life;
   } else if (kind === "ray") {
     // La punta de la textura está en su centro: los rayos salen del sombrero y giran despacio
     sprite.position.set(0, 0.15, 0);

@@ -212,14 +212,22 @@ async function effects() {
       .webp();
   const ray = await image("effects/god_ray").extractChannel(0).raw().toBuffer();
   await white(ray, 256, 256).toFile("public/models/tf2/effects/ray.webp");
-  const shape = await image("particle/flamethrowerfire/flamethrowerfire102")
+  const frame = await image("particle/flamethrowerfire/flamethrowerfire102")
     .extract({ left: 0, top: 0, width: 102, height: 100 })
     .extractChannel(3)
-    .resize(96, 96, { fit: "fill" })
-    .extend({ top: 16, bottom: 16, left: 16, right: 16, background: "#000" })
-    .blur(4)
     .raw()
     .toBuffer();
+  // En un segundo paso (sharp aplica antes el margen que la extracción): margen negro para que el desenfoque no corte
+  const { data: shape } = await sharp(frame, {
+    raw: { width: 102, height: 100, channels: 1 },
+  })
+    .resize(96, 96, { fit: "fill" })
+    .extend({ top: 16, bottom: 16, left: 16, right: 16, background: "#000" })
+    .blur(3)
+    .linear(1.7, 0)
+    .extractChannel(0)
+    .raw()
+    .toBuffer({ resolveWithObject: true });
   await white(shape, 128, 128).toFile("public/models/tf2/effects/flame.webp");
   return [
     ["flame", 13],
