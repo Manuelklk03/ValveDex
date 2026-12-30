@@ -167,9 +167,9 @@ export default async function LevelPage({
         >
           {t("Fotos del nivel")}
         </h2>
-        {detail?.images && detail.images.length > 0 ? (
+        {level.images.length > 0 ? (
           <ul className={styles["level-page__images"]}>
-            {detail.images.map((image) => (
+            {level.images.map((image) => (
               <li key={image.src} className={styles["level-page__figure"]}>
                 <Image
                   src={image.src}

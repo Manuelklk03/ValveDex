@@ -1,6 +1,9 @@
 import { entityEntries } from "@/data/levels/entity-entries";
 import { mapEntities } from "@/data/levels/map-entities";
 import { levelDetails } from "@/data/level-details";
+import { levelCaptures } from "@/data/levels/level-captures";
+import { steamSources } from "@/data/steam-sources";
+import type { MediaAsset } from "@/domain/media-asset";
 import type { Entry } from "@/domain/entry";
 import type { Level, LevelLinks } from "@/domain/level";
 import { getEntries, getEntryById, getEntryBySlug } from "./get-entries";
@@ -9,6 +12,21 @@ const detailsByKey = new Map(
   levelDetails.map((detail) => [
     `${detail.chapterId}/${detail.mapFile}`,
     detail,
+  ]),
+);
+
+const capturesByKey = new Map<string, MediaAsset>(
+  levelCaptures.map(([chapterId, mapFile, gameId, width, height]) => [
+    `${chapterId}/${mapFile}`,
+    {
+      src: `/images/levels/${gameId}/${mapFile}.webp`,
+      alt: `Captura propia del mapa ${mapFile}`,
+      width,
+      height,
+      source: steamSources[gameId],
+      credit: `Captura propia del mapa ${mapFile}`,
+      license: "Material del juego © Valve",
+    },
   ]),
 );
 
@@ -74,6 +92,11 @@ export function getChapterLevels(chapter: Entry): Level[] {
       total: mapFiles.length,
       title: detail?.name ?? `Nivel ${index + 1}`,
       detail,
+      images: detail?.images?.length
+        ? detail.images
+        : [capturesByKey.get(`/${mapFile}`)].filter(
+            (image) => image !== undefined,
+          ),
       links,
       fromGameFiles:
         generated.characterIds.length +
