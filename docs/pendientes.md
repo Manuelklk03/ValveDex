@@ -34,9 +34,13 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 
 ### Pedido el 2026-12-30
 
-- [ ] Las armas de CS2 deben ser independientes de las de CS:GO (modelos, skins, StatTrak, llaveros, pegatinas y etiqueta propios).
+- [x] Las armas de CS2, independientes de las de CS:GO: sus modelos, anclajes, StatTrak, etiqueta y llavero.
 - [x] Inspección de las 32 armas en CS:GO y en CS2, cada uno con sus modelos, brazos y animaciones.
-- [ ] CS2: skins, StatTrak, llaveros, pegatinas y etiqueta sobre sus propios modelos (al girar y al inspeccionar); elegir bando y brazos.
+- [x] CS2: skins (al girar y al inspeccionar), StatTrak, llavero, pegatinas y etiqueta (al girar).
+- [ ] CS2 al inspeccionar: StatTrak, llavero, pegatinas y etiqueta; elegir bando y brazos.
+- [x] Inspección: que no se vea dónde terminan los brazos.
+- [ ] Fichas de armas y guantes menos apelotonadas (preguntar maquetación).
+- [ ] Cuchillo de Team Fortress Classic: su modelo 3D tiene las caras del revés.
 - [ ] Capturas «En el juego» de los personajes que no las tienen.
 
 ## Portada 3D

@@ -306,15 +306,16 @@ function Scene({
   );
 }
 
-// La vista del jugador: en el ojo, mirando hacia delante (+X), con el mismo ancho de campo en cualquier pantalla
+// La vista del jugador: casi en el ojo, mirando hacia delante (+X). Como en el juego, el cuadro no se abre más que la
+// pantalla: con más ángulo se ven los cortes por donde terminan los brazos
 function Eye() {
   useFrame(({ camera, size }) => {
     const view = camera as PerspectiveCamera;
-    const half = Math.tan((40 * Math.PI) / 180) / (size.width / size.height);
-    const fov = Math.min(75, Math.max(40, (Math.atan(half) * 360) / Math.PI));
+    const half = Math.tan((37 * Math.PI) / 180) / (size.width / size.height);
+    const fov = Math.min(54, (Math.atan(half) * 360) / Math.PI);
     view.rotation.set(0, -Math.PI / 2, 0);
-    // Un paso atrás respecto al ojo del juego, para que el arma entera quepa en el cuadro
-    view.position.set(-3, 0, 0);
+    // Algo más abajo y atrás que el ojo: el arma sube en el cuadro y entra casi entera
+    view.position.set(-2.2, -0.9, 0);
     if (view.fov !== fov) {
       view.fov = fov;
       view.updateProjectionMatrix();
@@ -322,7 +323,6 @@ function Eye() {
   });
   return null;
 }
-
 export default function InspectCanvas(props: InspectCanvasProps) {
   const eye = Boolean(props.clip);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
@@ -360,7 +360,7 @@ export default function InspectCanvas(props: InspectCanvasProps) {
         key={eye ? "eye" : "orbit"}
         camera={
           eye
-            ? { position: [-3, 0, 0], near: 0.1, far: 500 }
+            ? { position: [-2.2, -0.9, 0], near: 0.1, far: 500 }
             : { position: [0.5, 0.3, 4.6], fov: 30 }
         }
         dpr={[1, 2]}
