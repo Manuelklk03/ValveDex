@@ -731,15 +731,17 @@ if (process.env.SKIN) {
             blend === "auto" ? animator.bestBlend(ref).blend : Number(blend),
           );
         };
-        const [first, layer] = sequence.split("^");
+        // Se ponen todas las capas en orden; la última marca la duración
+        const [first, ...over] = sequence.split("^");
         const base = load(first);
-        const info = layer ? load(layer) : base;
+        const layers = over.map(load);
+        const info = layers.at(-1) ?? base;
         // SKIN_STEP=2 guarda uno de cada dos fotogramas (el visor interpola): los archivos pesan la mitad
         const step = Number(process.env.SKIN_STEP) || 1;
         for (let f = 0; f < info.frames; f += step) {
           let pose = animator.sample(base, f % base.frames);
-          if (layer) {
-            const extra = animator.sample(info, f, true);
+          for (const over of layers) {
+            const extra = animator.sample(over, f % over.frames, true);
             pose = pose.map((bone, i) => {
               const d = extra[i];
               if (!d) return bone;
