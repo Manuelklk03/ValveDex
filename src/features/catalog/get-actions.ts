@@ -10,6 +10,13 @@ const goldsrcGames = new Set([
   "half-life-decay",
 ]);
 
+// Su modelo es el de Blue Shift: en Opposing Force solo se les menciona y Decay tiene los suyos
+const onlyIn: Record<string, string> = {
+  rosenberg: "half-life-blue-shift",
+  simmons: "half-life-blue-shift",
+  "walter-bennet": "half-life-blue-shift",
+};
+
 // Las animaciones que tiene una ficha vista desde un juego, si las tiene
 export function getActions(entryId: string, gameId: string) {
   // Los mercenarios de Team Fortress 2 se convierten con el nombre de su modelo
@@ -23,7 +30,7 @@ export function getActions(entryId: string, gameId: string) {
   );
   if (side)
     return { file: side[2], armed: true, clips: ["idle", "run", "attack"] };
-  if (goldsrcGames.has(gameId)) {
+  if (goldsrcGames.has(gameId) && (onlyIn[entryId] ?? gameId) === gameId) {
     const found = goldsrcActions.find(([id]) => id === entryId);
     if (found) return { file: entryId, armed: false, clips: found[1] };
   }

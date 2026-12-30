@@ -35,6 +35,11 @@ describe("actions", () => {
     expect(getActions("hl2-antlion", "portal")).toBeUndefined();
     expect(getActions("zombie", "half-life")?.file).toBe("zombie");
     expect(getActions("zombie", "half-life-2")).toBeUndefined();
+    expect(getActions("walter-bennet", "half-life-blue-shift")).toBeDefined();
+    expect(
+      getActions("walter-bennet", "half-life-opposing-force"),
+    ).toBeUndefined();
+    expect(getActions("rosenberg", "half-life-decay")).toBeUndefined();
     for (const [id] of goldsrcActions)
       expect(
         entries.find((e) => e.id === id)?.appearances.map((a) => a.gameId),
