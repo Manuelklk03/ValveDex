@@ -23,13 +23,15 @@ function Actor({ model, weapon, clip }: ActionCanvasProps) {
     for (const animation of animations) {
       pose.stopAllAction();
       pose.clipAction(animation).play();
-      pose.setTime(animation.duration / 3);
-      copy.updateMatrixWorld(true);
-      copy.traverse((node) => {
-        if (!(node instanceof SkinnedMesh)) return;
-        node.computeBoundingBox();
-        box.union(node.boundingBox!.clone().applyMatrix4(node.matrixWorld));
-      });
+      for (const moment of [0, 0.25, 0.5, 0.75]) {
+        pose.setTime(animation.duration * moment);
+        copy.updateMatrixWorld(true);
+        copy.traverse((node) => {
+          if (!(node instanceof SkinnedMesh)) return;
+          node.computeBoundingBox();
+          box.union(node.boundingBox!.clone().applyMatrix4(node.matrixWorld));
+        });
+      }
     }
     pose.stopAllAction();
     pose.uncacheRoot(copy);

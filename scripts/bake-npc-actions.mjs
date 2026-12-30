@@ -45,7 +45,7 @@ const NPCS = [
     "hl2-civil-protection",
     "hl2",
     "police",
-    "Idle_Baton|run_all@auto|shootp1",
+    "pistolidle1|run_all@auto|shootp1",
     "weapons/w_pistol",
   ],
   [
