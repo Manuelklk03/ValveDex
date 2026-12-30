@@ -21,6 +21,7 @@ type SkinViewerProps = {
   skins: Skin[];
   // Solo Counter-Strike 2 tiene llaveros
   keychains?: Skin[];
+  cs2?: boolean;
   stickers: Skin[];
 };
 
@@ -44,6 +45,7 @@ export function SkinViewer({
   skins,
   keychains = [],
   stickers,
+  cs2,
 }: SkinViewerProps) {
   const t = useT();
   const locale = useLocale();
@@ -97,6 +99,7 @@ export function SkinViewer({
 
       {inspecting && (
         <InspectViewer
+          cs2={cs2}
           weapon={weapon}
           entryName={entryName}
           skin={skin?.[5]}

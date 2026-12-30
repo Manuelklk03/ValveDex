@@ -96,6 +96,7 @@ export async function EntryMedia({
           skins={skins}
           stickers={csStickers}
           keychains={game === "counter-strike-2" ? csKeychains : undefined}
+          cs2={game === "counter-strike-2"}
         >
           {main}
         </SkinViewer>

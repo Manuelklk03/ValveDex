@@ -32,6 +32,13 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [ ] Condition Zero y Deleted Scenes: revisar facciones, enemigos y fotos. Deleted Scenes usa modelos de `czeror`, que no está instalado.
 - [x] Más brazos en CS:GO y Phoenix corregido (llevaba la manga del blindado).
 
+### Pedido el 2026-12-30
+
+- [ ] Las armas de CS2 deben ser independientes de las de CS:GO (modelos, skins, StatTrak, llaveros, pegatinas y etiqueta propios).
+- [x] Inspección de las 32 armas en CS:GO y en CS2, cada uno con sus modelos, brazos y animaciones.
+- [ ] CS2: skins, StatTrak, llaveros, pegatinas y etiqueta sobre sus propios modelos (al girar y al inspeccionar); elegir bando y brazos.
+- [ ] Capturas «En el juego» de los personajes que no las tienen.
+
 ## Portada 3D
 
 - [x] Cada cajón del archivero ambientado en su universo (1.2.0, falta que Manuel lo vea).
