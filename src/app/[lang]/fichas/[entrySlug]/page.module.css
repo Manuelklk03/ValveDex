@@ -262,3 +262,11 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* Banco de trabajo: el visor de un arma con sus opciones, a todo el ancho bajo la cabecera */
+.entry-page__bench {
+  container: bench / inline-size;
+  width: min(100% - 2rem, var(--content-width));
+  margin-inline: auto;
+  padding-block: 1.5rem 0.5rem;
+}

@@ -85,189 +85,193 @@ export function SkinViewer({
 
   return (
     <div className={styles["skin-viewer"]}>
-      <button
-        type="button"
-        className={styles["skin-viewer__tab"]}
-        aria-pressed={inspecting}
-        onClick={() => {
-          setInspecting((on) => !on);
-          setSticker(undefined);
-        }}
-      >
-        {t("Inspeccionar")}
-      </button>
-
-      {inspecting && (
-        <InspectViewer
-          cs2={cs2}
-          weapon={weapon}
-          entryName={entryName}
-          skin={skin?.[5]}
-          wear={wear}
-        />
-      )}
-
-      <div className={styles["skin-viewer__stage"]} hidden={inspecting}>
-        {!inspecting && (
-          <WeaponCanvas
+      <div className={styles["skin-viewer__main"]}>
+        {inspecting && (
+          <InspectViewer
             cs2={cs2}
-            model={`/models/${cs2 ? "cs2" : "skins"}/${weapon}.glb`}
-            material={cs2 ? "legacy" : material}
             weapon={weapon}
+            entryName={entryName}
             skin={skin?.[5]}
             wear={wear}
-            keychain={chain?.[2]}
-            stattrak={stattrak}
-            nametag={nametag.trim()}
-            stickers={placed}
-            sticker={sticker?.[2]}
-            onStick={(next) =>
-              setPlaced((all) => [...all, next].slice(-MAX_STICKERS))
-            }
-            label={`${t("Modelo 3D de")} ${t(entryName)}`}
-            fallback={still}
           />
         )}
-      </div>
-      {!inspecting &&
-        (sticker ? (
-          <p className={styles["skin-viewer__hint"]}>
-            {t("Haz clic en el arma (o pulsa Intro) para pegarla")}
-          </p>
-        ) : (
-          <ViewerHelp />
-        ))}
-
-      <div className={styles["skin-viewer__tabs"]} hidden={inspecting}>
-        {tabs.map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            className={styles["skin-viewer__tab"]}
-            aria-pressed={tab === id}
-            onClick={() => {
-              setTab(id);
-              // Fuera de la pestaña de pegatinas, un clic en el arma ya no pega nada
-              if (id !== "stickers") setSticker(undefined);
-            }}
-          >
-            {label}
-          </button>
-        ))}
-        <label className={styles["skin-viewer__tab"]}>
-          <input
-            type="checkbox"
-            checked={stattrak}
-            onChange={(event) => setStattrak(event.target.checked)}
-          />
-          StatTrak™
-        </label>
-      </div>
-
-      {tab === "name" && !inspecting && (
-        <input
-          className={styles["skin-viewer__name"]}
-          value={nametag}
-          maxLength={20}
-          aria-label={t("Etiqueta de nombre")}
-          placeholder={t("Ponle nombre al arma")}
-          onChange={(event) => setNametag(event.target.value)}
-        />
-      )}
-
-      <fieldset
-        className={styles["skin-viewer__row"]}
-        hidden={!inspecting && tab !== "skin"}
-      >
-        <legend className="sr-only">Skin</legend>
-        {[undefined, ...skins].map((option) => (
-          <label
-            key={option?.[2] ?? ""}
-            className={styles["skin-viewer__chip"]}
-          >
-            <input
-              type="radio"
-              name={`skin-${entryName}`}
-              checked={skin === option}
-              onChange={() => setSkin(option)}
+        <div className={styles["skin-viewer__stage"]} hidden={inspecting}>
+          {!inspecting && (
+            <WeaponCanvas
+              cs2={cs2}
+              model={`/models/${cs2 ? "cs2" : "skins"}/${weapon}.glb`}
+              material={cs2 ? "legacy" : material}
+              weapon={weapon}
+              skin={skin?.[5]}
+              wear={wear}
+              keychain={chain?.[2]}
+              stattrak={stattrak}
+              nametag={nametag.trim()}
+              stickers={placed}
+              sticker={sticker?.[2]}
+              onStick={(next) =>
+                setPlaced((all) => [...all, next].slice(-MAX_STICKERS))
+              }
+              label={`${t("Modelo 3D de")} ${t(entryName)}`}
+              fallback={still}
             />
-            {option ? name(option) : t("De serie")}
+          )}
+        </div>
+        {!inspecting &&
+          (sticker ? (
+            <p className={styles["skin-viewer__hint"]}>
+              {t("Haz clic en el arma (o pulsa Intro) para pegarla")}
+            </p>
+          ) : (
+            <ViewerHelp />
+          ))}
+      </div>
+      <div className={styles["skin-viewer__panel"]}>
+        <button
+          type="button"
+          className={styles["skin-viewer__tab"]}
+          aria-pressed={inspecting}
+          onClick={() => {
+            setInspecting((on) => !on);
+            setSticker(undefined);
+          }}
+        >
+          {t("Inspeccionar")}
+        </button>
+
+        <div className={styles["skin-viewer__tabs"]} hidden={inspecting}>
+          {tabs.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className={styles["skin-viewer__tab"]}
+              aria-pressed={tab === id}
+              onClick={() => {
+                setTab(id);
+                // Fuera de la pestaña de pegatinas, un clic en el arma ya no pega nada
+                if (id !== "stickers") setSticker(undefined);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+          <label className={styles["skin-viewer__tab"]}>
+            <input
+              type="checkbox"
+              checked={stattrak}
+              onChange={(event) => setStattrak(event.target.checked)}
+            />
+            StatTrak™
           </label>
-        ))}
-      </fieldset>
+        </div>
 
-      {skin && (inspecting || tab === "skin") && (
-        <label className={styles["skin-viewer__tab"]}>
-          {t("Desgaste")}
-          <select
-            value={state}
-            onChange={(event) => setState(Number(event.target.value))}
-          >
-            {WEAR.map(([label], index) => (
-              <option key={label} value={index}>
-                {t(label)}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
+        {tab === "name" && !inspecting && (
+          <input
+            className={styles["skin-viewer__name"]}
+            value={nametag}
+            maxLength={20}
+            aria-label={t("Etiqueta de nombre")}
+            placeholder={t("Ponle nombre al arma")}
+            onChange={(event) => setNametag(event.target.value)}
+          />
+        )}
 
-      {keychains.length > 0 && (
         <fieldset
           className={styles["skin-viewer__row"]}
-          hidden={inspecting || tab !== "keychain"}
+          hidden={!inspecting && tab !== "skin"}
         >
-          <legend className="sr-only">{t("Llavero")}</legend>
-          {[undefined, ...keychains].map((option) => (
+          <legend className="sr-only">Skin</legend>
+          {[undefined, ...skins].map((option) => (
             <label
               key={option?.[2] ?? ""}
               className={styles["skin-viewer__chip"]}
             >
               <input
                 type="radio"
-                name={`keychain-${entryName}`}
-                checked={chain === option}
-                onChange={() => setChain(option)}
+                name={`skin-${entryName}`}
+                checked={skin === option}
+                onChange={() => setSkin(option)}
               />
-              {option ? name(option) : t("Sin llavero")}
+              {option ? name(option) : t("De serie")}
             </label>
           ))}
         </fieldset>
-      )}
 
-      <fieldset
-        className={styles["skin-viewer__row"]}
-        hidden={inspecting || tab !== "stickers"}
-      >
-        <legend className="sr-only">{t("Pegatinas")}</legend>
-        {stickers.map((option) => (
-          <button
-            key={option[2]}
-            type="button"
-            className={styles["skin-viewer__sticker"]}
-            aria-pressed={sticker === option}
-            aria-label={name(option)}
-            title={name(option)}
-            onClick={() => setSticker(sticker === option ? undefined : option)}
-          >
-            <Image
-              src={option[2]}
-              alt=""
-              width={option[3]}
-              height={option[4]}
-            />
-          </button>
-        ))}
-        {placed.length > 0 && (
-          <button
-            type="button"
-            className={styles["skin-viewer__chip"]}
-            onClick={() => setPlaced([])}
-          >
-            {t("Quitar pegatinas")}
-          </button>
+        {skin && (inspecting || tab === "skin") && (
+          <label className={styles["skin-viewer__tab"]}>
+            {t("Desgaste")}
+            <select
+              value={state}
+              onChange={(event) => setState(Number(event.target.value))}
+            >
+              {WEAR.map(([label], index) => (
+                <option key={label} value={index}>
+                  {t(label)}
+                </option>
+              ))}
+            </select>
+          </label>
         )}
-      </fieldset>
+
+        {keychains.length > 0 && (
+          <fieldset
+            className={styles["skin-viewer__row"]}
+            hidden={inspecting || tab !== "keychain"}
+          >
+            <legend className="sr-only">{t("Llavero")}</legend>
+            {[undefined, ...keychains].map((option) => (
+              <label
+                key={option?.[2] ?? ""}
+                className={styles["skin-viewer__chip"]}
+              >
+                <input
+                  type="radio"
+                  name={`keychain-${entryName}`}
+                  checked={chain === option}
+                  onChange={() => setChain(option)}
+                />
+                {option ? name(option) : t("Sin llavero")}
+              </label>
+            ))}
+          </fieldset>
+        )}
+
+        <fieldset
+          className={styles["skin-viewer__row"]}
+          hidden={inspecting || tab !== "stickers"}
+        >
+          <legend className="sr-only">{t("Pegatinas")}</legend>
+          {stickers.map((option) => (
+            <button
+              key={option[2]}
+              type="button"
+              className={styles["skin-viewer__sticker"]}
+              aria-pressed={sticker === option}
+              aria-label={name(option)}
+              title={name(option)}
+              onClick={() =>
+                setSticker(sticker === option ? undefined : option)
+              }
+            >
+              <Image
+                src={option[2]}
+                alt=""
+                width={option[3]}
+                height={option[4]}
+              />
+            </button>
+          ))}
+          {placed.length > 0 && (
+            <button
+              type="button"
+              className={styles["skin-viewer__chip"]}
+              onClick={() => setPlaced([])}
+            >
+              {t("Quitar pegatinas")}
+            </button>
+          )}
+        </fieldset>
+      </div>
     </div>
   );
 }

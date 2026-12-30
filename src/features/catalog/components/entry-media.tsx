@@ -21,6 +21,19 @@ type EntryMediaProps = {
   hero?: boolean;
 };
 
+// Las armas con selector (skins de Counter-Strike, variantes de Team Fortress 2) piden el banco de trabajo: visor a
+// todo el ancho en lugar de la columna de la cabecera
+export function hasWorkbench(appearance?: EntryAppearance) {
+  const src = (appearance?.images?.hd ?? appearance?.images?.original)?.src;
+  if (!src) return false;
+  const tf2 = src.match(/\/(tf-[a-z-]+)-team-fortress-2\.webp$/)?.[1];
+  return (
+    csSkins.some(
+      ([id, game]) => src === `/images/entries/${id}-${game}.webp`,
+    ) || Boolean(tf2 && tf2 in tf2Weapons)
+  );
+}
+
 // Imagen de una aparición con su crédito: comparador original/HD, visor 3D o imagen sola
 export async function EntryMedia({
   appearance: raw,

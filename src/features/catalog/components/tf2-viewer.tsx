@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import dynamic from "next/dynamic";
 import { useState, type ReactNode } from "react";
@@ -90,149 +90,155 @@ export function Tf2Viewer({ children, weapon, entryName }: Tf2ViewerProps) {
 
   return (
     <div className={styles["skin-viewer"]}>
-      <button
-        type="button"
-        className={styles["skin-viewer__tab"]}
-        aria-pressed={open}
-        onClick={() => setOpen((on) => !on)}
-      >
-        {t("Variantes e inspección")}
-      </button>
-
-      {!open && children}
-
-      {open && (
-        <>
-          <div
-            className={styles["skin-viewer__eye"]}
-            aria-label={`${t("Modelo 3D de")} ${t(entryName)}`}
-            role="group"
-          >
-            <SceneBoundary>
-              <InspectCanvas
-                driver={inspecting ? file(`arms/${weapon.arms}`) : model}
-                followers={inspecting ? [model, ...extras] : extras}
-                clip={inspecting ? weapon.slot! : undefined}
-                play={play}
-                shiny={variant === "gold" ? model : undefined}
-                effect={(painted && effect) || undefined}
-                material={inspecting ? undefined : warpaint?.material}
-                skin={inspecting ? undefined : warpaint?.skin}
-                warpaint={inspecting ? warpaint : undefined}
-                anchors={anchors}
-              />
-            </SceneBoundary>
-          </div>
-          {!inspecting && <ViewerHelp />}
-          {/* Una sola barra: vista, variante y luces */}
-          <div className={styles["skin-viewer__bar"]}>
-            {weapon.slot !== null && (
-              <ChipRadios
-                legend={t("Vista")}
-                options={[
-                  ["orbit", t("Girar")],
-                  ["inspect", t("Inspeccionar")],
-                ]}
-                selected={view}
-                onSelect={setView}
-              />
-            )}
-            {inspecting && (
-              <button
-                type="button"
-                className={styles["skin-viewer__chip"]}
-                aria-label={t("Repetir inspección")}
-                title={t("Repetir inspección")}
-                onClick={() => setPlay((times) => times + 1)}
-              >
-                ↻
-              </button>
-            )}
-            {variants.length > 1 && (
-              <select
-                className={styles["skin-viewer__select"]}
-                aria-label={t("Variante")}
-                value={variant}
-                onChange={(event) => setVariant(event.target.value)}
-              >
-                {variants.map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            )}
-            {paints && !variant && (
-              <select
-                className={styles["skin-viewer__select"]}
-                aria-label={t("Pintura de guerra")}
-                value={paint}
-                onChange={(event) => setPaint(event.target.value)}
-              >
-                <option value="">{t("Sin pintura")}</option>
-                {paints.paints.map(([id, english, spanish]) => (
-                  <option key={id} value={id}>
-                    {locale === "en" ? english : spanish}
-                  </option>
-                ))}
-              </select>
-            )}
-            {painted && (
-              <select
-                className={styles["skin-viewer__select"]}
-                aria-label={t("Desgaste")}
-                value={wear}
-                onChange={(event) => setWear(Number(event.target.value))}
-              >
-                {WEAR.map((label, index) => (
-                  <option key={label} value={index + 1}>
-                    {t(label)}
-                  </option>
-                ))}
-              </select>
-            )}
-            {!inspecting && painted && anchors && (
-              <select
-                className={styles["skin-viewer__select"]}
-                aria-label={t("Efecto inusual")}
-                value={effect}
-                onChange={(event) =>
-                  setEffect(event.target.value as UnusualKind | "")
-                }
-              >
-                <option value="">{t("Sin efecto inusual")}</option>
-                {tf2WeaponEffects.map(([id, english, spanish]) => (
-                  <option key={id} value={id}>
-                    {locale === "en" ? english : spanish}
-                  </option>
-                ))}
-              </select>
-            )}
-            {weapon.festive && (
-              <label
-                className={styles["skin-viewer__chip"]}
-                title={
-                  bot ? t("Los matabots no se pueden festivizar") : undefined
-                }
-              >
-                <input
-                  type="checkbox"
-                  checked={Boolean(lit)}
-                  disabled={Boolean(bot)}
-                  aria-describedby={bot ? "no-festive" : undefined}
-                  onChange={(event) => setFestive(event.target.checked)}
+      <div className={styles["skin-viewer__main"]}>
+        {!open && children}
+        {open && (
+          <>
+            <div
+              className={styles["skin-viewer__eye"]}
+              aria-label={`${t("Modelo 3D de")} ${t(entryName)}`}
+              role="group"
+            >
+              <SceneBoundary>
+                <InspectCanvas
+                  driver={inspecting ? file(`arms/${weapon.arms}`) : model}
+                  followers={inspecting ? [model, ...extras] : extras}
+                  clip={inspecting ? weapon.slot! : undefined}
+                  play={play}
+                  shiny={variant === "gold" ? model : undefined}
+                  effect={(painted && effect) || undefined}
+                  material={inspecting ? undefined : warpaint?.material}
+                  skin={inspecting ? undefined : warpaint?.skin}
+                  warpaint={inspecting ? warpaint : undefined}
+                  anchors={anchors}
                 />
-                {t("Festivizada")}
-              </label>
-            )}
-            {weapon.festive && bot && (
-              <span id="no-festive" className="sr-only">
-                {t("Los matabots no se pueden festivizar")}
-              </span>
-            )}
-          </div>
-        </>
-      )}
+              </SceneBoundary>
+            </div>
+            {!inspecting && <ViewerHelp />}
+          </>
+        )}
+      </div>
+      <div className={styles["skin-viewer__panel"]}>
+        <button
+          type="button"
+          className={styles["skin-viewer__tab"]}
+          aria-pressed={open}
+          onClick={() => setOpen((on) => !on)}
+        >
+          {t("Variantes e inspección")}
+        </button>
+        {open && (
+          <>
+            {/* Una sola barra: vista, variante y luces */}
+            <div className={styles["skin-viewer__bar"]}>
+              {weapon.slot !== null && (
+                <ChipRadios
+                  legend={t("Vista")}
+                  options={[
+                    ["orbit", t("Girar")],
+                    ["inspect", t("Inspeccionar")],
+                  ]}
+                  selected={view}
+                  onSelect={setView}
+                />
+              )}
+              {inspecting && (
+                <button
+                  type="button"
+                  className={styles["skin-viewer__chip"]}
+                  aria-label={t("Repetir inspección")}
+                  title={t("Repetir inspección")}
+                  onClick={() => setPlay((times) => times + 1)}
+                >
+                  ↻
+                </button>
+              )}
+              {variants.length > 1 && (
+                <select
+                  className={styles["skin-viewer__select"]}
+                  aria-label={t("Variante")}
+                  value={variant}
+                  onChange={(event) => setVariant(event.target.value)}
+                >
+                  {variants.map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              )}
+              {paints && !variant && (
+                <select
+                  className={styles["skin-viewer__select"]}
+                  aria-label={t("Pintura de guerra")}
+                  value={paint}
+                  onChange={(event) => setPaint(event.target.value)}
+                >
+                  <option value="">{t("Sin pintura")}</option>
+                  {paints.paints.map(([id, english, spanish]) => (
+                    <option key={id} value={id}>
+                      {locale === "en" ? english : spanish}
+                    </option>
+                  ))}
+                </select>
+              )}
+              {painted && (
+                <select
+                  className={styles["skin-viewer__select"]}
+                  aria-label={t("Desgaste")}
+                  value={wear}
+                  onChange={(event) => setWear(Number(event.target.value))}
+                >
+                  {WEAR.map((label, index) => (
+                    <option key={label} value={index + 1}>
+                      {t(label)}
+                    </option>
+                  ))}
+                </select>
+              )}
+              {!inspecting && painted && anchors && (
+                <select
+                  className={styles["skin-viewer__select"]}
+                  aria-label={t("Efecto inusual")}
+                  value={effect}
+                  onChange={(event) =>
+                    setEffect(event.target.value as UnusualKind | "")
+                  }
+                >
+                  <option value="">{t("Sin efecto inusual")}</option>
+                  {tf2WeaponEffects.map(([id, english, spanish]) => (
+                    <option key={id} value={id}>
+                      {locale === "en" ? english : spanish}
+                    </option>
+                  ))}
+                </select>
+              )}
+              {weapon.festive && (
+                <label
+                  className={styles["skin-viewer__chip"]}
+                  title={
+                    bot ? t("Los matabots no se pueden festivizar") : undefined
+                  }
+                >
+                  <input
+                    type="checkbox"
+                    checked={Boolean(lit)}
+                    disabled={Boolean(bot)}
+                    aria-describedby={bot ? "no-festive" : undefined}
+                    onChange={(event) => setFestive(event.target.checked)}
+                  />
+                  {t("Festivizada")}
+                </label>
+              )}
+              {weapon.festive && bot && (
+                <span id="no-festive" className="sr-only">
+                  {t("Los matabots no se pueden festivizar")}
+                </span>
+              )}
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }

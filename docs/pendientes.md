@@ -39,7 +39,8 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] CS2: skins (al girar y al inspeccionar), StatTrak, llavero, pegatinas y etiqueta (al girar).
 - [ ] CS2 al inspeccionar: StatTrak, llavero, pegatinas y etiqueta; elegir bando y brazos.
 - [x] Inspección: que no se vea dónde terminan los brazos.
-- [ ] Fichas de armas y guantes menos apelotonadas (preguntar maquetación).
+- [x] Fichas de armas con selector: «banco de trabajo» (cabecera corta, visor ancho y panel de opciones).
+- [ ] Guantes: menos apelotonado el panel.
 - [ ] Cuchillo de Team Fortress Classic: su modelo 3D tiene las caras del revés.
 - [ ] Capturas «En el juego» de los personajes que no las tienen.
 
@@ -63,4 +64,4 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 
 ## Al final
 
-- [ ] Subdominio de manuelcasinos.es: guiar paso a paso (falta el nombre y el proveedor de DNS). Publicar solo cuando Manuel lo diga.
+- [ ] Subdominio valvedex.manuelcasinos.es: añadido en Vercel (proyecto valve-dex); faltan las entradas TXT y CNAME en OVH.

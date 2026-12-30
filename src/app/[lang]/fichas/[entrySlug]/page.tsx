@@ -27,7 +27,10 @@ import { getActions } from "@/features/catalog/get-actions";
 import { GloveInventory } from "@/features/catalog/components/glove-inventory";
 import { CosmeticsInventory } from "@/features/catalog/components/cosmetics-inventory";
 import { TauntsInventory } from "@/features/catalog/components/taunts-inventory";
-import { EntryMedia } from "@/features/catalog/components/entry-media";
+import {
+  EntryMedia,
+  hasWorkbench,
+} from "@/features/catalog/components/entry-media";
 import {
   EntryExpediente,
   type ExpedienteSection,
@@ -707,85 +710,107 @@ export default async function EntryPage({
   const renderHero = (category: EntryCategory, at?: Origin) => {
     const look = worldLookOf(at);
     const breadcrumb = renderBreadcrumb(category, at);
+    // Un arma con selector no cabe en la columna de la cabecera: su visor va debajo, a todo el ancho
+    const own = look && at ? at : heroOf(at);
+    const bench = own && hasWorkbench(own.appearance) ? own : undefined;
+    const workbench = bench && (
+      <div className={styles["entry-page__bench"]}>
+        {heroMedia(bench.appearance, bench.game.id, {
+          // Como en la cabecera: los créditos van en «Fuentes»
+          hideCredit: true,
+        })}
+      </div>
+    );
 
     if (!look || !at) {
       // La imagen es la del juego desde el que se llega; si no tiene, la del primero
       const shown = heroOf(at);
 
       return (
-        <EntryHero
-          name={t(entry.name)}
-          summary={t(entry.summary)}
-          sectionName={section && t(section.name)}
-          sectionId={section?.id}
-          backdrop={heroImage?.src}
-          gameIcon={first ? dossierArt[first.game.id]?.icons[0] : undefined}
-          specs={[
-            { label: t("Registro"), value: entry.id },
-            ...translateDeep(t, facts),
-          ]}
-          breadcrumb={breadcrumb}
-          media={
-            shown?.appearance.images
-              ? heroMedia(shown.appearance, shown.game.id, {})
-              : undefined
-          }
-        />
+        <>
+          <EntryHero
+            name={t(entry.name)}
+            summary={t(entry.summary)}
+            sectionName={section && t(section.name)}
+            sectionId={section?.id}
+            backdrop={heroImage?.src}
+            gameIcon={first ? dossierArt[first.game.id]?.icons[0] : undefined}
+            specs={[
+              { label: t("Registro"), value: entry.id },
+              ...translateDeep(t, facts),
+            ]}
+            breadcrumb={breadcrumb}
+            media={
+              !bench && shown?.appearance.images
+                ? heroMedia(shown.appearance, shown.game.id, {})
+                : undefined
+            }
+          />
+          {workbench}
+        </>
       );
     }
 
     const gameIcon = dossierArt[at.game.id]?.icons[0];
 
     return (
-      <WorldHero
-        game={at.game}
-        look={look}
-        compact
-        title={t(entry.name)}
-        summary={t(entry.summary)}
-        label={t(getGameSectionById(category, at.game.id)?.name ?? look.label)}
-        // Los datos clave de la ficha (ranura, munición, afiliación…) se ven desde el primer momento
-        specs={[
-          { label: t("Registro"), value: entry.id },
-          ...translateDeep(t, facts),
-        ]}
-        breadcrumb={breadcrumb}
-        aside={
-          <EntryStage
-            category={category}
-            variant={look.variant}
-            plaque={t(
-              (bannerVoices[look.variant] ?? defaultBannerVoice).sections[
-                category
-              ]?.sign ?? defaultBannerVoice.sections[category].sign,
-            )}
-          >
-            {at.appearance.images ? (
-              heroMedia(at.appearance, at.game.id, {
-                start3d: true,
-                hideCredit: true,
-              })
-            ) : (category === "characters" ||
-                category === "modes" ||
-                category === "teams") &&
-              gameIcon ? (
-              <div
-                className={stageStyles["entry-stage__icon"]}
-                style={{
-                  maskImage: `url(${gameIcon.src})`,
-                  WebkitMaskImage: `url(${gameIcon.src})`,
-                }}
-                aria-hidden="true"
-              />
-            ) : (
-              // El icono del juego es el protagonista del juego, no de un arma o una criatura (sí vale para personajes, modos y equipos)
-              <p className={stageStyles["entry-stage__empty"]}>
-                {t("Sin imagen todavía")}
-              </p>
-            )}
-          </EntryStage>
-        }
-      />
+      <>
+        <WorldHero
+          game={at.game}
+          look={look}
+          compact
+          short={Boolean(bench)}
+          title={t(entry.name)}
+          summary={t(entry.summary)}
+          label={t(
+            getGameSectionById(category, at.game.id)?.name ?? look.label,
+          )}
+          // Los datos clave de la ficha (ranura, munición, afiliación…) se ven desde el primer momento
+          specs={[
+            { label: t("Registro"), value: entry.id },
+            ...translateDeep(t, facts),
+          ]}
+          breadcrumb={breadcrumb}
+          aside={
+            bench ? undefined : (
+              <EntryStage
+                category={category}
+                variant={look.variant}
+                plaque={t(
+                  (bannerVoices[look.variant] ?? defaultBannerVoice).sections[
+                    category
+                  ]?.sign ?? defaultBannerVoice.sections[category].sign,
+                )}
+              >
+                {at.appearance.images ? (
+                  heroMedia(at.appearance, at.game.id, {
+                    start3d: true,
+                    hideCredit: true,
+                  })
+                ) : (category === "characters" ||
+                    category === "modes" ||
+                    category === "teams") &&
+                  gameIcon ? (
+                  <div
+                    className={stageStyles["entry-stage__icon"]}
+                    style={{
+                      maskImage: `url(${gameIcon.src})`,
+                      WebkitMaskImage: `url(${gameIcon.src})`,
+                    }}
+                    aria-hidden="true"
+                  />
+                ) : (
+                  // El icono del juego es el protagonista del juego, no de un arma o una criatura (sí vale para personajes, modos y equipos)
+                  <p className={stageStyles["entry-stage__empty"]}>
+                    {t("Sin imagen todavía")}
+                  </p>
+                )}
+              </EntryStage>
+            )
+          }
+        />
+        {workbench}
+      </>
     );
   };
 
