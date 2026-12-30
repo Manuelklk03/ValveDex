@@ -40,7 +40,8 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] Inspección de las 32 armas en CS:GO y en CS2, cada uno con sus modelos, brazos y animaciones.
 - [x] CS2: skins (al girar y al inspeccionar), StatTrak, llavero, pegatinas y etiqueta (al girar).
 - [x] CS2 al inspeccionar: StatTrak, llavero y etiqueta.
-- [ ] CS2 al inspeccionar: pegatinas; elegir bando y brazos.
+- [x] CS2 al inspeccionar: elegir bando y brazos (Phoenix con los brazos desnudos); los guantes sin dedos tienen dedos.
+- [ ] CS2 al inspeccionar: pegatinas.
 - [x] Inspección: que no se vea dónde terminan los brazos.
 - [x] Fichas de armas con selector: «banco de trabajo» (cabecera corta, visor ancho y panel de opciones).
 - [ ] Guantes: menos apelotonado el panel.

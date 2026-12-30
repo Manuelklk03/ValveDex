@@ -2,7 +2,12 @@
 
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { csDefaultGloves, csSleeves, type ArmsTeam } from "@/data/cs-arms";
+import {
+  cs2Sleeves,
+  csDefaultGloves,
+  csSleeves,
+  type ArmsTeam,
+} from "@/data/cs-arms";
 import { csModels } from "@/data/cs-skins";
 import { useT } from "@/lib/i18n/client";
 import { ChipRadios } from "./chip-radios";
@@ -42,13 +47,17 @@ export function InspectViewer({
   const [sleeve, setSleeve] = useState(0);
   const [play, setPlay] = useState(0);
   const [material] = csModels[weapon];
+  // Las mangas del bando elegido y los guantes que trae de serie, con los modelos de cada juego
+  const sleeves = (cs2 ? cs2Sleeves : csSleeves)[team];
   const arms = cs2
-    ? ["/models/cs2/arms.glb"]
+    ? [
+        `/models/cs2/sleeves/${sleeves[sleeve][0]}.glb`,
+        `/models/cs2/gloves/${csDefaultGloves[team]}.glb`,
+      ]
     : [
-        file(`arms/${csSleeves[team][sleeve][0]}`),
+        file(`arms/${sleeves[sleeve][0]}`),
         file(`arms/${csDefaultGloves[team]}`),
       ];
-
   return (
     <div className={styles["skin-viewer"]}>
       <div
@@ -84,28 +93,24 @@ export function InspectViewer({
       >
         {t("Repetir inspección")}
       </button>
-      {!cs2 && (
-        <>
-          <ChipRadios
-            legend={t("Bando")}
-            options={[
-              ["t", t("Terroristas")],
-              ["ct", t("Antiterroristas")],
-            ]}
-            selected={team}
-            onSelect={(value) => setTeam(value as ArmsTeam)}
-          />
-          <ChipRadios
-            legend={t("Brazos")}
-            options={csSleeves[team].map(([, label], index) => [
-              String(index),
-              t(label),
-            ])}
-            selected={String(sleeve)}
-            onSelect={(value) => setSleeve(Number(value))}
-          />
-        </>
-      )}
+      <ChipRadios
+        legend={t("Bando")}
+        options={[
+          ["t", t("Terroristas")],
+          ["ct", t("Antiterroristas")],
+        ]}
+        selected={team}
+        onSelect={(value) => {
+          setTeam(value as ArmsTeam);
+          setSleeve(0);
+        }}
+      />
+      <ChipRadios
+        legend={t("Brazos")}
+        options={sleeves.map(([, label], index) => [String(index), t(label)])}
+        selected={String(sleeve)}
+        onSelect={(value) => setSleeve(Number(value))}
+      />
     </div>
   );
 }

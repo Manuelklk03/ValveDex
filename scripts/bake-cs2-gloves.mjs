@@ -1,5 +1,5 @@
 // Guantes y mangas de primera persona de Counter-Strike 2 (Source 2), para el inventario de guantes. Genera:
-//   public/models/cs2/gloves/<guante>.glb   cada modelo de guante, sin el brazo desnudo
+//   public/models/cs2/gloves/<guante>.glb   cada modelo de guante, con la mano que asoma
 //   public/models/cs2/sleeves/<facción>.glb las mangas del agente de cada facción
 //   public/models/cs2/gloves-only.glb       el esqueleto con la animación de inspeccionar solo los guantes
 // Todos siguen por nombre los huesos del arma de scripts/bake-cs2-inspect.mjs. © Valve
@@ -31,7 +31,6 @@ const GLOVES = [
 
 // Facción → agente del que salen sus mangas y grupo de mallas «primera persona sin guantes» (8 o 32 según el agente)
 const SLEEVES = {
-  phoenix: ["tm_phoenix/tm_phoenix", 8],
   balkan: ["tm_balkan/tm_balkan_variantf", 8],
   professional: ["tm_professional/tm_professional_vari", 8],
   sas: ["ctm_sas/ctm_sas", 32],
@@ -63,7 +62,8 @@ for (const glove of GLOVES) {
   );
   await save(
     `public/models/cs2/gloves/glove-${glove}.glb`,
-    model.groups.filter((g) => !g.name.startsWith("bare_arm")),
+    // Con la mano desnuda que trae cada modelo: es la que asoma en los guantes sin dedos
+    model.groups,
     model.bones,
   );
 }
@@ -76,6 +76,14 @@ for (const [faction, [agent, mask]] of Object.entries(SLEEVES)) {
     model.bones,
   );
 }
+
+// Phoenix va con los brazos al aire y su agente no trae brazo propio: es el brazo desnudo del modelo de armas
+const bare = await read("weapons/models/shared/arms/weapon_arms.vmdl_c", 512);
+await save(
+  "public/models/cs2/sleeves/phoenix.glb",
+  bare.groups.filter((g) => g.name.startsWith("bare_arm")),
+  bare.bones,
+);
 
 // La inspección de guantes del juego, sin arma: el modelo que manda solo aporta huesos (un triángulo sin superficie)
 const arms = await read("weapons/models/shared/arms/weapon_arms.vmdl_c", 64);
