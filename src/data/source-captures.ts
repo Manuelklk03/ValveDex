@@ -621,7 +621,7 @@ const captures: SourceCapture[] = [
     gameId: "team-fortress-2",
     folder: "tf",
     model: "player/spy",
-    width: 381,
+    width: 462,
     height: 930,
   },
   {
@@ -2055,7 +2055,7 @@ const teamCaptures: {
   { entryId: "tf-engineer", team: "blu", width: 460, height: 930 },
   { entryId: "tf-medic", team: "blu", width: 468, height: 930 },
   { entryId: "tf-sniper", team: "blu", width: 462, height: 930 },
-  { entryId: "tf-spy", team: "blu", width: 383, height: 930 },
+  { entryId: "tf-spy", team: "blu", width: 462, height: 930 },
 ];
 
 function toImages(capture: SourceCapture, name: string) {

@@ -610,7 +610,7 @@ export default async function SectionPage({
             >
               {t("Multijugador")}
             </h2>
-            {/* Rejilla compacta: pueden ser cientos y sus miniaturas son pequeñas */}
+            {/* Rejilla aparte: pueden ser cientos, así que sin resumen ni datos */}
             <ul className={styles["section-page__maps"]}>
               {multiplayer.map(({ entry }) => {
                 const image = getEntryThumbnail(entry, game.id);
@@ -626,7 +626,7 @@ export default async function SectionPage({
                             src={image.src}
                             alt=""
                             fill
-                            sizes="(min-width: 48rem) 14rem, 50vw"
+                            sizes="(min-width: 48rem) 24rem, 50vw"
                             className={styles["section-page__map-image"]}
                           />
                         ) : (
