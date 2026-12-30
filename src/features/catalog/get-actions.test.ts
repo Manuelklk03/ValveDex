@@ -39,6 +39,12 @@ describe("actions", () => {
       expect(
         entries.find((e) => e.id === id)?.appearances.map((a) => a.gameId),
         id,
-      ).toContain("half-life");
+      ).toEqual(
+        expect.arrayContaining([
+          expect.stringMatching(
+            /^half-life(-opposing-force|-blue-shift|-decay)?$/,
+          ),
+        ]),
+      );
   });
 });

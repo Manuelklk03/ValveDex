@@ -1,4 +1,4 @@
-﻿// Animaciones de reposo, carrera y ataque de personajes y enemigos de Half-Life, en public/models/actions.
+// Animaciones de reposo, carrera y ataque de personajes y enemigos de Half-Life, en public/models/actions.
 // Genera src/data/goldsrc-actions.ts. Uso: node scripts/bake-goldsrc-actions.mjs "<steamapps/common>"
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -24,6 +24,19 @@ const NPCS = [
   ["black-mesa-security-guards", "barney", "idle1", "run", "shootgun"],
   ["barney-calhoun", "barney", "idle1", "run", "shootgun"],
   ["black-mesa-scientists", "scientist", "idle1", "run", ""],
+  // Propios de Opposing Force (carpeta «gearbox»)
+  ["shock-trooper", "gearbox/strooper", "idle1", "run", "standing_mp5"],
+  ["voltigore", "gearbox/voltigore", "idle1", "run", ""],
+  ["gonome", "gearbox/gonome", "idle1", "runlong", "attack1"],
+  ["male-assassin", "gearbox/massn", "idle1", "run", "standing_mp5"],
+  ["pit-worm", "gearbox/pit_worm_up", "idle", "", "attack"],
+  ["gene-worm", "gearbox/geneworm", "idle", "", "melee1"],
+  ["pit-drone", "gearbox/pit_drone", "idle", "run", "bite"],
+  ["otis", "gearbox/otis", "idle1", "run", "shootgun"],
+  ["drill-sergeant-barnes", "gearbox/drill", "idle1", "run", ""],
+  ["hecu-ally-grunt", "gearbox/hgrunt_opfor", "idle1", "run", "standing_mp5"],
+  ["hecu-medic", "gearbox/hgrunt_medic", "idle1", "run", "standing_mp5"],
+  ["hecu-engineer", "gearbox/hgrunt_torch", "idle1", "run", "standing_mp5"],
 ];
 
 mkdirSync("public/models/actions", { recursive: true });
@@ -36,7 +49,7 @@ for (const [id, model, ...sequences] of NPCS) {
     "node",
     [
       "scripts/goldsrc-anim-to-glb.mjs",
-      `${common}/Half-Life/valve/models/${model}.mdl`,
+      `${common}/Half-Life/${model.includes("/") ? model.replace("/", "/models/") : `valve/models/${model}`}.mdl`,
       `public/models/actions/${id}.glb`,
     ],
     {
