@@ -53,7 +53,7 @@ export function InspectViewer({
           driver={cs2 ? `/models/cs2/${weapon}.glb` : file(weapon)}
           followers={arms}
           clip="inspect"
-          material={material}
+          material={cs2 ? "legacy" : material}
           skin={skin}
           wear={wear}
           play={play}

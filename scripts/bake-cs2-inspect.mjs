@@ -74,8 +74,16 @@ function colorTexture(path, max) {
   return null;
 }
 
-async function read(path, max) {
+// `legacy`: la malla de CS:GO que el juego conserva para las pinturas antiguas (grupo 2), con sus mismas coordenadas
+async function read(path, max, legacy) {
   const resource = readResource(vpk.read(path));
+  const kv = resource.kv.bind(resource);
+  if (legacy)
+    resource.kv = (type) => {
+      const data = kv(type);
+      if (type === "DATA") kvObj(data).m_nDefaultMeshGroupMask = 2;
+      return data;
+    };
   const { skeleton, names } = modelSkeleton(kvObj(resource.kv("DATA")));
   const meshes = await modelMeshes(
     resource,
@@ -88,11 +96,17 @@ async function read(path, max) {
     // Huecos para pegatinas y materiales de herramienta: no se ven en el juego
     if (/sticker|decal|tools\//i.test(material)) continue;
     const image = colorTexture(material, max);
+    const own = material
+      .split("/")
+      .pop()
+      .replace(/\.vmat(_c)?$/, "");
     const group = {
-      name: material
-        .split("/")
-        .pop()
-        .replace(/\.vmat(_c)?$/, ""),
+      // De la malla antigua, la web pinta «legacy»; miras, lentes y balas quedan como «legacy_extra»
+      name: !legacy
+        ? own
+        : /scope|lens|bullet|^weapon_/.test(own)
+          ? "legacy_extra"
+          : "legacy",
       pos: [],
       nrm: [],
       uv: Array.from(mesh.uv),
@@ -214,6 +228,8 @@ for (const [weapon, [model, anims]] of Object.entries(WEAPONS)) {
     continue;
   }
   const gun = await read(path, 1024);
+  const old = await read(path, 512, true);
+  gun.groups.push(...old.groups);
   // Como en el juego, el hueso raíz del arma se funde con «wpn»: va sin desplazamiento propio (su inversa de reposo
   // ya lo descuenta de la malla)
   const base = arms.bones.length;

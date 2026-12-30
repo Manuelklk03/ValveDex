@@ -219,6 +219,17 @@ function Scene({
     if (shiny === driver) polish(copy, studio);
   }, [copy, studio, shiny, driver]);
   useWeaponPaint(copy, material, skin, wear);
+  // Counter-Strike 2 trae dos mallas: la nueva de serie y la antigua, que es la que llevan estas pinturas
+  useEffect(() => {
+    const meshes: Mesh[] = [];
+    copy.traverse((node) => {
+      if (node instanceof Mesh) meshes.push(node);
+    });
+    const old = (mesh: Mesh) =>
+      (mesh.material as MeshStandardMaterial).name.startsWith("legacy");
+    if (meshes.some(old))
+      meshes.forEach((mesh) => (mesh.visible = old(mesh) === Boolean(skin)));
+  }, [copy, skin]);
   const mixer = useMemo(() => new AnimationMixer(copy), [copy]);
   const played = useRef<string>(null);
   const placed = useMemo(
