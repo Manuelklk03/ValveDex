@@ -65,6 +65,10 @@ export default async function LevelPage({
     { id: "weapons", title: "Armas que se encuentran", entries: weapons },
     { id: "enemies", title: "Enemigos que aparecen", entries: enemies },
   ].filter((group) => group.entries.length > 0);
+  // Sin ficha escrita, el resumen dice al menos quién y qué coloca el mapa
+  const placed = level.fromGameFiles
+    ? [...characters, ...enemies, ...weapons].map((entry) => t(entry.name))
+    : [];
 
   const game = getGameById(chapter.appearances[0]?.gameId ?? "");
   const universe = game ? getUniverseById(game.universeId) : undefined;
@@ -100,11 +104,14 @@ export default async function LevelPage({
           detail?.summary
             ? t(detail.summary)
             : t(
-                "Nivel {n} de {total} del capítulo «{chapter}». Todavía no tiene ficha detallada.",
+                placed.length > 0
+                  ? "Nivel {n} de {total} del capítulo «{chapter}». Según el archivo del mapa, aquí aparecen: {names}."
+                  : "Nivel {n} de {total} del capítulo «{chapter}». Todavía no tiene ficha detallada.",
                 {
                   n: level.order,
                   total: level.total,
                   chapter: t(chapter.name),
+                  names: placed.join(", "),
                 },
               )
         }

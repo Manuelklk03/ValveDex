@@ -71,7 +71,7 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 ## Al final
 
 - [ ] Subdominio valvedex.manuelcasinos.es: añadido en Vercel (proyecto valve-dex); faltan las entradas TXT y CNAME en OVH.
-- [ ] Niveles de cada capítulo (Half-Life 2, etc.): texto y fotos en cada página de nivel. Fotos: abrir cada juego, falta el permiso.
+- [ ] Niveles de cada capítulo (Half-Life 2, etc.): texto y fotos en cada página de nivel. Hecho el resumen con lo que coloca cada mapa; faltan las fotos (abrir cada juego, falta el permiso) y el texto de lo que se hace en cada nivel (pide fuentes).
 - [x] Cámaras de Portal y Portal 2: número de cámara y elementos leídos de los mapas del juego.
 - [ ] Cámaras de Portal y Portal 2: fotos (abrir los juegos, falta el permiso) y nombres en Portal 2.
 - [x] Móvil: cabeceras de apartado, mapas y filtros de Explorar.

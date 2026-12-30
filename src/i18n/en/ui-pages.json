@@ -219,5 +219,6 @@
   "Motor {name}": "{name} engine",
   "Historia de Valve ({year})": "Valve history ({year})",
   "Historia de Steam ({year})": "Steam history ({year})",
-  "Portada en la lista de universos": "Cover in the universe list"
+  "Portada en la lista de universos": "Cover in the universe list",
+  "Nivel {n} de {total} del capítulo «{chapter}». Según el archivo del mapa, aquí aparecen: {names}.": "Level {n} of {total} in the chapter “{chapter}”. According to the map file, it features: {names}."
 }
