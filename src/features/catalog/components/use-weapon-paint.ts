@@ -61,7 +61,8 @@ export function useWeaponPaint(
   const original = useRef(new Map<MeshStandardMaterial, Texture | null>());
 
   useEffect(() => {
-    const made: Texture[] = [];
+    const made: [MeshStandardMaterial, Texture][] = [];
+    const stocks = original.current;
     model.traverse((node) => {
       if (!(node instanceof Mesh)) return;
       const target = node.material as MeshStandardMaterial;
@@ -72,11 +73,16 @@ export function useWeaponPaint(
       let map = stock;
       if (skin && amount && stock) {
         map = worn(paint, stock, mask, amount);
-        made.push(map);
+        made.push([target, map]);
       } else if (skin) map = paint;
       target.map = map;
       target.needsUpdate = true;
     });
-    return () => made.forEach((texture) => texture.dispose());
+    return () =>
+      made.forEach(([target, texture]) => {
+        // Antes de liberarla, el material vuelve a la de serie
+        target.map = stocks.get(target) ?? null;
+        texture.dispose();
+      });
   }, [model, material, skin, paint, mask, amount]);
 }

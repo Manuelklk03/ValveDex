@@ -2300,8 +2300,7 @@
     grid-column: 1;
   }
 
-  .game-dossier--stage:has(.game-dossier__aside fieldset)
-    .game-dossier__aside {
+  .game-dossier--stage:has(.game-dossier__aside fieldset) .game-dossier__aside {
     position: relative;
     grid-column: 2;
     grid-row: 1 / span 8;
