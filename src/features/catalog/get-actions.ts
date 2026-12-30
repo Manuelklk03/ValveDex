@@ -1,5 +1,14 @@
+import { goldsrcActions } from "@/data/goldsrc-actions";
 import { npcActions } from "@/data/npc-actions";
 import { tf2Actions } from "@/data/tf2-actions";
+
+// Juegos de Half-Life que usan los modelos originales
+const goldsrcGames = new Set([
+  "half-life",
+  "half-life-opposing-force",
+  "half-life-blue-shift",
+  "half-life-decay",
+]);
 
 // Las animaciones que tiene una ficha vista desde un juego, si las tiene
 export function getActions(entryId: string, gameId: string) {
@@ -8,6 +17,10 @@ export function getActions(entryId: string, gameId: string) {
     const model = entryId.slice(3).replace("demoman", "demo");
     const found = tf2Actions.find(([id]) => id === model);
     return found && { file: `tf2-${model}`, armed: found[1], clips: found[2] };
+  }
+  if (goldsrcGames.has(gameId)) {
+    const found = goldsrcActions.find(([id]) => id === entryId);
+    if (found) return { file: entryId, armed: false, clips: found[1] };
   }
   // Las secuelas reutilizan las de su primer juego
   const found = npcActions.find(

@@ -3,7 +3,8 @@
 import { OrbitControls } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo } from "react";
-import { AnimationMixer, Box3, SkinnedMesh, Sphere } from "three";
+import { AnimationMixer, Box3, Mesh, SkinnedMesh, Sphere } from "three";
+import { morphBox, morphClips } from "@/features/catalog/morph-clips";
 import { Follower, useCopy } from "./inspect-canvas";
 
 type ActionCanvasProps = {
@@ -14,7 +15,11 @@ type ActionCanvasProps = {
 };
 
 function Actor({ model, weapon, clip }: ActionCanvasProps) {
-  const { copy, animations } = useCopy(model);
+  const { copy, animations: skeletal } = useCopy(model);
+  const animations = useMemo(
+    () => (skeletal.length ? skeletal : morphClips(copy)),
+    [copy, skeletal],
+  );
   const mixer = useMemo(() => new AnimationMixer(copy), [copy]);
   // Encuadre que sirve para todas las animaciones, con los huesos puestos: una Witch sentada se levanta al correr
   const placed = useMemo(() => {
@@ -27,7 +32,12 @@ function Actor({ model, weapon, clip }: ActionCanvasProps) {
         pose.setTime(animation.duration * moment);
         copy.updateMatrixWorld(true);
         copy.traverse((node) => {
-          if (!(node instanceof SkinnedMesh)) return;
+          if (!(node instanceof Mesh)) return;
+          // Con huesos se mide la pose actual; con morfado (GoldSrc), todas las horneadas
+          if (!(node instanceof SkinnedMesh))
+            return void box.union(
+              morphBox(node).applyMatrix4(node.matrixWorld),
+            );
           node.computeBoundingBox();
           box.union(node.boundingBox!.clone().applyMatrix4(node.matrixWorld));
         });

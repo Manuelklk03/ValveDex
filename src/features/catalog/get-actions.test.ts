@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { goldsrcActions } from "@/data/goldsrc-actions";
 import { npcActions } from "@/data/npc-actions";
 import { tf2Actions } from "@/data/tf2-actions";
 import { entries } from "@/data/entries";
@@ -10,6 +11,7 @@ describe("actions", () => {
     const sets = [
       ...tf2Actions.map(([model, armed]) => [`tf2-${model}`, armed] as const),
       ...npcActions.map(([id, , armed]) => [id, armed] as const),
+      ...goldsrcActions.map(([id]) => [id, false] as const),
     ];
     for (const [file, armed] of sets) {
       expect(existsSync(`public/models/actions/${file}.glb`), file).toBe(true);
@@ -31,5 +33,12 @@ describe("actions", () => {
       getActions("hl2-antlion", "half-life-2-episode-two")?.clips,
     ).toContain("run");
     expect(getActions("hl2-antlion", "portal")).toBeUndefined();
+    expect(getActions("zombie", "half-life")?.file).toBe("zombie");
+    expect(getActions("zombie", "half-life-2")).toBeUndefined();
+    for (const [id] of goldsrcActions)
+      expect(
+        entries.find((e) => e.id === id)?.appearances.map((a) => a.gameId),
+        id,
+      ).toContain("half-life");
   });
 });
