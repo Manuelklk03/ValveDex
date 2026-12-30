@@ -56,8 +56,12 @@ export type UnusualKind = keyof typeof EFFECTS;
 // Punto a la fracción `s` de la línea que une los anclajes del arma
 function along(points: Vector3[], s: number, out: Vector3) {
   const at = s * (points.length - 1);
-  const from = Math.min(points.length - 2, Math.floor(at));
-  return out.lerpVectors(points[from], points[from + 1], at - from);
+  const from = Math.max(0, Math.min(points.length - 2, Math.floor(at)));
+  return out.lerpVectors(
+    points[from],
+    points[from + 1] ?? points[from],
+    at - from,
+  );
 }
 
 // Posición, tamaño, giro y opacidad de la partícula `i` en el segundo `time`. En las armas, `points` son los puntos
