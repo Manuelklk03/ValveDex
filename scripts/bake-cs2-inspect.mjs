@@ -4,7 +4,7 @@
 // Uso: node scripts/bake-cs2-inspect.mjs "<carpeta game de CS2>" [arma]
 import { mkdirSync, writeFileSync } from "node:fs";
 import { Matrix4, Quaternion, Vector3 } from "three";
-import { openVpk } from "./lib/vpk.mjs";
+import { openSource2, ROTATION, xyzw } from "./lib/source2.mjs";
 import { writeGlb } from "./lib/glb.mjs";
 
 const [game, only] = process.argv.slice(2);
@@ -14,16 +14,10 @@ if (!game)
   );
 
 const entry = import.meta.resolve("@gmvjs/source2");
-const load = (name) => import(new URL(`./${name}.js`, entry).href);
-const { readResource, kvObj, kvArr, kvStr, kvNum } = await load("resource");
-const { modelMeshes } = await load("mesh");
-const { decodeVtex } = await load("texture");
-const { modelSkeleton, nmSkeletonBones, readNmClip } = await load("anim");
-
-const vpk = openVpk(`${game}/csgo/pak01_dir.vpk`);
-const files = [...vpk.files.keys()];
-const compiled = (path) =>
-  vpk.read(path.endsWith("_c") ? path : `${path}_c`) ?? vpk.read(path);
+const { kvObj, kvArr, kvStr, kvNum } = await import(
+  new URL("./resource.js", entry).href
+);
+const { files, read, clip } = openSource2(game);
 
 // Arma de la web → [carpeta del modelo, carpeta de sus animaciones]
 const WEAPONS = {
@@ -60,116 +54,6 @@ const WEAPONS = {
   usp_silencer: ["usp_silencer", "pistol/pistol_hkp2000"],
   xm1014: ["xm1014", "rifle/rifle_xm1014"],
 };
-
-const COLOR = /^g_t(Color|Color1|Layer1Color|ColorA)$/;
-function colorTexture(path, max) {
-  const vmat = compiled(path);
-  if (!vmat) return null;
-  const params = kvObj(readResource(vmat).kv("DATA"))?.m_textureParams;
-  for (const param of kvArr(params)) {
-    const item = kvObj(param);
-    if (!COLOR.test(kvStr(item?.m_name))) continue;
-    const vtex = compiled(kvStr(item?.m_pValue));
-    if (vtex) return decodeVtex(vtex, max);
-  }
-  return null;
-}
-
-// `legacy`: la malla de CS:GO que el juego conserva para las pinturas antiguas (grupo 2), con sus mismas coordenadas
-async function read(path, max, legacy) {
-  const resource = readResource(vpk.read(path));
-  const kv = resource.kv.bind(resource);
-  if (legacy)
-    resource.kv = (type) => {
-      const data = kv(type);
-      if (type === "DATA") kvObj(data).m_nDefaultMeshGroupMask = 2;
-      return data;
-    };
-  // Las piezas sueltas (StatTrak, etiqueta) no traen esqueleto
-  const { skeleton, names } = modelSkeleton(kvObj(resource.kv("DATA"))) ?? {
-    skeleton: { nodes: [], rest: [] },
-    names: [],
-  };
-  const meshes = await modelMeshes(
-    resource,
-    path,
-    async (p) => compiled(p) ?? null,
-  );
-  const groups = [];
-  for (const mesh of meshes) {
-    const material = mesh.material ?? "";
-    // Huecos para pegatinas y materiales de herramienta: no se ven en el juego
-    if (/sticker|decal|tools\//i.test(material)) continue;
-    const image = colorTexture(material, max);
-    const own = material
-      .split("/")
-      .pop()
-      .replace(/\.vmat(_c)?$/, "");
-    const group = {
-      // De la malla antigua, la web pinta «legacy»; miras, lentes y balas quedan como «legacy_extra»
-      name: !legacy
-        ? own
-        : /scope|lens|bullet|^weapon_/.test(own)
-          ? "legacy_extra"
-          : "legacy",
-      pos: [],
-      nrm: [],
-      uv: Array.from(mesh.uv),
-      idx: [],
-      joints: Array.from(mesh.bone),
-      weights: Array.from(mesh.weight),
-    };
-    // Source 2 (x, y, z) a glTF (x, z, -y)
-    for (let v = 0; v < mesh.vertexCount; v++) {
-      const [x, y, z] = mesh.pos.subarray(v * 3, v * 3 + 3);
-      group.pos.push(x, z, -y);
-      const [nx, ny, nz] = mesh.nor.subarray(v * 3, v * 3 + 3);
-      group.nrm.push(nx, nz, -ny);
-    }
-    // El giro de ejes no refleja la malla y Source 2 ya da las caras hacia fuera: el orden se conserva
-    for (const index of mesh.indices) group.idx.push(index);
-    if (image?.rgba) {
-      for (let a = 3; a < image.rgba.length; a += 4) image.rgba[a] = 255;
-      Object.assign(group, {
-        rgba: image.rgba,
-        width: image.width,
-        height: image.height,
-      });
-    }
-    groups.push(group);
-  }
-  // El esqueleto como lo quiere el .glb: reposo local y la inversa del reposo con la malla ya girada
-  const bones = names.map((name, i) => {
-    const node = skeleton.nodes[i];
-    const rest = skeleton.rest[i];
-    const m = node.offset;
-    return {
-      name,
-      parent: node.parent,
-      pos: [...rest.t],
-      quat: xyzw(rest.q),
-      inverseBind: [
-        m[0],
-        m[1],
-        m[2],
-        0,
-        m[8],
-        m[9],
-        m[10],
-        0,
-        -m[4],
-        -m[5],
-        -m[6],
-        0,
-        m[12],
-        m[13],
-        m[14],
-        1,
-      ],
-    };
-  });
-  return { groups, bones, skeleton, resource };
-}
 
 // Dónde pone el juego el StatTrak, la etiqueta y el llavero: anclajes del modelo, colgados de uno de sus huesos.
 // Salen en las coordenadas del .glb y en columnas, como las lee Three.js; `*_legacy` son los de la malla antigua
@@ -236,12 +120,7 @@ function mounts({ resource, bones, skeleton }) {
 }
 
 const points = {};
-// gmvjs guarda los giros como (w, x, y, z); glTF, como (x, y, z, w)
-function xyzw([w, x, y, z]) {
-  return [x, y, z, w];
-}
 
-const ROTATION = [-Math.SQRT1_2, 0, 0, Math.SQRT1_2];
 mkdirSync("public/models/cs2", { recursive: true });
 const arms = await read("weapons/models/shared/arms/weapon_arms.vmdl_c", 512);
 const out = await writeGlb(
@@ -255,29 +134,6 @@ console.log("brazos", out.kilobytes, "KB");
 
 const boneIndex = new Map(arms.bones.map((b, i) => [b.name, i]));
 const hand = boneIndex.get("wpn");
-
-// Un clip del juego para los huesos de los brazos; los del arma se quedan en reposo
-function clip(name, path, bones) {
-  const data = readNmClip(vpk.read(path));
-  const motion = data.motion(
-    nmSkeletonBones(compiled(data.skeleton)),
-    boneIndex,
-    name,
-  );
-  const frames = Array.from({ length: motion.frames }, (_, f) => f);
-  return {
-    name,
-    times: frames.map((f) => f / motion.tps),
-    pos: bones.map((bone, i) => {
-      const keys = motion.chan.get(i)?.pos;
-      return frames.flatMap((f) => keys?.[f]?.[1] ?? bone.pos);
-    }),
-    quat: bones.map((bone, i) => {
-      const keys = motion.chan.get(i)?.rot;
-      return frames.flatMap((f) => (keys ? xyzw(keys[f][1]) : bone.quat));
-    }),
-  };
-}
 
 for (const [weapon, [model, anims]] of Object.entries(WEAPONS)) {
   if (only && weapon !== only) continue;
@@ -300,7 +156,7 @@ for (const [weapon, [model, anims]] of Object.entries(WEAPONS)) {
   }
   const gun = await read(path, 1024);
   points[weapon] = mounts(gun);
-  const old = await read(path, 512, true);
+  const old = await read(path, 512, 2);
   gun.groups.push(...old.groups);
   // Como en el juego, el hueso raíz del arma se funde con «wpn»: va sin desplazamiento propio (su inversa de reposo
   // ya lo descuenta de la malla)
@@ -323,7 +179,10 @@ for (const [weapon, [model, anims]] of Object.entries(WEAPONS)) {
     {
       rotation: ROTATION,
       bones,
-      clips: [clip("inspect", inspect, bones), clip("idle", idle, bones)],
+      clips: [
+        clip("inspect", inspect, bones, boneIndex),
+        clip("idle", idle, bones, boneIndex),
+      ],
     },
   );
   console.log(

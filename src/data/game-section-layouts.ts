@@ -172,7 +172,9 @@ export const gameSectionLayouts: Record<string, SectionLayoutItem[]> = {
   "counter-strike-global-offensive": counterStrike("Unidades", false).flatMap(
     (item) => (item.id === "weapons" ? [item, { id: "gloves" }] : [item]),
   ),
-  "counter-strike-2": counterStrike("Operadores", false),
+  "counter-strike-2": counterStrike("Operadores", false).flatMap((item) =>
+    item.id === "weapons" ? [item, { id: "gloves" }] : [item],
+  ),
   "counter-strike-condition-zero": counterStrike("Unidades", true),
   "counter-strike-condition-zero-deleted-scenes": deletedScenes,
 };

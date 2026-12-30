@@ -299,7 +299,7 @@ function Scene({
                   skin={
                     url === warpaint?.model
                       ? warpaint.skin
-                      : url.includes("/glove-")
+                      : url.includes("/glove-") // de CS:GO y de CS2
                         ? gloveSkin
                         : undefined
                   }

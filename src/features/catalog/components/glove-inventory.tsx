@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
 import {
+  cs2Sleeves,
   csGloves,
   csPaintOnlyGloves,
   csSleeves,
@@ -36,20 +37,30 @@ const weapons: [model: string, label: string][] = [
   ["knife_tactical", "Cuchillo de cazador"],
 ];
 
+// En CS2 se puede mirar además solo las manos, con la animación que el juego usa para los guantes. Sus cuchillos aún
+// no están exportados
+const cs2Weapons: typeof weapons = [
+  ["gloves-only", "Solo los guantes"],
+  ...weapons.filter(([model]) => !model.startsWith("knife_")),
+];
+
 const file = (path: string) => `/models/inspect/${path}.glb`;
 
 // Como el inventario del juego: los guantes en una rejilla y el elegido, inspeccionándose al lado
-export function GloveInventory() {
+export function GloveInventory({ cs2 = false }: { cs2?: boolean }) {
   const t = useT();
   const locale = useLocale();
   const [glove, setGlove] = useState(csGloves[0][0]);
   const [paint, setPaint] = useState<string>();
   const [team, setTeam] = useState<ArmsTeam>("t");
   const [sleeve, setSleeve] = useState(0);
-  const [weapon, setWeapon] = useState(weapons[0][0]);
+  // Cada juego, sus modelos, sus brazos y sus armas
+  const sleeves = cs2 ? cs2Sleeves : csSleeves;
+  const choices = cs2 ? cs2Weapons : weapons;
+  const [weapon, setWeapon] = useState(choices[0][0]);
   const [play, setPlay] = useState(0);
   // Los cuchillos no tienen skins que pintar
-  const material = csModels[weapon]?.[0];
+  const material = cs2 ? "legacy" : csModels[weapon]?.[0];
   const label = csGloves.find(([value]) => value === glove)?.[1] ?? "";
 
   const paints = csGlovePaints.filter(([, model]) => model === glove);
@@ -96,11 +107,18 @@ export function GloveInventory() {
           aria-label={`${t("Inspección en primera persona de")} ${t(label)}`}
         >
           <InspectCanvas
-            driver={file(weapon)}
-            followers={[
-              file(`arms/${csSleeves[team][sleeve][0]}`),
-              file(`arms/${glove}`),
-            ]}
+            driver={cs2 ? `/models/cs2/${weapon}.glb` : file(weapon)}
+            followers={
+              cs2
+                ? [
+                    `/models/cs2/sleeves/${sleeves[team][sleeve][0]}.glb`,
+                    `/models/cs2/gloves/${glove}.glb`,
+                  ]
+                : [
+                    file(`arms/${sleeves[team][sleeve][0]}`),
+                    file(`arms/${glove}`),
+                  ]
+            }
             clip="inspect"
             material={material}
             play={play}
@@ -126,7 +144,7 @@ export function GloveInventory() {
                   <Image
                     src={
                       option
-                        ? `/images/gloves/paints/${option[0]}.webp`
+                        ? `/images/gloves/${cs2 ? "cs2" : "paints"}/${option[0]}.webp`
                         : `/images/gloves/models/${glove}.webp`
                     }
                     alt=""
@@ -146,7 +164,11 @@ export function GloveInventory() {
             {t("Bando")}
             <select
               value={team}
-              onChange={(event) => setTeam(event.target.value as ArmsTeam)}
+              onChange={(event) => {
+                setTeam(event.target.value as ArmsTeam);
+                // Cada bando tiene sus mangas: se vuelve a la primera
+                setSleeve(0);
+              }}
             >
               <option value="t">{t("Terroristas")}</option>
               <option value="ct">{t("Antiterroristas")}</option>
@@ -158,7 +180,7 @@ export function GloveInventory() {
               value={sleeve}
               onChange={(event) => setSleeve(Number(event.target.value))}
             >
-              {csSleeves[team].map(([value, name], index) => (
+              {sleeves[team].map(([value, name], index) => (
                 <option key={value} value={index}>
                   {t(name)}
                 </option>
@@ -171,7 +193,7 @@ export function GloveInventory() {
               value={weapon}
               onChange={(event) => setWeapon(event.target.value)}
             >
-              {weapons.map(([value, name]) => (
+              {choices.map(([value, name]) => (
                 <option key={value} value={value}>
                   {t(name)}
                 </option>

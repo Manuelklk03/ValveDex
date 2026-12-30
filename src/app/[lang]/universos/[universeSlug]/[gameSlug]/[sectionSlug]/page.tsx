@@ -516,7 +516,7 @@ export default async function SectionPage({
             </p>
           ) : section.id === "gloves" ? (
             // Los guantes no son una lista de fichas: el apartado es el inventario donde se prueban
-            <GloveInventory />
+            <GloveInventory cs2={game.id === "counter-strike-2"} />
           ) : section.id === "cosmetics" ? (
             <CosmeticsInventory />
           ) : section.id === "taunts" ? (

@@ -24,6 +24,23 @@ export const csSleeves: Record<ArmsTeam, [file: string, label: string][]> = {
   ],
 };
 
+// Counter-Strike 2: las mangas salen del agente de cada facción (public/models/cs2/sleeves)
+export const cs2Sleeves: Record<ArmsTeam, [file: string, label: string][]> = {
+  t: [
+    ["phoenix", "Phoenix"],
+    ["balkan", "Balkan"],
+    ["professional", "Profesional"],
+  ],
+  ct: [
+    ["sas", "SAS"],
+    ["st6", "ST6"],
+    ["swat", "SWAT"],
+    ["fbi", "FBI"],
+    ["gendarmerie", "Gendarmería"],
+    ["diver", "Buzos"],
+  ],
+};
+
 // Los guantes que trae cada bando de serie
 export const csDefaultGloves: Record<ArmsTeam, string> = {
   t: "glove-fingerless",
