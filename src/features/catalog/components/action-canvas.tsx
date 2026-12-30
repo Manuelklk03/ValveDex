@@ -16,19 +16,23 @@ type ActionCanvasProps = {
 function Actor({ model, weapon, clip }: ActionCanvasProps) {
   const { copy, animations } = useCopy(model);
   const mixer = useMemo(() => new AnimationMixer(copy), [copy]);
-  // Encuadre con la pose de reposo, medida con los huesos puestos
+  // Encuadre que sirve para todas las animaciones, con los huesos puestos: una Witch sentada se levanta al correr
   const placed = useMemo(() => {
-    const idle = animations.find((found) => found.name === "idle");
-    const pose = new AnimationMixer(copy);
-    if (idle) pose.clipAction(idle).play();
-    pose.update(0);
-    copy.updateMatrixWorld(true);
     const box = new Box3();
-    copy.traverse((node) => {
-      if (!(node instanceof SkinnedMesh)) return;
-      node.computeBoundingBox();
-      box.union(node.boundingBox!.clone().applyMatrix4(node.matrixWorld));
-    });
+    const pose = new AnimationMixer(copy);
+    for (const animation of animations) {
+      pose.stopAllAction();
+      pose.clipAction(animation).play();
+      pose.setTime(animation.duration / 3);
+      copy.updateMatrixWorld(true);
+      copy.traverse((node) => {
+        if (!(node instanceof SkinnedMesh)) return;
+        node.computeBoundingBox();
+        box.union(node.boundingBox!.clone().applyMatrix4(node.matrixWorld));
+      });
+    }
+    pose.stopAllAction();
+    pose.uncacheRoot(copy);
     const sphere = box.getBoundingSphere(new Sphere());
     const scale = 1 / (sphere.radius || 1);
     return { scale, position: sphere.center.multiplyScalar(-scale) };

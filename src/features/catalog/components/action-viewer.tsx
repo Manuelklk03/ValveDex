@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { tf2Actions } from "@/data/tf2-actions";
 import { useT } from "@/lib/i18n/client";
 import styles from "./action-viewer.module.css";
 
@@ -15,13 +14,18 @@ const LABELS: Record<string, string> = {
   attack: "Atacar",
 };
 
+type ActionViewerProps = {
+  // Archivo en public/models/actions, sin extensión
+  file: string;
+  armed: boolean;
+  clips: string[];
+  name: string;
+};
+
 // El personaje con sus animaciones del juego: reposo, correr, atacar y sus burlas
-export function ActionViewer({ model, name }: { model: string; name: string }) {
+export function ActionViewer({ file, armed, clips, name }: ActionViewerProps) {
   const t = useT();
   const [clip, setClip] = useState<string>();
-  const found = tf2Actions.find(([id]) => id === model);
-  if (!found) return null;
-  const [, armed, clips] = found;
   const label = (id: string) =>
     LABELS[id] ? t(LABELS[id]) : `${t("Burla")} ${id.slice(5)}`;
 
@@ -34,10 +38,10 @@ export function ActionViewer({ model, name }: { model: string; name: string }) {
           aria-label={`${name}: ${label(clip)}`}
         >
           <ActionCanvas
-            model={`/models/actions/tf2-${model}.glb`}
+            model={`/models/actions/${file}.glb`}
             weapon={
               armed && !clip.startsWith("taunt")
-                ? `/models/actions/tf2-${model}-weapon.glb`
+                ? `/models/actions/${file}-weapon.glb`
                 : undefined
             }
             clip={clip}

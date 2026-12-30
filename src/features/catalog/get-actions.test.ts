@@ -1,0 +1,35 @@
+import { existsSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { npcActions } from "@/data/npc-actions";
+import { tf2Actions } from "@/data/tf2-actions";
+import { entries } from "@/data/entries";
+import { getActions } from "./get-actions";
+
+describe("actions", () => {
+  it("has a model, a weapon when armed and an existing entry for each set", () => {
+    const sets = [
+      ...tf2Actions.map(([model, armed]) => [`tf2-${model}`, armed] as const),
+      ...npcActions.map(([id, , armed]) => [id, armed] as const),
+    ];
+    for (const [file, armed] of sets) {
+      expect(existsSync(`public/models/actions/${file}.glb`), file).toBe(true);
+      if (armed)
+        expect(existsSync(`public/models/actions/${file}-weapon.glb`)).toBe(
+          true,
+        );
+    }
+    for (const [id, game] of npcActions)
+      expect(
+        entries.find((e) => e.id === id)?.appearances.map((a) => a.gameId),
+        id,
+      ).toContain(game);
+  });
+
+  it("finds the actions of a mercenary and of an enemy in its sequels", () => {
+    expect(getActions("tf-demoman", "team-fortress-2")?.file).toBe("tf2-demo");
+    expect(
+      getActions("hl2-antlion", "half-life-2-episode-two")?.clips,
+    ).toContain("run");
+    expect(getActions("hl2-antlion", "portal")).toBeUndefined();
+  });
+});
