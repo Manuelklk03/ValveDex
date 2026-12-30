@@ -230,7 +230,7 @@ function Scene({
       }
     };
     // Cambiar de brazos o de skin no repite la animación; pulsar el botón, sí
-    const key = `${clip}-${play}`;
+    const key = `${driver}-${clip}-${play}`;
     if (played.current !== key) {
       played.current = key;
       mixer.stopAllAction();
@@ -238,7 +238,7 @@ function Scene({
     }
     mixer.addEventListener("finished", rest);
     return () => mixer.removeEventListener("finished", rest);
-  }, [mixer, animations, clip, play]);
+  }, [mixer, animations, clip, play, driver]);
 
   useFrame((_, delta) => mixer.update(delta));
 

@@ -16,7 +16,8 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 
 - [x] Guantes de CS:GO: 74 pinturas puestas en las manos (compuestas desde las máscaras del juego; las 95 definiciones incluyen variantes sin icono ni objeto). Faltan las 5 de Broken Fang y Doppler sin definición.
 - [ ] Guantes de CS2: sección propia, con sus brazos y operadores.
-- [ ] Animación de inspección de guantes del juego (CS:GO y CS2) y de cuchillo; cuchillos con skins.
+- [x] Inspección con cuchillo en el inventario de guantes (ocho cuchillos).
+- [ ] Cuchillos con skins; animación propia de guantes de CS2.
 - [x] Desgaste de skins de CS:GO y CS2.
 - [ ] Desgaste de war paints de TF2.
 - [ ] Condition Zero y Deleted Scenes: rehacer por dentro (armas mal puestas, facciones, enemigos, fotos, modelos HD de Condition Zero).

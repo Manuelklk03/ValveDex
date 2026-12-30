@@ -25,6 +25,15 @@ const weapons: [model: string, label: string][] = [
   ["deagle", "Desert Eagle"],
   ["glock", "Glock-18"],
   ["usp_silencer", "USP-S"],
+  // Con los cuchillos se ven las manos casi enteras
+  ["knife_default_t", "Cuchillo de serie"],
+  ["knife_karam", "Karambit"],
+  ["knife_bayonet", "Bayoneta"],
+  ["knife_m9_bay", "Bayoneta M9"],
+  ["knife_butterfly", "Cuchillo mariposa"],
+  ["knife_flip", "Cuchillo plegable"],
+  ["knife_gut", "Cuchillo destripador"],
+  ["knife_tactical", "Cuchillo de cazador"],
 ];
 
 const file = (path: string) => `/models/inspect/${path}.glb`;
@@ -39,7 +48,8 @@ export function GloveInventory() {
   const [sleeve, setSleeve] = useState(0);
   const [weapon, setWeapon] = useState(weapons[0][0]);
   const [play, setPlay] = useState(0);
-  const [material] = csModels[weapon];
+  // Los cuchillos no tienen skins que pintar
+  const material = csModels[weapon]?.[0];
   const label = csGloves.find(([value]) => value === glove)?.[1] ?? "";
 
   const paints = csGlovePaints.filter(([, model]) => model === glove);
@@ -163,7 +173,7 @@ export function GloveInventory() {
             >
               {weapons.map(([value, name]) => (
                 <option key={value} value={value}>
-                  {name}
+                  {t(name)}
                 </option>
               ))}
             </select>
