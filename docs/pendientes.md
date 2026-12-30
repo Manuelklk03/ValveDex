@@ -11,8 +11,8 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [ ] Todas las fichas con modelo o imagen principal; sin imagen quedan 72 pares.
 - [ ] Fotos para modos, mapas y secciones sin imagen (ningún modo de Team Fortress Classic tiene), con licencia anotada, y assets propios con Codex.
 - [x] Mercenarios de TF2: reposo, correr, atacar y burlas, en la ficha («En acción»).
-- [x] Correr y atacar: infectados de Left 4 Dead y enemigos de Half-Life 2.
-- [ ] Animaciones del resto de personajes (Half-Life 1, Portal, Counter-Strike, aliados).
+- [x] Correr y atacar: infectados y supervivientes de Left 4 Dead y 2, y enemigos y aliados de Half-Life 2.
+- [ ] Animaciones del resto de personajes (Half-Life 1 y sus expansiones, Portal, Counter-Strike).
 
 ## Counter-Strike
 

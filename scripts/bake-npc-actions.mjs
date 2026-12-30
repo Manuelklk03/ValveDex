@@ -1,4 +1,4 @@
-﻿// Animaciones de reposo, carrera y ataque de infectados de Left 4 Dead y enemigos de Half-Life 2, en
+// Animaciones de reposo, carrera y ataque de personajes de Left 4 Dead y Half-Life 2, en
 // public/models/actions. Genera src/data/npc-actions.ts. Uso: node scripts/bake-npc-actions.mjs "<steamapps/common>"
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -11,6 +11,7 @@ if (!common)
 const GAMES = {
   l4d: ["Left 4 Dead", "left-4-dead"],
   hl2: ["Half-Life 2", "half-life-2"],
+  l4d2: ["Left 4 Dead 2", "left-4-dead-2"],
 };
 
 // [ficha, juego, modelo, secuencias «reposo|carrera|ataque», arma, grupos de cuerpo]
@@ -86,6 +87,93 @@ const NPCS = [
     "vortigaunt",
     "Idle01|Run_all@auto|MeleeHigh1",
   ],
+  // Aliados: andan armados solo quienes llevan arma en el juego
+  [
+    "hl2-barney-calhoun",
+    "hl2",
+    "barney",
+    "idle_subtle|run_all@auto|shoot_smg1",
+    "weapons/w_smg1",
+  ],
+  ["alyx-vance", "hl2", "alyx", "idle_subtle|run_all@auto"],
+  ["hl2-eli-vance", "hl2", "eli", "idle_subtle|run_all@auto"],
+  ["hl2-isaac-kleiner", "hl2", "kleiner", "idle_subtle|run_all@auto"],
+  ["wallace-breen", "hl2", "breen", "idle_subtle|run_all@auto"],
+  ["judith-mossman", "hl2", "mossman", "idle_subtle|run_all@auto"],
+  [
+    "father-grigori",
+    "hl2",
+    "monk",
+    "idle_subtle|run_all@auto|shoot_shotgun",
+    "weapons/w_annabelle",
+  ],
+  ["d0g", "hl2", "dog", "idle01|run_all@auto"],
+  // Especiales que faltaban
+  [
+    "l4d-charger",
+    "l4d2",
+    "infected/charger",
+    "Idle_Upper_KNIFE|Charger_Run@auto|Idle_Upper_KNIFE^Melee_01",
+  ],
+  ["l4d2-jockey", "l4d2", "infected/jockey", "Standing_Idle|Run@auto"],
+  ["l4d2-spitter", "l4d2", "infected/spitter", "Standing_Idle|Run@auto"],
+  // Supervivientes: reposo y carrera con su fusil
+  [
+    "l4d-bill",
+    "l4d",
+    "survivors/survivor_namvet",
+    "Idle_Standing_Rifle|Run_Rifle@auto",
+    "w_models/weapons/w_rifle_m16a2",
+  ],
+  [
+    "l4d-zoey",
+    "l4d",
+    "survivors/survivor_teenangst",
+    "Idle_Standing_Rifle|Run_Rifle@auto",
+    "w_models/weapons/w_rifle_m16a2",
+  ],
+  [
+    "l4d-louis",
+    "l4d",
+    "survivors/survivor_manager",
+    "Idle_Standing_Rifle|Run_Rifle@auto",
+    "w_models/weapons/w_rifle_m16a2",
+  ],
+  [
+    "l4d-francis",
+    "l4d",
+    "survivors/survivor_biker",
+    "Idle_Standing_Rifle|Run_Rifle@auto",
+    "w_models/weapons/w_rifle_m16a2",
+  ],
+  [
+    "l4d2-coach",
+    "l4d2",
+    "survivors/survivor_coach",
+    "Idle_Standing_Rifle|Run_Rifle@auto",
+    "w_models/weapons/w_rifle_m16a2",
+  ],
+  [
+    "l4d2-ellis",
+    "l4d2",
+    "survivors/survivor_mechanic",
+    "Idle_Standing_Rifle|Run_Rifle@auto",
+    "w_models/weapons/w_rifle_m16a2",
+  ],
+  [
+    "l4d2-nick",
+    "l4d2",
+    "survivors/survivor_gambler",
+    "Idle_Standing_Rifle|Run_Rifle@auto",
+    "w_models/weapons/w_rifle_m16a2",
+  ],
+  [
+    "l4d2-rochelle",
+    "l4d2",
+    "survivors/survivor_producer",
+    "Idle_Standing_Rifle|Run_Rifle@auto",
+    "w_models/weapons/w_rifle_m16a2",
+  ],
 ];
 
 mkdirSync("public/models/actions", { recursive: true });
@@ -109,7 +197,7 @@ const convert = (game, mod, model, out, skin, bodies = "") =>
 const rows = [];
 for (const [id, mod, model, sequences, weapon, bodies] of NPCS) {
   const [game, gameId] = GAMES[mod];
-  const engine = mod === "l4d" ? "l4d" : "hl2";
+  const engine = mod;
   const clips = sequences
     .split("|")
     .map((sequence, i) => [["idle", "run", "attack"][i], sequence])
@@ -153,7 +241,7 @@ for (const [id, mod, model, sequences, weapon, bodies] of NPCS) {
       convert(
         game,
         engine,
-        weapon.replace("weapons/", "weapons/"),
+        weapon,
         `public/models/actions/${id}-weapon.glb`,
         "bind",
       );
