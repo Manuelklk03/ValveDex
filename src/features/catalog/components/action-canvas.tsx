@@ -1,26 +1,73 @@
 "use client";
 
-import { OrbitControls } from "@react-three/drei";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, useTexture } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo } from "react";
-import { AnimationMixer, Box3, Mesh, SkinnedMesh, Sphere } from "three";
+import {
+  AnimationMixer,
+  Box3,
+  Mesh,
+  type MeshStandardMaterial,
+  SkinnedMesh,
+  Sphere,
+  SRGBColorSpace,
+  type Texture,
+} from "three";
 import { morphBox, morphClips } from "@/features/catalog/morph-clips";
 import { Follower, useCopy } from "./inspect-canvas";
+import { UnusualEffect, type UnusualKind } from "./unusual-effect";
 
 type ActionCanvasProps = {
   model: string;
   // Arma que sigue los huesos de las manos
   weapon?: string;
   clip: string;
+  // Texturas que sustituyen a las del modelo, por nombre de material (el equipo BLU)
+  textures?: [material: string, url: string][];
+  effect?: UnusualKind;
+  // Acerca el modelo cuando el encuadre de todas las animaciones lo deja pequeño
+  zoom?: number;
 };
 
-function Actor({ model, weapon, clip }: ActionCanvasProps) {
+const none: [string, string][] = [];
+
+function Actor({
+  model,
+  weapon,
+  clip,
+  textures = none,
+  effect,
+  zoom = 1,
+}: ActionCanvasProps) {
   const { copy, animations: skeletal } = useCopy(model);
   const animations = useMemo(
     () => (skeletal.length ? skeletal : morphClips(copy)),
     [copy, skeletal],
   );
   const mixer = useMemo(() => new AnimationMixer(copy), [copy]);
+  const maps = useTexture(textures.map(([, url]) => url));
+  // En un visor vertical (móvil) se encoge para que no se corte por los lados
+  const narrow = useThree(({ size }) => Math.min(1, size.width / size.height));
+
+  useEffect(() => {
+    copy.traverse((node) => {
+      if (!(node instanceof Mesh)) return;
+      const material = node.material as MeshStandardMaterial;
+      // La textura de serie se guarda para poder volver a ella
+      const own = (material.userData.own ??= material.map) as Texture;
+      const found = textures.findIndex(([name]) => name === material.name);
+      const map = found < 0 ? own : maps[found];
+      if (found >= 0) {
+        // Las texturas de glTF no se voltean
+        map.flipY = false;
+        map.colorSpace = SRGBColorSpace;
+        map.wrapS = own.wrapS;
+        map.wrapT = own.wrapT;
+        map.needsUpdate = true;
+      }
+      material.map = map;
+    });
+  }, [copy, maps, textures]);
   // Encuadre que sirve para todas las animaciones, con los huesos puestos: una Witch sentada se levanta al correr
   const placed = useMemo(() => {
     const box = new Box3();
@@ -69,11 +116,20 @@ function Actor({ model, weapon, clip }: ActionCanvasProps) {
   useFrame((_, delta) => mixer.update(delta));
 
   return (
-    <group scale={placed.scale} position={placed.position}>
-      <primitive object={copy} />
-      {weapon && (
+    <group scale={narrow}>
+      <group scale={zoom}>
+        <group scale={placed.scale} position={placed.position}>
+          <primitive object={copy} />
+          {weapon && (
+            <Suspense fallback={null}>
+              <Follower url={weapon} driver={copy} />
+            </Suspense>
+          )}
+        </group>
+      </group>
+      {effect && (
         <Suspense fallback={null}>
-          <Follower url={weapon} driver={copy} />
+          <UnusualEffect key={effect} kind={effect} />
         </Suspense>
       )}
     </group>

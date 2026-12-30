@@ -14,7 +14,9 @@ import { TeamPicker } from "@/components/ui/team-picker";
 import { getSelectableTeams } from "@/data/game-teams";
 import { GloveInventory } from "@/features/catalog/components/glove-inventory";
 import { CosmeticsInventory } from "@/features/catalog/components/cosmetics-inventory";
+import { TauntsInventory } from "@/features/catalog/components/taunts-inventory";
 import { tf2Cosmetics } from "@/data/tf2-cosmetics";
+import { tf2Taunts } from "@/data/tf2-taunts";
 import { BuildingList } from "@/features/catalog/components/building-list";
 import { EntryTile } from "@/features/catalog/components/entry-tile";
 import {
@@ -351,9 +353,11 @@ export default async function SectionPage({
               ? t("{n} guantes", { n: csGloves.length })
               : section.id === "cosmetics"
                 ? t("{n} sombreros", { n: tf2Cosmetics.length })
-                : t(items.length === 1 ? "{n} ficha" : "{n} fichas", {
-                    n: items.length,
-                  })
+                : section.id === "taunts"
+                  ? t("{n} clases", { n: tf2Taunts.length })
+                  : t(items.length === 1 ? "{n} ficha" : "{n} fichas", {
+                      n: items.length,
+                    })
           }
           breadcrumb={breadcrumb}
           tone={theme.banner}
@@ -515,6 +519,8 @@ export default async function SectionPage({
             <GloveInventory />
           ) : section.id === "cosmetics" ? (
             <CosmeticsInventory />
+          ) : section.id === "taunts" ? (
+            <TauntsInventory />
           ) : presentation === "chapter-register" ? (
             // Registro de incidentes por capítulos en lugar de la rejilla de tarjetas (src/data/section-presentations.ts)
             <ChapterRegister

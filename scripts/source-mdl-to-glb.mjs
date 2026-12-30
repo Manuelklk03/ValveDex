@@ -734,7 +734,9 @@ if (process.env.SKIN) {
         const [first, layer] = sequence.split("^");
         const base = load(first);
         const info = layer ? load(layer) : base;
-        for (let f = 0; f < info.frames; f++) {
+        // SKIN_STEP=2 guarda uno de cada dos fotogramas (el visor interpola): los archivos pesan la mitad
+        const step = Number(process.env.SKIN_STEP) || 1;
+        for (let f = 0; f < info.frames; f += step) {
           let pose = animator.sample(base, f % base.frames);
           if (layer) {
             const extra = animator.sample(info, f, true);

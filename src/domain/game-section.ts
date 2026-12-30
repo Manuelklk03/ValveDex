@@ -10,7 +10,8 @@ export type GameSectionId =
   | "modes"
   | "teams"
   | "gloves"
-  | "cosmetics";
+  | "cosmetics"
+  | "taunts";
 
 export type GameSection = {
   id: GameSectionId;

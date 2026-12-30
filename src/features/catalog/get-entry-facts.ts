@@ -118,6 +118,7 @@ export function getEntryFacts(entry: Entry): EntryFact[] {
     case "teams":
     case "gloves":
     case "cosmetics":
+    case "taunts":
       return [];
   }
 }

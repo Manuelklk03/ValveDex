@@ -157,5 +157,11 @@
   "Equipo": "Team",
   "Efecto inusual": "Unusual effect",
   "Ninguno": "None",
-  "Sin efecto inusual": "No unusual effect"
+  "Sin efecto inusual": "No unusual effect",
+  "Burlas": "Taunts",
+  "Inventario de burlas": "Taunt inventory",
+  "Las burlas de las nueve clases, con sus efectos inusuales.": "Taunts for all nine classes, with their unusual effects.",
+  "{n} clases": "{n} classes",
+  "Escenario": "Stage",
+  "Burlas para ver": "Taunts to watch"
 }

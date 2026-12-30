@@ -88,7 +88,7 @@ import { counterStrikeConditionZeroEntries } from "./counter-strike-condition-ze
 import { expansionAppearances } from "./expansion-appearances";
 import { withSourceCaptures } from "./source-captures";
 import { gloveEntry } from "./cs-gloves";
-import { cosmeticsEntry } from "./tf2-cosmetics-entry";
+import { cosmeticsEntry, tauntsEntry } from "./tf2-cosmetics-entry";
 import { withInventoryCaptures } from "./inventory-captures";
 import { withModelPoses } from "./model-poses";
 import { withDecayCaptures } from "./decay-captures";
@@ -174,6 +174,7 @@ const baseEntries: Entry[] = [
   ...counterStrikeEntries,
   gloveEntry,
   cosmeticsEntry,
+  tauntsEntry,
   ...portalEntries,
   ...counterStrikeConditionZeroEntries,
   {

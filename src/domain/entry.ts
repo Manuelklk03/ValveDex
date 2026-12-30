@@ -69,7 +69,13 @@ export type Entry =
   | (EntryBase & { category: "enemies"; details: EnemyDetails })
   | (EntryBase & {
       category:
-        "trivia" | "easter-eggs" | "modes" | "teams" | "gloves" | "cosmetics";
+        | "trivia"
+        | "easter-eggs"
+        | "modes"
+        | "teams"
+        | "gloves"
+        | "cosmetics"
+        | "taunts";
     });
 
 export function isEntryCategory(

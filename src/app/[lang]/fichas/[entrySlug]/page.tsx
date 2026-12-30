@@ -26,6 +26,7 @@ import { ActionViewer } from "@/features/catalog/components/action-viewer";
 import { getActions } from "@/features/catalog/get-actions";
 import { GloveInventory } from "@/features/catalog/components/glove-inventory";
 import { CosmeticsInventory } from "@/features/catalog/components/cosmetics-inventory";
+import { TauntsInventory } from "@/features/catalog/components/taunts-inventory";
 import { EntryMedia } from "@/features/catalog/components/entry-media";
 import {
   EntryExpediente,
@@ -826,6 +827,7 @@ export default async function EntryPage({
         <div className={styles["entry-page__content"]}>
           {entry.category === "gloves" && <GloveInventory />}
           {entry.category === "cosmetics" && <CosmeticsInventory />}
+          {entry.category === "taunts" && <TauntsInventory />}
 
           <EntryExpediente
             sections={sectionsFor(at)}

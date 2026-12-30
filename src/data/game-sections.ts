@@ -67,4 +67,10 @@ export const gameSections: GameSection[] = [
     name: "Cosméticos",
     description: "Sombreros de cada clase, con las pinturas del juego.",
   },
+  {
+    id: "taunts",
+    slug: "burlas",
+    name: "Burlas",
+    description: "Las burlas de las nueve clases, con sus efectos inusuales.",
+  },
 ];

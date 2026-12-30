@@ -159,7 +159,8 @@ function place(
         Math.sin(angle) * reach,
       );
       scale.setScalar(0.16 * (1 - life) + 0.03);
-      material.opacity = 1 - life;
+      // Al estallar las partículas coinciden: aparecen poco a poco para no formar un fogonazo
+      material.opacity = Math.min(1, life * 6) * (1 - life);
       break;
     }
     case "disco": {
