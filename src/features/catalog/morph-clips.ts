@@ -8,7 +8,16 @@ import {
 } from "three";
 
 // La caja que abarca todas las poses. La de three.js suma los desplazamientos de un objetivo tras otro y sale enorme
+const boxes = new WeakMap<Mesh["geometry"], Box3>();
+
 export function morphBox({ geometry }: Mesh): Box3 {
+  // Recorrer todas las poses cuesta: se hace una vez por geometría
+  let box = boxes.get(geometry);
+  if (!box) boxes.set(geometry, (box = measure(geometry)));
+  return box.clone();
+}
+
+function measure(geometry: Mesh["geometry"]): Box3 {
   const base = geometry.attributes.position;
   const box = new Box3();
   const point = new Vector3();
