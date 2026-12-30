@@ -93,6 +93,9 @@ export function SkinViewer({
             entryName={entryName}
             skin={skin?.[5]}
             wear={wear}
+            stattrak={stattrak}
+            nametag={nametag.trim()}
+            keychain={chain?.[2]}
           />
         )}
         <div className={styles["skin-viewer__stage"]} hidden={inspecting}>
@@ -139,22 +142,27 @@ export function SkinViewer({
           {t("Inspeccionar")}
         </button>
 
-        <div className={styles["skin-viewer__tabs"]} hidden={inspecting}>
-          {tabs.map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              className={styles["skin-viewer__tab"]}
-              aria-pressed={tab === id}
-              onClick={() => {
-                setTab(id);
-                // Fuera de la pestaña de pegatinas, un clic en el arma ya no pega nada
-                if (id !== "stickers") setSticker(undefined);
-              }}
-            >
-              {label}
-            </button>
-          ))}
+        <div
+          className={styles["skin-viewer__tabs"]}
+          hidden={inspecting && !cs2}
+        >
+          {tabs
+            .filter(([id]) => !inspecting || id !== "stickers")
+            .map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                className={styles["skin-viewer__tab"]}
+                aria-pressed={tab === id}
+                onClick={() => {
+                  setTab(id);
+                  // Fuera de la pestaña de pegatinas, un clic en el arma ya no pega nada
+                  if (id !== "stickers") setSticker(undefined);
+                }}
+              >
+                {label}
+              </button>
+            ))}
           <label className={styles["skin-viewer__tab"]}>
             <input
               type="checkbox"
@@ -165,7 +173,7 @@ export function SkinViewer({
           </label>
         </div>
 
-        {tab === "name" && !inspecting && (
+        {tab === "name" && (!inspecting || cs2) && (
           <input
             className={styles["skin-viewer__name"]}
             value={nametag}
@@ -178,7 +186,7 @@ export function SkinViewer({
 
         <fieldset
           className={styles["skin-viewer__row"]}
-          hidden={!inspecting && tab !== "skin"}
+          hidden={tab !== "skin" && (!inspecting || Boolean(cs2))}
         >
           <legend className="sr-only">Skin</legend>
           {[undefined, ...skins].map((option) => (
@@ -216,7 +224,7 @@ export function SkinViewer({
         {keychains.length > 0 && (
           <fieldset
             className={styles["skin-viewer__row"]}
-            hidden={inspecting || tab !== "keychain"}
+            hidden={(inspecting && !cs2) || tab !== "keychain"}
           >
             <legend className="sr-only">{t("Llavero")}</legend>
             {[undefined, ...keychains].map((option) => (

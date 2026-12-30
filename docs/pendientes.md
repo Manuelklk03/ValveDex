@@ -37,11 +37,12 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] Las armas de CS2, independientes de las de CS:GO: sus modelos, anclajes, StatTrak, etiqueta y llavero.
 - [x] Inspección de las 32 armas en CS:GO y en CS2, cada uno con sus modelos, brazos y animaciones.
 - [x] CS2: skins (al girar y al inspeccionar), StatTrak, llavero, pegatinas y etiqueta (al girar).
-- [ ] CS2 al inspeccionar: StatTrak, llavero, pegatinas y etiqueta; elegir bando y brazos.
+- [x] CS2 al inspeccionar: StatTrak, llavero y etiqueta.
+- [ ] CS2 al inspeccionar: pegatinas; elegir bando y brazos.
 - [x] Inspección: que no se vea dónde terminan los brazos.
 - [x] Fichas de armas con selector: «banco de trabajo» (cabecera corta, visor ancho y panel de opciones).
 - [ ] Guantes: menos apelotonado el panel.
-- [ ] Cuchillo de Team Fortress Classic: su modelo 3D tiene las caras del revés.
+- [x] Cuchillo de Team Fortress Classic: caras del modelo corregidas.
 - [ ] Capturas «En el juego» de los personajes que no las tienen.
 
 ## Portada 3D

@@ -19,6 +19,10 @@ type InspectViewerProps = {
   wear?: Wear;
   // Counter-Strike 2 tiene sus propios modelos, brazos y animaciones
   cs2?: boolean;
+  // CS2: piezas colgadas del arma
+  stattrak?: boolean;
+  nametag?: string;
+  keychain?: string;
 };
 
 const file = (path: string) => `/models/inspect/${path}.glb`;
@@ -29,6 +33,9 @@ export function InspectViewer({
   skin,
   wear,
   cs2,
+  stattrak = false,
+  nametag = "",
+  keychain,
 }: InspectViewerProps) {
   const t = useT();
   const [team, setTeam] = useState<ArmsTeam>("t");
@@ -57,6 +64,17 @@ export function InspectViewer({
           skin={skin}
           wear={wear}
           play={play}
+          accessories={
+            cs2
+              ? {
+                  weapon,
+                  stattrak,
+                  nametag,
+                  keychain,
+                  legacy: Boolean(skin),
+                }
+              : undefined
+          }
         />
       </div>
       <button

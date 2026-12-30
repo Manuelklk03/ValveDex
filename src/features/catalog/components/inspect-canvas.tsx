@@ -27,6 +27,7 @@ import {
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
+import { InspectAccessories, type Accessories } from "./inspect-accessories";
 import { useLegacyMesh, useWeaponPaint, type Wear } from "./use-weapon-paint";
 import { UnusualEffect, type UnusualKind } from "./unusual-effect";
 
@@ -43,6 +44,8 @@ type InspectCanvasProps = {
   material?: string;
   skin?: string;
   wear?: Wear;
+  // CS2: piezas colgadas del arma
+  accessories?: Accessories;
   // Pintura puesta en los guantes
   gloveSkin?: string;
   // Cada cambio vuelve a reproducir la inspección
@@ -212,6 +215,7 @@ function Scene({
   effect,
   anchors,
   warpaint,
+  accessories,
 }: InspectCanvasProps) {
   const { copy, animations } = useCopy(driver);
   const studio = useStudio();
@@ -280,6 +284,9 @@ function Scene({
         <group rotation-z={clip ? 0 : -QUARTER}>
           <group rotation-y={clip ? 0 : QUARTER}>
             <primitive object={copy} />
+            {accessories && (
+              <InspectAccessories model={copy} {...accessories} />
+            )}
             {followers.map((url) => (
               <Suspense key={url} fallback={null}>
                 <Follower
