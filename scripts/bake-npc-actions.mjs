@@ -13,6 +13,7 @@ const GAMES = {
   hl2: ["Half-Life 2", "half-life-2"],
   l4d2: ["Left 4 Dead 2", "left-4-dead-2"],
   portal2: ["Portal 2", "portal-2"],
+  portal: ["Portal", "portal"],
   cstrike: ["Counter-Strike Source", "counter-strike-source"],
 };
 
@@ -230,6 +231,17 @@ for (const [name, model, weapon, hold] of [
     `weapons/w_${weapon}`,
   ]);
 
+// La Chell de Portal es otra que la de Portal 2 y comparte ficha: lleva archivo propio
+NPCS.push([
+  "portal-character-chell",
+  "portal",
+  "player/chell",
+  "idle_PORTALGUN|Run_PORTALGUN@auto",
+  "weapons/w_portalgun",
+  "",
+  "portal-character-chell-p1",
+]);
+
 mkdirSync("public/models/actions", { recursive: true });
 const convert = (game, mod, model, out, skin, bodies = "") =>
   execFileSync(
@@ -249,7 +261,7 @@ const convert = (game, mod, model, out, skin, bodies = "") =>
   ).toString();
 
 const rows = [];
-for (const [id, mod, model, sequences, weapon, bodies] of NPCS) {
+for (const [id, mod, model, sequences, weapon, bodies, file = id] of NPCS) {
   const [game, gameId] = GAMES[mod];
   const engine = mod;
   const clips = sequences
@@ -268,7 +280,7 @@ for (const [id, mod, model, sequences, weapon, bodies] of NPCS) {
         game,
         engine,
         model,
-        `public/models/actions/${id}.glb`,
+        `public/models/actions/${file}.glb`,
         kept.map((c) => c.join("=")).join(","),
         bodies,
       );
@@ -299,7 +311,7 @@ for (const [id, mod, model, sequences, weapon, bodies] of NPCS) {
         game,
         engine,
         weapon,
-        `public/models/actions/${id}-weapon.glb`,
+        `public/models/actions/${file}-weapon.glb`,
         "bind",
       );
       armed = true;
@@ -307,13 +319,14 @@ for (const [id, mod, model, sequences, weapon, bodies] of NPCS) {
       console.log(id, "sin arma", weapon);
     }
   }
-  rows.push([id, gameId, armed, kept.map(([clip]) => clip)]);
+  const row = [id, gameId, armed, kept.map(([clip]) => clip)];
+  rows.push(file === id ? row : [...row, file]);
 }
 writeFileSync(
   "src/data/npc-actions.ts",
   `// Generado por scripts/bake-npc-actions.mjs. © Valve
-// Ficha, juego desde el que se ve, si tiene arma convertida y las animaciones disponibles
-export const npcActions: [entryId: string, gameId: string, armed: boolean, clips: string[]][] = ${JSON.stringify(rows, null, 2)};
+// Ficha, juego desde el que se ve, si tiene arma, animaciones y, si no se llama como la ficha, el archivo
+export const npcActions: [entryId: string, gameId: string, armed: boolean, clips: string[], file?: string][] = ${JSON.stringify(rows, null, 2)};
 `,
 );
 console.log(rows.length, "personajes");

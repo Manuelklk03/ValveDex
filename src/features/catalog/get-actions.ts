@@ -35,8 +35,12 @@ export function getActions(entryId: string, gameId: string) {
     if (found) return { file: entryId, armed: false, clips: found[1] };
   }
   // Las secuelas reutilizan las de su primer juego
-  const found = npcActions.find(
-    ([id, game]) => id === entryId && gameId.startsWith(game),
+  const own = npcActions.filter(([id]) => id === entryId);
+  // El juego exacto manda sobre la secuela: cada Portal tiene su Chell
+  const found =
+    own.find(([, game]) => gameId === game) ??
+    own.find(([, game]) => gameId.startsWith(game));
+  return (
+    found && { file: found[4] ?? entryId, armed: found[2], clips: found[3] }
   );
-  return found && { file: entryId, armed: found[2], clips: found[3] };
 }

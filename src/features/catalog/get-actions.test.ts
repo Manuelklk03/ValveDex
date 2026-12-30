@@ -10,7 +10,9 @@ describe("actions", () => {
   it("has a model, a weapon when armed and an existing entry for each set", () => {
     const sets = [
       ...tf2Actions.map(([model, armed]) => [`tf2-${model}`, armed] as const),
-      ...npcActions.map(([id, , armed]) => [id, armed] as const),
+      ...npcActions.map(
+        ([id, , armed, , file]) => [file ?? id, armed] as const,
+      ),
       ...goldsrcActions.map(([id]) => [id, false] as const),
       ...armedActions.map(([, , file]) => [file, true] as const),
     ];
@@ -35,6 +37,12 @@ describe("actions", () => {
     ).toContain("run");
     expect(getActions("hl2-antlion", "portal")).toBeUndefined();
     expect(getActions("zombie", "half-life")?.file).toBe("zombie");
+    expect(getActions("portal-character-chell", "portal")?.file).toBe(
+      "portal-character-chell-p1",
+    );
+    expect(getActions("portal-character-chell", "portal-2")?.file).toBe(
+      "portal-character-chell",
+    );
     expect(getActions("zombie", "half-life-2")).toBeUndefined();
     expect(getActions("tfc-class-heavy", "team-fortress-classic")?.armed).toBe(
       true,

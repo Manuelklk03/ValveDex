@@ -1,10 +1,11 @@
 // Generado por scripts/bake-npc-actions.mjs. © Valve
-// Ficha, juego desde el que se ve, si tiene arma convertida y las animaciones disponibles
+// Ficha, juego desde el que se ve, si tiene arma, animaciones y, si no se llama como la ficha, el archivo
 export const npcActions: [
   entryId: string,
   gameId: string,
   armed: boolean,
   clips: string[],
+  file?: string,
 ][] = [
   ["l4d-hunter", "left-4-dead", false, ["idle", "run", "attack"]],
   ["l4d-smoker", "left-4-dead", false, ["idle", "run", "attack"]],
@@ -92,4 +93,11 @@ export const npcActions: [
   ["cs-char-gign", "counter-strike-source", true, ["idle", "run", "attack"]],
   ["cs-char-gsg9", "counter-strike-source", true, ["idle", "run", "attack"]],
   ["cs-char-sas", "counter-strike-source", true, ["idle", "run", "attack"]],
+  [
+    "portal-character-chell",
+    "portal",
+    true,
+    ["idle", "run"],
+    "portal-character-chell-p1",
+  ],
 ];
