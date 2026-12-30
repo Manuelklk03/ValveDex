@@ -44,6 +44,17 @@
   );
 }
 
+.glove-inventory__paints {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.glove-inventory__paints li {
+  flex: none;
+}
+
 .glove-inventory__controls {
   display: flex;
   flex-wrap: wrap;
@@ -84,7 +95,7 @@
     overflow: visible;
   }
 
-  .glove-inventory__item {
+  .glove-inventory__grid .glove-inventory__item {
     width: 100%;
   }
 }

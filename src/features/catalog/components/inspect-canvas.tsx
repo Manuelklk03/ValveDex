@@ -39,6 +39,8 @@ type InspectCanvasProps = {
   material?: string;
   skin?: string;
   wear?: Wear;
+  // Pintura puesta en los guantes
+  gloveSkin?: string;
   // Cada cambio vuelve a reproducir la inspección
   play?: number;
   // Australium: el arma refleja su entorno para que se vea metálica
@@ -85,13 +87,16 @@ function Follower({
   url,
   driver,
   environment,
+  skin,
 }: {
   url: string;
   driver: Object3D;
   environment?: Texture;
+  skin?: string;
 }) {
   const source = useMemo(() => bonesOf(driver), [driver]);
   const { copy } = useCopy(url, source);
+  useWeaponPaint(copy, "glove_*", skin);
   useEffect(() => {
     if (environment) polish(copy, environment);
   }, [copy, environment]);
@@ -192,6 +197,7 @@ function Scene({
   material = "",
   skin,
   wear,
+  gloveSkin,
   play = 0,
   shiny,
 }: InspectCanvasProps) {
@@ -247,6 +253,7 @@ function Scene({
                 url={url}
                 driver={copy}
                 environment={url === shiny ? studio : undefined}
+                skin={url.includes("/glove-") ? gloveSkin : undefined}
               />
             </Suspense>
           ))}

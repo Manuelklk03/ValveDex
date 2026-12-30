@@ -4,6 +4,7 @@ import {
   CanvasTexture,
   Mesh,
   MeshStandardMaterial,
+  RepeatWrapping,
   SRGBColorSpace,
   type Object3D,
   type Texture,
@@ -44,7 +45,8 @@ function worn(skin: Texture, stock: Texture, mask: Texture, amount: number) {
   return texture;
 }
 
-// Pone la textura de una skin en el material del arma que se pinta; sin skin, deja la de serie.
+// Pone la textura de una skin en el material del arma que se pinta; sin skin, deja la de serie. `material` acaba en *
+// para pintar todos los que empiezan así (los guantes traen uno por mano).
 // `model` debe traer materiales propios (copiados), no los de la caché
 export function useWeaponPaint(
   model: Object3D,
@@ -66,7 +68,10 @@ export function useWeaponPaint(
     model.traverse((node) => {
       if (!(node instanceof Mesh)) return;
       const target = node.material as MeshStandardMaterial;
-      if (target.name !== material) return;
+      const wanted = material.endsWith("*")
+        ? target.name.startsWith(material.slice(0, -1))
+        : target.name === material;
+      if (!wanted) return;
       if (!original.current.has(target))
         original.current.set(target, target.map);
       const stock = original.current.get(target) ?? null;
@@ -75,6 +80,11 @@ export function useWeaponPaint(
         map = worn(paint, stock, mask, amount);
         made.push([target, map]);
       } else if (skin) map = paint;
+      // Los guantes reparten las dos manos en coordenadas negativas y positivas: la textura tiene que repetirse
+      if (map && material.endsWith("*")) {
+        map.wrapS = map.wrapT = RepeatWrapping;
+        map.needsUpdate = true;
+      }
       target.map = map;
       target.needsUpdate = true;
     });

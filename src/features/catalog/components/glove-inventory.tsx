@@ -3,9 +3,15 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
-import { csGloves, csSleeves, type ArmsTeam } from "@/data/cs-arms";
+import {
+  csGloves,
+  csPaintOnlyGloves,
+  csSleeves,
+  type ArmsTeam,
+} from "@/data/cs-arms";
+import { csGlovePaints } from "@/data/cs-glove-paints";
 import { csModels } from "@/data/cs-skins";
-import { useT } from "@/lib/i18n/client";
+import { useLocale, useT } from "@/lib/i18n/client";
 import styles from "./glove-inventory.module.css";
 
 // Three.js y los modelos solo se descargan cuando el inventario está en pantalla
@@ -26,13 +32,26 @@ const file = (path: string) => `/models/inspect/${path}.glb`;
 // Como el inventario del juego: los guantes en una rejilla y el elegido, inspeccionándose al lado
 export function GloveInventory() {
   const t = useT();
+  const locale = useLocale();
   const [glove, setGlove] = useState(csGloves[0][0]);
+  const [paint, setPaint] = useState<string>();
   const [team, setTeam] = useState<ArmsTeam>("t");
   const [sleeve, setSleeve] = useState(0);
   const [weapon, setWeapon] = useState(weapons[0][0]);
   const [play, setPlay] = useState(0);
   const [material] = csModels[weapon];
   const label = csGloves.find(([value]) => value === glove)?.[1] ?? "";
+
+  const paints = csGlovePaints.filter(([, model]) => model === glove);
+  const pick = (model: string) => {
+    setGlove(model);
+    // Sin textura propia, se entra ya con su primera pintura
+    setPaint(
+      csPaintOnlyGloves.has(model)
+        ? csGlovePaints.find(([, owner]) => owner === model)?.[0]
+        : undefined,
+    );
+  };
 
   return (
     <section
@@ -46,7 +65,7 @@ export function GloveInventory() {
               type="button"
               className={styles["glove-inventory__item"]}
               aria-pressed={value === glove}
-              onClick={() => setGlove(value)}
+              onClick={() => pick(value)}
             >
               <Image
                 src={`/images/gloves/models/${value}.webp`}
@@ -75,8 +94,43 @@ export function GloveInventory() {
             clip="inspect"
             material={material}
             play={play}
+            gloveSkin={paint && `/models/inspect/paints/${paint}.webp`}
           />
         </div>
+        {paints.length > 0 && (
+          <ul
+            className={styles["glove-inventory__paints"]}
+            aria-label={t("Pinturas")}
+          >
+            {(csPaintOnlyGloves.has(glove)
+              ? paints
+              : [undefined, ...paints]
+            ).map((option) => (
+              <li key={option?.[0] ?? ""}>
+                <button
+                  type="button"
+                  className={styles["glove-inventory__item"]}
+                  aria-pressed={paint === option?.[0]}
+                  onClick={() => setPaint(option?.[0])}
+                >
+                  <Image
+                    src={
+                      option
+                        ? `/images/gloves/paints/${option[0]}.webp`
+                        : `/images/gloves/models/${glove}.webp`
+                    }
+                    alt=""
+                    width={200}
+                    height={150}
+                  />
+                  <span>
+                    {option ? option[locale === "en" ? 2 : 3] : t("De serie")}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
         <div className={styles["glove-inventory__controls"]}>
           <label>
             {t("Bando")}

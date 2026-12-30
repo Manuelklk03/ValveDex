@@ -14,7 +14,7 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 
 ## Counter-Strike
 
-- [ ] Guantes de CS:GO: las 95 pinturas, vistas puestas.
+- [x] Guantes de CS:GO: 74 pinturas puestas en las manos (compuestas desde las máscaras del juego; las 95 definiciones incluyen variantes sin icono ni objeto). Faltan las 5 de Broken Fang y Doppler sin definición.
 - [ ] Guantes de CS2: sección propia, con sus brazos y operadores.
 - [ ] Animación de inspección de guantes del juego (CS:GO y CS2) y de cuchillo; cuchillos con skins.
 - [x] Desgaste de skins de CS:GO y CS2.
