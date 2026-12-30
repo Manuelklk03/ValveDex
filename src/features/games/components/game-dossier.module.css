@@ -2195,6 +2195,8 @@
 
 /* --- Cabecera del hub: el mismo mundo del dossier, a todo el ancho y sin puertas --- */
 .game-dossier--hero {
+  /* La escena de fondo sobresale un poco: se recorta para que no haya desplazamiento lateral */
+  overflow: clip;
   /* Los colores de la página (migas, fuentes) se leen sobre el papel del juego, claro u oscuro */
   --foreground: var(--dossier-ink);
   --muted: var(--dossier-muted);
