@@ -13,6 +13,20 @@ type Rule = [RegExp, (match: string[], t: Translate) => string];
 
 // Textos que salen de una plantilla (créditos de imágenes, mapas sacados de los juegos…): una regla en vez de cientos de líneas
 const rules: Rule[] = [
+  // Niveles de Portal generados desde los mapas
+  [
+    /^Según el archivo del mapa, aquí hay (.+)\.$/,
+    ([, names], t) =>
+      `According to the map file, this one has ${names
+        .split(/, | y /)
+        .map((name) => t(name))
+        .join(", ")}.`,
+  ],
+  [
+    /^Cámaras? (\d\d)(?: y (\d\d))?( \(avanzada\))?$/,
+    ([, first, second, advanced]) =>
+      `${second ? `Chambers ${first} and ${second}` : `Chamber ${first}`}${advanced ? " (advanced)" : ""}`,
+  ],
   [
     /^Render propio del modelo (\S+) del port de fans para PC, no de la versión de PlayStation 2$/,
     ([, file]) =>
