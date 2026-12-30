@@ -63,7 +63,8 @@ export function useWeaponPaint(
   const original = useRef(new Map<MeshStandardMaterial, Texture | null>());
 
   useEffect(() => {
-    const made: [MeshStandardMaterial, Texture][] = [];
+    // Materiales tocados y la textura de desgaste que se les haya hecho
+    const touched: [MeshStandardMaterial, Texture?][] = [];
     const stocks = original.current;
     model.traverse((node) => {
       if (!(node instanceof Mesh)) return;
@@ -76,9 +77,9 @@ export function useWeaponPaint(
         original.current.set(target, target.map);
       const stock = original.current.get(target) ?? null;
       let map = stock;
+      let made: Texture | undefined;
       if (skin && amount && stock) {
-        map = worn(paint, stock, mask, amount);
-        made.push([target, map]);
+        map = made = worn(paint, stock, mask, amount);
       } else if (skin) map = paint;
       // Los guantes reparten las dos manos en coordenadas negativas y positivas: la textura tiene que repetirse
       if (map && (material.endsWith("*") || map !== stock)) {
@@ -87,12 +88,14 @@ export function useWeaponPaint(
       }
       target.map = map;
       target.needsUpdate = true;
+      touched.push([target, made]);
     });
     return () =>
-      made.forEach(([target, texture]) => {
-        // Antes de liberarla, el material vuelve a la de serie
+      touched.forEach(([target, made]) => {
+        // Siempre vuelve a la de serie: el siguiente efecto puede pintar otro material y no pasar por este
         target.map = stocks.get(target) ?? null;
-        texture.dispose();
+        target.needsUpdate = true;
+        made?.dispose();
       });
   }, [model, material, skin, paint, mask, amount]);
 }
