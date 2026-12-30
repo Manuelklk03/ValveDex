@@ -221,3 +221,25 @@
     border-color: var(--sector-color);
   }
 }
+
+/* Móvil: cada grupo de filtros en una fila que se desliza, no en cinco */
+@media (max-width: 40rem) {
+  .explore-browser,
+  .explore-browser__bar,
+  .explore-browser__group {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .explore-browser__chips {
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .explore-browser__chip {
+    flex: none;
+  }
+}
