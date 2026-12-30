@@ -21,7 +21,7 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] Inspección con cuchillo en el inventario de guantes (ocho cuchillos).
 - [ ] Cuchillos con skins; animación propia de guantes de CS2.
 - [x] Desgaste de skins de CS:GO y CS2.
-- [ ] Desgaste de war paints de TF2.
+- [x] Desgaste de war paints de TF2 (cinco estados).
 - [x] Condition Zero: armas con sus propios modelos (imagen y visor 3D); los personajes ya usaban los suyos.
 - [ ] Condition Zero y Deleted Scenes: revisar facciones, enemigos y fotos. Deleted Scenes usa modelos de `czeror`, que no está instalado.
 - [x] Más brazos en CS:GO y Phoenix corregido (llevaba la manga del blindado).
@@ -39,7 +39,7 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] Ficha de Gabe Newell: entrada especial (corona, billetes, ofertas de Steam) y su voz.
 - [x] Cosméticos de Team Fortress 2: 18 sombreros en 3D, en RED y BLU, con cinco pinturas y tres efectos inusuales recreados.
 - [x] Team Fortress 2: efectos inusuales en armas (en los puntos del modelo) y sección de burlas en RED y BLU.
-- [ ] Team Fortress 2: war paints y su desgaste.
+- [x] Team Fortress 2: pinturas de guerra (hasta 5 en 14 armas) con sus cinco estados. Compuestas desde las operaciones del juego: aproximación sin brillos ni los sorteos de la semilla (giro, posición, escala). El efecto inusual solo se ofrece con el arma pintada.
 - [x] README: capturas en `docs/assets/readme/` (el texto está reescrito).
 - [ ] Todo responsive de 320 a 2560 px (en curso; falta probar en un móvil real).
 - [x] Ayuda de controles en los visores 3D que se giran.

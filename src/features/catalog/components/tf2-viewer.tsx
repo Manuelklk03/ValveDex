@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 import { SceneBoundary } from "@/components/ui/scene-boundary";
 import { tf2Anchors } from "@/data/tf2-anchors";
 import { tf2WeaponEffects } from "@/data/tf2-cosmetics";
+import { tf2Warpaints } from "@/data/tf2-warpaints";
 import type { Tf2Weapon } from "@/data/tf2-weapons";
 import { useLocale, useT } from "@/lib/i18n/client";
 import type { UnusualKind } from "./unusual-effect";
@@ -35,7 +36,16 @@ const BOTS: Record<string, string> = {
 
 const file = (path: string) => `/models/tf2/${path}.glb`;
 
-// Variantes de un arma de TF2 (australium, matabots, festivizada) y su inspección, con las combinaciones del juego
+// Los cinco estados de una pintura de guerra; cada uno tiene su textura (1 a 5)
+const WEAR = [
+  "Recién fabricado",
+  "Casi nuevo",
+  "Algo desgastado",
+  "Bastante desgastado",
+  "Deplorable",
+];
+
+// Variantes de un arma de TF2 (australium, matabots, festivizada, pintura de guerra) y su inspección, con las combinaciones del juego
 export function Tf2Viewer({ children, weapon, entryName }: Tf2ViewerProps) {
   const t = useT();
   const locale = useLocale();
@@ -45,7 +55,12 @@ export function Tf2Viewer({ children, weapon, entryName }: Tf2ViewerProps) {
   const [variant, setVariant] = useState("");
   const [festive, setFestive] = useState(false);
   const [play, setPlay] = useState(0);
+  const [paint, setPaint] = useState("");
+  const [wear, setWear] = useState(1);
 
+  // Como en el juego: ni el australium ni los matabots se pintan, y solo un arma pintada puede ser inusual
+  const paints = tf2Warpaints[weapon.model];
+  const painted = paints && !variant && paint;
   // Solo las armas con puntos de efecto en su modelo pueden ser inusuales
   const anchors = tf2Anchors[weapon.model];
   const bot = weapon.bots?.find(([label]) => label === variant);
@@ -58,6 +73,13 @@ export function Tf2Viewer({ children, weapon, entryName }: Tf2ViewerProps) {
     ...(bot ? [file(`heads/${bot[1]}`)] : []),
   ];
   const inspecting = view === "inspect" && weapon.slot !== null;
+  const warpaint = painted
+    ? {
+        model,
+        material: paints.material,
+        skin: `/models/tf2/warpaints/${weapon.model}-${paint}-${wear}.webp`,
+      }
+    : undefined;
   const variants: [string, string][] = [
     ["", t("De serie")],
     ...(weapon.gold ? [["gold", "Australium"] as [string, string]] : []),
@@ -93,7 +115,10 @@ export function Tf2Viewer({ children, weapon, entryName }: Tf2ViewerProps) {
                 clip={inspecting ? weapon.slot! : undefined}
                 play={play}
                 shiny={variant === "gold" ? model : undefined}
-                effect={effect || undefined}
+                effect={(painted && effect) || undefined}
+                material={inspecting ? undefined : warpaint?.material}
+                skin={inspecting ? undefined : warpaint?.skin}
+                warpaint={inspecting ? warpaint : undefined}
                 anchors={anchors}
               />
             </SceneBoundary>
@@ -137,7 +162,36 @@ export function Tf2Viewer({ children, weapon, entryName }: Tf2ViewerProps) {
                 ))}
               </select>
             )}
-            {!inspecting && anchors && (
+            {paints && !variant && (
+              <select
+                className={styles["skin-viewer__select"]}
+                aria-label={t("Pintura de guerra")}
+                value={paint}
+                onChange={(event) => setPaint(event.target.value)}
+              >
+                <option value="">{t("Sin pintura")}</option>
+                {paints.paints.map(([id, english, spanish]) => (
+                  <option key={id} value={id}>
+                    {locale === "en" ? english : spanish}
+                  </option>
+                ))}
+              </select>
+            )}
+            {painted && (
+              <select
+                className={styles["skin-viewer__select"]}
+                aria-label={t("Desgaste")}
+                value={wear}
+                onChange={(event) => setWear(Number(event.target.value))}
+              >
+                {WEAR.map((label, index) => (
+                  <option key={label} value={index + 1}>
+                    {t(label)}
+                  </option>
+                ))}
+              </select>
+            )}
+            {!inspecting && painted && anchors && (
               <select
                 className={styles["skin-viewer__select"]}
                 aria-label={t("Efecto inusual")}

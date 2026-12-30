@@ -81,7 +81,7 @@ export function useWeaponPaint(
         made.push([target, map]);
       } else if (skin) map = paint;
       // Los guantes reparten las dos manos en coordenadas negativas y positivas: la textura tiene que repetirse
-      if (map && material.endsWith("*")) {
+      if (map && (material.endsWith("*") || map !== stock)) {
         map.wrapS = map.wrapT = RepeatWrapping;
         map.needsUpdate = true;
       }

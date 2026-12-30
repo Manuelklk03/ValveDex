@@ -47,6 +47,8 @@ type InspectCanvasProps = {
   gloveSkin?: string;
   // Cada cambio vuelve a reproducir la inspección
   play?: number;
+  // TF2: pintura de guerra del arma que sigue a los brazos (al girar va en `material` y `skin`)
+  warpaint?: { model: string; material: string; skin: string };
   // Australium: el arma refleja su entorno para que se vea metálica
   shiny?: string;
 };
@@ -92,15 +94,18 @@ export function Follower({
   driver,
   environment,
   skin,
+  material = "glove_*",
 }: {
   url: string;
   driver: Object3D;
   environment?: Texture;
   skin?: string;
+  // Material que pinta la skin
+  material?: string;
 }) {
   const source = useMemo(() => bonesOf(driver), [driver]);
   const { copy } = useCopy(url, source);
-  useWeaponPaint(copy, "glove_*", skin);
+  useWeaponPaint(copy, material, skin);
   useEffect(() => {
     if (environment) polish(copy, environment);
   }, [copy, environment]);
@@ -206,6 +211,7 @@ function Scene({
   shiny,
   effect,
   anchors,
+  warpaint,
 }: InspectCanvasProps) {
   const { copy, animations } = useCopy(driver);
   const studio = useStudio();
@@ -279,7 +285,16 @@ function Scene({
                   url={url}
                   driver={copy}
                   environment={url === shiny ? studio : undefined}
-                  skin={url.includes("/glove-") ? gloveSkin : undefined}
+                  material={
+                    url === warpaint?.model ? warpaint.material : undefined
+                  }
+                  skin={
+                    url === warpaint?.model
+                      ? warpaint.skin
+                      : url.includes("/glove-")
+                        ? gloveSkin
+                        : undefined
+                  }
                 />
               </Suspense>
             ))}
