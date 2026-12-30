@@ -2,13 +2,21 @@
 import { entries } from "@/data/entries";
 
 describe("condition zero weapons", () => {
-  it("shows its own render and model, not the 1.6 ones", () => {
-    const images = entries
-      .find((e) => e.id === "cs-weapon-ak47")
-      ?.appearances.find(
-        (a) => a.gameId === "counter-strike-condition-zero",
-      )?.images;
-    expect(images?.original?.src).toContain("condition-zero");
-    expect(images?.models?.original).toContain("cz-ak47-w");
+  it("show their own render and model, and 1.6 keeps its own", () => {
+    const weapons = entries.filter(
+      (e) => e.id.startsWith("cs-weapon-") && e.category === "weapons",
+    );
+    let checked = 0;
+    for (const { id, appearances } of weapons) {
+      const of = (gameId: string) =>
+        appearances.find((a) => a.gameId === gameId)?.images;
+      const own = of("counter-strike-condition-zero");
+      if (!own?.models) continue;
+      checked++;
+      expect(own.original?.src, id).toContain("condition-zero");
+      expect(own.models.original, id).toContain("/cz-");
+      expect(of("counter-strike")?.models?.original, id).toContain("/cs16-");
+    }
+    expect(checked).toBe(29);
   });
 });
