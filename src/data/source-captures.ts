@@ -19,7 +19,8 @@ type SourceCapture = {
     | "tf"
     | "portal"
     | "portal2"
-    | "cstrike";
+    | "cstrike"
+    | "csgo";
   model: string;
   width: number;
   height: number;
@@ -1988,6 +1989,54 @@ const captures: SourceCapture[] = [
     model: "props/laser_emitter",
     width: 659,
     height: 774,
+  },
+  {
+    entryId: "cs-char-phoenix-connexion",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/tm_phoenix",
+    width: 523,
+    height: 796,
+  },
+  {
+    entryId: "cs-char-elite-crew",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/tm_leet_varianta",
+    width: 524,
+    height: 792,
+  },
+  {
+    entryId: "cs-char-seal-team-6",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/ctm_st6",
+    width: 554,
+    height: 780,
+  },
+  {
+    entryId: "cs-char-gign",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/ctm_gign",
+    width: 515,
+    height: 772,
+  },
+  {
+    entryId: "cs-char-gsg9",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/ctm_gsg9",
+    width: 501,
+    height: 786,
+  },
+  {
+    entryId: "cs-char-sas",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/ctm_sas",
+    width: 561,
+    height: 779,
   },
 ];
 

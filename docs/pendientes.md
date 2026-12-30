@@ -14,7 +14,7 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] Correr y atacar: infectados y supervivientes de Left 4 Dead y 2, enemigos y aliados de Half-Life 2, y personajes y enemigos de Half-Life.
 - [x] Portal 2 (Chell, Atlas, P-body y torreta), Blue Shift (Rosenberg, Simmons, Walter Bennet) y los bandos de Counter-Strike 1.6 y Condition Zero.
 - [ ] Animaciones que faltan: Counter-Strike 2.
-- [x] Global Offensive: seis bandos con su arma.
+- [x] Global Offensive: seis bandos con su arma, y su imagen principal desde esos modelos.
 - [x] Portal 1: Chell, con su modelo propio.
 - [x] Counter-Strike: Source: los ocho bandos con su arma.
 - [x] Team Fortress Classic: las diez clases en RED, con su arma.
