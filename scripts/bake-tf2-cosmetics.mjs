@@ -215,6 +215,15 @@ async function effects() {
       .webp();
   const ray = await image("effects/god_ray").extractChannel(0).raw().toBuffer();
   await white(ray, 256, 256).toFile("public/models/tf2/effects/ray.webp");
+  // Brillo redondo para las partículas de armas y burlas
+  const size = 128;
+  const glow = Uint8Array.from({ length: size * size }, (_, i) => {
+    const d = Math.hypot((i % size) - 63.5, Math.floor(i / size) - 63.5) / 64;
+    return Math.round(255 * Math.max(0, 1 - d) ** 1.6);
+  });
+  await white(Buffer.from(glow), size, size).toFile(
+    "public/models/tf2/effects/glow.webp",
+  );
   const frame = await image("particle/flamethrowerfire/flamethrowerfire102")
     .extract({ left: 0, top: 0, width: 102, height: 100 })
     .extractChannel(3)
@@ -232,11 +241,15 @@ async function effects() {
     .raw()
     .toBuffer({ resolveWithObject: true });
   await white(shape, 128, 128).toFile("public/models/tf2/effects/flame.webp");
-  return [
+  return named([
     ["flame", 13],
     ["ray", 17],
     ["heart", 19],
-  ].map(([id, n]) => [
+  ]);
+}
+
+function named(list) {
+  return list.map(([id, n]) => [
     id,
     english[`attrib_particle${n}`],
     spanish[`attrib_particle${n}`] ?? english[`attrib_particle${n}`],
@@ -296,6 +309,26 @@ export const tf2Paints: [id: string, en: string, es: string, rgb: string][] = ${
   )};
 // Efectos inusuales que se recrean en el visor
 export const tf2Effects: [id: string, en: string, es: string][] = ${JSON.stringify(await effects(), null, 2)};
+// Efectos inusuales de armas y de burlas, con sus nombres en el juego
+export const tf2WeaponEffects: [id: string, en: string, es: string][] = ${JSON.stringify(
+    named([
+      ["hot", 701],
+      ["isotope", 702],
+      ["cool", 703],
+      ["orb", 704],
+    ]),
+    null,
+    2,
+  )};
+export const tf2TauntEffects: [id: string, en: string, es: string][] = ${JSON.stringify(
+    named([
+      ["fireworks", 3001],
+      ["disco", 3004],
+      ["fountain", 3005],
+    ]),
+    null,
+    2,
+  )};
 // Sombrero, clase, nombre en inglés y en español, y materiales [índice, nombre en RED, admite pintura]
 export const tf2Cosmetics: [id: string, cls: string, en: string, es: string, materials: [number, string, boolean][]][] = ${JSON.stringify(rows, null, 2)};
 `,

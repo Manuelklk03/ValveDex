@@ -3,8 +3,11 @@
 import dynamic from "next/dynamic";
 import { useState, type ReactNode } from "react";
 import { SceneBoundary } from "@/components/ui/scene-boundary";
+import { tf2Anchors } from "@/data/tf2-anchors";
+import { tf2WeaponEffects } from "@/data/tf2-cosmetics";
 import type { Tf2Weapon } from "@/data/tf2-weapons";
-import { useT } from "@/lib/i18n/client";
+import { useLocale, useT } from "@/lib/i18n/client";
+import type { UnusualKind } from "./unusual-effect";
 import { ChipRadios } from "./chip-radios";
 import { ViewerHelp } from "@/components/ui/viewer-help";
 import styles from "./skin-viewer.module.css";
@@ -35,12 +38,16 @@ const file = (path: string) => `/models/tf2/${path}.glb`;
 // Variantes de un arma de TF2 (australium, matabots, festivizada) y su inspección, con las combinaciones del juego
 export function Tf2Viewer({ children, weapon, entryName }: Tf2ViewerProps) {
   const t = useT();
+  const locale = useLocale();
+  const [effect, setEffect] = useState<UnusualKind | "">("");
   const [open, setOpen] = useState(false);
   const [view, setView] = useState("orbit");
   const [variant, setVariant] = useState("");
   const [festive, setFestive] = useState(false);
   const [play, setPlay] = useState(0);
 
+  // Solo las armas con puntos de efecto en su modelo pueden ser inusuales
+  const anchors = tf2Anchors[weapon.model];
   const bot = weapon.bots?.find(([label]) => label === variant);
   const lit = festive && !bot && weapon.festive;
   const model = file(
@@ -86,6 +93,8 @@ export function Tf2Viewer({ children, weapon, entryName }: Tf2ViewerProps) {
                 clip={inspecting ? weapon.slot! : undefined}
                 play={play}
                 shiny={variant === "gold" ? model : undefined}
+                effect={effect || undefined}
+                anchors={anchors}
               />
             </SceneBoundary>
           </div>
@@ -124,6 +133,23 @@ export function Tf2Viewer({ children, weapon, entryName }: Tf2ViewerProps) {
                 {variants.map(([value, label]) => (
                   <option key={value} value={value}>
                     {label}
+                  </option>
+                ))}
+              </select>
+            )}
+            {!inspecting && anchors && (
+              <select
+                className={styles["skin-viewer__select"]}
+                aria-label={t("Efecto inusual")}
+                value={effect}
+                onChange={(event) =>
+                  setEffect(event.target.value as UnusualKind | "")
+                }
+              >
+                <option value="">{t("Sin efecto inusual")}</option>
+                {tf2WeaponEffects.map(([id, english, spanish]) => (
+                  <option key={id} value={id}>
+                    {locale === "en" ? english : spanish}
                   </option>
                 ))}
               </select>

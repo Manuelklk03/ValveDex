@@ -22,6 +22,18 @@ export const tf2Effects: [id: string, en: string, es: string][] = [
   ["ray", "Sunbeams", "Rayos de sol"],
   ["heart", "Circling Heart", "Corazón giratorio"],
 ];
+// Efectos inusuales de armas y de burlas, con sus nombres en el juego
+export const tf2WeaponEffects: [id: string, en: string, es: string][] = [
+  ["hot", "Hot", "Caliente"],
+  ["isotope", "Isotope", "Isótopo"],
+  ["cool", "Cool", "Frío"],
+  ["orb", "Energy Orb", "Orbe de energía"],
+];
+export const tf2TauntEffects: [id: string, en: string, es: string][] = [
+  ["fireworks", "Showstopper", "Sensación"],
+  ["disco", "'72", "Del 72"],
+  ["fountain", "Fountain of Delight", "Fuente de placer"],
+];
 // Sombrero, clase, nombre en inglés y en español, y materiales [índice, nombre en RED, admite pintura]
 export const tf2Cosmetics: [
   id: string,

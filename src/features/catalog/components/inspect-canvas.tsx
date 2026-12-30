@@ -28,8 +28,12 @@ import {
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { useWeaponPaint, type Wear } from "./use-weapon-paint";
+import { UnusualEffect, type UnusualKind } from "./unusual-effect";
 
 type InspectCanvasProps = {
+  // Efecto inusual encendido (solo al girar el arma) y los puntos del modelo donde el juego lo pone
+  effect?: UnusualKind;
+  anchors?: [number, number, number][];
   // El modelo que manda (CS: el arma, con su animación; TF2: los brazos) y los que siguen sus huesos
   driver: string;
   followers: string[];
@@ -200,6 +204,8 @@ function Scene({
   gloveSkin,
   play = 0,
   shiny,
+  effect,
+  anchors,
 }: InspectCanvasProps) {
   const { copy, animations } = useCopy(driver);
   const studio = useStudio();
@@ -212,6 +218,20 @@ function Scene({
   const placed = useMemo(
     () => (clip ? { scale: 1, position: undefined } : frame(copy)),
     [copy, clip],
+  );
+
+  // Los anclajes pasan por los mismos giros y escala que el modelo
+  const points = useMemo(
+    () =>
+      placed.position &&
+      anchors?.map((anchor) =>
+        new Vector3(...anchor)
+          .applyAxisAngle(Y, QUARTER)
+          .applyAxisAngle(Z, -QUARTER)
+          .multiplyScalar(placed.scale)
+          .add(placed.position),
+      ),
+    [anchors, placed],
   );
 
   useEffect(() => {
@@ -243,23 +263,30 @@ function Scene({
   useFrame((_, delta) => mixer.update(delta));
 
   return (
-    <group scale={placed.scale} position={placed.position}>
-      <group rotation-z={clip ? 0 : -QUARTER}>
-        <group rotation-y={clip ? 0 : QUARTER}>
-          <primitive object={copy} />
-          {followers.map((url) => (
-            <Suspense key={url} fallback={null}>
-              <Follower
-                url={url}
-                driver={copy}
-                environment={url === shiny ? studio : undefined}
-                skin={url.includes("/glove-") ? gloveSkin : undefined}
-              />
-            </Suspense>
-          ))}
+    <>
+      {effect && points && (
+        <Suspense fallback={null}>
+          <UnusualEffect key={effect} kind={effect} points={points} />
+        </Suspense>
+      )}
+      <group scale={placed.scale} position={placed.position}>
+        <group rotation-z={clip ? 0 : -QUARTER}>
+          <group rotation-y={clip ? 0 : QUARTER}>
+            <primitive object={copy} />
+            {followers.map((url) => (
+              <Suspense key={url} fallback={null}>
+                <Follower
+                  url={url}
+                  driver={copy}
+                  environment={url === shiny ? studio : undefined}
+                  skin={url.includes("/glove-") ? gloveSkin : undefined}
+                />
+              </Suspense>
+            ))}
+          </group>
         </group>
       </group>
-    </group>
+    </>
   );
 }
 
