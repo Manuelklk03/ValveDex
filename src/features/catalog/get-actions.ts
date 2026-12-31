@@ -24,7 +24,9 @@ export function getActions(entryId: string, gameId: string) {
   if (gameId === "team-fortress-2" && entryId.startsWith("tf-")) {
     const model = entryId.slice(3).replace("demoman", "demo");
     const found = tf2Actions.find(([id]) => id === model);
-    return found && { file: `tf2-${model}`, armed: found[1], clips: found[2] };
+    // Los robots y monstruos de Mann vs. Machine no son clases: siguen por la lista general
+    if (found)
+      return { file: `tf2-${model}`, armed: found[1], clips: found[2] };
   }
   const held = armedActions.find(
     ([id, game]) => id === entryId && game === gameId,

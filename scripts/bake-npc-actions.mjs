@@ -16,6 +16,10 @@ const GAMES = {
   portal: ["Portal", "portal"],
   cstrike: ["Counter-Strike Source", "counter-strike-source"],
   csgo: ["csgo legacy", "counter-strike-global-offensive"],
+  // Fichas propias de los episodios, que montan sus carpetas
+  episodic: ["Half-Life 2", "half-life-2-episode-one"],
+  ep2: ["Half-Life 2", "half-life-2-episode-two"],
+  tf: ["Team Fortress 2", "team-fortress-2"],
 };
 
 // [ficha, juego, modelo, secuencias «reposo|carrera|ataque», arma, grupos de cuerpo]
@@ -262,6 +266,88 @@ for (const [name, model, weapon] of [
     "",
     `cs-char-${name}-csgo`,
   ]);
+
+// Resto de Half-Life 2 y sus episodios, con las secuencias que trae cada modelo
+NPCS.push(
+  [
+    "hl2-overwatch-soldier",
+    "hl2",
+    "combine_soldier",
+    "Idle1_SMG1|RunAIMALL1@auto|shootSMG1s",
+    "weapons/w_smg1",
+  ],
+  ["hl2-strider", "hl2", "combine_strider", "Idle01|walk_all@auto|shoot01b"],
+  ["hl2-fast-headcrab", "hl2", "headcrab", "Idle01|Run1@auto|attack"],
+  [
+    "hl2-poison-headcrab",
+    "hl2",
+    "headcrabblack",
+    "Idle01|walk_All@auto|Spitattack",
+  ],
+  ["hl2-manhack", "hl2", "manhack", "idle|fly@auto"],
+  ["hl2-sentry-gun", "hl2", "combine_turrets/floor_turret", "idlealert||fire"],
+  ["hl2-combine-dropship", "hl2", "combine_dropship", "idle|hover"],
+  ["hl2-stalker", "hl2", "stalker", "idle1|walk@auto"],
+  ["hl2-barnacle", "hl2", "barnacle", "idle01||attack_player"],
+  ["hl2-ichthyosaur", "hl2", "ichthyosaur", "idle|swim@auto|attackstart"],
+  ["hl2-g-man", "hl2", "gman", "idle_subtle|walk_all@auto"],
+  ["hl2-odessa-cubbage", "hl2", "odessa", "idle_subtle|run_all@auto"],
+  [
+    "ep1-zombine",
+    "episodic",
+    "zombie/zombie_soldier",
+    "Idle01|Run_All@auto|attackA",
+    null,
+    "0,1",
+  ],
+  ["ep2-arne-magnusson", "ep2", "magnusson", "idle_subtle|walk_all@auto"],
+  ["ep2-lone-vort", "ep2", "vortigaunt", "Idle01|Run_all@auto|MeleeHigh1"],
+  ["ep2-hunter", "ep2", "hunter", "idle1|walkN@auto|shoot_minigun"],
+  ["ep2-antlion-worker", "ep2", "antlion_worker", "Idle|run_all@auto|attack1"],
+  [
+    "portal-enemy-sentry-turret",
+    "portal",
+    "props/turret_01",
+    "idle||fire",
+    null,
+    "",
+    "portal-enemy-sentry-turret-p1",
+  ],
+);
+
+// Robots y monstruos de Team Fortress 2
+for (const [name, model, slot, weapon, swing = `attackStand_${slot}`] of [
+  ["scout-robot", "scout/bot_scout", "PRIMARY", "c_models/c_scattergun"],
+  [
+    "giant-robots",
+    "heavy_boss/bot_heavy_boss",
+    "PRIMARY",
+    "c_models/c_minigun/c_minigun",
+  ],
+  ["sentry-buster", "demo/bot_sentry_buster", "MELEE", null, "Melee_Swing"],
+  ["horsemann", "headless_hatman", "ITEM1"],
+  [
+    "skeletons",
+    "skeleton_sniper/skeleton_sniper",
+    "MELEE",
+    null,
+    "Melee_Swing",
+  ],
+  ["merasmus", "merasmus/merasmus", "MELEE", null, "zap_attack"],
+])
+  NPCS.push([
+    `tf-enemy-${name}`,
+    "tf",
+    `bots/${model}`,
+    `stand_${slot}|run_${slot}@auto|stand_${slot}^${swing}`,
+    weapon && `weapons/${weapon}`,
+  ]);
+NPCS.push([
+  "tf-enemy-tank-robot",
+  "tf",
+  "bots/boss_bot/boss_tank",
+  "|movement",
+]);
 
 mkdirSync("public/models/actions", { recursive: true });
 const convert = (game, mod, model, out, skin, bodies = "") =>
