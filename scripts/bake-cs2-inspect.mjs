@@ -54,6 +54,7 @@ const WEAPONS = {
   usp_silencer: ["usp_silencer", "pistol/pistol_hkp2000"],
   xm1014: ["xm1014", "rifle/rifle_xm1014"],
   // Cuchillos con skins, con los mismos nombres que sus modelos de inspección de CS:GO
+  knife_default_t: ["knife/knife_default_t", "knife/knife_default_t"],
   knife_karam: ["knife/knife_karambit", "knife/knife_karambit"],
   knife_bayonet: ["knife/knife_bayonet", "knife/knife_bayonet"],
   knife_m9_bay: ["knife/knife_m9", "knife/knife_m9"],

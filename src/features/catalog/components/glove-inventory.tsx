@@ -37,11 +37,10 @@ const weapons: [model: string, label: string][] = [
   ["knife_tactical", "Cuchillo de cazador"],
 ];
 
-// En CS2 se puede mirar además solo las manos, con la animación que el juego usa para los guantes. Sus cuchillos aún
-// no están exportados
+// En CS2 se puede mirar además solo las manos, con la animación que el juego usa para los guantes
 const cs2Weapons: typeof weapons = [
   ["gloves-only", "Solo los guantes"],
-  ...weapons.filter(([model]) => !model.startsWith("knife_")),
+  ...weapons,
 ];
 
 const file = (path: string) => `/models/inspect/${path}.glb`;
