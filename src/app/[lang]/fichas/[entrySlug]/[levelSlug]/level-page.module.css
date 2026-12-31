@@ -56,7 +56,9 @@
 
 .level-page__images {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  /* Con una sola foto, grande; con varias, dos por fila */
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  max-width: 60rem;
   gap: 1.5rem;
   list-style: none;
 }

@@ -94,7 +94,7 @@ export function getChapterLevels(chapter: Entry): Level[] {
       detail,
       images: detail?.images?.length
         ? detail.images
-        : [capturesByKey.get(`/${mapFile}`)].filter(
+        : [capturesByKey.get(`${chapter.id}/${mapFile}`)].filter(
             (image) => image !== undefined,
           ),
       links,

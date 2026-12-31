@@ -1,4 +1,6 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { levelCaptures } from "@/data/levels/level-captures";
 import { getChapterLevels, getLevelPage, getLevelPaths } from "./get-levels";
 import { getEntries, getEntryBySlug } from "./get-entries";
 
@@ -86,6 +88,26 @@ describe("getLevelPage", () => {
   it("devuelve undefined para un capítulo o un mapa inexistentes", () => {
     expect(getLevelPage("no-existe", "d1_trainstation_01")).toBeUndefined();
     expect(getLevelPage("punto-de-insercion", "no_existe")).toBeUndefined();
+  });
+});
+
+describe("capturas de nivel", () => {
+  it("cada captura hecha sale en su nivel y su archivo existe", () => {
+    const levels = getEntries().flatMap((entry) =>
+      getChapterLevels(entry).map((level) => ({ entry, level })),
+    );
+    for (const [chapterId, mapFile, gameId] of levelCaptures) {
+      const found = levels.find(
+        (l) => l.entry.id === chapterId && l.level.mapFile === mapFile,
+      );
+      const src = `/images/levels/${gameId}/${mapFile}.webp`;
+
+      expect(
+        found?.level.images.map((i) => i.src),
+        mapFile,
+      ).toContain(src);
+      expect(existsSync(`public${src}`), src).toBe(true);
+    }
   });
 });
 
