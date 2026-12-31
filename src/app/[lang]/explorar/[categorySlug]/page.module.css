@@ -40,3 +40,15 @@
   grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   gap: 1rem;
 }
+
+/* Móvil: dos tarjetas por fila para que la lista mida la mitad (una sola por debajo de 360 px) */
+@media (min-width: 22.5rem) and (max-width: 39.99rem) {
+  .category-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .category-page__grid > li {
+    container-type: inline-size;
+  }
+}
