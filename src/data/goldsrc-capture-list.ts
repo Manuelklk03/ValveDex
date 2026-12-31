@@ -113,4 +113,42 @@ export const goldsrcCaptures: [string, string, number, number][] = [
   ["cs-weapon-ump45", "counter-strike-condition-zero", 1057, 480],
   ["cs-weapon-usp", "counter-strike-condition-zero", 1084, 428],
   ["cs-weapon-xm1014", "counter-strike-condition-zero", 1138, 227],
+  [
+    "cz-char-midwest-militia",
+    "counter-strike-condition-zero-deleted-scenes",
+    665,
+    1392,
+  ],
+  [
+    "cz-char-spetsnaz",
+    "counter-strike-condition-zero-deleted-scenes",
+    650,
+    1398,
+  ],
+  [
+    "cz-char-kidotai",
+    "counter-strike-condition-zero-deleted-scenes",
+    518,
+    1285,
+  ],
+  ["cz-char-swat", "counter-strike-condition-zero-deleted-scenes", 662, 1392],
+  ["cz-char-akunin", "counter-strike-condition-zero-deleted-scenes", 671, 1392],
+  [
+    "cz-char-moses-sepulveda",
+    "counter-strike-condition-zero-deleted-scenes",
+    850,
+    1299,
+  ],
+  [
+    "cz-enemy-harrier",
+    "counter-strike-condition-zero-deleted-scenes",
+    845,
+    338,
+  ],
+  [
+    "cz-ds-fiber-optic-camera",
+    "counter-strike-condition-zero-deleted-scenes",
+    1067,
+    151,
+  ],
 ];
