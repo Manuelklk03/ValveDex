@@ -92,4 +92,5 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [ ] Móvil: seguir con el resto de páginas y probar en teléfono real.
 - [ ] Intro 3D adaptada a móvil (hay un primer arreglo sin publicar; seguir).
 - [x] Fotos de niveles: Half-Life 2 y episodios, Portal, Portal 2 y Left 4 Dead 1 y 2 (302; 16 puntos de aparición en negro, sin foto).
-- [ ] Fotos de niveles: Half-Life, Opposing Force, Blue Shift y Decay (en pausa). El motor antiguo no admite -hijack: un arranque por mapa, sin segunda copia abierta.
+- [x] Fotos de niveles: Half-Life, Opposing Force y Blue Shift (158).
+- [ ] Fotos de niveles de Decay.
