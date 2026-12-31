@@ -2038,6 +2038,30 @@ const captures: SourceCapture[] = [
     width: 561,
     height: 779,
   },
+  {
+    entryId: "cs-char-hostage",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "hostage/hostage",
+    width: 325,
+    height: 930,
+  },
+  {
+    entryId: "cs-team-t",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/tm_phoenix",
+    width: 523,
+    height: 796,
+  },
+  {
+    entryId: "cs-team-ct",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/ctm_st6",
+    width: 554,
+    height: 780,
+  },
 ];
 
 // Renders del mismo modelo con la piel de otro equipo (la piel 1 de los mercenarios de TF2 es BLU)
