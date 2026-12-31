@@ -20,6 +20,21 @@ type TfcCapture = {
 const gameId = "team-fortress-classic";
 
 const captures: TfcCapture[] = [
+  // Las fichas de equipo enseñan al Soldier con el color de cada uno
+  {
+    entryId: "tf-team-red",
+    model: "player/soldier/soldier",
+    subject: "Soldier",
+    width: 366,
+    height: 791,
+  },
+  {
+    entryId: "tf-team-blu",
+    model: "player/soldier/soldier",
+    subject: "Soldier",
+    width: 366,
+    height: 791,
+  },
   {
     entryId: "tfc-class-scout",
     model: "player/scout/scout",
