@@ -26,8 +26,29 @@ export async function writeGlb(output, groups, generator, extras, skin) {
     byteLength += buf.length + pad;
     return bufferViews.length - 1;
   };
+  // skin.compact guarda normales y pesos en un byte y los índices en dos, para los modelos que van por decenas
+  const addNormals = (nrm) => {
+    const bytes = new Int8Array((nrm.length / 3) * 4);
+    for (let i = 0; i < nrm.length; i++)
+      bytes[i + ((i / 3) | 0)] = Math.round(nrm[i] * 127);
+    const view = addView(Buffer.from(bytes.buffer), 34962);
+    bufferViews[view].byteStride = 4;
+    accessors.push({
+      bufferView: view,
+      componentType: 5120,
+      normalized: true,
+      count: nrm.length / 3,
+      type: "VEC3",
+    });
+    return accessors.length - 1;
+  };
   const addAccessor = (array, type, componentType, target, minMax) => {
-    const Typed = { 5121: Uint8Array, 5125: Uint32Array, 5126: Float32Array };
+    const Typed = {
+      5121: Uint8Array,
+      5123: Uint16Array,
+      5125: Uint32Array,
+      5126: Float32Array,
+    };
     const typed = new Typed[componentType](array);
     const accessor = {
       bufferView: addView(Buffer.from(typed.buffer), target),
@@ -46,6 +67,16 @@ export async function writeGlb(output, groups, generator, extras, skin) {
     }
     accessors.push(accessor);
     return accessors.length - 1;
+  };
+  const addWeights = (weights) => {
+    const at = addAccessor(
+      weights.map((w) => Math.round(w * 255)),
+      "VEC4",
+      5121,
+      34962,
+    );
+    accessors[at].normalized = true;
+    return at;
   };
   const clamped = new Set();
   for (const g of groups) {
@@ -90,14 +121,23 @@ export async function writeGlb(output, groups, generator, extras, skin) {
       ...(targets.length && { targets }),
       attributes: {
         POSITION: addAccessor(g.pos, "VEC3", 5126, 34962, true),
-        NORMAL: addAccessor(g.nrm, "VEC3", 5126, 34962),
+        NORMAL: skin?.compact
+          ? addNormals(g.nrm)
+          : addAccessor(g.nrm, "VEC3", 5126, 34962),
         TEXCOORD_0: addAccessor(g.uv, "VEC2", 5126, 34962),
         ...(g.joints && {
           JOINTS_0: addAccessor(g.joints, "VEC4", 5121, 34962),
-          WEIGHTS_0: addAccessor(g.weights, "VEC4", 5126, 34962),
+          WEIGHTS_0: skin?.compact
+            ? addWeights(g.weights)
+            : addAccessor(g.weights, "VEC4", 5126, 34962),
         }),
       },
-      indices: addAccessor(g.idx, "SCALAR", 5125, 34963),
+      indices: addAccessor(
+        g.idx,
+        "SCALAR",
+        skin?.compact && g.pos.length / 3 < 65535 ? 5123 : 5125,
+        34963,
+      ),
       material: materials.length - 1,
     });
   }
@@ -156,6 +196,10 @@ export async function writeGlb(output, groups, generator, extras, skin) {
   }
   const gltf = {
     asset: { version: "2.0", generator },
+    ...(skin?.compact && {
+      extensionsUsed: ["KHR_mesh_quantization"],
+      extensionsRequired: ["KHR_mesh_quantization"],
+    }),
     scene: 0,
     scenes: [{ nodes: skin ? [0, 1] : [0] }],
     nodes,
@@ -211,7 +255,9 @@ export async function writeGlb(output, groups, generator, extras, skin) {
   );
   return {
     triangles: accessors
-      .filter((a) => a.type === "SCALAR" && a.componentType === 5125)
+      .filter(
+        (a) => a.type === "SCALAR" && [5123, 5125].includes(a.componentType),
+      )
       .reduce((n, a) => n + a.count / 3, 0),
     kilobytes: Math.round(byteLength / 1024),
   };

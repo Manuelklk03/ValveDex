@@ -1,7 +1,7 @@
 // Genera public/models/actions/<unidad>-cs2.glb: el agente de Counter-Strike 2 con su fusil en la mano y los clips
 // «idle», «run» y «attack» del juego, y src/data/cs2-actions.ts. © Valve
 // Uso: node scripts/bake-cs2-actions.mjs <carpeta game de CS2>
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { openSource2, ROTATION } from "./lib/source2.mjs";
 import { writeGlb } from "./lib/glb.mjs";
 
@@ -54,13 +54,36 @@ const UNITS = [
   ],
 ];
 
+// Los operadores: la clave de cada uno es el nombre de su modelo. Texturas a 256 px porque son más de cincuenta
+const operators = readFileSync(
+  "src/data/counter-strike-2-operators.ts",
+  "utf8",
+).matchAll(/^\s*\[?\s*"((?:ctm|tm)_[a-z0-9_]+)",/gm);
+for (const [, key] of operators) {
+  const path = files.find(
+    (f) => f.endsWith(`/${key}.vmdl_c`) && f.startsWith("agents/models/"),
+  );
+  if (!path) {
+    console.log("sin modelo", key);
+    continue;
+  }
+  const id = `cs2-agent-${key.replaceAll("_", "-")}`;
+  UNITS.push([
+    [id],
+    id,
+    path.slice("agents/models/".length, -".vmdl_c".length),
+    key.startsWith("ctm_") ? "ct" : "t",
+    256,
+  ]);
+}
+
 const rows = [];
-for (const [ids, file, model, side] of UNITS) {
+for (const [ids, file, model, side, size = 512] of UNITS) {
   const { weapon, clips } = SIDES[side];
   for (const [, path] of clips)
     if (!files.includes(path)) throw new Error(`Falta ${path}`);
-  const agent = await read(`agents/models/${model}.vmdl_c`, 512);
-  const gun = await read(`weapons/models/${weapon}.vmdl_c`, 512);
+  const agent = await read(`agents/models/${model}.vmdl_c`, size);
+  const gun = await read(`weapons/models/${weapon}.vmdl_c`, size);
   // Como en el juego, el hueso raíz del arma se funde con «wpn» de la mano
   const hand = agent.bones.findIndex((bone) => bone.name === "wpn");
   if (hand < 0) throw new Error(`${model}: sin hueso «wpn»`);
@@ -89,7 +112,7 @@ for (const [ids, file, model, side] of UNITS) {
     [...agent.groups, ...gun.groups],
     "ValveDex bake-cs2-actions",
     undefined,
-    { rotation: ROTATION, bones, clips: baked },
+    { rotation: ROTATION, bones, clips: baked, compact: true },
   );
   console.log(file, result.kilobytes, "KB");
   for (const id of ids)
