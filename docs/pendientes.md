@@ -100,3 +100,4 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] Fotos de niveles de Decay (11, del port de fans; la del final sale en negro).
 - [x] Deleted Scenes: imágenes de facciones, Moses, Harrier y cámara, y fotos de nivel de sus misiones (49 mapas listados en las fichas; las tomas en negro se descartan).
 - [x] Armas en la mano: Counter-Strike: Source (29).
+- [x] Armas en la mano: Left 4 Dead (10).
