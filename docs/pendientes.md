@@ -78,4 +78,5 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] Móvil: cabeceras de apartado, mapas y filtros de Explorar.
 - [ ] Móvil: seguir con el resto de páginas y probar en teléfono real.
 - [ ] Intro 3D adaptada a móvil (hay un primer arreglo sin publicar; seguir).
-- [ ] Fotos de niveles (parado el 2026-12-30): faltan Portal 2 (resto), Left 4 Dead y 2, Half-Life, Opposing Force, Blue Shift y Decay; revisar a ojo las hechas. Guion: scripts/process-level-captures.mjs.
+- [x] Fotos de niveles: Half-Life 2 y episodios, Portal, Portal 2 y Left 4 Dead 1 y 2 (302; 16 puntos de aparición en negro, sin foto).
+- [ ] Fotos de niveles: Half-Life, Opposing Force, Blue Shift y Decay.
