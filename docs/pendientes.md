@@ -66,7 +66,7 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 
 - [x] Carteleras oficiales en las campañas de Left 4 Dead 1 y 2, foto de cada nivel en su ficha e iconos de modos de Left 4 Dead 2.
 - [x] Armas en la mano: Half-Life 2 (11) y Left 4 Dead 2 (35; falta el palo de golf).
-- [ ] Armas en la mano de Portal, Team Fortress 2 y los juegos GoldSrc.
+- [ ] Armas en la mano de Team Fortress 2 y los juegos GoldSrc.
 
 ## Portada 3D
 
@@ -101,3 +101,4 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] Deleted Scenes: imágenes de facciones, Moses, Harrier y cámara, y fotos de nivel de sus misiones (49 mapas listados en las fichas; las tomas en negro se descartan).
 - [x] Armas en la mano: Counter-Strike: Source (29).
 - [x] Armas en la mano: Left 4 Dead (10).
+- [x] Armas en la mano: pistola de portales en Portal y Portal 2.

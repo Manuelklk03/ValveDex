@@ -253,4 +253,6 @@ export const handCaptures: [
   ["l4d-pipe-bomb", "left-4-dead", "Left 4 Dead", 960, 540],
   ["l4d-pump-shotgun", "left-4-dead", "Left 4 Dead", 960, 540],
   ["l4d-submachine-gun", "left-4-dead", "Left 4 Dead", 960, 540],
+  ["portal-weapon-handheld-portal-device", "portal", "Portal", 960, 540],
+  ["portal-weapon-handheld-portal-device", "portal-2", "Portal 2", 960, 540],
 ];
