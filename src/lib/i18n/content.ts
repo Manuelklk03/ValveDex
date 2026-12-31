@@ -32,6 +32,11 @@ const rules: Rule[] = [
     ([, file]) =>
       `Our own render of the model ${file} from the PC fan port, not the PlayStation 2 version`,
   ],
+  [
+    /^(.+), modelo (\d+) de (\d+) en (.+)$/,
+    ([, name, n, total, game], t) =>
+      `${t(name)}, model ${n} of ${total} in ${t(game)}`,
+  ],
   [/^(.+), modelo del juego$/, ([, name], t) => `${t(name)}, in-game model`],
   [/^(.+), pose: (.+)$/, ([, name, pose], t) => `${t(name)}, pose: ${t(pose)}`],
   [
