@@ -10,6 +10,7 @@ const MODS = {
   "half-life-opposing-force": "gearbox",
   "half-life-blue-shift": "bshift",
   "half-life-decay": "decay",
+  "counter-strike-condition-zero-deleted-scenes": "czeror",
   "half-life-2": "hl2",
   "half-life-2-episode-one": "episodic",
   "half-life-2-episode-two": "ep2",

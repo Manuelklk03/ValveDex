@@ -107,6 +107,10 @@ describe("capturas de nivel", () => {
         mapFile,
       ).toContain(src);
       expect(existsSync(`public${src}`), src).toBe(true);
+      expect(
+        found?.level.images.find((i) => i.src === src)?.source,
+        src,
+      ).toBeDefined();
     }
   });
 });

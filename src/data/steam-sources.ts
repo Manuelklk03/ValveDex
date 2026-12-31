@@ -82,6 +82,11 @@ export const steamSources: Record<string, Source> = {
     url: "https://store.steampowered.com/app/80/CounterStrike_Condition_Zero/",
     kind: "official",
   },
+  "counter-strike-condition-zero-deleted-scenes": {
+    title: "Condition Zero: Deleted Scenes en Steam (archivos del juego)",
+    url: "https://store.steampowered.com/app/80/CounterStrike_Condition_Zero/",
+    kind: "official",
+  },
   "team-fortress-2": {
     title: "Team Fortress 2 en Steam (archivos del juego)",
     url: "https://store.steampowered.com/app/440/Team_Fortress_2/",
