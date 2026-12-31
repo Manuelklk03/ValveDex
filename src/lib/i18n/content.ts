@@ -37,6 +37,11 @@ const rules: Rule[] = [
     ([, name, n, total, game], t) =>
       `${t(name)}, model ${n} of ${total} in ${t(game)}`,
   ],
+  [
+    /^Captura propia del mapa (\S+) en el port de fans para PC, no en la versión de PlayStation 2$/,
+    ([, map]) =>
+      `Our own capture of the map ${map} in the PC fan port, not the PlayStation 2 version`,
+  ],
   [/^(.+), modelo del juego$/, ([, name], t) => `${t(name)}, in-game model`],
   [/^(.+), pose: (.+)$/, ([, name, pose], t) => `${t(name)}, pose: ${t(pose)}`],
   [

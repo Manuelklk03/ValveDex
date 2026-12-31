@@ -93,4 +93,4 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [ ] Intro 3D adaptada a móvil (hay un primer arreglo sin publicar; seguir).
 - [x] Fotos de niveles: Half-Life 2 y episodios, Portal, Portal 2 y Left 4 Dead 1 y 2 (302; 16 puntos de aparición en negro, sin foto).
 - [x] Fotos de niveles: Half-Life, Opposing Force y Blue Shift (158).
-- [ ] Fotos de niveles de Decay.
+- [x] Fotos de niveles de Decay (11, del port de fans; la del final sale en negro).

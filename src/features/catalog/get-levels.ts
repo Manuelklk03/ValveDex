@@ -23,8 +23,19 @@ const capturesByKey = new Map<string, MediaAsset>(
       alt: `Captura propia del mapa ${mapFile}`,
       width,
       height,
-      source: steamSources[gameId],
-      credit: `Captura propia del mapa ${mapFile}`,
+      source:
+        gameId === "half-life-decay"
+          ? {
+              title: "Half-Life: Decay, port de fans para PC (ModDB)",
+              url: "https://www.moddb.com/games/half-life-decay/downloads",
+              kind: "community",
+            }
+          : steamSources[gameId],
+      // Decay no salió en PC: sus capturas son del port de fans
+      credit:
+        gameId === "half-life-decay"
+          ? `Captura propia del mapa ${mapFile} en el port de fans para PC, no en la versión de PlayStation 2`
+          : `Captura propia del mapa ${mapFile}`,
       license: "Material del juego © Valve",
     },
   ]),
