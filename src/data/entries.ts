@@ -89,6 +89,7 @@ import { expansionAppearances } from "./expansion-appearances";
 import { withCs2Captures } from "./cs2-captures";
 import { withSourceCaptures } from "./source-captures";
 import { withTfComics } from "./tf-comics";
+import { withGameDescriptions } from "./game-descriptions";
 import { gloveEntry } from "./cs-gloves";
 import { cosmeticsEntry, tauntsEntry } from "./tf2-cosmetics-entry";
 import { withInventoryCaptures } from "./inventory-captures";
@@ -303,5 +304,8 @@ const illustrated: Entry[] = baseEntries.map((rawEntry) => {
 });
 
 export const entries: Entry[] = withWeaponModels(
-  illustrated.map(withDecayCaptures).map(withTfComics),
+  illustrated
+    .map(withDecayCaptures)
+    .map(withTfComics)
+    .map(withGameDescriptions),
 );
