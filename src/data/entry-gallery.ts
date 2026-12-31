@@ -1,3 +1,4 @@
+import { comicPanels } from "./tf-comics";
 import type { MediaAsset } from "@/domain/media-asset";
 
 export type GalleryShot = { caption: string; image: MediaAsset };
@@ -137,6 +138,24 @@ function comicShot(file: string, caption: string): Shot {
 }
 
 export const galleryShots: Shot[] = [
+  ...comicPanels.map(({ ids, caption, width, height, file, url }) => ({
+    caption,
+    ids,
+    gameId: "team-fortress-2",
+    image: {
+      src: `/images/gallery/comics/${file}.webp`,
+      alt: caption,
+      width,
+      height,
+      source: {
+        title: "Cómics en la web de Team Fortress 2",
+        url,
+        kind: "official" as const,
+      },
+      credit: "Viñeta de un cómic oficial de Team Fortress 2",
+      license: "Material del juego © Valve",
+    },
+  })),
   comicShot(
     "hale-jungle",
     "«Jungle Brawl»: Saxton Hale se abre paso a cuchilladas contra un gorila.",

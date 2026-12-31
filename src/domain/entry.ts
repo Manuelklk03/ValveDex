@@ -31,6 +31,8 @@ type EntryBase = {
   summary: string;
   // Datos de desarrollo y curiosidades, cada uno respaldado por las fuentes de la ficha
   notes?: string[];
+  // Lo que cuentan los cómics oficiales; «spoilers» se muestra plegado
+  comics?: { realName?: string; facts: string[]; spoilers: string[] };
   appearances: EntryAppearance[];
   sources: Source[];
 };

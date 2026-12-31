@@ -363,6 +363,32 @@ export default async function EntryPage({
     </ul>
   );
 
+  const listOf = (items: string[]) => (
+    <ul className={styles["entry-page__notes"]}>
+      {items.map((item) => (
+        <li key={item} className={styles["entry-page__note"]}>
+          {t(item)}
+        </li>
+      ))}
+    </ul>
+  );
+  const comicsBody = entry.comics && (
+    <>
+      {entry.comics.realName && (
+        <p className={styles["entry-page__real-name"]}>
+          <strong>{t("Nombre real")}:</strong> {t(entry.comics.realName)}
+        </p>
+      )}
+      {listOf(entry.comics.facts)}
+      {entry.comics.spoilers.length > 0 && (
+        <details className={styles["entry-page__spoilers"]}>
+          <summary>{t("Mostrar lo que destripa el final")}</summary>
+          {listOf(entry.comics.spoilers)}
+        </details>
+      )}
+    </>
+  );
+
   const heroOf = (at?: Origin) => (at?.appearance.images ? at : first);
 
   // La lista no repite imágenes: ni la que ya enseña la cabecera (la del juego desde el que se llega) ni la que
@@ -624,6 +650,9 @@ export default async function EntryPage({
       : []),
     ...(plainFacts.length > 0 || difficulty
       ? [{ id: "datos", label: t("Datos"), content: factsBody }]
+      : []),
+    ...(comicsBody
+      ? [{ id: "comics", label: t("En los cómics"), content: comicsBody }]
       : []),
     ...(notesBody
       ? [

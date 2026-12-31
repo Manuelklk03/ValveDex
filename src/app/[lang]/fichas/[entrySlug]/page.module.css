@@ -270,3 +270,18 @@
   margin-inline: auto;
   padding-block: 1.5rem 0.5rem;
 }
+
+.entry-page__real-name {
+  margin-bottom: 1rem;
+}
+
+.entry-page__spoilers {
+  margin-top: 1rem;
+}
+
+.entry-page__spoilers summary {
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+}

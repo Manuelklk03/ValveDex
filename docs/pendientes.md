@@ -61,7 +61,8 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [ ] Imágenes de Alyx (no instalado: tendrían que salir de internet, con fuente y licencia).
 - [ ] Sin imagen y sin modelo claro: Virgil, Whitaker, el hombre de la iglesia, Harold, Saxton Hale, las esferas de Portal 2 (su ojo es un efecto) y algunas armas de Team Fortress Classic.
 
-- [ ] Lore de los personajes de Team Fortress con los cómics oficiales (nombres reales, historia) e imágenes de los cómics.
+- [x] Lore de los personajes de Team Fortress con los cómics oficiales, con viñetas; lo que destripa el final va plegado. Falta que Manuel lo revise.
+- [x] Enemigos de Team Fortress 2: robots de las nueve clases y Bombinomicón.
 
 ## Portada 3D
 
