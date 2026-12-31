@@ -158,7 +158,8 @@ function Weapon({
       new Box3().setFromObject(own).getBoundingSphere(new Sphere()).radius || 1,
     [own],
   );
-  const scale = 1.35 / radius;
+  // Los cuchillos vienen de pie: se encuadran algo más pequeños para que no se corten por arriba
+  const scale = (weapon.startsWith("knife_") ? 1.15 : 1.35) / radius;
   // El contador y el llavero, a escala del arma: en una pistola no pueden medir como en un fusil
   const fit = Math.min(1, radius / 20);
   // En CS2 cada malla tiene sus puntos; los llaveros solo existen ahí

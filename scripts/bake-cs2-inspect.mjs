@@ -53,6 +53,14 @@ const WEAPONS = {
   ump45: ["ump45", "rifle/rifle_ump45"],
   usp_silencer: ["usp_silencer", "pistol/pistol_hkp2000"],
   xm1014: ["xm1014", "rifle/rifle_xm1014"],
+  // Cuchillos con skins, con los mismos nombres que sus modelos de inspección de CS:GO
+  knife_karam: ["knife/knife_karambit", "knife/knife_karambit"],
+  knife_bayonet: ["knife/knife_bayonet", "knife/knife_bayonet"],
+  knife_m9_bay: ["knife/knife_m9", "knife/knife_m9"],
+  knife_butterfly: ["knife/knife_butterfly", "knife/knife_butterfly"],
+  knife_flip: ["knife/knife_flip", "knife/knife_flip"],
+  knife_gut: ["knife/knife_gut", "knife/knife_gut"],
+  knife_tactical: ["knife/knife_tactical", "knife/knife_tactical"],
 };
 
 // Dónde pone el juego el StatTrak, la etiqueta y el llavero: anclajes del modelo, colgados de uno de sus huesos.

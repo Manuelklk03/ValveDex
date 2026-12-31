@@ -28,7 +28,8 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] Intro 3D en móvil: más resolución y suavizado, la cámara no sigue al dedo, piezas arriba y texto compacto abajo (falta verlo en un móvil real).
 - [ ] Intro en móvil: fluidez y sonido, que parece crisparse (no reproducible sin el móvil).
 - [x] Inspección con cuchillo en el inventario de guantes (ocho cuchillos).
-- [ ] Cuchillos con skins; animación propia de guantes de CS2.
+- [x] Cuchillos con skins en la ficha «Cuchillo» (2026-12-31): siete modelos en CS:GO y CS2, con giro e inspección. Solo las pinturas hechas sobre el modelo (Lore, Autotronic, Laminado negro, Ultravioleta); Fade, Doppler y demás las genera el juego por código.
+- [ ] Animación propia de guantes de CS2.
 - [x] Desgaste de skins de CS:GO y CS2.
 - [x] Desgaste de war paints de TF2 (cinco estados).
 - [x] Condition Zero: armas con sus propios modelos (imagen y visor 3D); los personajes ya usaban los suyos.

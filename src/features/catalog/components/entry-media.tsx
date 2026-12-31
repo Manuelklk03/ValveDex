@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ImageCompare } from "@/components/ui/image-compare";
 import { ModelSwitch } from "@/components/ui/model-switch";
+import { csKnives } from "@/data/cs-knives";
 import { csKeychains, csSkins, csStickers } from "@/data/cs-skins";
 import { tf2Weapons } from "@/data/tf2-weapons";
 import { SkinViewer } from "./skin-viewer";
@@ -21,6 +22,10 @@ type EntryMediaProps = {
   hero?: boolean;
 };
 
+// La ficha «Cuchillo» de CS:GO y CS2 elige entre varios cuchillos, cada uno con sus skins
+const KNIFE =
+  /\/cs-weapon-knife-(counter-strike-(?:global-offensive|2))\.webp$/;
+
 // Las armas con selector (skins de Counter-Strike, variantes de Team Fortress 2) piden el banco de trabajo: visor a
 // todo el ancho en lugar de la columna de la cabecera
 export function hasWorkbench(appearance?: EntryAppearance) {
@@ -28,9 +33,11 @@ export function hasWorkbench(appearance?: EntryAppearance) {
   if (!src) return false;
   const tf2 = src.match(/\/(tf-[a-z-]+)-team-fortress-2\.webp$/)?.[1];
   return (
+    KNIFE.test(src) ||
     csSkins.some(
       ([id, game]) => src === `/images/entries/${id}-${game}.webp`,
-    ) || Boolean(tf2 && tf2 in tf2Weapons)
+    ) ||
+    Boolean(tf2 && tf2 in tf2Weapons)
   );
 }
 
@@ -63,6 +70,15 @@ export async function EntryMedia({
     csSkins.find(
       ([id, gameId]) => single.src === `/images/entries/${id}-${gameId}.webp`,
     ) ?? [];
+
+  const knifeGame = single.src.match(KNIFE)?.[1];
+  const knives =
+    knifeGame &&
+    csKnives.map(({ model, name, skins }) => ({
+      model,
+      name,
+      skins: skins[knifeGame],
+    }));
 
   // Las armas de Team Fortress 2 con variantes e inspección
   const tf2 = single.src.match(/\/(tf-[a-z-]+)-team-fortress-2\.webp$/)?.[1];
@@ -102,7 +118,18 @@ export async function EntryMedia({
           : styles["entry-media"]
       }
     >
-      {skins && weapon ? (
+      {knives ? (
+        <SkinViewer
+          weapon={knives[0].model}
+          entryName={entryName}
+          skins={knives[0].skins}
+          knives={knives}
+          stickers={[]}
+          cs2={knifeGame === "counter-strike-2"}
+        >
+          {main}
+        </SkinViewer>
+      ) : skins && weapon ? (
         <SkinViewer
           weapon={weapon}
           entryName={entryName}

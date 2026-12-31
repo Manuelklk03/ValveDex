@@ -47,7 +47,10 @@ for (const file of readdirSync("public/models/skins").filter((f) =>
   f.endsWith(".glb"),
 )) {
   const weapon = file.slice(0, -4);
-  const folder = names[weapon] ?? folders.find((f) => f.endsWith(`_${weapon}`));
+  // Los cuchillos tienen la carpeta con su mismo nombre
+  const folder =
+    names[weapon] ??
+    folders.find((f) => f === weapon || f.endsWith(`_${weapon}`));
   if (!folder || !folders.includes(folder)) {
     console.log("sin máscara", weapon);
     continue;

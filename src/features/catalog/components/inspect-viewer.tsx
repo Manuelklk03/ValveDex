@@ -8,6 +8,7 @@ import {
   csSleeves,
   type ArmsTeam,
 } from "@/data/cs-arms";
+import { knifeModels } from "@/data/cs-knives";
 import { csModels } from "@/data/cs-skins";
 import { useT } from "@/lib/i18n/client";
 import { ChipRadios } from "./chip-radios";
@@ -49,7 +50,7 @@ export function InspectViewer({
   const [team, setTeam] = useState<ArmsTeam>("t");
   const [sleeve, setSleeve] = useState(0);
   const [play, setPlay] = useState(0);
-  const [material] = csModels[weapon];
+  const [material] = csModels[weapon] ?? knifeModels[weapon];
   // Las mangas del bando elegido y los guantes que trae de serie, con los modelos de cada juego
   const sleeves = (cs2 ? cs2Sleeves : csSleeves)[team];
   const arms = cs2
@@ -72,7 +73,8 @@ export function InspectViewer({
           driver={cs2 ? `/models/cs2/${weapon}.glb` : file(weapon)}
           followers={arms}
           clip="inspect"
-          material={cs2 ? "legacy" : material}
+          // La malla de las skins de CS2 se llama «legacy» en las armas y «legacy_extra» en los cuchillos
+          material={cs2 ? "legacy*" : material}
           skin={skin}
           wear={wear}
           play={play}

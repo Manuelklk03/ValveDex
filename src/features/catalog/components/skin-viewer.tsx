@@ -4,6 +4,8 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { ViewerHelp } from "@/components/ui/viewer-help";
+import { knifeModels } from "@/data/cs-knives";
+import { csMounts } from "@/data/cs-mounts";
 import { csModels, type Skin } from "@/data/cs-skins";
 import { useLocale, useT } from "@/lib/i18n/client";
 import { InspectViewer } from "./inspect-viewer";
@@ -23,6 +25,8 @@ type SkinViewerProps = {
   keychains?: Skin[];
   cs2?: boolean;
   stickers: Skin[];
+  // Ficha «Cuchillo»: varios modelos para elegir; el arma y las skins son las del elegido
+  knives?: { model: string; name: string; skins: Skin[] }[];
 };
 
 // Como en el juego, unas pocas por arma
@@ -40,9 +44,10 @@ const WEAR = [
 // Selector de aspecto de un arma de Counter-Strike: skin, contador StatTrak y llavero
 export function SkinViewer({
   children,
-  weapon,
+  weapon: ownWeapon,
   entryName,
-  skins,
+  skins: ownSkins,
+  knives,
   keychains = [],
   stickers,
   cs2,
@@ -56,16 +61,24 @@ export function SkinViewer({
   const [nametag, setNametag] = useState("");
   const [sticker, setSticker] = useState<Skin>();
   const [placed, setPlaced] = useState<Sticker[]>([]);
-  const [tab, setTab] = useState("skin");
+  const [tab, setTab] = useState(knives ? "knife" : "skin");
+  const [knife, setKnife] = useState(0);
+  const weapon = knives ? knives[knife].model : ownWeapon;
+  const skins = knives ? knives[knife].skins : ownSkins;
   const [inspecting, setInspecting] = useState(false);
+  // Los cuchillos de CS:GO no traen punto para el StatTrak y ningún cuchillo admite pegatinas
+  const counter = !knives || Boolean(cs2) || weapon in csMounts;
   const tabs = [
+    ...(knives ? [["knife", t("Cuchillo")]] : []),
     ["skin", "Skin"],
     ...(keychains.length > 0 ? [["keychain", t("Llavero")]] : []),
-    ["stickers", `${t("Pegatinas")} ${placed.length}/${MAX_STICKERS}`],
+    ...(knives
+      ? []
+      : [["stickers", `${t("Pegatinas")} ${placed.length}/${MAX_STICKERS}`]]),
     ["name", t("Nombre")],
   ];
   const name = ([en, es]: Skin) => (locale === "en" ? en : es);
-  const [material] = csModels[weapon];
+  const [material] = csModels[weapon] ?? knifeModels[weapon];
   const amount = WEAR[state][1];
   const wear =
     skin?.[5] && amount
@@ -104,7 +117,7 @@ export function SkinViewer({
             <WeaponCanvas
               cs2={cs2}
               model={`/models/${cs2 ? "cs2" : "skins"}/${weapon}.glb`}
-              material={cs2 ? "legacy" : material}
+              material={cs2 ? "legacy*" : material}
               weapon={weapon}
               skin={skin?.[5]}
               wear={wear}
@@ -164,14 +177,16 @@ export function SkinViewer({
                 {label}
               </button>
             ))}
-          <label className={styles["skin-viewer__tab"]}>
-            <input
-              type="checkbox"
-              checked={stattrak}
-              onChange={(event) => setStattrak(event.target.checked)}
-            />
-            StatTrak™
-          </label>
+          {counter && (
+            <label className={styles["skin-viewer__tab"]}>
+              <input
+                type="checkbox"
+                checked={stattrak}
+                onChange={(event) => setStattrak(event.target.checked)}
+              />
+              StatTrak™
+            </label>
+          )}
         </div>
 
         {tab === "name" && (!inspecting || cs2) && (
@@ -183,6 +198,29 @@ export function SkinViewer({
             placeholder={t("Ponle nombre al arma")}
             onChange={(event) => setNametag(event.target.value)}
           />
+        )}
+
+        {knives && (
+          <fieldset
+            className={styles["skin-viewer__row"]}
+            hidden={tab !== "knife" && (!inspecting || Boolean(cs2))}
+          >
+            <legend className="sr-only">{t("Cuchillo")}</legend>
+            {knives.map((option, index) => (
+              <label key={option.model} className={styles["skin-viewer__chip"]}>
+                <input
+                  type="radio"
+                  name={`knife-${entryName}`}
+                  checked={knife === index}
+                  onChange={() => {
+                    setKnife(index);
+                    setSkin(undefined);
+                  }}
+                />
+                {t(option.name)}
+              </label>
+            ))}
+          </fieldset>
         )}
 
         <fieldset
