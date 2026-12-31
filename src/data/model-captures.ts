@@ -96,6 +96,7 @@ export function opposingForceModelImages(
     ? {
         original: capture("opposing-force", model, "original"),
         hd: capture("opposing-force", model, "hd"),
+        models: weaponModels("opposing-force", model, true),
       }
     : {
         original: capture("opposing-force", model),
@@ -108,5 +109,6 @@ export function blueShiftModelImages(model: ModelCapture): EntryImages {
   return {
     original: capture("blue-shift", model, "original"),
     hd: capture("blue-shift", model, "hd"),
+    models: weaponModels("blue-shift", model, true),
   };
 }
