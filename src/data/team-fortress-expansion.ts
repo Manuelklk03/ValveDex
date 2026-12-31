@@ -62,6 +62,12 @@ const tfBoth = [
 ];
 
 // Mapas oficiales de TF2 (nombre de archivo y modo según la Official TF2 Wiki) y de TFC.
+const mvmSite: Source = {
+  title: "Mann vs. Machine - web oficial de Team Fortress 2",
+  url: "https://www.teamfortress.com/mvm/",
+  kind: "official",
+};
+
 export const teamFortressMoreMaps: Entry[] = [
   {
     id: "tf-map-gravelpit",
@@ -1469,6 +1475,111 @@ export const teamFortressEnemies: Entry[] = [
       "Robot especializado que aparece cuando una torreta centinela ha causado mucho daño a la horda. Se ve como unas piernas grandes parecidas a las de un Demoman robot con una mina naval por torso.",
     appearances: tf2,
     sources: [tfWiki("Sentry_Buster", "Sentry Buster")],
+  },
+  {
+    id: "tf-enemy-soldier-robot",
+    slug: "robot-soldier",
+    name: "Robot Soldier",
+    category: "enemies",
+    details: { origin: "Mann vs. Machine" },
+    summary:
+      "Versión robótica del Soldier en la horda de Mann vs. Machine, el modo cooperativo en el que hay que impedir que los robots desplieguen su bomba.",
+    appearances: tf2,
+    sources: [mvmSite],
+  },
+  {
+    id: "tf-enemy-pyro-robot",
+    slug: "robot-pyro",
+    name: "Robot Pyro",
+    category: "enemies",
+    details: { origin: "Mann vs. Machine" },
+    summary:
+      "Versión robótica del Pyro en la horda de Mann vs. Machine, el modo cooperativo en el que hay que impedir que los robots desplieguen su bomba.",
+    appearances: tf2,
+    sources: [mvmSite],
+  },
+  {
+    id: "tf-enemy-demoman-robot",
+    slug: "robot-demoman",
+    name: "Robot Demoman",
+    category: "enemies",
+    details: { origin: "Mann vs. Machine" },
+    summary:
+      "Versión robótica del Demoman en la horda de Mann vs. Machine, el modo cooperativo en el que hay que impedir que los robots desplieguen su bomba.",
+    appearances: tf2,
+    sources: [mvmSite],
+  },
+  {
+    id: "tf-enemy-heavy-robot",
+    slug: "robot-heavy",
+    name: "Robot Heavy",
+    category: "enemies",
+    details: { origin: "Mann vs. Machine" },
+    summary:
+      "Versión robótica del Heavy en la horda de Mann vs. Machine, el modo cooperativo en el que hay que impedir que los robots desplieguen su bomba.",
+    appearances: tf2,
+    sources: [mvmSite],
+  },
+  {
+    id: "tf-enemy-engineer-robot",
+    slug: "robot-engineer",
+    name: "Robot Engineer",
+    category: "enemies",
+    details: { origin: "Mann vs. Machine" },
+    summary:
+      "Versión robótica del Engineer en la horda de Mann vs. Machine, el modo cooperativo en el que hay que impedir que los robots desplieguen su bomba.",
+    appearances: tf2,
+    sources: [mvmSite],
+  },
+  {
+    id: "tf-enemy-medic-robot",
+    slug: "robot-medic",
+    name: "Robot Medic",
+    category: "enemies",
+    details: { origin: "Mann vs. Machine" },
+    summary:
+      "Versión robótica del Medic en la horda de Mann vs. Machine, el modo cooperativo en el que hay que impedir que los robots desplieguen su bomba.",
+    appearances: tf2,
+    sources: [mvmSite],
+  },
+  {
+    id: "tf-enemy-sniper-robot",
+    slug: "robot-sniper",
+    name: "Robot Sniper",
+    category: "enemies",
+    details: { origin: "Mann vs. Machine" },
+    summary:
+      "Versión robótica del Sniper en la horda de Mann vs. Machine, el modo cooperativo en el que hay que impedir que los robots desplieguen su bomba.",
+    appearances: tf2,
+    sources: [mvmSite],
+  },
+  {
+    id: "tf-enemy-spy-robot",
+    slug: "robot-spy",
+    name: "Robot Spy",
+    category: "enemies",
+    details: { origin: "Mann vs. Machine" },
+    summary:
+      "Versión robótica del Spy en la horda de Mann vs. Machine, el modo cooperativo en el que hay que impedir que los robots desplieguen su bomba.",
+    appearances: tf2,
+    sources: [mvmSite],
+  },
+  {
+    id: "tf-enemy-bombinomicon",
+    slug: "bombinomicon",
+    name: "Bombinomicon",
+    category: "enemies",
+    details: { origin: "Halloween" },
+    summary:
+      "Libro de hechizos con una bomba incrustada, de los especiales de Halloween. Embrujó y agrandó el ojo perdido del Demoman, origen de MONOCULUS, y tiene su propio cómic oficial.",
+    appearances: tf2,
+    sources: [
+      {
+        title: "Cómic Bombinomicon - web oficial de Team Fortress 2",
+        url: "https://www.teamfortress.com/bombinomicon/",
+        kind: "official",
+      },
+    ],
   },
   {
     id: "tf-enemy-monoculus",
