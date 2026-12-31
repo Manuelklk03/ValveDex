@@ -64,6 +64,10 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] Lore de los personajes de Team Fortress con los cómics oficiales, con viñetas; lo que destripa el final va plegado. Falta que Manuel lo revise.
 - [x] Enemigos de Team Fortress 2: robots de las nueve clases y Bombinomicón.
 
+- [x] Carteleras oficiales en las campañas de Left 4 Dead 1 y 2, foto de cada nivel en su ficha e iconos de modos de Left 4 Dead 2.
+- [x] Armas en la mano: Half-Life 2 (11) y Left 4 Dead 2 (35; falta el palo de golf).
+- [ ] Armas en la mano de Counter-Strike: Source, Portal, Team Fortress 2 y los juegos GoldSrc.
+
 ## Portada 3D
 
 - [x] Cada cajón del archivero ambientado en su universo (1.2.0, falta que Manuel lo vea).

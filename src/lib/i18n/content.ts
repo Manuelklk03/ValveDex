@@ -46,6 +46,11 @@ const rules: Rule[] = [
     /^Cartelera de la campaña (.+)$/,
     ([, name], t) => `${t(name)} campaign poster`,
   ],
+  [/^Icono del modo (.+)$/, ([, name], t) => `${t(name)} mode icon`],
+  [
+    /^(.+) en la mano en (.+)$/,
+    ([, name, game], t) => `${t(name)} held in ${game}`,
+  ],
   [/^(.+), modelo del juego$/, ([, name], t) => `${t(name)}, in-game model`],
   [/^(.+), pose: (.+)$/, ([, name, pose], t) => `${t(name)}, pose: ${t(pose)}`],
   [
