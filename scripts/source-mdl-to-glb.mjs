@@ -845,6 +845,24 @@ const readTexture = (path) =>
     `materials/${path.replace(/^[\/]+/, "").replace(/\.vtf$/i, "")}.vtf`,
   );
 
+// Los infectados de Left 4 Dead 2 no traen color: el azul de la textura dice la zona (piel, tela o ribetes), el alfa el
+// tono y la paleta (256×16) lo pinta. El juego elige filas al azar para variar la horda; aquí van siempre las mismas
+function paintGradient(rgba, palette) {
+  for (let p = 0; p < rgba.length; p += 4) {
+    const zone = rgba[p + 2];
+    const tone = rgba[p + 3] / 255;
+    const [row, u] =
+      zone > 192
+        ? [2, tone * 56]
+        : zone > 64
+          ? [2, 57 + tone * 198]
+          : [10, tone * 255];
+    const at = (row * palette.width + Math.round(u)) * 4;
+    for (let k = 0; k < 3; k++) rgba[p + k] = palette.rgba[at + k];
+    rgba[p + 3] = 255;
+  }
+}
+
 const missing = [];
 const output_groups = [];
 for (const [texIndex, g] of groups) {
@@ -910,6 +928,11 @@ for (const [texIndex, g] of groups) {
     Object.assign(out, eye, { alphaMode: "OPAQUE", clamp: true });
   } else if (vtf) {
     Object.assign(out, decodeVtf(vtf));
+    if (material["$gradienttexture"] && !process.env.NO_GRADIENT)
+      paintGradient(
+        out.rgba,
+        decodeVtf(readTexture(material["$gradienttexture"])),
+      );
     // El alfa de un material normal es una máscara de brillo, no transparencia
     const alphaTest = material["$alphatest"] === "1";
     const translucent = material["$translucent"] === "1";

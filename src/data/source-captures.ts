@@ -30,6 +30,46 @@ type SourceCapture = {
 
 const captures: SourceCapture[] = [
   {
+    entryId: "l4d2-mud-men",
+    gameId: "left-4-dead-2",
+    folder: "left4dead2",
+    model: "infected/common_male_mud_l4d1",
+    width: 429,
+    height: 930,
+  },
+  {
+    entryId: "l4d2-riot-infected",
+    gameId: "left-4-dead-2",
+    folder: "left4dead2",
+    model: "infected/common_male_riot",
+    width: 422,
+    height: 930,
+  },
+  {
+    entryId: "l4d2-fallen-survivor",
+    gameId: "left-4-dead-2",
+    folder: "left4dead2",
+    model: "infected/common_male_fallen_survivor",
+    width: 429,
+    height: 930,
+  },
+  {
+    entryId: "l4d2-jimmy-gibbs-jr",
+    gameId: "left-4-dead-2",
+    folder: "left4dead2",
+    model: "infected/common_male_jimmy",
+    width: 430,
+    height: 930,
+  },
+  {
+    entryId: "portal-character-glados",
+    gameId: "portal",
+    folder: "portal",
+    model: "props_bts/glados_body",
+    width: 420,
+    height: 930,
+  },
+  {
     entryId: "l4d2-spitter",
     gameId: "left-4-dead-2",
     folder: "left4dead2",
