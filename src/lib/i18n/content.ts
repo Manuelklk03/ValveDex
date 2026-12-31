@@ -42,6 +42,10 @@ const rules: Rule[] = [
     ([, map]) =>
       `Our own capture of the map ${map} in the PC fan port, not the PlayStation 2 version`,
   ],
+  [
+    /^Cartelera de la campaña (.+)$/,
+    ([, name], t) => `${t(name)} campaign poster`,
+  ],
   [/^(.+), modelo del juego$/, ([, name], t) => `${t(name)}, in-game model`],
   [/^(.+), pose: (.+)$/, ([, name, pose], t) => `${t(name)}, pose: ${t(pose)}`],
   [

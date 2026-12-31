@@ -34,6 +34,11 @@
   filter: saturate(0.85) brightness(0.85);
 }
 
+/* Las carteleras se enseñan enteras: la tarjeta toma la forma del póster */
+.entry-tile__media:has(.entry-tile__image--poster) {
+  aspect-ratio: 2 / 3;
+}
+
 /* Sin imagen: el dibujo de línea del juego, teñido con el acento de la ficha */
 .entry-tile__icon {
   position: absolute;
@@ -295,4 +300,8 @@
   .entry-tile--world .entry-tile__image--capture {
     border-radius: 999px 999px 0 0 / 1.5rem 1.5rem 0 0;
   }
+}
+
+.entry-tile--world .entry-tile__media:has(.entry-tile__image--poster) {
+  aspect-ratio: 2 / 3;
 }

@@ -536,6 +536,16 @@ export default async function EntryPage({
           >
             {String(level.order).padStart(2, "0")}
           </span>
+          {level.images[0] && (
+            <Image
+              src={level.images[0].src}
+              alt=""
+              width={level.images[0].width}
+              height={level.images[0].height}
+              sizes="(min-width: 40rem) 16rem, 90vw"
+              className={styles["entry-page__level-photo"]}
+            />
+          )}
           <div className={styles["entry-page__level-body"]}>
             <Link
               href={`/fichas/${entry.slug}/${level.mapFile}`}

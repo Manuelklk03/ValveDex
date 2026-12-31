@@ -285,3 +285,17 @@
   color: var(--accent);
   font-weight: 600;
 }
+
+/* La captura de cada nivel: a la izquierda del nombre; en móvil, encima */
+.entry-page__level-photo {
+  grid-column: 2;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+@media (min-width: 40rem) {
+  .entry-page__level:has(.entry-page__level-photo) {
+    grid-template-columns: 3rem 16rem minmax(0, 1fr);
+  }
+}

@@ -92,9 +92,11 @@ export function EntryTile({
             fill
             sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 45vw, 90vw"
             className={
-              isCapture
-                ? `${styles["entry-tile__image"]} ${styles["entry-tile__image--capture"]}`
-                : styles["entry-tile__image"]
+              shownImage.src.startsWith("/images/campaigns/")
+                ? `${styles["entry-tile__image"]} ${styles["entry-tile__image--capture"]} ${styles["entry-tile__image--poster"]}`
+                : isCapture
+                  ? `${styles["entry-tile__image"]} ${styles["entry-tile__image--capture"]}`
+                  : styles["entry-tile__image"]
             }
           />
         )}
