@@ -47,7 +47,7 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [ ] Pegatinas: girarlas y ajustar el desgaste como en el juego (no pedido aún).
 - [x] Inspección: que no se vea dónde terminan los brazos.
 - [x] Fichas de armas con selector: «banco de trabajo» (cabecera corta, visor ancho y panel de opciones).
-- [ ] Guantes: menos apelotonado el panel.
+- [x] Guantes: menos apelotonado el panel (revisado a 1366 px; en móvil, el 2026-12-30).
 - [x] Cuchillo de Team Fortress Classic: caras del modelo corregidas.
 - [ ] Capturas «En el juego» de los personajes que no las tienen.
 
