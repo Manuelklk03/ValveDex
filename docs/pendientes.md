@@ -56,8 +56,10 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 
 - [x] Correr y atacar en 36 enemigos y personajes más (Half-Life, Half-Life 2 y episodios, Portal y Mann vs. Machine).
 - [ ] Correr y atacar de lo que queda: operadores de CS2, Deleted Scenes, Alyx, Sven Co-op y Dreamcast (sin instalar o sin modelo), y personajes sin modelo animado de Portal 2 y Team Fortress 2.
-- [ ] Selector de rehenes en Global Offensive, CS2 y Condition Zero (1.6 y Source ya lo tienen).
-- [ ] Imágenes de Alyx y de los infectados poco comunes de Left 4 Dead 2 sacadas de internet.
+- [x] Selector de rehenes en Global Offensive y Condition Zero (CS2 solo tiene un modelo).
+- [x] Infectados comunes y poco comunes de Left 4 Dead 2 y GLaDOS de Portal, renderizados desde los juegos.
+- [ ] Imágenes de Alyx (no instalado: tendrían que salir de internet, con fuente y licencia).
+- [ ] Sin imagen y sin modelo claro: Virgil, Whitaker, el hombre de la iglesia, Harold, Saxton Hale, las esferas de Portal 2 (su ojo es un efecto) y algunas armas de Team Fortress Classic.
 
 ## Portada 3D
 
