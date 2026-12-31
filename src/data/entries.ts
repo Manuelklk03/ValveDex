@@ -86,6 +86,7 @@ import { counterStrikeEntries } from "./counter-strike-entries";
 import { portalEntries } from "./portal-expansion";
 import { counterStrikeConditionZeroEntries } from "./counter-strike-condition-zero";
 import { expansionAppearances } from "./expansion-appearances";
+import { withCs2Captures } from "./cs2-captures";
 import { withSourceCaptures } from "./source-captures";
 import { gloveEntry } from "./cs-gloves";
 import { cosmeticsEntry, tauntsEntry } from "./tf2-cosmetics-entry";
@@ -292,7 +293,9 @@ const illustrated: Entry[] = baseEntries.map((rawEntry) => {
   return withModelPoses(
     withModelVariants(
       withPortAppearances(
-        withGoldsrcCaptures(withMapCaptures(withInventoryCaptures(captured))),
+        withCs2Captures(
+          withGoldsrcCaptures(withMapCaptures(withInventoryCaptures(captured))),
+        ),
       ),
     ),
   );
