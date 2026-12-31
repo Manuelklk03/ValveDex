@@ -58,8 +58,8 @@ const listed: [string, string, Kind, [string, number, number][]][] = [
   [
     "l4d2-ceda-worker-infected",
     "left-4-dead-2",
-    "capture",
-    [["l4d2-ceda-worker-infected-left-4-dead-2", 576, 684]],
+    "render",
+    [["l4d2-ceda-worker-infected-left-4-dead-2", 398, 930]],
   ],
   [
     "portal-character-cave-johnson",
@@ -104,23 +104,25 @@ const listed: [string, string, Kind, [string, number, number][]][] = [
   [
     "l4d-common-infected",
     "left-4-dead-2",
-    "capture",
+    "render",
     [
-      ["l4d-common-infected-left-4-dead-2-v1", 450, 756],
-      ["l4d-common-infected-left-4-dead-2-v2", 540, 792],
+      ["l4d-common-infected-left-4-dead-2-v1", 435, 930],
+      ["l4d-common-infected-left-4-dead-2-v2", 419, 930],
+      ["l4d-common-infected-left-4-dead-2-v3", 430, 930],
+      ["l4d-common-infected-left-4-dead-2-v4", 427, 930],
     ],
   ],
   [
     "l4d2-clown-infected",
     "left-4-dead-2",
-    "capture",
-    [["l4d2-clown-infected-left-4-dead-2", 531, 846]],
+    "render",
+    [["l4d2-clown-infected-left-4-dead-2", 423, 930]],
   ],
   [
     "l4d2-worker-infected",
     "left-4-dead-2",
-    "capture",
-    [["l4d2-worker-infected-left-4-dead-2", 504, 792]],
+    "render",
+    [["l4d2-worker-infected-left-4-dead-2", 418, 930]],
   ],
   [
     "l4d-infected-horde",
