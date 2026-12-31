@@ -24,6 +24,29 @@ const GAMES = {
 
 // [ficha, juego, modelo, secuencias «reposo|carrera|ataque», arma, grupos de cuerpo]
 const NPCS = [
+  // Infectados de Left 4 Dead 2: el común y los poco comunes comparten animaciones
+  ...[
+    [
+      "l4d-common-infected",
+      "male_dressshirt_jeans",
+      "l4d-common-infected-l4d2",
+    ],
+    ["l4d2-ceda-worker-infected", "male_ceda"],
+    ["l4d2-clown-infected", "male_clown"],
+    ["l4d2-worker-infected", "male_roadcrew"],
+    ["l4d2-mud-men", "male_mud_l4d1"],
+    ["l4d2-riot-infected", "male_riot"],
+    ["l4d2-fallen-survivor", "male_fallen_survivor"],
+    ["l4d2-jimmy-gibbs-jr", "male_jimmy"],
+  ].map(([id, model, file]) => [
+    id,
+    "l4d2",
+    `infected/common_${model}`,
+    "Idle|Run_01@auto|Melee_01",
+    undefined,
+    undefined,
+    file,
+  ]),
   [
     "l4d-hunter",
     "l4d",

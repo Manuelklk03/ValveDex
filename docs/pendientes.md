@@ -14,7 +14,7 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] Correr y atacar: infectados y supervivientes de Left 4 Dead y 2, enemigos y aliados de Half-Life 2, y personajes y enemigos de Half-Life.
 - [x] Portal 2 (Chell, Atlas, P-body y torreta), Blue Shift (Rosenberg, Simmons, Walter Bennet) y los bandos de Counter-Strike 1.6 y Condition Zero.
 - [x] Counter-Strike 2: reposo, correr y disparar en los bandos y en Phoenix, Elite Crew, SAS y SEAL Team 6.
-- [ ] Counter-Strike 2: animaciones de los operadores (agentes) uno a uno; pesan 3-5 MB cada uno.
+- [x] Counter-Strike 2: correr y atacar en los 56 operadores (125 MB, malla compacta).
 - [x] Global Offensive: seis bandos con su arma, y su imagen principal desde esos modelos.
 - [x] Portal 1: Chell, con su modelo propio.
 - [x] Counter-Strike: Source: los ocho bandos con su arma.
@@ -55,11 +55,13 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 ### Repasado el 2026-12-31 contra todas las peticiones
 
 - [x] Correr y atacar en 36 enemigos y personajes más (Half-Life, Half-Life 2 y episodios, Portal y Mann vs. Machine).
-- [ ] Correr y atacar de lo que queda: operadores de CS2, Deleted Scenes, Alyx, Sven Co-op y Dreamcast (sin instalar o sin modelo), y personajes sin modelo animado de Portal 2 y Team Fortress 2.
+- [ ] Correr y atacar de lo que queda: Deleted Scenes, Alyx, Sven Co-op y Dreamcast (sin instalar o sin modelo), y personajes sin modelo animado de Portal 2 y Team Fortress 2.
 - [x] Selector de rehenes en Global Offensive y Condition Zero (CS2 solo tiene un modelo).
 - [x] Infectados comunes y poco comunes de Left 4 Dead 2 y GLaDOS de Portal, renderizados desde los juegos.
 - [ ] Imágenes de Alyx (no instalado: tendrían que salir de internet, con fuente y licencia).
 - [ ] Sin imagen y sin modelo claro: Virgil, Whitaker, el hombre de la iglesia, Harold, Saxton Hale, las esferas de Portal 2 (su ojo es un efecto) y algunas armas de Team Fortress Classic.
+
+- [ ] Lore de los personajes de Team Fortress con los cómics oficiales (nombres reales, historia) e imágenes de los cómics.
 
 ## Portada 3D
 

@@ -928,7 +928,8 @@ for (const [texIndex, g] of groups) {
     Object.assign(out, eye, { alphaMode: "OPAQUE", clamp: true });
   } else if (vtf) {
     Object.assign(out, decodeVtf(vtf));
-    if (material["$gradienttexture"] && !process.env.NO_GRADIENT)
+    // La versión embarrada para Left 4 Dead 1 ya trae su color aunque declare paleta
+    if (material["$gradienttexture"] && !base.endsWith("mud_l4d1"))
       paintGradient(
         out.rgba,
         decodeVtf(readTexture(material["$gradienttexture"])),
