@@ -1,5 +1,6 @@
 import type { Entry } from "@/domain/entry";
 import { levelCaptures } from "./levels/level-captures";
+import { mpMapCaptures } from "./mp-map-captures";
 import { steamSources } from "./steam-sources";
 
 // Un capítulo o misión sin imagen propia usa como portada la foto de su primer nivel
@@ -8,7 +9,7 @@ export function withLevelCovers(entry: Entry): Entry {
   return {
     ...entry,
     appearances: entry.appearances.map((appearance) => {
-      const first = levelCaptures.find(
+      const first = [...levelCaptures, ...mpMapCaptures].find(
         ([chapterId, , gameId]) =>
           chapterId === entry.id && gameId === appearance.gameId,
       );
