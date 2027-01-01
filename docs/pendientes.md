@@ -66,7 +66,7 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 
 - [x] Carteleras oficiales en las campañas de Left 4 Dead 1 y 2, foto de cada nivel en su ficha e iconos de modos de Left 4 Dead 2.
 - [x] Armas en la mano: Half-Life 2 (11) y Left 4 Dead 2 (35; falta el palo de golf).
-- [ ] Armas en la mano de los juegos GoldSrc; en Team Fortress 2 faltan las alternativas (Sandman, Direct Hit…) y el zapador.
+- [ ] Armas en la mano: en Team Fortress 2 faltan las alternativas (Sandman, Direct Hit…) y el zapador.
 
 ## Portada 3D
 
@@ -104,5 +104,5 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] Armas en la mano: pistola de portales en Portal y Portal 2.
 - [x] Armas en la mano: armas base de Team Fortress 2 (23), con lista blanca temporal para no usar el equipamiento de la cuenta.
 - [x] Armas en la mano: Half-Life (14), Opposing Force (17) y Blue Shift (9).
-- [ ] Armas en la mano de TFC: necesitan abrir el juego en multijugador y Windows saca un permiso del cortafuegos que tiene que contestar Manuel. Deleted Scenes aparte (1.6 y Condition Zero hechas el 2027-01-02).
+- [x] Armas en la mano: Team Fortress Classic (16; el rifle automático y el lanzabombas comparten modelo con el de francotirador y el lanzagranadas) y Deleted Scenes (6).
 - [x] Armas en la mano: Counter-Strike 1.6 (29) y Condition Zero (29).
