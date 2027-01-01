@@ -38,7 +38,9 @@ for (const [
     summary: spoiler
       ? "Tramo de los capítulos finales: su descripción destripa la historia y está oculta."
       : text,
-    ...(spoiler && { paragraphs: [{ text, spoiler: true }] }),
+    ...(spoiler && {
+      paragraphs: [...(detail?.paragraphs ?? []), { text, spoiler: true }],
+    }),
     sources: [
       ...(detail?.sources ?? []),
       {

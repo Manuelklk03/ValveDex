@@ -1,5 +1,6 @@
 // Se queda con la mitad de un .glb estático que cae a un lado del plano x = 0. El Gunslinger viene con los dos brazos
-// del Engineer en el mismo modelo y solo interesa el mecánico.
+// del Engineer en el mismo modelo y solo interesa el mecánico. Decide por el centro de cada triángulo, así que solo vale
+// para piezas separadas por ese plano: no corta geometría que lo cruce.
 // Uso: node scripts/crop-glb.mjs <modelo.glb> x- | x+
 import { readFileSync, writeFileSync } from "node:fs";
 
