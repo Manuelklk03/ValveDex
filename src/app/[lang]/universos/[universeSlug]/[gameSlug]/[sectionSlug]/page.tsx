@@ -12,6 +12,8 @@ import { engineerBuildings } from "@/data/team-fortress-buildings";
 import { TeamEntryCount } from "@/components/ui/team-entry-count";
 import { TeamPicker } from "@/components/ui/team-picker";
 import { getSelectableTeams } from "@/data/game-teams";
+import { ClassFilter } from "@/features/catalog/components/class-filter";
+import { tfWeaponUsers } from "@/data/tf-weapon-users";
 import { GloveInventory } from "@/features/catalog/components/glove-inventory";
 import { CosmeticsInventory } from "@/features/catalog/components/cosmetics-inventory";
 import { TauntsInventory } from "@/features/catalog/components/taunts-inventory";
@@ -24,6 +26,7 @@ import {
   getEntryThumbnail,
   getEntrySummaryForGame,
   compareTranslated,
+  getEntryById,
 } from "@/features/catalog/get-entries";
 import { getTileFacts } from "@/features/catalog/get-entry-facts";
 import { ChamberPanel } from "@/features/games/components/chamber-panel";
@@ -576,6 +579,18 @@ export default async function SectionPage({
                 </ul>
               </section>
             ))
+          ) : game.id === "team-fortress-2" && section.id === "weapons" ? (
+            <ClassFilter
+              className={styles["section-page__entries"]}
+              items={campaign.map((item) => ({
+                classes: tfWeaponUsers.flatMap(({ fromId, toId }) =>
+                  fromId === item.entry.id
+                    ? [getEntryById(toId)?.name ?? ""]
+                    : [],
+                ),
+                node: renderTile(item),
+              }))}
+            />
           ) : coop.length > 0 && solo.length > 0 ? (
             <SectionModes
               label={t("Modo de juego")}

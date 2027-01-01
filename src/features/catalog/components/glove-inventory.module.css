@@ -100,3 +100,8 @@
     width: 100%;
   }
 }
+
+.glove-inventory__filter {
+  grid-column: 1 / -1;
+  min-width: 0;
+}

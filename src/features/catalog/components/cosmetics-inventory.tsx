@@ -5,6 +5,8 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { tf2Cosmetics, tf2Effects, tf2Paints } from "@/data/tf2-cosmetics";
 import { useLocale, useT } from "@/lib/i18n/client";
+import { tf2ClassNames } from "@/data/tf2-class-names";
+import { ChipRadios } from "./chip-radios";
 import styles from "./glove-inventory.module.css";
 import type { UnusualKind } from "./unusual-effect";
 
@@ -23,6 +25,7 @@ export function CosmeticsInventory() {
   const [paint, setPaint] = useState("base");
   const [team, setTeam] = useState("red");
   const [effect, setEffect] = useState<UnusualKind | "">("");
+  const [owner, setOwner] = useState("");
   const [, cls, en, es, materials] =
     tf2Cosmetics.find(([id]) => id === chosen) ?? tf2Cosmetics[0];
   const name = locale === "en" ? en : es;
@@ -40,27 +43,45 @@ export function CosmeticsInventory() {
       className={styles["glove-inventory"]}
       aria-label={t("Inventario de cosméticos")}
     >
+      <div className={styles["glove-inventory__filter"]}>
+        <ChipRadios
+          legend={t("Clase")}
+          options={[
+            ["", t("Todas las clases")],
+            ...tf2ClassNames.map((cls): [string, string] => [cls, cls]),
+          ]}
+          selected={owner}
+          onSelect={(next) => {
+            setOwner(next);
+            // El visor enseña un sombrero de la clase que se acaba de elegir
+            const first = tf2Cosmetics.find(([, cls]) => cls === next);
+            if (first) setChosen(first[0]);
+          }}
+        />
+      </div>
       <ul className={styles["glove-inventory__grid"]}>
-        {tf2Cosmetics.map(([id, owner, english, spanish]) => (
-          <li key={id}>
-            <button
-              type="button"
-              className={styles["glove-inventory__item"]}
-              aria-pressed={id === chosen}
-              onClick={() => setChosen(id)}
-            >
-              <Image
-                src={`/images/tf2-cosmetics/${id}.webp`}
-                alt=""
-                width={400}
-                height={300}
-              />
-              <span>
-                {locale === "en" ? english : spanish} · {owner}
-              </span>
-            </button>
-          </li>
-        ))}
+        {tf2Cosmetics
+          .filter(([, cls]) => !owner || cls === owner)
+          .map(([id, cls, english, spanish]) => (
+            <li key={id}>
+              <button
+                type="button"
+                className={styles["glove-inventory__item"]}
+                aria-pressed={id === chosen}
+                onClick={() => setChosen(id)}
+              >
+                <Image
+                  src={`/images/tf2-cosmetics/${id}.webp`}
+                  alt=""
+                  width={400}
+                  height={300}
+                />
+                <span>
+                  {locale === "en" ? english : spanish} · {cls}
+                </span>
+              </button>
+            </li>
+          ))}
       </ul>
 
       <div className={styles["glove-inventory__view"]}>
