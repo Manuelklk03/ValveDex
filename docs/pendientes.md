@@ -7,9 +7,9 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 ## Fichas, capturas e imágenes
 
 - [ ] **Capturas «En el juego» de su propio juego**, contrastadas, para cada arma, personaje y juego; nada supuesto. Ya se filtra por juego y se quitaron las mal puestas; solo 72 de 903 pares tienen captura.
-- [ ] **Imágenes principales heredadas** de otro juego: Sven Co-op y Dreamcast enseñan las de Half-Life (no están instalados); Condition Zero, los planos de mapa de 1.6. Las armas de Condition Zero ya usan sus modelos, y la escopeta y el MP5 de las expansiones, los suyos (2026-12-31).
+- [ ] **Imágenes principales heredadas** de otro juego: Sven Co-op y Dreamcast enseñan las de Half-Life (no están instalados). Condition Zero ya tiene fotos de sus mapas y modelos de sus armas (as_oilrig no tiene versión propia).
 - [ ] Todas las fichas con modelo o imagen principal. Hechos el 2026-12-31 los agentes y bandos de CS2, los bandos y el rehén de Global Offensive. Quedan sobre todo Alyx y Condition Zero: Deleted Scenes (no instalados), núcleos de Portal y geles (sin modelo que se pueda fotografiar), infectados poco comunes de Left 4 Dead 2. El rehén de CS2, hecho. Otis en Blue Shift y los equipos de Team Fortress Classic, hechos.
-- [ ] Fotos para modos, mapas y secciones sin imagen (ningún modo de Team Fortress Classic tiene), con licencia anotada, y assets propios con Codex.
+- [ ] Fotos de modos: hechos Team Fortress 2 (10) y CS2 y Global Offensive; faltan los de Team Fortress Classic, Left 4 Dead 1, Counter-Strike 1.6, Source y Condition Zero (sus juegos no traen imagen). Mapas sin imagen: hechos el 2027-01-02.
 - [x] Mercenarios de TF2: reposo, correr, atacar y burlas, en la ficha («En acción»).
 - [x] Correr y atacar: infectados y supervivientes de Left 4 Dead y 2, enemigos y aliados de Half-Life 2, y personajes y enemigos de Half-Life.
 - [x] Portal 2 (Chell, Atlas, P-body y torreta), Blue Shift (Rosenberg, Simmons, Walter Bennet) y los bandos de Counter-Strike 1.6 y Condition Zero.
@@ -89,9 +89,9 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 ## Al final
 
 - [ ] Subdominio valvedex.manuelcasinos.es: añadido en Vercel (proyecto valve-dex); faltan las entradas TXT y CNAME en OVH.
-- [ ] Niveles de cada capítulo (Half-Life 2, etc.): texto y fotos en cada página de nivel. Hecho el resumen con lo que coloca cada mapa; faltan las fotos (abrir cada juego, falta el permiso) y el texto de lo que se hace en cada nivel (pide fuentes).
+- [ ] Niveles de cada capítulo: hechas las fotos de los juegos instalados; falta el texto de lo que se hace en cada nivel (pide fuentes).
 - [x] Cámaras de Portal y Portal 2: número de cámara y elementos leídos de los mapas del juego.
-- [ ] Cámaras de Portal y Portal 2: fotos (abrir los juegos, falta el permiso) y nombres en Portal 2.
+- [ ] Cámaras de Portal y Portal 2: fotos hechas; faltan los nombres en Portal 2.
 - [x] Móvil: cabeceras de apartado, mapas y filtros de Explorar.
 - [ ] Móvil: seguir con el resto de páginas y probar en teléfono real.
 - [ ] Intro 3D adaptada a móvil (hay un primer arreglo sin publicar; seguir).
