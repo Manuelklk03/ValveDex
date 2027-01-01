@@ -412,8 +412,43 @@ export function createAnimator(vpk, modelPath, folders = []) {
     return n ? total / n : 0;
   }
 
-  // La mezcla de una secuencia que más se mueve: en las de 9 direcciones la central suele ser una pose quieta
+  // La mezcla que avanza de frente, según los parámetros de movimiento de la secuencia (move_x, Run_x, move_yaw…)
+  function forwardBlend(ref) {
+    const { mdl } = ref.ctx;
+    const params = i32(mdl, 300);
+    const base = i32(mdl, 304);
+    let blend = 0;
+    let stride = 1;
+    let known = false;
+    for (const axis of [0, 1]) {
+      const size = i32(mdl, ref.seq + 68 + axis * 4);
+      const param = i32(mdl, ref.seq + 76 + axis * 4);
+      if (size < 2) continue;
+      if (param < 0 || param >= params) return null;
+      const o = base + param * 20;
+      const name = cstr(mdl, o + i32(mdl, o)).toLowerCase();
+      // Avanzar es x al máximo, sin desvío lateral (y = 0) ni de rumbo (yaw = 0)
+      const wanted = /_x$/.test(name) ? 1 : /(_y|_yaw)$/.test(name) ? 0 : null;
+      if (wanted === null) return null;
+      const start = f32(mdl, ref.seq + 84 + axis * 4);
+      const end = f32(mdl, ref.seq + 92 + axis * 4);
+      const values = Array.from(
+        { length: size },
+        (_, k) => start + ((end - start) * k) / (size - 1),
+      );
+      const distance = values.map((v) => Math.abs(v - wanted));
+      blend += distance.indexOf(Math.min(...distance)) * stride;
+      stride *= size;
+      known = true;
+    }
+    return known ? blend : null;
+  }
+
+  // La mezcla que corre: la de avanzar y, si el modelo no lo dice, la que más se mueve
   function bestBlend(ref) {
+    const forward = forwardBlend(ref);
+    if (forward !== null)
+      return { blend: forward, score: motion(describe(ref, forward)) };
     const blends = ref.ctx.mdl.readInt32LE(ref.seq + 56);
     let best = 0;
     let score = -1;
