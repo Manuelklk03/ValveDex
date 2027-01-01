@@ -33,6 +33,9 @@ type ActionCanvasProps = {
   effect?: UnusualKind;
   // Acerca el modelo cuando el encuadre de todas las animaciones lo deja pequeño
   zoom?: number;
+  paused?: boolean;
+  // Giro pedido con botones o teclado, en radianes
+  turn?: number;
 };
 
 const none: [string, string][] = [];
@@ -59,6 +62,8 @@ function Actor({
   textures = none,
   effect,
   zoom = 1,
+  paused,
+  turn = 0,
 }: ActionCanvasProps) {
   const { copy, animations: skeletal } = useCopy(model);
   const animations = useMemo(
@@ -134,10 +139,10 @@ function Actor({
     [mixer, copy],
   );
 
-  useFrame((_, delta) => mixer.update(delta));
+  useFrame((_, delta) => mixer.update(paused ? 0 : delta));
 
   return (
-    <group scale={narrow}>
+    <group scale={narrow} rotation-y={turn}>
       <group scale={zoom}>
         <group scale={placed.scale} position={placed.position}>
           <primitive object={copy} />
