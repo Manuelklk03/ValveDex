@@ -26,9 +26,20 @@ type SourceCapture = {
   height: number;
   // Fuerza o deniega el .glb para girarlo en 3D; por defecto, las armas w_ de Half-Life 2
   model3d?: boolean;
+  // Modelo que no está en los VPK sino empaquetado dentro de un mapa oficial
+  packedIn?: string;
 };
 
 const captures: SourceCapture[] = [
+  {
+    entryId: "tf-char-saxton-hale",
+    gameId: "team-fortress-2",
+    folder: "tf",
+    model: "vsh/player/saxton_hale",
+    packedIn: "vsh_distillery.bsp",
+    width: 528,
+    height: 930,
+  },
   {
     entryId: "tf-enemy-soldier-robot",
     gameId: "team-fortress-2",
@@ -2195,7 +2206,8 @@ const teamCaptures: {
 ];
 
 function toImages(capture: SourceCapture, name: string) {
-  const { entryId, gameId, folder, model, width, height, model3d } = capture;
+  const { entryId, gameId, folder, model, width, height, model3d, packedIn } =
+    capture;
   const base = `${entryId}-${gameId}`;
   // Las armas (modelos w_) también tienen su .glb para girarlas en 3D
   const hasModel3d = model3d ?? model.startsWith("weapons/w_");
@@ -2205,7 +2217,7 @@ function toImages(capture: SourceCapture, name: string) {
     width,
     height,
     source: steamSources[gameId],
-    credit: `Render propio del modelo ${folder}/models/${model}.mdl${hasModel3d ? " · también como modelo 3D (.glb) convertido del mismo archivo" : ""}`,
+    credit: `Render propio del modelo ${folder}/models/${model}.mdl${packedIn ? `, empaquetado en el mapa ${packedIn}` : ""}${hasModel3d ? " · también como modelo 3D (.glb) convertido del mismo archivo" : ""}`,
     license: "Material del juego © Valve",
   };
   const teams = Object.fromEntries(

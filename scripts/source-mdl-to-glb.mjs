@@ -4,6 +4,7 @@
 // Uso: node scripts/source-mdl-to-glb.mjs <carpeta del juego> <mod> <modelo> <salida.glb> [cuerpos] [piel] [brazos]
 //   node scripts/source-mdl-to-glb.mjs "H:/SteamLibrary/steamapps/common/Half-Life 2" hl2 models/weapons/w_crowbar.mdl w_crowbar.glb
 // <mod>: hl2, episodic o ep2 (ep2 lee antes de episodic y de hl2); l4d o l4d2 con la carpeta de Left 4 Dead o Left 4 Dead 2; tf con la de Team Fortress 2; portal, portal2 y cstrike con las de Portal, Portal 2 y Counter-Strike: Source. [cuerpos]: submodelo de cada parte, como 0,1,0.
+import fs from "node:fs";
 import { openMount } from "./lib/vpk.mjs";
 import { decodeVtf } from "./lib/vtf.mjs";
 import { writeGlb } from "./lib/glb.mjs";
@@ -43,7 +44,18 @@ const MOUNTS = {
 };
 if (!MOUNTS[mod])
   throw new Error(`Mod desconocido: ${mod} (${Object.keys(MOUNTS)})`);
-const vpk = openMount(root, MOUNTS[mod]);
+// LOOSE_DIR=<carpeta>: archivos sueltos que ganan a los VPK (por ejemplo, los empaquetados dentro de un mapa)
+const mounted = openMount(root, MOUNTS[mod]);
+const loose = process.env.LOOSE_DIR;
+const looseFile = (p) =>
+  loose && `${loose}/${p.replace(/\\/g, "/").toLowerCase()}`;
+const vpk = {
+  has: (p) => (loose && fs.existsSync(looseFile(p))) || mounted.has(p),
+  read: (p) =>
+    loose && fs.existsSync(looseFile(p))
+      ? fs.readFileSync(looseFile(p))
+      : mounted.read(p),
+};
 
 const base = modelPath.replace(/\.mdl$/i, "");
 const mdl = vpk.read(modelPath);

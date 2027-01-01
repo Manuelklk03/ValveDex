@@ -79,6 +79,11 @@ const rules: Rule[] = [
     ([, game]) => `Our own render of the in-game model (${game})`,
   ],
   [
+    /^Render propio del modelo (\S+), empaquetado en el mapa (\S+)$/,
+    ([, file, map]) =>
+      `Our own render of the model ${file}, packed inside the map ${map}`,
+  ],
+  [
     /^Render propio del modelo (.+)$/,
     ([, file]) => `Our own render of the model ${file}`,
   ],
