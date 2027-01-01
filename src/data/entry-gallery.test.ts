@@ -43,7 +43,12 @@ describe("galería «En el juego»", () => {
         .filter((id) =>
           entries
             .find((entry) => entry.id === id)!
-            .appearances.every((a) => a.gameId !== games[app]),
+            .appearances.every((a) =>
+              // Condition Zero y Deleted Scenes comparten página en la tienda
+              app === "80"
+                ? !a.gameId.startsWith(games[app])
+                : a.gameId !== games[app],
+            ),
         )
         .map((id) => `${id} no sale en ${games[app]} (${image.src})`);
     });
