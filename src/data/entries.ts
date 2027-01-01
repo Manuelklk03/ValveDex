@@ -96,6 +96,7 @@ import { withGameDescriptions } from "./game-descriptions";
 import { gloveEntry } from "./cs-gloves";
 import { cosmeticsEntry, tauntsEntry } from "./tf2-cosmetics-entry";
 import { withInventoryCaptures } from "./inventory-captures";
+import { tf2ExtraWeapons } from "./tf2-extra-weapons";
 import { withModelPoses } from "./model-poses";
 import { withDecayCaptures } from "./decay-captures";
 import { withWeaponModels } from "./weapon-models";
@@ -123,6 +124,7 @@ const baseEntries: Entry[] = [
   ...blueShiftEntries,
   ...multiplayerMaps,
   ...tf2Maps,
+  ...tf2ExtraWeapons,
   ...halfLifeDecayChapters,
   ...halfLifeDecayCharacters,
   ...halfLifeDecayExtras,

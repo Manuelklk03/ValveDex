@@ -14,6 +14,7 @@ import { TeamPicker } from "@/components/ui/team-picker";
 import { getSelectableTeams } from "@/data/game-teams";
 import { ClassFilter } from "@/features/catalog/components/class-filter";
 import { tfWeaponUsers } from "@/data/tf-weapon-users";
+import { tf2ExtraWeaponUsers } from "@/data/tf2-extra-weapons";
 import { GloveInventory } from "@/features/catalog/components/glove-inventory";
 import { CosmeticsInventory } from "@/features/catalog/components/cosmetics-inventory";
 import { TauntsInventory } from "@/features/catalog/components/taunts-inventory";
@@ -583,10 +584,11 @@ export default async function SectionPage({
             <ClassFilter
               className={styles["section-page__entries"]}
               items={campaign.map((item) => ({
-                classes: tfWeaponUsers.flatMap(({ fromId, toId }) =>
-                  fromId === item.entry.id
-                    ? [getEntryById(toId)?.name ?? ""]
-                    : [],
+                classes: [...tfWeaponUsers, ...tf2ExtraWeaponUsers].flatMap(
+                  ({ fromId, toId }) =>
+                    fromId === item.entry.id
+                      ? [getEntryById(toId)?.name ?? ""]
+                      : [],
                 ),
                 node: renderTile(item),
               }))}
