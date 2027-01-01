@@ -1,5 +1,6 @@
 import { entries } from "./entries";
 import { handCaptures } from "./hand-captures";
+import { npcCaptures } from "./npc-captures";
 import { steamSources } from "./steam-sources";
 import { comicPanels } from "./tf-comics";
 import type { MediaAsset } from "@/domain/media-asset";
@@ -141,6 +142,23 @@ function comicShot(file: string, caption: string): Shot {
 }
 
 export const galleryShots: Shot[] = [
+  ...npcCaptures.map(([id, gameId]) => {
+    const name = entries.find((entry) => entry.id === id)?.name ?? id;
+    return {
+      caption: `${name}, captura del juego`,
+      ids: [id],
+      gameId,
+      image: {
+        src: `/images/gallery/npc/${id}-${gameId}.webp`,
+        alt: `${name}, captura del juego`,
+        width: 960,
+        height: 540,
+        source: steamSources[gameId],
+        credit: "Captura propia dentro del juego",
+        license: "Material del juego © Valve",
+      },
+    };
+  }),
   ...handCaptures.map(([id, gameId, game, width, height]) => {
     const name = entries.find((entry) => entry.id === id)?.name ?? id;
     return {

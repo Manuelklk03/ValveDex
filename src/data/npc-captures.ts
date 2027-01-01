@@ -1,0 +1,20 @@
+// Personajes y enemigos fotografiados dentro del juego, donde el propio mapa los coloca
+export const npcCaptures: [entryId: string, gameId: string][] = [
+  ["hl2-eli-vance", "half-life-2-episode-two"],
+  ["hl2-isaac-kleiner", "half-life-2-episode-two"],
+  ["hl2-sentry-gun", "half-life-2-episode-two"],
+  ["alyx-vance", "half-life-2-episode-one"],
+  ["hl2-stalker", "half-life-2-episode-one"],
+  ["hl2-classic-zombie", "half-life-2-episode-one"],
+  ["hl2-antlion", "half-life-2"],
+  ["hl2-barnacle", "half-life-2"],
+  ["hl2-barney-calhoun", "half-life-2"],
+  ["alyx-vance", "half-life-2"],
+  ["hl2-city-scanner", "half-life-2"],
+  ["hl2-combine-dropship", "half-life-2"],
+  ["hl2-g-man", "half-life-2"],
+  ["hl2-civil-protection", "half-life-2"],
+  ["hl2-poison-headcrab", "half-life-2"],
+  ["hl2-sentry-gun", "half-life-2"],
+  ["hl2-stalker", "half-life-2"],
+];
