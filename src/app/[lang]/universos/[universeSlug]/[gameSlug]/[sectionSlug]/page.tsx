@@ -12,7 +12,14 @@ import { engineerBuildings } from "@/data/team-fortress-buildings";
 import { TeamEntryCount } from "@/components/ui/team-entry-count";
 import { TeamPicker } from "@/components/ui/team-picker";
 import { getSelectableTeams } from "@/data/game-teams";
+import { ClassFilter } from "@/features/catalog/components/class-filter";
+import { tfWeaponUsers } from "@/data/tf-weapon-users";
+import { tf2ExtraWeaponUsers } from "@/data/tf2-extra-weapons";
 import { GloveInventory } from "@/features/catalog/components/glove-inventory";
+import { CosmeticsInventory } from "@/features/catalog/components/cosmetics-inventory";
+import { TauntsInventory } from "@/features/catalog/components/taunts-inventory";
+import { tf2Cosmetics } from "@/data/tf2-cosmetics";
+import { tf2Taunts } from "@/data/tf2-taunts";
 import { BuildingList } from "@/features/catalog/components/building-list";
 import { EntryTile } from "@/features/catalog/components/entry-tile";
 import {
@@ -20,6 +27,7 @@ import {
   getEntryThumbnail,
   getEntrySummaryForGame,
   compareTranslated,
+  getEntryById,
 } from "@/features/catalog/get-entries";
 import { getTileFacts } from "@/features/catalog/get-entry-facts";
 import { ChamberPanel } from "@/features/games/components/chamber-panel";
@@ -347,9 +355,13 @@ export default async function SectionPage({
           count={
             section.id === "gloves"
               ? t("{n} guantes", { n: csGloves.length })
-              : t(items.length === 1 ? "{n} ficha" : "{n} fichas", {
-                  n: items.length,
-                })
+              : section.id === "cosmetics"
+                ? t("{n} sombreros", { n: tf2Cosmetics.length })
+                : section.id === "taunts"
+                  ? t("{n} clases", { n: tf2Taunts.length })
+                  : t(items.length === 1 ? "{n} ficha" : "{n} fichas", {
+                      n: items.length,
+                    })
           }
           breadcrumb={breadcrumb}
           tone={theme.banner}
@@ -508,7 +520,11 @@ export default async function SectionPage({
             </p>
           ) : section.id === "gloves" ? (
             // Los guantes no son una lista de fichas: el apartado es el inventario donde se prueban
-            <GloveInventory />
+            <GloveInventory cs2={game.id === "counter-strike-2"} />
+          ) : section.id === "cosmetics" ? (
+            <CosmeticsInventory />
+          ) : section.id === "taunts" ? (
+            <TauntsInventory />
           ) : presentation === "chapter-register" ? (
             // Registro de incidentes por capítulos en lugar de la rejilla de tarjetas (src/data/section-presentations.ts)
             <ChapterRegister
@@ -564,6 +580,19 @@ export default async function SectionPage({
                 </ul>
               </section>
             ))
+          ) : game.id === "team-fortress-2" && section.id === "weapons" ? (
+            <ClassFilter
+              className={styles["section-page__entries"]}
+              items={campaign.map((item) => ({
+                classes: [...tfWeaponUsers, ...tf2ExtraWeaponUsers].flatMap(
+                  ({ fromId, toId }) =>
+                    fromId === item.entry.id
+                      ? [getEntryById(toId)?.name ?? ""]
+                      : [],
+                ),
+                node: renderTile(item),
+              }))}
+            />
           ) : coop.length > 0 && solo.length > 0 ? (
             <SectionModes
               label={t("Modo de juego")}
@@ -598,7 +627,7 @@ export default async function SectionPage({
             >
               {t("Multijugador")}
             </h2>
-            {/* Rejilla compacta: pueden ser cientos y sus miniaturas son pequeñas */}
+            {/* Rejilla aparte: pueden ser cientos, así que sin resumen ni datos */}
             <ul className={styles["section-page__maps"]}>
               {multiplayer.map(({ entry }) => {
                 const image = getEntryThumbnail(entry, game.id);
@@ -614,7 +643,7 @@ export default async function SectionPage({
                             src={image.src}
                             alt=""
                             fill
-                            sizes="(min-width: 48rem) 14rem, 50vw"
+                            sizes="(min-width: 48rem) 24rem, 50vw"
                             className={styles["section-page__map-image"]}
                           />
                         ) : (

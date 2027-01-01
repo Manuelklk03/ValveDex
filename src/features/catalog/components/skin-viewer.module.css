@@ -123,9 +123,11 @@
   text-align: center;
 }
 
+/* Forma de pantalla, como en el juego: un cuadro más alto enseña dónde se cortan los brazos */
 .skin-viewer__eye {
   width: 100%;
-  height: clamp(17rem, 50vh, 28rem);
+  aspect-ratio: 4 / 3;
+  max-height: 70vh;
   background: radial-gradient(circle at 50% 40%, #4a5058, #171a1e 75%);
 }
 
@@ -169,4 +171,47 @@
 .skin-viewer__select option {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* El visor a un lado y sus opciones en un panel; en estrecho, una debajo de otro */
+.skin-viewer__main,
+.skin-viewer__panel {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  width: 100%;
+  min-width: 0;
+}
+
+@container bench (min-width: 52rem) {
+  .skin-viewer {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .skin-viewer__main .skin-viewer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skin-viewer__panel {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+  }
+
+  .skin-viewer__stage {
+    /* Cabe entero en la primera pantalla, debajo de la cabecera corta */
+    height: clamp(18rem, 52vh, 32rem);
+  }
+
+  .skin-viewer__main .skin-viewer__eye {
+    aspect-ratio: 16 / 9;
+  }
+
+  .skin-viewer__panel .skin-viewer__bar {
+    flex-direction: column;
+  }
 }

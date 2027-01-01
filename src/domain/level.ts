@@ -35,6 +35,8 @@ export type Level = {
   total: number;
   title: string;
   detail?: LevelDetail;
+  // Las de su ficha manual o, si no hay, la captura propia del mapa
+  images: MediaAsset[];
   // Las fichas del nivel: las de su ficha manual más las que salen de las entidades del mapa
   links: LevelLinks;
   // true si alguna se ha leído del archivo del mapa (para decirlo en la página)

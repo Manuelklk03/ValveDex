@@ -6,6 +6,25 @@ Seguimos la organizaciÃ³n de [Keep a Changelog](https://keepachangelog.com/en/
 
 ## Sin publicar
 
+## [1.2.0] — 2027-01-01
+
+### Añadido
+
+- Animaciones «En acción» de personajes (reposo, correr, atacar y burlas), cosméticos y burlas de Team Fortress 2, efectos inusuales, pinturas de guerra y desgaste.
+- Skins, llaveros y pegatinas de Counter-Strike 2, cuchillos con skins y guantes con brazos de operador.
+- 40 armas desbloqueables de Team Fortress 2, Gunslinger en 3D y filtro por clase en armas y cosméticos.
+- Fotos de niveles y cámaras, capturas grandes de los mapas de Team Fortress 2, armas en la mano y capturas de personajes en Half-Life 2.
+- Descripción de más de 600 niveles de Half-Life, Portal, Left 4 Dead y Counter-Strike.
+- Trasfondo de los personajes de Team Fortress con imágenes de los cómics, en su propio apartado.
+
+### Cambiado
+
+- Fichas de armas y guantes como banco de trabajo a todo el ancho; portada e interiores ajustados a móvil.
+
+### Corregido
+
+- Poses y carreras de Left 4 Dead y de los robots de Team Fortress 2, armas mal sujetas, cargadores flotando y cristal de la pistola de jeringas.
+
 ## [1.1.0] — 2026-12-29
 
 ### Añadido

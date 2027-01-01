@@ -3,8 +3,8 @@ import archive from "@/features/valve/components/archive.module.css";
 import Link from "@/components/ui/link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { getValveHardware } from "@/features/valve/get-valve-hardware";
-import { HardwareCard } from "@/features/valve/components/hardware-card";
-import { HardwareTimeline } from "@/features/valve/components/hardware-timeline";
+import { HardwareShowcase } from "@/features/valve/components/hardware-showcase";
+import { hardwareCategoryLabels } from "@/features/valve/hardware-category-labels";
 import { ValveHero } from "@/features/valve/components/valve-hero";
 import styles from "./hardware-page.module.css";
 import { getT } from "@/lib/i18n/server";
@@ -22,6 +22,26 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ValveHardwarePage() {
   const t = await getT();
   const hardwareList = getValveHardware();
+  // Al cliente solo viaja lo que el escaparate pinta
+  const devices = hardwareList.map(({ category, image, ...device }) => ({
+    id: device.id,
+    slug: device.slug,
+    year: device.year,
+    name: t(device.name),
+    tagline: t(device.tagline),
+    specs: device.specs.slice(0, 3).map((spec) => ({
+      label: t(spec.label),
+      value: t(spec.value),
+    })),
+    categoryLabel: t(hardwareCategoryLabels[category]),
+    image: image && {
+      ...image,
+      alt: t(image.alt),
+      // Con la licencia CC se indica también qué se ha cambiado en la foto
+      credit: t(image.credit ?? ""),
+      license: t(image.license ?? ""),
+    },
+  }));
 
   return (
     <main className={archive.archive}>
@@ -42,16 +62,15 @@ export default async function ValveHardwarePage() {
         )}
       />
       <div className={styles["hardware-page"]}>
-        <HardwareTimeline devices={hardwareList} />
-
-        <section
-          className={styles["hardware-page__grid"]}
-          aria-label={t("Catálogo de hardware de Valve")}
-        >
-          {hardwareList.map((device) => (
-            <HardwareCard key={device.id} hardware={device} />
-          ))}
-        </section>
+        <HardwareShowcase
+          devices={devices}
+          labels={{
+            list: t("Catálogo de hardware de Valve"),
+            photo: t("Foto:"),
+            more: t("Ver la ficha →"),
+            steamStore: t("Tienda de Steam"),
+          }}
+        />
 
         <nav
           className={styles["hardware-page__nav"]}

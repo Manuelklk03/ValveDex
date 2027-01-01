@@ -175,7 +175,7 @@ export function SearchPalette() {
             strokeLinecap="round"
           />
         </svg>
-        {t("Buscar")}
+        <span className={styles["search-palette__label"]}>{t("Buscar")}</span>
         <kbd className={styles["search-palette__kbd"]}>Ctrl K</kbd>
       </button>
 

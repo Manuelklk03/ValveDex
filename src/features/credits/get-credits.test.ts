@@ -7,7 +7,15 @@ import { valveHardware } from "@/data/valve-hardware";
 import { valveMilestones } from "@/data/valve-milestones";
 import { valvePeople } from "@/data/valve-people";
 import { entries } from "@/data/entries";
-import { getImageCredits, getSourceCredits } from "./get-credits";
+import { creditGroups, getImageCredits, getSourceCredits } from "./get-credits";
+
+describe("creditGroups", () => {
+  it("todo crédito cae en un apartado de la página", () => {
+    const ids = new Set(creditGroups.map((group) => group.id));
+    for (const { group } of [...getSourceCredits(), ...getImageCredits()])
+      expect(ids.has(group)).toBe(true);
+  });
+});
 
 describe("getSourceCredits", () => {
   it("no repite ninguna URL", () => {
@@ -73,7 +81,7 @@ describe("getImageCredits", () => {
     const srcs = credits.map((credit) => credit.image.src);
 
     for (const { image, usedIn } of decorImages) {
-      expect(credits).toContainEqual({ image, usedIn });
+      expect(credits).toContainEqual({ image, usedIn, group: "valve" });
     }
     expect(credits.every((credit) => credit.usedIn.trim() !== "")).toBe(true);
     expect(new Set(srcs).size).toBe(srcs.length);

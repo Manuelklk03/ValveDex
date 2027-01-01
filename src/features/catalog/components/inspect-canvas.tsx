@@ -27,9 +27,14 @@ import {
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
-import { useWeaponPaint } from "./use-weapon-paint";
+import { InspectAccessories, type Accessories } from "./inspect-accessories";
+import { useLegacyMesh, useWeaponPaint, type Wear } from "./use-weapon-paint";
+import { UnusualEffect, type UnusualKind } from "./unusual-effect";
 
 type InspectCanvasProps = {
+  // Efecto inusual encendido (solo al girar el arma) y los puntos del modelo donde el juego lo pone
+  effect?: UnusualKind;
+  anchors?: [number, number, number][];
   // El modelo que manda (CS: el arma, con su animación; TF2: los brazos) y los que siguen sus huesos
   driver: string;
   followers: string[];
@@ -38,15 +43,22 @@ type InspectCanvasProps = {
   // Skin: material del modelo que manda que se pinta
   material?: string;
   skin?: string;
+  wear?: Wear;
+  // CS2: piezas colgadas del arma
+  accessories?: Accessories;
+  // Pintura puesta en los guantes
+  gloveSkin?: string;
   // Cada cambio vuelve a reproducir la inspección
   play?: number;
+  // TF2: pintura de guerra del arma que sigue a los brazos (al girar va en `material` y `skin`)
+  warpaint?: { model: string; material: string; skin: string };
   // Australium: el arma refleja su entorno para que se vea metálica
   shiny?: string;
 };
 
 // Copia propia de un modelo con esqueleto. La cámara va dentro de él: no se descarta nada por salirse del encuadre
 // `driven`: huesos cuya matriz de mundo la pone otro modelo, y three no debe recalcularla
-function useCopy(url: string, driven?: Map<string, Bone>) {
+export function useCopy(url: string, driven?: Map<string, Bone>) {
   const { scene, animations } = useGLTF(url);
   const copy = useMemo(() => {
     const own = clone(scene);
@@ -80,17 +92,32 @@ const bonesOf = (root: Object3D) => {
 };
 
 // Como en el juego: cada hueso sigue al del modelo que manda con su mismo nombre; el resto cuelga de su padre
-function Follower({
+export function Follower({
   url,
   driver,
   environment,
+  skin,
+  material = "glove_*",
+  fixedClip,
 }: {
   url: string;
   driver: Object3D;
   environment?: Texture;
+  skin?: string;
+  // Material que pinta la skin
+  material?: string;
+  // El cargador se queda donde va en el arma: la animación del personaje lo metía dentro (AWP de Source)
+  fixedClip?: boolean;
 }) {
-  const source = useMemo(() => bonesOf(driver), [driver]);
+  const source = useMemo(() => {
+    const bones = bonesOf(driver);
+    if (fixedClip)
+      for (const name of bones.keys())
+        if (/_Clip$/i.test(name)) bones.delete(name);
+    return bones;
+  }, [driver, fixedClip]);
   const { copy } = useCopy(url, source);
+  useWeaponPaint(copy, material, skin);
   useEffect(() => {
     if (environment) polish(copy, environment);
   }, [copy, environment]);
@@ -190,20 +217,41 @@ function Scene({
   clip,
   material = "",
   skin,
+  wear,
+  gloveSkin,
   play = 0,
   shiny,
+  effect,
+  anchors,
+  warpaint,
+  accessories,
 }: InspectCanvasProps) {
   const { copy, animations } = useCopy(driver);
   const studio = useStudio();
   useEffect(() => {
     if (shiny === driver) polish(copy, studio);
   }, [copy, studio, shiny, driver]);
-  useWeaponPaint(copy, material, skin);
+  useWeaponPaint(copy, material, skin, wear);
+  useLegacyMesh(copy, skin);
   const mixer = useMemo(() => new AnimationMixer(copy), [copy]);
   const played = useRef<string>(null);
   const placed = useMemo(
     () => (clip ? { scale: 1, position: undefined } : frame(copy)),
     [copy, clip],
+  );
+
+  // Los anclajes pasan por los mismos giros y escala que el modelo
+  const points = useMemo(
+    () =>
+      placed.position &&
+      anchors?.map((anchor) =>
+        new Vector3(...anchor)
+          .applyAxisAngle(Y, QUARTER)
+          .applyAxisAngle(Z, -QUARTER)
+          .multiplyScalar(placed.scale)
+          .add(placed.position),
+      ),
+    [anchors, placed],
   );
 
   useEffect(() => {
@@ -222,7 +270,7 @@ function Scene({
       }
     };
     // Cambiar de brazos o de skin no repite la animación; pulsar el botón, sí
-    const key = `${clip}-${play}`;
+    const key = `${driver}-${clip}-${play}`;
     if (played.current !== key) {
       played.current = key;
       mixer.stopAllAction();
@@ -230,39 +278,61 @@ function Scene({
     }
     mixer.addEventListener("finished", rest);
     return () => mixer.removeEventListener("finished", rest);
-  }, [mixer, animations, clip, play]);
+  }, [mixer, animations, clip, play, driver]);
 
-  useFrame((_, delta) => mixer.update(delta));
+  // Antes que todo lo que copia huesos (brazos y piezas): si no, van un fotograma por detrás
+  useFrame((_, delta) => mixer.update(delta), -1);
 
   return (
-    <group scale={placed.scale} position={placed.position}>
-      <group rotation-z={clip ? 0 : -QUARTER}>
-        <group rotation-y={clip ? 0 : QUARTER}>
-          <primitive object={copy} />
-          {followers.map((url) => (
-            <Suspense key={url} fallback={null}>
-              <Follower
-                url={url}
-                driver={copy}
-                environment={url === shiny ? studio : undefined}
-              />
-            </Suspense>
-          ))}
+    <>
+      {effect && points && (
+        <Suspense fallback={null}>
+          <UnusualEffect key={effect} kind={effect} points={points} />
+        </Suspense>
+      )}
+      <group scale={placed.scale} position={placed.position}>
+        <group rotation-z={clip ? 0 : -QUARTER}>
+          <group rotation-y={clip ? 0 : QUARTER}>
+            <primitive object={copy} />
+            {accessories && (
+              <InspectAccessories model={copy} {...accessories} />
+            )}
+            {followers.map((url) => (
+              <Suspense key={url} fallback={null}>
+                <Follower
+                  url={url}
+                  driver={copy}
+                  environment={url === shiny ? studio : undefined}
+                  material={
+                    url === warpaint?.model ? warpaint.material : undefined
+                  }
+                  skin={
+                    url === warpaint?.model
+                      ? warpaint.skin
+                      : url.includes("/glove-") // de CS:GO y de CS2
+                        ? gloveSkin
+                        : undefined
+                  }
+                />
+              </Suspense>
+            ))}
+          </group>
         </group>
       </group>
-    </group>
+    </>
   );
 }
 
-// La vista del jugador: en el ojo, mirando hacia delante (+X), con el mismo ancho de campo en cualquier pantalla
+// La vista del jugador: casi en el ojo, mirando hacia delante (+X). Como en el juego, el cuadro no se abre más que la
+// pantalla: con más ángulo se ven los cortes por donde terminan los brazos
 function Eye() {
   useFrame(({ camera, size }) => {
     const view = camera as PerspectiveCamera;
-    const half = Math.tan((40 * Math.PI) / 180) / (size.width / size.height);
-    const fov = Math.min(75, Math.max(40, (Math.atan(half) * 360) / Math.PI));
+    const half = Math.tan((37 * Math.PI) / 180) / (size.width / size.height);
+    const fov = Math.min(54, (Math.atan(half) * 360) / Math.PI);
     view.rotation.set(0, -Math.PI / 2, 0);
-    // Un paso atrás respecto al ojo del juego, para que el arma entera quepa en el cuadro
-    view.position.set(-3, 0, 0);
+    // Algo más abajo y atrás que el ojo: el arma sube en el cuadro y entra casi entera
+    view.position.set(-2.2, -0.9, 0);
     if (view.fov !== fov) {
       view.fov = fov;
       view.updateProjectionMatrix();
@@ -270,7 +340,6 @@ function Eye() {
   });
   return null;
 }
-
 export default function InspectCanvas(props: InspectCanvasProps) {
   const eye = Boolean(props.clip);
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
@@ -308,7 +377,7 @@ export default function InspectCanvas(props: InspectCanvasProps) {
         key={eye ? "eye" : "orbit"}
         camera={
           eye
-            ? { position: [-3, 0, 0], near: 0.1, far: 500 }
+            ? { position: [-2.2, -0.9, 0], near: 0.1, far: 500 }
             : { position: [0.5, 0.3, 4.6], fov: 30 }
         }
         dpr={[1, 2]}

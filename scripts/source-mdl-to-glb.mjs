@@ -4,6 +4,7 @@
 // Uso: node scripts/source-mdl-to-glb.mjs <carpeta del juego> <mod> <modelo> <salida.glb> [cuerpos] [piel] [brazos]
 //   node scripts/source-mdl-to-glb.mjs "H:/SteamLibrary/steamapps/common/Half-Life 2" hl2 models/weapons/w_crowbar.mdl w_crowbar.glb
 // <mod>: hl2, episodic o ep2 (ep2 lee antes de episodic y de hl2); l4d o l4d2 con la carpeta de Left 4 Dead o Left 4 Dead 2; tf con la de Team Fortress 2; portal, portal2 y cstrike con las de Portal, Portal 2 y Counter-Strike: Source. [cuerpos]: submodelo de cada parte, como 0,1,0.
+import fs from "node:fs";
 import { openMount } from "./lib/vpk.mjs";
 import { decodeVtf } from "./lib/vtf.mjs";
 import { writeGlb } from "./lib/glb.mjs";
@@ -43,7 +44,18 @@ const MOUNTS = {
 };
 if (!MOUNTS[mod])
   throw new Error(`Mod desconocido: ${mod} (${Object.keys(MOUNTS)})`);
-const vpk = openMount(root, MOUNTS[mod]);
+// LOOSE_DIR=<carpeta>: archivos sueltos que ganan a los VPK (por ejemplo, los empaquetados dentro de un mapa)
+const mounted = openMount(root, MOUNTS[mod]);
+const loose = process.env.LOOSE_DIR;
+const looseFile = (p) =>
+  loose && `${loose}/${p.replace(/\\/g, "/").toLowerCase()}`;
+const vpk = {
+  has: (p) => (loose && fs.existsSync(looseFile(p))) || mounted.has(p),
+  read: (p) =>
+    loose && fs.existsSync(looseFile(p))
+      ? fs.readFileSync(looseFile(p))
+      : mounted.read(p),
+};
 
 const base = modelPath.replace(/\.mdl$/i, "");
 const mdl = vpk.read(modelPath);
@@ -721,11 +733,53 @@ if (process.env.SKIN) {
       const times = [];
       let end = 0;
       for (const sequence of sequences.split("+")) {
-        const ref = animator.find(sequence);
-        if (!ref) throw new Error(`secuencia no encontrada: ${sequence}`);
-        const info = animator.describe(ref);
-        for (let f = 0; f < info.frames; f++) {
-          frames.push(animator.sample(info, f));
+        // «Secuencia@4» elige una mezcla («@auto», la que más se mueve) y «Base^Capa» suma una capa aditiva a la base
+        // «%Capa» solo pone piernas y pelvis: la marcha de CS:GO también trae brazos y soltaría el arma
+        const load = (text) => {
+          const legs = text.startsWith("%");
+          const [label, blend = 0] = text.replace(/^%/, "").split("@");
+          const ref = animator.find(label);
+          if (!ref) throw new Error(`secuencia no encontrada: ${label}`);
+          const found = animator.describe(
+            ref,
+            blend === "auto" ? animator.bestBlend(ref).blend : Number(blend),
+          );
+          return { ...found, legs };
+        };
+        // Se ponen todas las capas en orden. La última que se mueve marca la duración: una capa de una sola pose
+        // (la de correr con el arma en CS:GO) deja que la base avance
+        const [first, ...over] = sequence.split("^");
+        const base = load(first);
+        const layers = over.map(load);
+        const info = layers.findLast((l) => l.frames > 1) ?? base;
+        // SKIN_STEP=2 guarda uno de cada dos fotogramas (el visor interpola): los archivos pesan la mitad
+        const step = Number(process.env.SKIN_STEP) || 1;
+        for (let f = 0; f < info.frames; f += step) {
+          let pose = animator.sample(base, f % base.frames);
+          for (const over of layers) {
+            const extra = animator.sample(over, f % over.frames, true);
+            pose = pose.map((bone, i) => {
+              const d = extra[i];
+              const skip =
+                over.legs &&
+                !/pelvis|leg_|ankle|ball_|foot/i.test(animator.bones[i].name);
+              if (!d || skip) return bone;
+              if (!d.add) return d;
+              const from = bone ?? rest[i];
+              const [ax, ay, az, aw] = from.quat;
+              const [bx, by, bz, bw] = d.quat;
+              return {
+                pos: from.pos.map((v, k) => v + d.pos[k]),
+                quat: [
+                  aw * bx + ax * bw + ay * bz - az * by,
+                  aw * by - ax * bz + ay * bw + az * bx,
+                  aw * bz + ax * by - ay * bx + az * bw,
+                  aw * bw - ax * bx - ay * by - az * bz,
+                ],
+              };
+            });
+          }
+          frames.push(pose);
           times.push(end + f / info.fps);
         }
         end += info.frames / info.fps;
@@ -803,6 +857,24 @@ const readTexture = (path) =>
     `materials/${path.replace(/^[\/]+/, "").replace(/\.vtf$/i, "")}.vtf`,
   );
 
+// Los infectados de Left 4 Dead 2 no traen color: el azul de la textura dice la zona (piel, tela o ribetes), el alfa el
+// tono y la paleta (256×16) lo pinta. El juego elige filas al azar para variar la horda; aquí van siempre las mismas
+function paintGradient(rgba, palette) {
+  for (let p = 0; p < rgba.length; p += 4) {
+    const zone = rgba[p + 2];
+    const tone = rgba[p + 3] / 255;
+    const [row, u] =
+      zone > 192
+        ? [2, tone * 56]
+        : zone > 64
+          ? [2, 57 + tone * 198]
+          : [10, tone * 255];
+    const at = (row * palette.width + Math.round(u)) * 4;
+    for (let k = 0; k < 3; k++) rgba[p + k] = palette.rgba[at + k];
+    rgba[p + 3] = 255;
+  }
+}
+
 const missing = [];
 const output_groups = [];
 for (const [texIndex, g] of groups) {
@@ -827,7 +899,9 @@ for (const [texIndex, g] of groups) {
   };
   const material = findMaterial(name);
   // Un material aditivo (el cristal de las gafas de Kleiner) solo suma luz en el juego: glTF no lo puede imitar
-  if (material?.["$additive"] === "1") continue;
+  // La excepción es el vidrio de un arma (la pistola de jeringas): sin él queda un hueco
+  const glass = material?.["$additive"] === "1" && /glass/i.test(name);
+  if (material?.["$additive"] === "1" && !glass) continue;
   const iris = g.eye && material?.["$iris"] && readTexture(material["$iris"]);
   // BASETEXTURE: textura de color para los materiales que no la traen (los guantes de CS:GO se pintan por código)
   const vtf =
@@ -868,10 +942,22 @@ for (const [texIndex, g] of groups) {
     Object.assign(out, eye, { alphaMode: "OPAQUE", clamp: true });
   } else if (vtf) {
     Object.assign(out, decodeVtf(vtf));
+    // La versión embarrada para Left 4 Dead 1 ya trae su color aunque declare paleta
+    if (material["$gradienttexture"] && !base.endsWith("mud_l4d1"))
+      paintGradient(
+        out.rgba,
+        decodeVtf(readTexture(material["$gradienttexture"])),
+      );
     // El alfa de un material normal es una máscara de brillo, no transparencia
     const alphaTest = material["$alphatest"] === "1";
     const translucent = material["$translucent"] === "1";
     out.alphaMode = alphaTest ? "MASK" : translucent ? "BLEND" : "OPAQUE";
+    // Aditivo como cristal: lo negro casi no se ve y lo claro brilla
+    if (glass)
+      for (let p = 0; p < out.rgba.length; p += 4)
+        out.rgba[p + 3] = Math.round(
+          25 + Math.max(out.rgba[p], out.rgba[p + 1], out.rgba[p + 2]) * 0.2,
+        );
     if (out.alphaMode === "OPAQUE")
       for (let a = 3; a < out.rgba.length; a += 4) out.rgba[a] = 255;
     out.doubleSided = material["$nocull"] === "1" || alphaTest;

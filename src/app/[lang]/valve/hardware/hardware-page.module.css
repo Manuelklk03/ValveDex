@@ -3,13 +3,6 @@
   margin: 0 auto;
 }
 
-.hardware-page__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: 2rem;
-  counter-reset: inventory;
-}
-
 .hardware-page__nav {
   display: flex;
   flex-wrap: wrap;

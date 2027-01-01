@@ -86,9 +86,18 @@ import { counterStrikeEntries } from "./counter-strike-entries";
 import { portalEntries } from "./portal-expansion";
 import { counterStrikeConditionZeroEntries } from "./counter-strike-condition-zero";
 import { expansionAppearances } from "./expansion-appearances";
+import { withCs2Captures } from "./cs2-captures";
 import { withSourceCaptures } from "./source-captures";
+import { withTfComics } from "./tf-comics";
+import { withCampaignPosters } from "./campaign-posters";
+import { withModeIcons } from "./mode-icons";
+import { withLevelCovers } from "./level-covers";
+import { withGameDescriptions } from "./game-descriptions";
 import { gloveEntry } from "./cs-gloves";
+import { cosmeticsEntry, tauntsEntry } from "./tf2-cosmetics-entry";
 import { withInventoryCaptures } from "./inventory-captures";
+import { withTf2MapShots } from "./tf2-map-shots";
+import { tf2ExtraWeapons } from "./tf2-extra-weapons";
 import { withModelPoses } from "./model-poses";
 import { withDecayCaptures } from "./decay-captures";
 import { withWeaponModels } from "./weapon-models";
@@ -116,6 +125,7 @@ const baseEntries: Entry[] = [
   ...blueShiftEntries,
   ...multiplayerMaps,
   ...tf2Maps,
+  ...tf2ExtraWeapons,
   ...halfLifeDecayChapters,
   ...halfLifeDecayCharacters,
   ...halfLifeDecayExtras,
@@ -172,6 +182,8 @@ const baseEntries: Entry[] = [
   ...halfLifeSourceExtras,
   ...counterStrikeEntries,
   gloveEntry,
+  cosmeticsEntry,
+  tauntsEntry,
   ...portalEntries,
   ...counterStrikeConditionZeroEntries,
   {
@@ -289,12 +301,21 @@ const illustrated: Entry[] = baseEntries.map((rawEntry) => {
   return withModelPoses(
     withModelVariants(
       withPortAppearances(
-        withGoldsrcCaptures(withMapCaptures(withInventoryCaptures(captured))),
+        withCs2Captures(
+          withGoldsrcCaptures(withMapCaptures(withInventoryCaptures(captured))),
+        ),
       ),
     ),
   );
 });
 
 export const entries: Entry[] = withWeaponModels(
-  illustrated.map(withDecayCaptures),
+  illustrated
+    .map(withDecayCaptures)
+    .map(withTfComics)
+    .map(withGameDescriptions)
+    .map(withCampaignPosters)
+    .map(withModeIcons)
+    .map(withLevelCovers)
+    .map(withTf2MapShots),
 );

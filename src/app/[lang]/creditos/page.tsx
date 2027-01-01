@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import {
+  creditGroups,
   getImageCredits,
   getSourceCredits,
 } from "@/features/credits/get-credits";
@@ -51,18 +52,37 @@ export default async function CreditsPage() {
         >
           {t("Fuentes")} ({sourceCredits.length})
         </h2>
-        <ul className={styles["credits-page__list"]}>
-          {sourceCredits.map(({ source, usedIn }) => (
-            <li key={source.url} className={styles["credits-page__item"]}>
-              <a href={source.url} className={styles["credits-page__link"]}>
-                {t(source.title)}
-              </a>
-              <p className={styles["credits-page__meta"]}>
-                {t("Usada en:")} {usedIn.join(", ")}
-              </p>
-            </li>
-          ))}
-        </ul>
+        <div className={styles["credits-page__groups"]}>
+          {creditGroups.map((group) => {
+            const items = sourceCredits.filter((c) => c.group === group.id);
+            if (items.length === 0) return null;
+            return (
+              <details key={group.id} className={styles["credits-page__group"]}>
+                <summary className={styles["credits-page__summary"]}>
+                  {t(group.name)} ({items.length})
+                </summary>
+                <ul className={styles["credits-page__list"]}>
+                  {items.map(({ source, usedIn }) => (
+                    <li
+                      key={source.url}
+                      className={styles["credits-page__item"]}
+                    >
+                      <a
+                        href={source.url}
+                        className={styles["credits-page__link"]}
+                      >
+                        {t(source.title)}
+                      </a>
+                      <p className={styles["credits-page__meta"]}>
+                        {t("Usada en:")} {usedIn.join(", ")}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            );
+          })}
+        </div>
       </section>
 
       <section
@@ -73,34 +93,53 @@ export default async function CreditsPage() {
           {t("Imágenes")} ({imageCredits.length})
         </h2>
         {imageCredits.length > 0 ? (
-          <ul className={styles["credits-page__list"]}>
-            {imageCredits.map(({ image, usedIn }) => (
-              <li key={image.src} className={styles["credits-page__item"]}>
-                <a
-                  href={image.source.url}
-                  className={styles["credits-page__link"]}
+          <div className={styles["credits-page__groups"]}>
+            {creditGroups.map((group) => {
+              const items = imageCredits.filter((c) => c.group === group.id);
+              if (items.length === 0) return null;
+              return (
+                <details
+                  key={group.id}
+                  className={styles["credits-page__group"]}
                 >
-                  {t(image.source.title)}
-                </a>
-                <p className={styles["credits-page__meta"]}>
-                  {t(usedIn)}
-                  {image.credit && ` · ${t(image.credit)}`}
-                  {image.license && " · "}
-                  {image.license &&
-                    (image.licenseUrl ? (
-                      <a
-                        href={image.licenseUrl}
-                        className={styles["credits-page__link"]}
+                  <summary className={styles["credits-page__summary"]}>
+                    {t(group.name)} ({items.length})
+                  </summary>
+                  <ul className={styles["credits-page__list"]}>
+                    {items.map(({ image, usedIn }) => (
+                      <li
+                        key={image.src}
+                        className={styles["credits-page__item"]}
                       >
-                        {t(image.license)}
-                      </a>
-                    ) : (
-                      t(image.license)
+                        <a
+                          href={image.source.url}
+                          className={styles["credits-page__link"]}
+                        >
+                          {t(image.source.title)}
+                        </a>
+                        <p className={styles["credits-page__meta"]}>
+                          {t(usedIn)}
+                          {image.credit && ` · ${t(image.credit)}`}
+                          {image.license && " · "}
+                          {image.license &&
+                            (image.licenseUrl ? (
+                              <a
+                                href={image.licenseUrl}
+                                className={styles["credits-page__link"]}
+                              >
+                                {t(image.license)}
+                              </a>
+                            ) : (
+                              t(image.license)
+                            ))}
+                        </p>
+                      </li>
                     ))}
-                </p>
-              </li>
-            ))}
-          </ul>
+                  </ul>
+                </details>
+              );
+            })}
+          </div>
         ) : (
           <p className={styles["credits-page__meta"]}>
             {t("Todavía no hay imágenes.")}

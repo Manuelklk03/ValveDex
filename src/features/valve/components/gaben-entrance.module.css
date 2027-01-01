@@ -1,0 +1,160 @@
+/* Entrada de Gabe Newell: corona, billetes y ofertas */
+.gaben-entrance {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.gaben-entrance__portrait {
+  position: relative;
+}
+
+/* Encajada en la cabeza de la foto: centro y altura en proporción al retrato */
+.gaben-entrance__crown {
+  position: absolute;
+  z-index: 2;
+  top: -3%;
+  left: 52%;
+  width: 52%;
+  overflow: visible;
+  filter: drop-shadow(0 0.5rem 0.625rem rgb(0 0 0 / 0.55));
+  transform-origin: 50% 100%;
+  translate: -50% 0;
+  rotate: -5deg;
+  pointer-events: none;
+}
+
+.gaben-entrance__spark {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gaben-entrance__listen {
+  padding: 0.5rem 0.875rem;
+  border: 2px solid currentcolor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gaben-entrance__listen:focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+.gaben-entrance__source {
+  margin: 0;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 0.625rem;
+}
+
+.gaben-entrance__rain {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gaben-entrance__bill,
+.gaben-entrance__offer {
+  position: absolute;
+  top: -5rem;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.35);
+  animation: gaben-fall linear both;
+}
+
+.gaben-entrance__bill {
+  width: 4.5rem;
+  height: 2.25rem;
+  border: 3px double #1d4a2a;
+  background: radial-gradient(circle, #dcefd2 0 28%, #7fb077 30%);
+  color: #1d4a2a;
+  font-size: 1.125rem;
+}
+
+.gaben-entrance__offer {
+  padding: 0.25rem 0.5rem;
+  background: #4c6b22;
+  color: #beee11;
+  font-size: 1.25rem;
+}
+
+@keyframes gaben-fall {
+  to {
+    transform: translateY(calc(100vh + 10rem)) rotate(220deg);
+  }
+}
+
+/* La corona cae, rebota, se queda un buen rato y vuelve a irse */
+@media (prefers-reduced-motion: no-preference) {
+  .gaben-entrance__crown {
+    animation: gaben-crown 12s ease-in infinite;
+  }
+
+  .gaben-entrance__spark {
+    animation: gaben-spark 1.8s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gaben-entrance__rain {
+    display: none;
+  }
+}
+
+@keyframes gaben-crown {
+  0%,
+  4% {
+    opacity: 0;
+    translate: -50% -140%;
+    rotate: 18deg;
+  }
+
+  10% {
+    opacity: 1;
+    translate: -50% 0;
+    rotate: -9deg;
+    scale: 1.08 0.9;
+  }
+
+  13% {
+    translate: -50% -16%;
+    rotate: -2deg;
+    scale: 0.97 1.04;
+  }
+
+  16%,
+  80% {
+    opacity: 1;
+    translate: -50% 0;
+    rotate: -5deg;
+    scale: 1;
+  }
+
+  88%,
+  100% {
+    opacity: 0;
+    translate: -50% -70%;
+    rotate: -20deg;
+  }
+}
+
+@keyframes gaben-spark {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.2;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.15;
+  }
+}

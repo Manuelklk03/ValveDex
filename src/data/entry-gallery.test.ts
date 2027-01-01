@@ -16,6 +16,7 @@ describe("galería «En el juego»", () => {
     // Página de la tienda de la que viene la captura → juego del catálogo
     const games: Record<string, string> = {
       "70": "half-life",
+      "80": "counter-strike-condition-zero",
       "50": "half-life-opposing-force",
       "130": "half-life-blue-shift",
       "220": "half-life-2",
@@ -42,7 +43,12 @@ describe("galería «En el juego»", () => {
         .filter((id) =>
           entries
             .find((entry) => entry.id === id)!
-            .appearances.every((a) => a.gameId !== games[app]),
+            .appearances.every((a) =>
+              // Condition Zero y Deleted Scenes comparten página en la tienda
+              app === "80"
+                ? !a.gameId.startsWith(games[app])
+                : a.gameId !== games[app],
+            ),
         )
         .map((id) => `${id} no sale en ${games[app]} (${image.src})`);
     });

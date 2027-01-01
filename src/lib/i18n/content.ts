@@ -13,10 +13,44 @@ type Rule = [RegExp, (match: string[], t: Translate) => string];
 
 // Textos que salen de una plantilla (créditos de imágenes, mapas sacados de los juegos…): una regla en vez de cientos de líneas
 const rules: Rule[] = [
+  // Niveles de Portal generados desde los mapas
+  [
+    /^El archivo del mapa coloca (.+)\.$/,
+    ([, names], t) => {
+      const list = names.split(/, | y /).map((name) => t(name));
+      const last = list.pop();
+      return `The map file places ${list.length ? `${list.join(", ")} and ${last}` : last}.`;
+    },
+  ],
+  [
+    /^Cámaras? (\d\d)(?: y (\d\d))?( \(avanzada\))?$/,
+    ([, first, second, advanced]) =>
+      `${second ? `Chambers ${first} and ${second}` : `Chamber ${first}`}${advanced ? " (advanced)" : ""}`,
+  ],
   [
     /^Render propio del modelo (\S+) del port de fans para PC, no de la versión de PlayStation 2$/,
     ([, file]) =>
       `Our own render of the model ${file} from the PC fan port, not the PlayStation 2 version`,
+  ],
+  [
+    /^(.+), modelo (\d+) de (\d+) en (.+)$/,
+    ([, name, n, total, game], t) =>
+      `${t(name)}, model ${n} of ${total} in ${t(game)}`,
+  ],
+  [
+    /^Captura propia del mapa (\S+) en el port de fans para PC, no en la versión de PlayStation 2$/,
+    ([, map]) =>
+      `Our own capture of the map ${map} in the PC fan port, not the PlayStation 2 version`,
+  ],
+  [
+    /^Cartelera de la campaña (.+)$/,
+    ([, name], t) => `${t(name)} campaign poster`,
+  ],
+  [/^Ilustración del modo (.+)$/, ([, name], t) => `${t(name)} mode artwork`],
+  [/^Icono del modo (.+)$/, ([, name], t) => `${t(name)} mode icon`],
+  [
+    /^(.+) en la mano en (.+)$/,
+    ([, name, game], t) => `${t(name)} held in ${game}`,
   ],
   [/^(.+), modelo del juego$/, ([, name], t) => `${t(name)}, in-game model`],
   [/^(.+), pose: (.+)$/, ([, name, pose], t) => `${t(name)}, pose: ${t(pose)}`],
@@ -44,6 +78,11 @@ const rules: Rule[] = [
   [
     /^Render propio del modelo del juego \((.+)\)$/,
     ([, game]) => `Our own render of the in-game model (${game})`,
+  ],
+  [
+    /^Render propio del modelo (\S+), empaquetado en el mapa (\S+)$/,
+    ([, file, map]) =>
+      `Our own render of the model ${file}, packed inside the map ${map}`,
   ],
   [
     /^Render propio del modelo (.+)$/,
@@ -84,6 +123,7 @@ const rules: Rule[] = [
     /^Captura propia del mapa (\S+)$/,
     ([, map]) => `Our own screenshot of map ${map}`,
   ],
+  [/^(.+), captura del juego$/, ([, name], t) => `${t(name)}, game screenshot`],
   [/^Captura propia de (.+)$/, ([, game]) => `Our own screenshot of ${game}`],
   [/^Captura oficial de (.+)$/, ([, game]) => `Official screenshot of ${game}`],
   [

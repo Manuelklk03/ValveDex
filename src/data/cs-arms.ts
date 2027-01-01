@@ -24,13 +24,30 @@ export const csSleeves: Record<ArmsTeam, [file: string, label: string][]> = {
   ],
 };
 
+// Counter-Strike 2: las mangas salen del agente de cada facción (public/models/cs2/sleeves)
+export const cs2Sleeves: Record<ArmsTeam, [file: string, label: string][]> = {
+  t: [
+    ["phoenix", "Phoenix"],
+    ["balkan", "Balkan"],
+    ["professional", "Profesional"],
+  ],
+  ct: [
+    ["sas", "SAS"],
+    ["st6", "ST6"],
+    ["swat", "SWAT"],
+    ["fbi", "FBI"],
+    ["gendarmerie", "Gendarmería"],
+    ["diver", "Buzos"],
+  ],
+};
+
 // Los guantes que trae cada bando de serie
 export const csDefaultGloves: Record<ArmsTeam, string> = {
   t: "glove-fingerless",
   ct: "glove-hardknuckle",
 };
 
-// Los que tienen textura de color propia. Deportivos y de especialista solo se pintan por código
+// Modelos de guante que se pueden probar. Los de `csPaintOnlyGloves` no traen textura: solo existen pintados
 export const csGloves: [file: string, label: string][] = [
   ["glove-fingerless", "Sin dedos"],
   ["glove-hardknuckle", "Nudillos duros"],
@@ -39,4 +56,15 @@ export const csGloves: [file: string, label: string][] = [
   ["glove-motorcycle", "De motorista"],
   ["glove-handwrap", "Vendas"],
   ["glove-bloodhound", "De sabueso"],
+  ["glove-sporty", "Deportivos"],
+  ["glove-specialist", "De especialista"],
+  ["glove-hydra", "Hydra"],
+  ["glove-brokenfang", "Broken Fang"],
 ];
+
+export const csPaintOnlyGloves = new Set([
+  "glove-sporty",
+  "glove-specialist",
+  "glove-hydra",
+  "glove-brokenfang",
+]);

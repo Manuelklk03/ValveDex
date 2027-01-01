@@ -24,6 +24,25 @@ export const gloveEntry: Entry = {
         },
       },
     },
+    {
+      gameId: "counter-strike-2",
+      summary:
+        "Objeto cosmético que cambia las manos en primera persona y no afecta a la partida. En Counter-Strike 2 se ven con las mangas del agente elegido.",
+      images: {
+        original: {
+          src: "/images/gloves/cs2/glove-cs2.webp",
+          alt: "Guantes deportivos de Counter-Strike 2",
+          width: 200,
+          height: 150,
+          source: steamSources["counter-strike-2"],
+          credit: "Imagen de inventario del juego",
+          license: "Material del juego © Valve",
+        },
+      },
+    },
   ],
-  sources: [steamSources["counter-strike-global-offensive"]],
+  sources: [
+    steamSources["counter-strike-global-offensive"],
+    steamSources["counter-strike-2"],
+  ],
 };

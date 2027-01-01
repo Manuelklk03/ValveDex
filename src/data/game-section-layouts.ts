@@ -151,7 +151,11 @@ const withoutEasterEggs = (items: SectionLayoutItem[]) =>
 
 export const gameSectionLayouts: Record<string, SectionLayoutItem[]> = {
   "team-fortress-classic": withoutEasterEggs(teamFortress(false)),
-  "team-fortress-2": teamFortress(true),
+  "team-fortress-2": teamFortress(true).flatMap((item) =>
+    item.id === "weapons"
+      ? [item, { id: "cosmetics" }, { id: "taunts" }]
+      : [item],
+  ),
   "left-4-dead": withoutEasterEggs(left4Dead),
   "half-life-dreamcast": [
     lore,
@@ -168,7 +172,9 @@ export const gameSectionLayouts: Record<string, SectionLayoutItem[]> = {
   "counter-strike-global-offensive": counterStrike("Unidades", false).flatMap(
     (item) => (item.id === "weapons" ? [item, { id: "gloves" }] : [item]),
   ),
-  "counter-strike-2": counterStrike("Operadores", false),
+  "counter-strike-2": counterStrike("Operadores", false).flatMap((item) =>
+    item.id === "weapons" ? [item, { id: "gloves" }] : [item],
+  ),
   "counter-strike-condition-zero": counterStrike("Unidades", true),
   "counter-strike-condition-zero-deleted-scenes": deletedScenes,
 };

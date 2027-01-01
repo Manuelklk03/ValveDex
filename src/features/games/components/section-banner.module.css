@@ -739,3 +739,30 @@
 .section-banner--light .section-banner__backdrop {
   opacity: 0.18;
 }
+
+/* Móvil: el escenario es solo adorno; se queda en una fila baja para que las fichas asomen en la primera pantalla */
+@media (max-width: 40rem) {
+  .section-banner__inner {
+    gap: 0.75rem;
+    padding: 0.75rem 0 1rem;
+  }
+
+  .section-banner__stage {
+    min-height: 0;
+    gap: 0.5rem;
+  }
+
+  .section-banner__glyph,
+  .section-banner__sign,
+  .section-banner__note {
+    display: none;
+  }
+
+  .section-banner__stage .section-banner__image {
+    height: 4rem;
+  }
+
+  .section-banner--weapons .section-banner__pieces {
+    padding-top: 2.25rem;
+  }
+}

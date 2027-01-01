@@ -119,3 +119,15 @@
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(2.5rem, 5vw, 3.5rem);
 }
+
+@media (max-width: 40rem) {
+  .explore-page__index-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .explore-page__index-list > li {
+    flex: none;
+  }
+}

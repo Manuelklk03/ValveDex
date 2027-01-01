@@ -21,6 +21,8 @@ type WorldHeroProps = {
   label?: string;
   // Versión baja, para las páginas interiores
   compact?: boolean;
+  // Todavía más baja y sin el arte: debajo va el banco de trabajo de un arma, que es el protagonista
+  short?: boolean;
   // Protagonista propio (el visor 3D de una ficha): ocupa el lado derecho y sustituye al arte del dossier
   aside?: ReactNode;
   // Fondo propio (el de un apartado) en lugar del del juego
@@ -39,6 +41,7 @@ export async function WorldHero({
   summary,
   label,
   compact = false,
+  short = false,
   aside,
   backdrop,
 }: WorldHeroProps) {
@@ -52,6 +55,7 @@ export async function WorldHero({
     styles[`game-dossier--${look.variant}`],
     styles["game-dossier--hero"],
     compact && styles["game-dossier--compact"],
+    short && styles["game-dossier--short"],
     aside && styles["game-dossier--stage"],
   ]
     .filter(Boolean)
@@ -61,8 +65,8 @@ export async function WorldHero({
     <article className={className} aria-labelledby={titleId}>
       {art && (
         <DossierArt
-          art={aside ? { backdrop: art.backdrop, icons: [] } : art}
-          variants={aside ? undefined : artVariants[game.id]}
+          art={aside || short ? { backdrop: art.backdrop, icons: [] } : art}
+          variants={aside || short ? undefined : artVariants[game.id]}
           corridor
           priority
         />

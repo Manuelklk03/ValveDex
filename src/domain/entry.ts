@@ -31,6 +31,8 @@ type EntryBase = {
   summary: string;
   // Datos de desarrollo y curiosidades, cada uno respaldado por las fuentes de la ficha
   notes?: string[];
+  // Lo que cuentan los cómics oficiales; «spoilers» se muestra plegado
+  comics?: { realName?: string; facts: string[]; spoilers: string[] };
   appearances: EntryAppearance[];
   sources: Source[];
 };
@@ -68,7 +70,14 @@ export type Entry =
   | (EntryBase & { category: "characters"; details: CharacterDetails })
   | (EntryBase & { category: "enemies"; details: EnemyDetails })
   | (EntryBase & {
-      category: "trivia" | "easter-eggs" | "modes" | "teams" | "gloves";
+      category:
+        | "trivia"
+        | "easter-eggs"
+        | "modes"
+        | "teams"
+        | "gloves"
+        | "cosmetics"
+        | "taunts";
     });
 
 export function isEntryCategory(

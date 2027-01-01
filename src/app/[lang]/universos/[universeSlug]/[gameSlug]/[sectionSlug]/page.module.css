@@ -242,8 +242,9 @@
 
 .section-page__maps {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
-  gap: 1rem;
+  /* Dos por fila en el móvil; en pantallas anchas, fotos grandes */
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 46%), 1fr));
+  gap: 1.75rem 1.25rem;
   padding: 0;
   list-style: none;
 }
@@ -269,7 +270,7 @@
 }
 
 .section-page__map-image {
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .section-page__map-link:hover .section-page__map-frame {

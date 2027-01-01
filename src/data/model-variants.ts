@@ -25,6 +25,30 @@ const variants: [string, string, string, string, [number, number][]][] = [
       [282, 930],
     ],
   ],
+  [
+    "cs-char-hostage",
+    "counter-strike-global-offensive",
+    "Counter-Strike: Global Offensive",
+    "https://store.steampowered.com/app/730/",
+    [
+      [325, 930],
+      [329, 930],
+      [329, 930],
+      [330, 930],
+    ],
+  ],
+  [
+    "cs-char-hostage",
+    "counter-strike-condition-zero",
+    "Counter-Strike: Condition Zero",
+    "https://store.steampowered.com/app/80/CounterStrike_Condition_Zero/",
+    [
+      [338, 930],
+      [337, 930],
+      [334, 930],
+      [335, 930],
+    ],
+  ],
 ];
 
 // Renders sueltos y capturas oficiales que no salen de un solo modelo. Con varias, se pasan de una a otra
@@ -34,8 +58,8 @@ const listed: [string, string, Kind, [string, number, number][]][] = [
   [
     "l4d2-ceda-worker-infected",
     "left-4-dead-2",
-    "capture",
-    [["l4d2-ceda-worker-infected-left-4-dead-2", 576, 684]],
+    "render",
+    [["l4d2-ceda-worker-infected-left-4-dead-2", 398, 930]],
   ],
   [
     "portal-character-cave-johnson",
@@ -80,23 +104,25 @@ const listed: [string, string, Kind, [string, number, number][]][] = [
   [
     "l4d-common-infected",
     "left-4-dead-2",
-    "capture",
+    "render",
     [
-      ["l4d-common-infected-left-4-dead-2-v1", 450, 756],
-      ["l4d-common-infected-left-4-dead-2-v2", 540, 792],
+      ["l4d-common-infected-left-4-dead-2-v1", 435, 930],
+      ["l4d-common-infected-left-4-dead-2-v2", 419, 930],
+      ["l4d-common-infected-left-4-dead-2-v3", 430, 930],
+      ["l4d-common-infected-left-4-dead-2-v4", 427, 930],
     ],
   ],
   [
     "l4d2-clown-infected",
     "left-4-dead-2",
-    "capture",
-    [["l4d2-clown-infected-left-4-dead-2", 531, 846]],
+    "render",
+    [["l4d2-clown-infected-left-4-dead-2", 423, 930]],
   ],
   [
     "l4d2-worker-infected",
     "left-4-dead-2",
-    "capture",
-    [["l4d2-worker-infected-left-4-dead-2", 504, 792]],
+    "render",
+    [["l4d2-worker-infected-left-4-dead-2", 418, 930]],
   ],
   [
     "l4d-infected-horde",

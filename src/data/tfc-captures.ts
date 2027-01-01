@@ -20,6 +20,21 @@ type TfcCapture = {
 const gameId = "team-fortress-classic";
 
 const captures: TfcCapture[] = [
+  // Las fichas de equipo enseñan al Soldier con el color de cada uno
+  {
+    entryId: "tf-team-red",
+    model: "player/soldier/soldier",
+    subject: "Soldier",
+    width: 366,
+    height: 791,
+  },
+  {
+    entryId: "tf-team-blu",
+    model: "player/soldier/soldier",
+    subject: "Soldier",
+    width: 366,
+    height: 791,
+  },
   {
     entryId: "tfc-class-scout",
     model: "player/scout/scout",
@@ -272,6 +287,20 @@ const captures: TfcCapture[] = [
     subject: "Granada EMP",
     width: 561,
     height: 226,
+  },
+  {
+    entryId: "tfc-weapon-concussion-grenade",
+    model: "conc_grenade",
+    subject: "Granada de conmoción",
+    width: 800,
+    height: 597,
+  },
+  {
+    entryId: "tfc-weapon-railgun",
+    model: "v_tfc_railgun",
+    subject: "Railgun",
+    width: 800,
+    height: 265,
   },
   {
     entryId: "tfc-weapon-pipebomb-launcher",

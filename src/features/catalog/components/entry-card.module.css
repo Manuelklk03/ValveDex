@@ -167,3 +167,27 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+
+/* En una columna estrecha (dos por fila en móvil) se ajustan márgenes y letra, sin quitar datos */
+@container (max-width: 13rem) {
+  .entry-card {
+    gap: 0.5rem;
+    padding: 0.625rem 0.625rem 0.75rem;
+  }
+
+  .entry-card__title {
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+  }
+
+  .entry-card__summary,
+  .entry-card__facts {
+    font-size: 0.75rem;
+  }
+
+  .entry-card__meta {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    font-size: 0.6875rem;
+  }
+}

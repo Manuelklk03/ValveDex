@@ -15,7 +15,11 @@ import {
   type MutableRefObject,
   type ReactNode,
 } from "react";
-import { PerformanceMonitor } from "@react-three/drei";
+import {
+  Environment,
+  Lightformer,
+  PerformanceMonitor,
+} from "@react-three/drei";
 import * as THREE from "three";
 import { Stars } from "@/components/ui/space-parts";
 import { ValveCorridor } from "./valve-corridor";
@@ -157,8 +161,9 @@ function Rig({
       eased,
     );
 
+    // En el móvil el «puntero» es el dedo que hace scroll: seguirlo movía la cámara a tirones
     const sway = (v: number) =>
-      reduced ? 0 : THREE.MathUtils.clamp(v || 0, -1, 1);
+      reduced || portrait ? 0 : THREE.MathUtils.clamp(v || 0, -1, 1);
     const px = sway(state.pointer.x);
     const py = sway(state.pointer.y);
     const lift = dolly.current * dolly.current * (3 - 2 * dolly.current);
@@ -188,9 +193,17 @@ function Rig({
     camPos.set(
       camX + (portrait ? px * 0.4 : px * 0.7),
       focus.y * 0.4 + (portrait ? 1.3 : 0.3) + py * 0.35,
-      camZ - (room || stop === STOP_COUNT - 1 ? 0 : lift * 5.6),
+      // En vertical, un paso atrás para que la pieza respire
+      camZ +
+        (portrait ? 1.4 : 0) -
+        (room || stop === STOP_COUNT - 1 ? 0 : lift * 5.6),
     );
-    look.set(lookX(i) + (lookX(next) - lookX(i)) * eased, focus.y, focus.z);
+    // En vertical se mira algo por debajo de la pieza: sube en la pantalla y deja la mitad de abajo al texto
+    look.set(
+      lookX(i) + (lookX(next) - lookX(i)) * eased,
+      focus.y - (portrait ? 1.3 : 0),
+      focus.z,
+    );
     if (room && lift > 0) {
       const object = stopPosition(stop, portrait);
       camPos.lerp(inside.set(object.x, object.y, object.z + 1.6), lift);
@@ -340,6 +353,29 @@ function Scene({
       <ambientLight intensity={0.55} />
       <directionalLight position={[-5, 4, 6]} intensity={2.2} />
       <directionalLight position={[6, -2, 3]} intensity={0.7} color="#8fa8ff" />
+      <Environment resolution={64} environmentIntensity={0.7}>
+        <Lightformer
+          position={[0, 6, 2]}
+          rotation={[Math.PI / 2, 0, 0]}
+          scale={[12, 3, 1]}
+          color="#ffe3bd"
+          intensity={2.4}
+        />
+        <Lightformer
+          position={[-7, 1, 4]}
+          rotation={[0, Math.PI / 3, 0]}
+          scale={[2, 8, 1]}
+          color="#9fb4ff"
+          intensity={1.4}
+        />
+        <Lightformer
+          position={[7, -1, 3]}
+          rotation={[0, -Math.PI / 3, 0]}
+          scale={[1.5, 6, 1]}
+          color="#ff9a6a"
+          intensity={1.2}
+        />
+      </Environment>
       <Stars count={4200} />
       <LightPool />
       <Rig
@@ -444,9 +480,16 @@ function Scene({
 // Escena 3D de la portada: la estación de Valve, con sus salas en línea y el archivero de sagas al fondo
 export default function ValveStationScene(props: SceneProps) {
   // Resolución adaptativa: si los fotogramas bajan de lo razonable, se renderiza a 1×; si se recuperan, se vuelve a 1,5×
-  const [dpr, setDpr] = useState(1.5);
-  // En pantallas de alta densidad el antialias cuesta mucho y se nota poco; se decide una sola vez al crear el contexto
-  const [antialias] = useState(() => window.devicePixelRatio < 1.5);
+  // En el móvil se parte de hasta 2×: a 1× sobre una pantalla de densidad 3 la escena se ve pixelada
+  const [[low, high]] = useState((): [number, number] =>
+    window.matchMedia("(pointer: coarse)").matches
+      ? [1.5, Math.min(window.devicePixelRatio, 2)]
+      : [1, 1.5],
+  );
+  const [dpr, setDpr] = useState(high);
+  // En pantallas de alta densidad de escritorio el antialias cuesta mucho y se nota poco; en el móvil hace falta. Se
+  // decide una sola vez al crear el contexto
+  const [antialias] = useState(() => window.devicePixelRatio < 1.5 || low > 1);
   return (
     <Canvas
       camera={{ fov: 48, near: 0.1, far: 200, position: [0, 0.3, 7] }}
@@ -454,8 +497,8 @@ export default function ValveStationScene(props: SceneProps) {
       gl={{ antialias, powerPreference: "high-performance" }}
     >
       <PerformanceMonitor
-        onDecline={() => setDpr(1)}
-        onIncline={() => setDpr(1.5)}
+        onDecline={() => setDpr(low)}
+        onIncline={() => setDpr(high)}
       />
       <Suspense fallback={null}>
         <Scene {...props} />

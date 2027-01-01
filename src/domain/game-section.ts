@@ -9,7 +9,9 @@ export type GameSectionId =
   // Solo en los juegos multijugador: los modos de juego y los equipos o bandos
   | "modes"
   | "teams"
-  | "gloves";
+  | "gloves"
+  | "cosmetics"
+  | "taunts";
 
 export type GameSection = {
   id: GameSectionId;

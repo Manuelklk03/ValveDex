@@ -2,6 +2,7 @@
 // Condition Zero. No tienen ficha propia: se añade la aparición a la ficha original, con su fuente
 import type { Entry } from "@/domain/entry";
 import type { Source } from "@/domain/source";
+import { ownImages } from "./goldsrc-captures";
 
 type Port = {
   gameId: string;
@@ -125,7 +126,10 @@ export function withPortAppearances(entry: Entry): Entry {
       ...entry.appearances,
       ...added.map(({ gameId }) => ({
         gameId,
-        ...(original && { images: { original } }),
+        // Con modelo propio en ese juego (armas de Condition Zero) se usa el suyo, no el heredado
+        ...((own) => own && { images: own })(
+          ownImages(entry, gameId) ?? (original && { original }),
+        ),
       })),
     ],
     sources: [

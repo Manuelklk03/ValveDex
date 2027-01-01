@@ -22,8 +22,15 @@ import { dossierArt } from "@/data/dossier-art";
 import { meetTheTeam } from "@/data/videos";
 import { getEntryGallery, type GalleryShot } from "@/data/entry-gallery";
 import { EntryHero } from "@/features/catalog/components/entry-hero";
+import { ActionViewer } from "@/features/catalog/components/action-viewer";
+import { getActions } from "@/features/catalog/get-actions";
 import { GloveInventory } from "@/features/catalog/components/glove-inventory";
-import { EntryMedia } from "@/features/catalog/components/entry-media";
+import { CosmeticsInventory } from "@/features/catalog/components/cosmetics-inventory";
+import { TauntsInventory } from "@/features/catalog/components/taunts-inventory";
+import {
+  EntryMedia,
+  hasWorkbench,
+} from "@/features/catalog/components/entry-media";
 import {
   EntryExpediente,
   type ExpedienteSection,
@@ -356,6 +363,32 @@ export default async function EntryPage({
     </ul>
   );
 
+  const listOf = (items: string[]) => (
+    <ul className={styles["entry-page__notes"]}>
+      {items.map((item) => (
+        <li key={item} className={styles["entry-page__note"]}>
+          {t(item)}
+        </li>
+      ))}
+    </ul>
+  );
+  const comicsBody = entry.comics && (
+    <>
+      {entry.comics.realName && (
+        <p className={styles["entry-page__real-name"]}>
+          <strong>{t("Nombre real")}:</strong> {t(entry.comics.realName)}
+        </p>
+      )}
+      {listOf(entry.comics.facts)}
+      {entry.comics.spoilers.length > 0 && (
+        <details className={styles["entry-page__spoilers"]}>
+          <summary>{t("Mostrar lo que destripa el final")}</summary>
+          {listOf(entry.comics.spoilers)}
+        </details>
+      )}
+    </>
+  );
+
   const heroOf = (at?: Origin) => (at?.appearance.images ? at : first);
 
   // La lista no repite imágenes: ni la que ya enseña la cabecera (la del juego desde el que se llega) ni la que
@@ -503,6 +536,16 @@ export default async function EntryPage({
           >
             {String(level.order).padStart(2, "0")}
           </span>
+          {level.images[0] && (
+            <Image
+              src={level.images[0].src}
+              alt=""
+              width={level.images[0].width}
+              height={level.images[0].height}
+              sizes="(min-width: 40rem) 16rem, 90vw"
+              className={styles["entry-page__level-photo"]}
+            />
+          )}
           <div className={styles["entry-page__level-body"]}>
             <Link
               href={`/fichas/${entry.slug}/${level.mapFile}`}
@@ -583,74 +626,93 @@ export default async function EntryPage({
   const meet = meetTheTeam[entry.id];
 
   // Secciones del expediente, todas a la vista: lo que la ficha sabe está en la página, no tras botones
-  const sections = (gallery: GalleryShot[]): ExpedienteSection[] => [
-    ...(levelsBody
-      ? [
-          {
-            id: "niveles",
-            label: t("Niveles del capítulo"),
-            count: levels.length,
-            content: levelsBody,
-          },
-        ]
-      : []),
-    ...(ammo.length > 0
-      ? [{ id: "municion", label: t("Munición"), content: ammoBody }]
-      : []),
-    ...(meet
-      ? [
-          {
-            id: "video",
-            label: t("Vídeo"),
-            content: <VideoList youtube={[meet]} />,
-          },
-        ]
-      : []),
-    ...(gallery.length > 0
-      ? [
-          {
-            id: "en-el-juego",
-            label: t("En el juego"),
-            content: galleryBody(gallery),
-          },
-        ]
-      : []),
-    ...(plainFacts.length > 0 || difficulty
-      ? [{ id: "datos", label: t("Datos"), content: factsBody }]
-      : []),
-    ...(notesBody
-      ? [
-          {
-            id: "desarrollo",
-            label: t("Desarrollo y curiosidades"),
-            count: entry.notes?.length,
-            content: notesBody,
-          },
-        ]
-      : []),
-    {
-      id: "apariciones",
-      label: t("Aparece en"),
-      count: gameAppearances.length,
-      content: appearancesBody,
-    },
-    ...(relatedBody
-      ? [
-          {
-            id: "relacionado",
-            label: t("Relacionado"),
-            count: relatedEntries.length,
-            content: relatedBody,
-          },
-        ]
-      : []),
-    {
-      id: "fuentes",
-      label: t("Fuentes"),
-      count: entry.sources.length,
-      content: worldSourcesBody,
-    },
-  ];
+  // Las viñetas y portadas de cómic no son el juego: van en «En los cómics»
+  const sections = (all: GalleryShot[]): ExpedienteSection[] => {
+    const gallery = all.filter((shot) => !shot.comic);
+    const panels = all.filter((shot) => shot.comic);
+    return [
+      ...(levelsBody
+        ? [
+            {
+              id: "niveles",
+              label: t("Niveles del capítulo"),
+              count: levels.length,
+              content: levelsBody,
+            },
+          ]
+        : []),
+      ...(ammo.length > 0
+        ? [{ id: "municion", label: t("Munición"), content: ammoBody }]
+        : []),
+      ...(meet
+        ? [
+            {
+              id: "video",
+              label: t("Vídeo"),
+              content: <VideoList youtube={[meet]} />,
+            },
+          ]
+        : []),
+      ...(gallery.length > 0
+        ? [
+            {
+              id: "en-el-juego",
+              label: t("En el juego"),
+              content: galleryBody(gallery),
+            },
+          ]
+        : []),
+      ...(plainFacts.length > 0 || difficulty
+        ? [{ id: "datos", label: t("Datos"), content: factsBody }]
+        : []),
+      ...(comicsBody || panels.length > 0
+        ? [
+            {
+              id: "comics",
+              label: t("En los cómics"),
+              content: (
+                <>
+                  {comicsBody}
+                  {panels.length > 0 && galleryBody(panels)}
+                </>
+              ),
+            },
+          ]
+        : []),
+      ...(notesBody
+        ? [
+            {
+              id: "desarrollo",
+              label: t("Desarrollo y curiosidades"),
+              count: entry.notes?.length,
+              content: notesBody,
+            },
+          ]
+        : []),
+      {
+        id: "apariciones",
+        label: t("Aparece en"),
+        count: gameAppearances.length,
+        content: appearancesBody,
+      },
+      ...(relatedBody
+        ? [
+            {
+              id: "relacionado",
+              label: t("Relacionado"),
+              count: relatedEntries.length,
+              content: relatedBody,
+            },
+          ]
+        : []),
+      {
+        id: "fuentes",
+        label: t("Fuentes"),
+        count: entry.sources.length,
+        content: worldSourcesBody,
+      },
+    ];
+  };
 
   // Imagen de la cabecera; si el personaje tiene color por equipo, con el cambio RED/BLU
   const heroMedia = (
@@ -703,85 +765,107 @@ export default async function EntryPage({
   const renderHero = (category: EntryCategory, at?: Origin) => {
     const look = worldLookOf(at);
     const breadcrumb = renderBreadcrumb(category, at);
+    // Un arma con selector no cabe en la columna de la cabecera: su visor va debajo, a todo el ancho
+    const own = look && at ? at : heroOf(at);
+    const bench = own && hasWorkbench(own.appearance) ? own : undefined;
+    const workbench = bench && (
+      <div className={styles["entry-page__bench"]}>
+        {heroMedia(bench.appearance, bench.game.id, {
+          // Como en la cabecera: los créditos van en «Fuentes»
+          hideCredit: true,
+        })}
+      </div>
+    );
 
     if (!look || !at) {
       // La imagen es la del juego desde el que se llega; si no tiene, la del primero
       const shown = heroOf(at);
 
       return (
-        <EntryHero
-          name={t(entry.name)}
-          summary={t(entry.summary)}
-          sectionName={section && t(section.name)}
-          sectionId={section?.id}
-          backdrop={heroImage?.src}
-          gameIcon={first ? dossierArt[first.game.id]?.icons[0] : undefined}
-          specs={[
-            { label: t("Registro"), value: entry.id },
-            ...translateDeep(t, facts),
-          ]}
-          breadcrumb={breadcrumb}
-          media={
-            shown?.appearance.images
-              ? heroMedia(shown.appearance, shown.game.id, {})
-              : undefined
-          }
-        />
+        <>
+          <EntryHero
+            name={t(entry.name)}
+            summary={t(entry.summary)}
+            sectionName={section && t(section.name)}
+            sectionId={section?.id}
+            backdrop={heroImage?.src}
+            gameIcon={first ? dossierArt[first.game.id]?.icons[0] : undefined}
+            specs={[
+              { label: t("Registro"), value: entry.id },
+              ...translateDeep(t, facts),
+            ]}
+            breadcrumb={breadcrumb}
+            media={
+              !bench && shown?.appearance.images
+                ? heroMedia(shown.appearance, shown.game.id, {})
+                : undefined
+            }
+          />
+          {workbench}
+        </>
       );
     }
 
     const gameIcon = dossierArt[at.game.id]?.icons[0];
 
     return (
-      <WorldHero
-        game={at.game}
-        look={look}
-        compact
-        title={t(entry.name)}
-        summary={t(entry.summary)}
-        label={t(getGameSectionById(category, at.game.id)?.name ?? look.label)}
-        // Los datos clave de la ficha (ranura, munición, afiliación…) se ven desde el primer momento
-        specs={[
-          { label: t("Registro"), value: entry.id },
-          ...translateDeep(t, facts),
-        ]}
-        breadcrumb={breadcrumb}
-        aside={
-          <EntryStage
-            category={category}
-            variant={look.variant}
-            plaque={t(
-              (bannerVoices[look.variant] ?? defaultBannerVoice).sections[
-                category
-              ]?.sign ?? defaultBannerVoice.sections[category].sign,
-            )}
-          >
-            {at.appearance.images ? (
-              heroMedia(at.appearance, at.game.id, {
-                start3d: true,
-                hideCredit: true,
-              })
-            ) : (category === "characters" ||
-                category === "modes" ||
-                category === "teams") &&
-              gameIcon ? (
-              <div
-                className={stageStyles["entry-stage__icon"]}
-                style={{
-                  maskImage: `url(${gameIcon.src})`,
-                  WebkitMaskImage: `url(${gameIcon.src})`,
-                }}
-                aria-hidden="true"
-              />
-            ) : (
-              // El icono del juego es el protagonista del juego, no de un arma o una criatura (sí vale para personajes, modos y equipos)
-              <p className={stageStyles["entry-stage__empty"]}>
-                {t("Sin imagen todavía")}
-              </p>
-            )}
-          </EntryStage>
-        }
-      />
+      <>
+        <WorldHero
+          game={at.game}
+          look={look}
+          compact
+          short={Boolean(bench)}
+          title={t(entry.name)}
+          summary={t(entry.summary)}
+          label={t(
+            getGameSectionById(category, at.game.id)?.name ?? look.label,
+          )}
+          // Los datos clave de la ficha (ranura, munición, afiliación…) se ven desde el primer momento
+          specs={[
+            { label: t("Registro"), value: entry.id },
+            ...translateDeep(t, facts),
+          ]}
+          breadcrumb={breadcrumb}
+          aside={
+            bench ? undefined : (
+              <EntryStage
+                category={category}
+                variant={look.variant}
+                plaque={t(
+                  (bannerVoices[look.variant] ?? defaultBannerVoice).sections[
+                    category
+                  ]?.sign ?? defaultBannerVoice.sections[category].sign,
+                )}
+              >
+                {at.appearance.images ? (
+                  heroMedia(at.appearance, at.game.id, {
+                    start3d: true,
+                    hideCredit: true,
+                  })
+                ) : (category === "characters" ||
+                    category === "modes" ||
+                    category === "teams") &&
+                  gameIcon ? (
+                  <div
+                    className={stageStyles["entry-stage__icon"]}
+                    style={{
+                      maskImage: `url(${gameIcon.src})`,
+                      WebkitMaskImage: `url(${gameIcon.src})`,
+                    }}
+                    aria-hidden="true"
+                  />
+                ) : (
+                  // El icono del juego es el protagonista del juego, no de un arma o una criatura (sí vale para personajes, modos y equipos)
+                  <p className={stageStyles["entry-stage__empty"]}>
+                    {t("Sin imagen todavía")}
+                  </p>
+                )}
+              </EntryStage>
+            )
+          }
+        />
+        {workbench}
+      </>
     );
   };
 
@@ -791,6 +875,14 @@ export default async function EntryPage({
   const teamId = getTeamIdOfEntry(entry.id);
   const sectionsFor = (at?: Origin): ExpedienteSection[] => {
     const own = sections(at ? getEntryGallery(entry.id, at.game.id) : []);
+    // Mercenarios, infectados y enemigos se ven moverse con sus animaciones del juego
+    const actions = at && getActions(entry.id, at.game.id);
+    if (actions)
+      own.unshift({
+        id: "en-accion",
+        label: t("En acción"),
+        content: <ActionViewer {...actions} name={t(entry.name)} />,
+      });
     if (!teamId || !at) return own;
 
     const members = getTeamRoster(at.game.id, teamId);
@@ -814,6 +906,8 @@ export default async function EntryPage({
 
         <div className={styles["entry-page__content"]}>
           {entry.category === "gloves" && <GloveInventory />}
+          {entry.category === "cosmetics" && <CosmeticsInventory />}
+          {entry.category === "taunts" && <TauntsInventory />}
 
           <EntryExpediente
             sections={sectionsFor(at)}

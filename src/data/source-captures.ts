@@ -19,15 +19,139 @@ type SourceCapture = {
     | "tf"
     | "portal"
     | "portal2"
-    | "cstrike";
+    | "cstrike"
+    | "csgo";
   model: string;
   width: number;
   height: number;
   // Fuerza o deniega el .glb para girarlo en 3D; por defecto, las armas w_ de Half-Life 2
   model3d?: boolean;
+  // Modelo que no está en los VPK sino empaquetado dentro de un mapa oficial
+  packedIn?: string;
 };
 
 const captures: SourceCapture[] = [
+  {
+    entryId: "tf-char-saxton-hale",
+    gameId: "team-fortress-2",
+    folder: "tf",
+    model: "vsh/player/saxton_hale",
+    packedIn: "vsh_distillery.bsp",
+    width: 528,
+    height: 930,
+  },
+  {
+    entryId: "tf-enemy-soldier-robot",
+    gameId: "team-fortress-2",
+    folder: "tf",
+    model: "bots/soldier/bot_soldier",
+    width: 545,
+    height: 930,
+  },
+  {
+    entryId: "tf-enemy-pyro-robot",
+    gameId: "team-fortress-2",
+    folder: "tf",
+    model: "bots/pyro/bot_pyro",
+    width: 781,
+    height: 890,
+  },
+  {
+    entryId: "tf-enemy-demoman-robot",
+    gameId: "team-fortress-2",
+    folder: "tf",
+    model: "bots/demo/bot_demo",
+    width: 599,
+    height: 930,
+  },
+  {
+    entryId: "tf-enemy-heavy-robot",
+    gameId: "team-fortress-2",
+    folder: "tf",
+    model: "bots/heavy/bot_heavy",
+    width: 661,
+    height: 930,
+  },
+  {
+    entryId: "tf-enemy-engineer-robot",
+    gameId: "team-fortress-2",
+    folder: "tf",
+    model: "bots/engineer/bot_engineer",
+    width: 496,
+    height: 930,
+  },
+  {
+    entryId: "tf-enemy-medic-robot",
+    gameId: "team-fortress-2",
+    folder: "tf",
+    model: "bots/medic/bot_medic",
+    width: 379,
+    height: 930,
+  },
+  {
+    entryId: "tf-enemy-sniper-robot",
+    gameId: "team-fortress-2",
+    folder: "tf",
+    model: "bots/sniper/bot_sniper",
+    width: 579,
+    height: 930,
+  },
+  {
+    entryId: "tf-enemy-spy-robot",
+    gameId: "team-fortress-2",
+    folder: "tf",
+    model: "bots/spy/bot_spy",
+    width: 498,
+    height: 930,
+  },
+  {
+    entryId: "tf-enemy-bombinomicon",
+    gameId: "team-fortress-2",
+    folder: "tf",
+    model: "props_halloween/bombonomicon",
+    width: 706,
+    height: 930,
+  },
+  {
+    entryId: "l4d2-mud-men",
+    gameId: "left-4-dead-2",
+    folder: "left4dead2",
+    model: "infected/common_male_mud_l4d1",
+    width: 429,
+    height: 930,
+  },
+  {
+    entryId: "l4d2-riot-infected",
+    gameId: "left-4-dead-2",
+    folder: "left4dead2",
+    model: "infected/common_male_riot",
+    width: 422,
+    height: 930,
+  },
+  {
+    entryId: "l4d2-fallen-survivor",
+    gameId: "left-4-dead-2",
+    folder: "left4dead2",
+    model: "infected/common_male_fallen_survivor",
+    width: 429,
+    height: 930,
+  },
+  {
+    entryId: "l4d2-jimmy-gibbs-jr",
+    gameId: "left-4-dead-2",
+    folder: "left4dead2",
+    model: "infected/common_male_jimmy",
+    width: 430,
+    height: 930,
+  },
+  {
+    entryId: "portal-character-glados",
+    gameId: "portal",
+    folder: "portal",
+    model: "props_bts/glados_body",
+    width: 420,
+    height: 930,
+  },
   {
     entryId: "l4d2-spitter",
     gameId: "left-4-dead-2",
@@ -620,7 +744,7 @@ const captures: SourceCapture[] = [
     gameId: "team-fortress-2",
     folder: "tf",
     model: "player/spy",
-    width: 381,
+    width: 462,
     height: 930,
   },
   {
@@ -1858,16 +1982,16 @@ const captures: SourceCapture[] = [
     gameId: "team-fortress-2",
     folder: "tf",
     model: "bots/scout/bot_scout",
-    width: 531,
-    height: 860,
+    width: 660,
+    height: 930,
   },
   {
     entryId: "tf-enemy-giant-robots",
     gameId: "team-fortress-2",
     folder: "tf",
     model: "bots/heavy_boss/bot_heavy_boss",
-    width: 542,
-    height: 865,
+    width: 837,
+    height: 930,
   },
   {
     entryId: "tf-enemy-tank-robot",
@@ -1989,6 +2113,78 @@ const captures: SourceCapture[] = [
     width: 659,
     height: 774,
   },
+  {
+    entryId: "cs-char-phoenix-connexion",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/tm_phoenix",
+    width: 523,
+    height: 796,
+  },
+  {
+    entryId: "cs-char-elite-crew",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/tm_leet_varianta",
+    width: 524,
+    height: 792,
+  },
+  {
+    entryId: "cs-char-seal-team-6",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/ctm_st6",
+    width: 554,
+    height: 780,
+  },
+  {
+    entryId: "cs-char-gign",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/ctm_gign",
+    width: 515,
+    height: 772,
+  },
+  {
+    entryId: "cs-char-gsg9",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/ctm_gsg9",
+    width: 501,
+    height: 786,
+  },
+  {
+    entryId: "cs-char-sas",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/ctm_sas",
+    width: 561,
+    height: 779,
+  },
+  {
+    entryId: "cs-char-hostage",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "hostage/hostage",
+    width: 325,
+    height: 930,
+  },
+  {
+    entryId: "cs-team-t",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/tm_phoenix",
+    width: 523,
+    height: 796,
+  },
+  {
+    entryId: "cs-team-ct",
+    gameId: "counter-strike-global-offensive",
+    folder: "csgo",
+    model: "player/custom_player/legacy/ctm_st6",
+    width: 554,
+    height: 780,
+  },
 ];
 
 // Renders del mismo modelo con la piel de otro equipo (la piel 1 de los mercenarios de TF2 es BLU)
@@ -2006,11 +2202,12 @@ const teamCaptures: {
   { entryId: "tf-engineer", team: "blu", width: 460, height: 930 },
   { entryId: "tf-medic", team: "blu", width: 468, height: 930 },
   { entryId: "tf-sniper", team: "blu", width: 462, height: 930 },
-  { entryId: "tf-spy", team: "blu", width: 383, height: 930 },
+  { entryId: "tf-spy", team: "blu", width: 462, height: 930 },
 ];
 
 function toImages(capture: SourceCapture, name: string) {
-  const { entryId, gameId, folder, model, width, height, model3d } = capture;
+  const { entryId, gameId, folder, model, width, height, model3d, packedIn } =
+    capture;
   const base = `${entryId}-${gameId}`;
   // Las armas (modelos w_) también tienen su .glb para girarlas en 3D
   const hasModel3d = model3d ?? model.startsWith("weapons/w_");
@@ -2020,7 +2217,7 @@ function toImages(capture: SourceCapture, name: string) {
     width,
     height,
     source: steamSources[gameId],
-    credit: `Render propio del modelo ${folder}/models/${model}.mdl${hasModel3d ? " · también como modelo 3D (.glb) convertido del mismo archivo" : ""}`,
+    credit: `Render propio del modelo ${folder}/models/${model}.mdl${packedIn ? `, empaquetado en el mapa ${packedIn}` : ""}${hasModel3d ? " · también como modelo 3D (.glb) convertido del mismo archivo" : ""}`,
     license: "Material del juego © Valve",
   };
   const teams = Object.fromEntries(

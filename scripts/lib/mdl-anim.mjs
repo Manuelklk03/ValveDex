@@ -305,7 +305,8 @@ export function createAnimator(vpk, modelPath, folders = []) {
   }
 
   // Pose local de cada hueso del modelo destino en un fotograma: { pos, quat } o null si el hueso no se anima
-  function sample(anim, frame) {
+  // `deltas`: devuelve también los huesos de las capas aditivas, marcados con `add`
+  function sample(anim, frame, deltas = false) {
     const place = locate(anim, Math.max(0, Math.min(anim.frames - 1, frame)));
     const out = target.bones.map(() => null);
     if (!place) return out;
@@ -356,6 +357,33 @@ export function createAnimator(vpk, modelPath, folders = []) {
         }
         out[dst] = { pos, quat };
       }
+      if (deltas && src && dst !== undefined && flags & ANIM_DELTA) {
+        // Una capa guarda solo la diferencia: se parte de cero en vez de la pose de reposo del hueso
+        const value = (at, k, scale) => {
+          const offset = buf.readInt16LE(at + k * 2);
+          return offset === 0
+            ? 0
+            : extractValue(buf, at + offset, local) * scale[k];
+        };
+        let off = p + 4;
+        let quat = [0, 0, 0, 1];
+        if (flags & ANIM_RAWROT2) quat = quat64(buf, off);
+        else if (flags & ANIM_RAWROT) quat = quat48(buf, off);
+        else if (flags & ANIM_ANIMROT) {
+          const [x, y, z] = [0, 1, 2].map((j) => value(off, j, src.rotScale));
+          quat = eulerToQuat(x, y, z);
+        }
+        off +=
+          (flags & ANIM_RAWROT ? 6 : 0) +
+          (flags & ANIM_RAWROT2 ? 8 : 0) +
+          (flags & ANIM_ANIMROT ? 6 : 0);
+        let pos = [0, 0, 0];
+        if (flags & ANIM_RAWPOS)
+          pos = [0, 1, 2].map((j) => half(buf.readUInt16LE(off + j * 2)));
+        else if (flags & ANIM_ANIMPOS)
+          pos = [0, 1, 2].map((j) => value(off, j, src.posScale));
+        out[dst] = { pos, quat, add: true };
+      }
       if (next === 0) break;
       p += next;
     }
@@ -384,8 +412,47 @@ export function createAnimator(vpk, modelPath, folders = []) {
     return n ? total / n : 0;
   }
 
-  // La mezcla de una secuencia que más se mueve: en las de 9 direcciones la central suele ser una pose quieta
+  // La mezcla que avanza de frente, según los parámetros de movimiento de la secuencia (move_x, Run_x, move_yaw…)
+  function forwardBlend(ref) {
+    const { mdl } = ref.ctx;
+    const params = i32(mdl, 300);
+    const base = i32(mdl, 304);
+    let blend = 0;
+    let stride = 1;
+    let known = false;
+    for (const axis of [0, 1]) {
+      const size = i32(mdl, ref.seq + 68 + axis * 4);
+      const param = i32(mdl, ref.seq + 76 + axis * 4);
+      if (size < 2) continue;
+      if (param < 0 || param >= params) return null;
+      const o = base + param * 20;
+      const name = cstr(mdl, o + i32(mdl, o)).toLowerCase();
+      // Avanzar es x al máximo, sin desvío lateral (y = 0) ni de rumbo (yaw = 0)
+      const wanted = /_(x|scale)$/.test(name)
+        ? 1
+        : /(_y|_yaw)$/.test(name)
+          ? 0
+          : null;
+      if (wanted === null) return null;
+      const start = f32(mdl, ref.seq + 84 + axis * 4);
+      const end = f32(mdl, ref.seq + 92 + axis * 4);
+      const values = Array.from(
+        { length: size },
+        (_, k) => start + ((end - start) * k) / (size - 1),
+      );
+      const distance = values.map((v) => Math.abs(v - wanted));
+      blend += distance.indexOf(Math.min(...distance)) * stride;
+      stride *= size;
+      known = true;
+    }
+    return known ? blend : null;
+  }
+
+  // La mezcla que corre: la de avanzar y, si el modelo no lo dice, la que más se mueve
   function bestBlend(ref) {
+    const forward = forwardBlend(ref);
+    if (forward !== null)
+      return { blend: forward, score: motion(describe(ref, forward)) };
     const blends = ref.ctx.mdl.readInt32LE(ref.seq + 56);
     let best = 0;
     let score = -1;

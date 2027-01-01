@@ -1,6 +1,16 @@
+import { entries } from "./entries";
+import { handCaptures } from "./hand-captures";
+import { npcCaptures } from "./npc-captures";
+import { steamSources } from "./steam-sources";
+import { comicPanels } from "./tf-comics";
 import type { MediaAsset } from "@/domain/media-asset";
 
-export type GalleryShot = { caption: string; image: MediaAsset };
+export type GalleryShot = {
+  caption: string;
+  image: MediaAsset;
+  // Viñeta o portada: no es el juego y va en «En los cómics»
+  comic?: true;
+};
 
 // Juegos de la tienda de Steam de los que salen las capturas: nombre y ruta de su página
 const apps = {
@@ -118,6 +128,7 @@ const gameShot = (file: string, caption: string, ids: string[]) =>
 function comicShot(file: string, caption: string): Shot {
   return {
     caption,
+    comic: true,
     ids: ["tf-char-saxton-hale"],
     gameId: "team-fortress-2",
     image: {
@@ -137,6 +148,59 @@ function comicShot(file: string, caption: string): Shot {
 }
 
 export const galleryShots: Shot[] = [
+  ...npcCaptures.map(([id, gameId]) => {
+    const name = entries.find((entry) => entry.id === id)?.name ?? id;
+    return {
+      caption: `${name}, captura del juego`,
+      ids: [id],
+      gameId,
+      image: {
+        src: `/images/gallery/npc/${id}-${gameId}.webp`,
+        alt: `${name}, captura del juego`,
+        width: 960,
+        height: 540,
+        source: steamSources[gameId],
+        credit: "Captura propia dentro del juego",
+        license: "Material del juego © Valve",
+      },
+    };
+  }),
+  ...handCaptures.map(([id, gameId, game, width, height]) => {
+    const name = entries.find((entry) => entry.id === id)?.name ?? id;
+    return {
+      caption: `${name} en la mano en ${game}`,
+      ids: [id],
+      gameId,
+      image: {
+        src: `/images/gallery/hands/${id}-${gameId}.webp`,
+        alt: `${name} en la mano en ${game}`,
+        width,
+        height,
+        source: steamSources[gameId],
+        credit: "Captura propia dentro del juego",
+        license: "Material del juego © Valve",
+      },
+    };
+  }),
+  ...comicPanels.map(({ ids, caption, width, height, file, url }) => ({
+    caption,
+    ids,
+    comic: true as const,
+    gameId: "team-fortress-2",
+    image: {
+      src: `/images/gallery/comics/${file}.webp`,
+      alt: caption,
+      width,
+      height,
+      source: {
+        title: "Cómics en la web de Team Fortress 2",
+        url,
+        kind: "official" as const,
+      },
+      credit: "Viñeta de un cómic oficial de Team Fortress 2",
+      license: "Material del juego © Valve",
+    },
+  })),
   comicShot(
     "hale-jungle",
     "«Jungle Brawl»: Saxton Hale se abre paso a cuchilladas contra un gorila.",

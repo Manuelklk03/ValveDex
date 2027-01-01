@@ -115,3 +115,28 @@
   font-size: 0.875rem;
   overflow-wrap: anywhere;
 }
+
+/* Un apartado plegable por saga: las listas suman cientos de créditos */
+.credits-page__groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--border);
+}
+
+.credits-page__summary {
+  min-height: 2.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.credits-page__summary:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: -2px;
+}
+
+.credits-page__group .credits-page__list {
+  border-top: 0;
+}

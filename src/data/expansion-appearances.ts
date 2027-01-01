@@ -1,4 +1,8 @@
-import type { EntryAppearance } from "@/domain/entry";
+import type { EntryAppearance, EntryImages } from "@/domain/entry";
+import {
+  blueShiftModelImages,
+  opposingForceModelImages,
+} from "./model-captures";
 
 // Fichas de Half-Life 1 que también salen en las expansiones (Z4). Cada una cita en sus
 // fuentes su página de Combine OverWiki, cuya lista de apariciones respalda estos datos.
@@ -120,4 +124,35 @@ for (const id of decay) {
 }
 for (const [id, appearances] of Object.entries(withSummary)) {
   (expansionAppearances[id] ??= []).push(...appearances);
+}
+
+// Armas que la expansión trae con modelo propio, distinto al de Half-Life: sin esto se vería el del juego base
+const spas = {
+  entryId: "spas-12",
+  model: "w_shotgun.mdl",
+  subject: "Escopeta",
+  width: 800,
+  height: 242,
+};
+const ownImages: [id: string, gameId: string, images: EntryImages][] = [
+  ["spas-12", "half-life-opposing-force", opposingForceModelImages(spas, true)],
+  ["spas-12", "half-life-blue-shift", blueShiftModelImages(spas)],
+  [
+    "mp5",
+    "half-life-opposing-force",
+    opposingForceModelImages(
+      {
+        entryId: "mp5",
+        model: "w_9mmar.mdl",
+        subject: "Subfusil MP5",
+        width: 800,
+        height: 411,
+      },
+      true,
+    ),
+  ],
+];
+for (const [id, gameId, images] of ownImages) {
+  const appearance = expansionAppearances[id]?.find((a) => a.gameId === gameId);
+  if (appearance) appearance.images = images;
 }

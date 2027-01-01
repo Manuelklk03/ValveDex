@@ -1,4 +1,5 @@
 import type { EntryImages } from "@/domain/entry";
+import { steamSources } from "./steam-sources";
 import type { Entry } from "@/domain/entry";
 import type { Source } from "@/domain/source";
 
@@ -221,6 +222,30 @@ const sharedWithClassic: Record<string, { neutral: string; classic: string }> =
     },
   };
 
+// Los modos de Classic no tienen imagen propia en el juego: se muestra el plano cenital de un mapa de cada uno
+function classicPlan(map: string, file: string, width: number, height: number) {
+  return {
+    original: {
+      src: `/images/entries/${map}-team-fortress-classic.webp`,
+      alt: `Plano cenital de ${file}, un mapa de este modo`,
+      width,
+      height,
+      source: steamSources["team-fortress-classic"],
+      credit: `Plano cenital del juego (tfc/overviews/${file}.bmp)`,
+      license: "Material del juego © Valve",
+    },
+  };
+}
+
+const classicImages: Record<string, ReturnType<typeof classicPlan>> = {
+  "tf-mode-capture-the-flag": classicPlan(
+    "tf-mode-capture-the-flag",
+    "2fort",
+    960,
+    420,
+  ),
+};
+
 function withClassic(entry: Entry): Entry {
   const shared = sharedWithClassic[entry.id];
   if (shared === undefined) return entry;
@@ -233,7 +258,11 @@ function withClassic(entry: Entry): Entry {
         ...appearance,
         summary: appearance.summary ?? entry.summary,
       })),
-      { gameId: "team-fortress-classic", summary: shared.classic },
+      {
+        gameId: "team-fortress-classic",
+        summary: shared.classic,
+        images: classicImages[entry.id],
+      },
     ],
     sources: [...entry.sources, classic],
   };
@@ -245,7 +274,12 @@ const classicEscort: Entry = {
   category: "modes",
   summary:
     "Un equipo escolta y protege a un jugador VIP. Solo en estos modos se puede elegir el Civil, que va armado con un paraguas, sin armadura y con muy poca vida.",
-  appearances: [{ gameId: "team-fortress-classic" }],
+  appearances: [
+    {
+      gameId: "team-fortress-classic",
+      images: classicPlan("tfc-mode-escort", "hunted", 770, 754),
+    },
+  ],
   sources: [classic],
 };
 

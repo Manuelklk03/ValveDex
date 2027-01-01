@@ -1,4 +1,4 @@
-﻿/* Gente: expedientes de personal, hojas con la foto clipada */
+/* Gente: expedientes de personal, hojas con la foto clipada */
 .people-wall {
   width: min(100% - 2rem, var(--content-width));
   margin: 0 auto;
@@ -175,5 +175,49 @@
   .people-wall__card:hover {
     rotate: 0deg;
     translate: 0 -0.5rem;
+  }
+}
+
+/* Móvil: dos expedientes por fila; a uno, cada persona ocupaba casi una pantalla */
+@media (max-width: 40rem) {
+  .people-wall__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 0.75rem;
+  }
+
+  .people-wall__card {
+    padding: 0.625rem;
+  }
+
+  .people-wall__slot {
+    left: 0.75rem;
+  }
+
+  .people-wall__company {
+    flex-wrap: wrap;
+    padding-left: 2rem;
+    letter-spacing: 0.06em;
+  }
+
+  .people-wall__portrait {
+    border-width: 0.25rem;
+  }
+
+  .people-wall__portrait--silhouette {
+    font-size: 2.5rem;
+  }
+
+  .people-wall__name {
+    font-size: 1.125rem;
+  }
+
+  .people-wall__role {
+    font-size: 0.6875rem;
+    line-height: 1.45;
+  }
+
+  .people-wall__id {
+    overflow-wrap: anywhere;
+    letter-spacing: 0.06em;
   }
 }

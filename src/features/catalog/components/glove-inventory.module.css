@@ -35,13 +35,25 @@
 }
 
 .glove-inventory__stage {
-  height: clamp(18rem, 60vh, 34rem);
+  /* Forma de pantalla: un cuadro más alto enseña dónde se cortan los brazos */
+  aspect-ratio: 16 / 10;
   border: 1px solid var(--border);
   background: radial-gradient(
     ellipse at 50% 40%,
     color-mix(in srgb, var(--foreground) 14%, var(--surface)),
     var(--surface) 70%
   );
+}
+
+.glove-inventory__paints {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.glove-inventory__paints li {
+  flex: none;
 }
 
 .glove-inventory__controls {
@@ -84,7 +96,12 @@
     overflow: visible;
   }
 
-  .glove-inventory__item {
+  .glove-inventory__grid .glove-inventory__item {
     width: 100%;
   }
+}
+
+.glove-inventory__filter {
+  grid-column: 1 / -1;
+  min-width: 0;
 }

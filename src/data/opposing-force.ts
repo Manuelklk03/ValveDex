@@ -878,7 +878,19 @@ export const opposingForceEntries: Entry[] = [
           height: 882,
         }),
       },
-      { gameId: "half-life-blue-shift" },
+      {
+        gameId: "half-life-blue-shift",
+        // El Otis de Blue Shift es otro archivo, sin versión HD
+        images: {
+          original: blueShiftModelImages({
+            entryId: "otis",
+            model: "otis.mdl",
+            subject: "Otis",
+            width: 321,
+            height: 880,
+          }).original,
+        },
+      },
     ],
     sources: [
       overwiki("Black_Mesa_Security_Force", "Black Mesa Security Force"),
