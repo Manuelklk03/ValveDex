@@ -258,6 +258,7 @@ export const handCaptures: [
   ["tf-minigun", "team-fortress-2", "Team Fortress 2", 960, 540],
   ["tf-rocket-launcher", "team-fortress-2", "Team Fortress 2", 960, 540],
   ["tf-weapon-bat", "team-fortress-2", "Team Fortress 2", 960, 540],
+  ["tf-weapon-direct-hit", "team-fortress-2", "Team Fortress 2", 960, 540],
   ["tf-weapon-bonesaw", "team-fortress-2", "Team Fortress 2", 960, 540],
   ["tf-weapon-bottle", "team-fortress-2", "Team Fortress 2", 960, 540],
   ["tf-weapon-disguise-kit", "team-fortress-2", "Team Fortress 2", 960, 540],
