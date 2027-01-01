@@ -289,6 +289,20 @@ const captures: TfcCapture[] = [
     height: 226,
   },
   {
+    entryId: "tfc-weapon-concussion-grenade",
+    model: "conc_grenade",
+    subject: "Granada de conmoción",
+    width: 800,
+    height: 597,
+  },
+  {
+    entryId: "tfc-weapon-railgun",
+    model: "v_tfc_railgun",
+    subject: "Railgun",
+    width: 800,
+    height: 265,
+  },
+  {
     entryId: "tfc-weapon-pipebomb-launcher",
     model: "p_glauncher",
     subject: "Lanzabombas de tubo",
