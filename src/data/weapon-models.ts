@@ -77,6 +77,7 @@ const weaponModels: Record<string, string[]> = {
   "tf-weapon-eyelander-w": ["tf-weapon-eyelander|team-fortress-2"],
   "tf-weapon-natascha-w": ["tf-weapon-natascha|team-fortress-2"],
   "tf-weapon-syringe-gun-w": ["tf-weapon-syringe-gun|team-fortress-2"],
+  "tf-weapon-gunslinger-w": ["tf-weapon-gunslinger|team-fortress-2"],
   "tf-weapon-medigun-w": ["tf-weapon-medigun|team-fortress-2"],
   "tf-weapon-kritzkrieg-w": ["tf-weapon-kritzkrieg|team-fortress-2"],
   "tf-weapon-bonesaw-w": ["tf-weapon-bonesaw|team-fortress-2"],
