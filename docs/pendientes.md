@@ -90,7 +90,8 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2027-01-01.
 ## Al final
 
 - [ ] Subdominio valvedex.manuelcasinos.es: añadido en Vercel (proyecto valve-dex); faltan las entradas TXT y CNAME en OVH.
-- [ ] Niveles de cada capítulo: hechas las fotos de los juegos instalados; falta el texto de lo que se hace en cada nivel (pide fuentes).
+- [x] Niveles de Portal, Portal 2 y Left 4 Dead: descripción de los 216 con su wiki (2027-01-01). El cooperativo solo dice curso y elementos: la fuente no detalla cómo se resuelve cada cámara.
+- [ ] Niveles de Half-Life, Half-Life 2 y episodios: revisar los que no tienen texto (pide fuentes).
 - [x] Cámaras de Portal y Portal 2: número de cámara y elementos leídos de los mapas del juego.
 - [x] Cámaras de Portal y Portal 2: fotos hechas. El juego solo da nombre a los capítulos, no a las cámaras.
 - [x] Móvil: cabeceras de apartado, mapas y filtros de Explorar.
@@ -107,3 +108,9 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2027-01-01.
 - [x] Armas en la mano: Half-Life (14), Opposing Force (17) y Blue Shift (9).
 - [x] Armas en la mano: Team Fortress Classic (16; el rifle automático y el lanzabombas comparten modelo con el de francotirador y el lanzagranadas) y Deleted Scenes (6).
 - [x] Armas en la mano: Counter-Strike 1.6 (29) y Condition Zero (29).
+
+## Móvil, segunda tanda (2027-01-01)
+
+- [x] «En acción» más claro; carreras y poses de Left 4 Dead y robots de Team Fortress 2 corregidas; cargador del AWP; pistola de jeringas derecha y con cristal; cómics fuera de «En el juego».
+- [x] Armas y cosméticos de Team Fortress 2 filtrados por clase; Gunslinger en 3D; 40 armas desbloqueables nuevas (Crit-a-Cola, Mad Milk y Dead Ringer solo con imagen).
+- [ ] Fotos grandes de los mapas de Team Fortress 2 (capturándose).
