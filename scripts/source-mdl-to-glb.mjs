@@ -955,9 +955,8 @@ for (const [texIndex, g] of groups) {
     // Aditivo como cristal: lo negro casi no se ve y lo claro brilla
     if (glass)
       for (let p = 0; p < out.rgba.length; p += 4)
-        out.rgba[p + 3] = Math.min(
-          255,
-          50 + Math.max(out.rgba[p], out.rgba[p + 1], out.rgba[p + 2]),
+        out.rgba[p + 3] = Math.round(
+          25 + Math.max(out.rgba[p], out.rgba[p + 1], out.rgba[p + 2]) * 0.2,
         );
     if (out.alphaMode === "OPAQUE")
       for (let a = 3; a < out.rgba.length; a += 4) out.rgba[a] = 255;
