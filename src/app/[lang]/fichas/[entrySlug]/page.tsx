@@ -626,77 +626,93 @@ export default async function EntryPage({
   const meet = meetTheTeam[entry.id];
 
   // Secciones del expediente, todas a la vista: lo que la ficha sabe está en la página, no tras botones
-  const sections = (gallery: GalleryShot[]): ExpedienteSection[] => [
-    ...(levelsBody
-      ? [
-          {
-            id: "niveles",
-            label: t("Niveles del capítulo"),
-            count: levels.length,
-            content: levelsBody,
-          },
-        ]
-      : []),
-    ...(ammo.length > 0
-      ? [{ id: "municion", label: t("Munición"), content: ammoBody }]
-      : []),
-    ...(meet
-      ? [
-          {
-            id: "video",
-            label: t("Vídeo"),
-            content: <VideoList youtube={[meet]} />,
-          },
-        ]
-      : []),
-    ...(gallery.length > 0
-      ? [
-          {
-            id: "en-el-juego",
-            label: t("En el juego"),
-            content: galleryBody(gallery),
-          },
-        ]
-      : []),
-    ...(plainFacts.length > 0 || difficulty
-      ? [{ id: "datos", label: t("Datos"), content: factsBody }]
-      : []),
-    ...(comicsBody
-      ? [{ id: "comics", label: t("En los cómics"), content: comicsBody }]
-      : []),
-    ...(notesBody
-      ? [
-          {
-            id: "desarrollo",
-            label: t("Desarrollo y curiosidades"),
-            count: entry.notes?.length,
-            content: notesBody,
-          },
-        ]
-      : []),
-    {
-      id: "apariciones",
-      label: t("Aparece en"),
-      count: gameAppearances.length,
-      content: appearancesBody,
-    },
-    ...(relatedBody
-      ? [
-          {
-            id: "relacionado",
-            label: t("Relacionado"),
-            count: relatedEntries.length,
-            content: relatedBody,
-          },
-        ]
-      : []),
-    {
-      id: "fuentes",
-      label: t("Fuentes"),
-      count: entry.sources.length,
-      content: worldSourcesBody,
-    },
-  ];
+  // Las viñetas y portadas de cómic no son el juego: van en «En los cómics»
+  const sections = (all: GalleryShot[]): ExpedienteSection[] => {
+    const gallery = all.filter((shot) => !shot.comic);
+    const panels = all.filter((shot) => shot.comic);
+    return [
+      ...(levelsBody
+        ? [
+            {
+              id: "niveles",
+              label: t("Niveles del capítulo"),
+              count: levels.length,
+              content: levelsBody,
+            },
+          ]
+        : []),
+      ...(ammo.length > 0
+        ? [{ id: "municion", label: t("Munición"), content: ammoBody }]
+        : []),
+      ...(meet
+        ? [
+            {
+              id: "video",
+              label: t("Vídeo"),
+              content: <VideoList youtube={[meet]} />,
+            },
+          ]
+        : []),
+      ...(gallery.length > 0
+        ? [
+            {
+              id: "en-el-juego",
+              label: t("En el juego"),
+              content: galleryBody(gallery),
+            },
+          ]
+        : []),
+      ...(plainFacts.length > 0 || difficulty
+        ? [{ id: "datos", label: t("Datos"), content: factsBody }]
+        : []),
+      ...(comicsBody || panels.length > 0
+        ? [
+            {
+              id: "comics",
+              label: t("En los cómics"),
+              content: (
+                <>
+                  {comicsBody}
+                  {panels.length > 0 && galleryBody(panels)}
+                </>
+              ),
+            },
+          ]
+        : []),
+      ...(notesBody
+        ? [
+            {
+              id: "desarrollo",
+              label: t("Desarrollo y curiosidades"),
+              count: entry.notes?.length,
+              content: notesBody,
+            },
+          ]
+        : []),
+      {
+        id: "apariciones",
+        label: t("Aparece en"),
+        count: gameAppearances.length,
+        content: appearancesBody,
+      },
+      ...(relatedBody
+        ? [
+            {
+              id: "relacionado",
+              label: t("Relacionado"),
+              count: relatedEntries.length,
+              content: relatedBody,
+            },
+          ]
+        : []),
+      {
+        id: "fuentes",
+        label: t("Fuentes"),
+        count: entry.sources.length,
+        content: worldSourcesBody,
+      },
+    ];
+  };
 
   // Imagen de la cabecera; si el personaje tiene color por equipo, con el cambio RED/BLU
   const heroMedia = (

@@ -5,7 +5,12 @@ import { steamSources } from "./steam-sources";
 import { comicPanels } from "./tf-comics";
 import type { MediaAsset } from "@/domain/media-asset";
 
-export type GalleryShot = { caption: string; image: MediaAsset };
+export type GalleryShot = {
+  caption: string;
+  image: MediaAsset;
+  // Viñeta o portada: no es el juego y va en «En los cómics»
+  comic?: true;
+};
 
 // Juegos de la tienda de Steam de los que salen las capturas: nombre y ruta de su página
 const apps = {
@@ -123,6 +128,7 @@ const gameShot = (file: string, caption: string, ids: string[]) =>
 function comicShot(file: string, caption: string): Shot {
   return {
     caption,
+    comic: true,
     ids: ["tf-char-saxton-hale"],
     gameId: "team-fortress-2",
     image: {
@@ -179,6 +185,7 @@ export const galleryShots: Shot[] = [
   ...comicPanels.map(({ ids, caption, width, height, file, url }) => ({
     caption,
     ids,
+    comic: true as const,
     gameId: "team-fortress-2",
     image: {
       src: `/images/gallery/comics/${file}.webp`,
