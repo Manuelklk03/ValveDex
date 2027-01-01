@@ -454,6 +454,12 @@ const convert = (game, mod, model, out, skin, bodies = "") =>
 const rows = [];
 for (const [id, mod, model, sequences, weapon, bodies, file = id] of NPCS) {
   const [game, gameId] = GAMES[mod];
+  // Sin el mapa extraído no se puede reconvertir: se conserva su fila
+  if (model.startsWith("vsh/") && !process.env.LOOSE_DIR) {
+    console.log(id, "sin LOOSE_DIR, no se reconvierte");
+    rows.push([id, gameId, false, ["idle", "run", "attack"]]);
+    continue;
+  }
   const engine = mod;
   const clips = sequences
     .split("|")
