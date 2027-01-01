@@ -416,6 +416,23 @@ NPCS.push([
   "|movement",
 ]);
 
+// Saxton Hale va empaquetado en tf/maps/vsh_distillery.bsp: extraer su zip y pasar la carpeta en LOOSE_DIR
+NPCS.push(
+  [
+    "tf-char-saxton-hale",
+    "tf",
+    "vsh/player/saxton_hale",
+    "stand_MELEE|run_MELEE@auto|stand_MELEE^AttackStand_MELEE_R",
+  ],
+  [
+    "tf-enemy-monoculus",
+    "tf",
+    "props_halloween/halloween_demoeye",
+    "lookaround1||firing1",
+  ],
+  ["tf-enemy-bombinomicon", "tf", "props_halloween/bombonomicon", "idle"],
+);
+
 mkdirSync("public/models/actions", { recursive: true });
 const convert = (game, mod, model, out, skin, bodies = "") =>
   execFileSync(

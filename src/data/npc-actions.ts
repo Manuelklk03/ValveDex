@@ -230,4 +230,7 @@ export const npcActions: [
   ["tf-enemy-skeletons", "team-fortress-2", false, ["idle", "run", "attack"]],
   ["tf-enemy-merasmus", "team-fortress-2", false, ["idle", "run", "attack"]],
   ["tf-enemy-tank-robot", "team-fortress-2", false, ["run"]],
+  ["tf-char-saxton-hale", "team-fortress-2", false, ["idle", "run", "attack"]],
+  ["tf-enemy-monoculus", "team-fortress-2", false, ["idle", "attack"]],
+  ["tf-enemy-bombinomicon", "team-fortress-2", false, ["idle"]],
 ];
