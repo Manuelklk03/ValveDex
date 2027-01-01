@@ -104,4 +104,5 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] Armas en la mano: pistola de portales en Portal y Portal 2.
 - [x] Armas en la mano: armas base de Team Fortress 2 (23), con lista blanca temporal para no usar el equipamiento de la cuenta.
 - [x] Armas en la mano: Half-Life (14), Opposing Force (17) y Blue Shift (9).
-- [ ] Armas en la mano de Counter-Strike 1.6, Condition Zero y TFC: necesitan abrir el juego en multijugador y Windows saca un permiso del cortafuegos que tiene que contestar Manuel. Deleted Scenes aparte.
+- [ ] Armas en la mano de TFC: necesitan abrir el juego en multijugador y Windows saca un permiso del cortafuegos que tiene que contestar Manuel. Deleted Scenes aparte (1.6 y Condition Zero hechas el 2027-01-02).
+- [x] Armas en la mano: Counter-Strike 1.6 (29) y Condition Zero (29).

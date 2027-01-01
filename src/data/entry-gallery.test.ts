@@ -16,6 +16,7 @@ describe("galería «En el juego»", () => {
     // Página de la tienda de la que viene la captura → juego del catálogo
     const games: Record<string, string> = {
       "70": "half-life",
+      "80": "counter-strike-condition-zero",
       "50": "half-life-opposing-force",
       "130": "half-life-blue-shift",
       "220": "half-life-2",
