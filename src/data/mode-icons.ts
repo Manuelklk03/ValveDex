@@ -24,6 +24,9 @@ export function withModeIcons(entry: Entry): Entry {
       const fromL4d2 =
         appearance.gameId === "left-4-dead-2" && modes.includes(entry.id);
       if (!own && !fromL4d2) return appearance;
+      // Los de Team Fortress 2 son sus ilustraciones grandes; Arena no tiene y conserva la banda del menú
+      const art =
+        appearance.gameId === "team-fortress-2" && entry.id !== "tf-mode-arena";
       return {
         ...appearance,
         images: {
@@ -31,11 +34,15 @@ export function withModeIcons(entry: Entry): Entry {
             src: own
               ? `/images/modes/${entry.id}-${appearance.gameId}.webp`
               : `/images/modes/${entry.id}.webp`,
-            alt: `Icono del modo ${entry.name}`,
+            alt: art
+              ? `Ilustración del modo ${entry.name}`
+              : `Icono del modo ${entry.name}`,
             width: own ? own[2] : 256,
             height: own ? own[3] : 256,
             source: steamSources[appearance.gameId],
-            credit: "Icono del menú principal del juego",
+            credit: art
+              ? "Ilustración del juego (vgui/illustrations)"
+              : "Icono del menú principal del juego",
             license: "Material del juego © Valve",
           },
         },
