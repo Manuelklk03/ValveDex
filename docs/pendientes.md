@@ -1,6 +1,6 @@
 # Pendientes
 
-Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
+Lista viva de lo que ha pedido Manuel. Última puesta al día: 2027-01-01.
 
 **Versiones (decisión delegada por Manuel el 2026-12-29):** la **1.1.0** publica lo ya hecho (visores y armas, inventario de guantes, transiciones, responsive, capturas por juego, brazos, README) en cuanto pase capturas, revisión de Codex y build; la **1.2.0** reúne todo lo que sigue sin marcar.
 
@@ -50,16 +50,17 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [x] Fichas de armas con selector: «banco de trabajo» (cabecera corta, visor ancho y panel de opciones).
 - [x] Guantes: menos apelotonado el panel (revisado a 1366 px; en móvil, el 2026-12-30).
 - [x] Cuchillo de Team Fortress Classic: caras del modelo corregidas.
-- [ ] Capturas «En el juego» de los personajes que no las tienen.
+- [x] Capturas «En el juego» de personajes y enemigos de Half-Life 2 y los episodios: 17 fotografiados donde los pone el mapa (2027-01-01).
+- [ ] Capturas «En el juego» del resto: en esos mapas el personaje no sale en el punto inicial (aparece por guion) y no se ha podido fotografiar.
 
 ### Repasado el 2026-12-31 contra todas las peticiones
 
 - [x] Correr y atacar en 36 enemigos y personajes más (Half-Life, Half-Life 2 y episodios, Portal y Mann vs. Machine).
-- [ ] Correr y atacar de lo que queda: Alyx, Sven Co-op y Dreamcast (sin instalar o sin modelo), y personajes sin modelo animado de Portal 2 y Team Fortress 2. Deleted Scenes, hecho el 2027-01-02.
+- [ ] Correr y atacar de lo que queda: Alyx, Sven Co-op y Dreamcast (sin instalar o sin modelo), y personajes sin modelo animado de Portal 2 y Team Fortress 2 (Administradora, Miss Pauling, los Mann, núcleos). Deleted Scenes, hecho. Saxton Hale, Monoculus y Bombinomicón, hechos el 2027-01-01.
 - [x] Selector de rehenes en Global Offensive y Condition Zero (CS2 solo tiene un modelo).
 - [x] Infectados comunes y poco comunes de Left 4 Dead 2 y GLaDOS de Portal, renderizados desde los juegos.
 - [ ] Imágenes de Alyx (no instalado: tendrían que salir de internet, con fuente y licencia).
-- [ ] Sin imagen y sin modelo claro: Virgil, Whitaker, el hombre de la iglesia, Harold, Saxton Hale, las esferas de Portal 2 (su ojo es un efecto) y algunas armas de Team Fortress Classic.
+- [ ] Sin imagen y sin modelo claro: Virgil, Whitaker, el hombre de la iglesia, Harold, las esferas de Portal 2 (su ojo es un efecto), y el rifle automático y el cañón incendiario de Team Fortress Classic. Saxton Hale, railgun y granada de conmoción, hechos el 2027-01-01.
 
 - [x] Lore de los personajes de Team Fortress con los cómics oficiales, con viñetas; lo que destripa el final va plegado. Falta que Manuel lo revise.
 - [x] Enemigos de Team Fortress 2: robots de las nueve clases y Bombinomicón.
@@ -91,7 +92,7 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 - [ ] Subdominio valvedex.manuelcasinos.es: añadido en Vercel (proyecto valve-dex); faltan las entradas TXT y CNAME en OVH.
 - [ ] Niveles de cada capítulo: hechas las fotos de los juegos instalados; falta el texto de lo que se hace en cada nivel (pide fuentes).
 - [x] Cámaras de Portal y Portal 2: número de cámara y elementos leídos de los mapas del juego.
-- [ ] Cámaras de Portal y Portal 2: fotos hechas; faltan los nombres en Portal 2.
+- [x] Cámaras de Portal y Portal 2: fotos hechas. El juego solo da nombre a los capítulos, no a las cámaras.
 - [x] Móvil: cabeceras de apartado, mapas y filtros de Explorar.
 - [ ] Móvil: seguir con el resto de páginas y probar en teléfono real.
 - [ ] Intro 3D adaptada a móvil (hay un primer arreglo sin publicar; seguir).
