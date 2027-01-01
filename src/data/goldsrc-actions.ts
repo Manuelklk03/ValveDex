@@ -103,3 +103,48 @@ export const armedActions: [entryId: string, gameId: string, file: string][] = [
   ["tfc-class-engineer", "team-fortress-classic", "tfc-class-engineer-tfc"],
   ["tfc-class-civilian", "team-fortress-classic", "tfc-class-civilian-tfc"],
 ];
+
+// Deleted Scenes: ficha, juego, archivo y animaciones
+export const sceneActions: [
+  entryId: string,
+  gameId: string,
+  file: string,
+  clips: string[],
+][] = [
+  [
+    "cz-char-midwest-militia",
+    "counter-strike-condition-zero-deleted-scenes",
+    "cz-char-midwest-militia-ds",
+    ["idle", "run", "attack"],
+  ],
+  [
+    "cz-char-spetsnaz",
+    "counter-strike-condition-zero-deleted-scenes",
+    "cz-char-spetsnaz-ds",
+    ["idle", "run", "attack"],
+  ],
+  [
+    "cz-char-swat",
+    "counter-strike-condition-zero-deleted-scenes",
+    "cz-char-swat-ds",
+    ["idle", "run", "attack"],
+  ],
+  [
+    "cz-char-akunin",
+    "counter-strike-condition-zero-deleted-scenes",
+    "cz-char-akunin-ds",
+    ["idle", "run", "attack"],
+  ],
+  [
+    "cz-char-moses-sepulveda",
+    "counter-strike-condition-zero-deleted-scenes",
+    "cz-char-moses-sepulveda-ds",
+    ["idle", "run", "attack"],
+  ],
+  [
+    "cz-char-kidotai",
+    "counter-strike-condition-zero-deleted-scenes",
+    "cz-char-kidotai-ds",
+    ["idle", "run"],
+  ],
+];

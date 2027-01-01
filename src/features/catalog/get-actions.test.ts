@@ -1,6 +1,10 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { armedActions, goldsrcActions } from "@/data/goldsrc-actions";
+import {
+  armedActions,
+  goldsrcActions,
+  sceneActions,
+} from "@/data/goldsrc-actions";
 import { cs2Actions } from "@/data/cs2-actions";
 import { npcActions } from "@/data/npc-actions";
 import { tf2Actions } from "@/data/tf2-actions";
@@ -16,6 +20,7 @@ describe("actions", () => {
       ),
       ...goldsrcActions.map(([id]) => [id, false] as const),
       ...armedActions.map(([, , file]) => [file, true] as const),
+      ...sceneActions.map(([, , file]) => [file, false] as const),
     ];
     for (const [file, armed] of sets) {
       expect(existsSync(`public/models/actions/${file}.glb`), file).toBe(true);
@@ -48,7 +53,7 @@ describe("actions", () => {
     expect(getActions("tfc-class-heavy", "team-fortress-classic")?.armed).toBe(
       true,
     );
-    for (const [id, game] of armedActions)
+    for (const [id, game] of [...armedActions, ...sceneActions])
       expect(
         entries.find((e) => e.id === id)?.appearances.map((a) => a.gameId),
         id,

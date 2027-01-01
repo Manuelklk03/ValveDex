@@ -166,6 +166,76 @@ for (const [name, model, weapon, hold] of CLASSES)
     "run2",
     { TEAM: "red" },
   );
+// Deleted Scenes: cada modelo trae el arma puesta y sus propias secuencias
+const DS = [
+  [
+    "cz-char-midwest-militia",
+    "militia",
+    "combatidle",
+    "combat_run_primary",
+    "shootcycle_tmp",
+  ],
+  [
+    "cz-char-spetsnaz",
+    "spetsnaz",
+    "combatidle",
+    "combat_run_primary",
+    "shootcycle_tmp",
+  ],
+  [
+    "cz-char-swat",
+    "seal",
+    "combatidle",
+    "combat_run_primary",
+    "shootcycle_tmp",
+  ],
+  [
+    "cz-char-akunin",
+    "Asian_Punk",
+    "combatidle",
+    "combat_run_primary",
+    "shootcycle_tmp",
+  ],
+  [
+    "cz-char-moses-sepulveda",
+    "drug_lord",
+    "combatidle",
+    "run",
+    "shootcycle_tmp",
+  ],
+  ["cz-char-kidotai", "jap_cop_scientist", "idle1", "run", ""],
+];
+const scenes = [];
+for (const [id, model, ...sequences] of DS) {
+  const source = `${common}/Half-Life/czeror/models/${model}.mdl`;
+  if (!existsSync(source)) continue;
+  const clips = sequences
+    .map((sequence, i) => [["idle", "run", "attack"][i], sequence])
+    .filter(([, sequence]) => sequence);
+  execFileSync(
+    "node",
+    [
+      "scripts/goldsrc-anim-to-glb.mjs",
+      source,
+      `public/models/actions/${id}-ds.glb`,
+    ],
+    {
+      env: {
+        ...process.env,
+        ANIM: clips
+          .map(([clip, sequence]) => `${clip}=${sequence}@0:16:loop`)
+          .join(","),
+      },
+      stdio: "pipe",
+    },
+  );
+  scenes.push([
+    id,
+    "counter-strike-condition-zero-deleted-scenes",
+    `${id}-ds`,
+    clips.map(([clip]) => clip),
+  ]);
+}
 writeFileSync(
   "src/data/goldsrc-actions.ts",
   `// Generado por scripts/bake-goldsrc-actions.mjs. © Valve
@@ -174,6 +244,9 @@ export const goldsrcActions: [entryId: string, clips: string[]][] = ${JSON.strin
 
 // Bandos de Counter-Strike y clases de Team Fortress Classic: ficha, juego y archivo; armados y con reposo, carrera y ataque
 export const armedActions: [entryId: string, gameId: string, file: string][] = ${JSON.stringify(armed, null, 2)};
+
+// Deleted Scenes: ficha, juego, archivo y animaciones
+export const sceneActions: [entryId: string, gameId: string, file: string, clips: string[]][] = ${JSON.stringify(scenes, null, 2)};
 `,
 );
 console.log(rows.length, "personajes,", armed.length, "armados");

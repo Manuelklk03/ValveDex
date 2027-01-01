@@ -1,5 +1,9 @@
 import { cs2Actions } from "@/data/cs2-actions";
-import { armedActions, goldsrcActions } from "@/data/goldsrc-actions";
+import {
+  armedActions,
+  goldsrcActions,
+  sceneActions,
+} from "@/data/goldsrc-actions";
 import { npcActions } from "@/data/npc-actions";
 import { tf2Actions } from "@/data/tf2-actions";
 
@@ -28,6 +32,10 @@ export function getActions(entryId: string, gameId: string) {
     if (found)
       return { file: `tf2-${model}`, armed: found[1], clips: found[2] };
   }
+  const scene = sceneActions.find(
+    ([id, game]) => id === entryId && game === gameId,
+  );
+  if (scene) return { file: scene[2], armed: false, clips: scene[3] };
   const held = armedActions.find(
     ([id, game]) => id === entryId && game === gameId,
   );

@@ -55,7 +55,7 @@ Lista viva de lo que ha pedido Manuel. Última puesta al día: 2026-12-29.
 ### Repasado el 2026-12-31 contra todas las peticiones
 
 - [x] Correr y atacar en 36 enemigos y personajes más (Half-Life, Half-Life 2 y episodios, Portal y Mann vs. Machine).
-- [ ] Correr y atacar de lo que queda: Deleted Scenes, Alyx, Sven Co-op y Dreamcast (sin instalar o sin modelo), y personajes sin modelo animado de Portal 2 y Team Fortress 2.
+- [ ] Correr y atacar de lo que queda: Alyx, Sven Co-op y Dreamcast (sin instalar o sin modelo), y personajes sin modelo animado de Portal 2 y Team Fortress 2. Deleted Scenes, hecho el 2027-01-02.
 - [x] Selector de rehenes en Global Offensive y Condition Zero (CS2 solo tiene un modelo).
 - [x] Infectados comunes y poco comunes de Left 4 Dead 2 y GLaDOS de Portal, renderizados desde los juegos.
 - [ ] Imágenes de Alyx (no instalado: tendrían que salir de internet, con fuente y licencia).
