@@ -91,6 +91,7 @@ import { withSourceCaptures } from "./source-captures";
 import { withTfComics } from "./tf-comics";
 import { withCampaignPosters } from "./campaign-posters";
 import { withModeIcons } from "./mode-icons";
+import { withLevelCovers } from "./level-covers";
 import { withGameDescriptions } from "./game-descriptions";
 import { gloveEntry } from "./cs-gloves";
 import { cosmeticsEntry, tauntsEntry } from "./tf2-cosmetics-entry";
@@ -311,5 +312,6 @@ export const entries: Entry[] = withWeaponModels(
     .map(withTfComics)
     .map(withGameDescriptions)
     .map(withCampaignPosters)
-    .map(withModeIcons),
+    .map(withModeIcons)
+    .map(withLevelCovers),
 );

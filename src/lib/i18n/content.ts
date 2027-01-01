@@ -117,6 +117,7 @@ const rules: Rule[] = [
     /^Captura propia del mapa (\S+)$/,
     ([, map]) => `Our own screenshot of map ${map}`,
   ],
+  [/^(.+), captura del juego$/, ([, name], t) => `${t(name)}, game screenshot`],
   [/^Captura propia de (.+)$/, ([, game]) => `Our own screenshot of ${game}`],
   [/^Captura oficial de (.+)$/, ([, game]) => `Official screenshot of ${game}`],
   [
