@@ -149,7 +149,7 @@ function Actor({
           {weapon && (
             <Suspense fallback={null}>
               {skeletal.length ? (
-                <Follower url={weapon} driver={copy} />
+                <Follower url={weapon} driver={copy} fixedClip />
               ) : (
                 <Held url={weapon} driver={copy} />
               )}

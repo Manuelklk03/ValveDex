@@ -98,6 +98,7 @@ export function Follower({
   environment,
   skin,
   material = "glove_*",
+  fixedClip,
 }: {
   url: string;
   driver: Object3D;
@@ -105,8 +106,16 @@ export function Follower({
   skin?: string;
   // Material que pinta la skin
   material?: string;
+  // El cargador se queda donde va en el arma: la animación del personaje lo metía dentro (AWP de Source)
+  fixedClip?: boolean;
 }) {
-  const source = useMemo(() => bonesOf(driver), [driver]);
+  const source = useMemo(() => {
+    const bones = bonesOf(driver);
+    if (fixedClip)
+      for (const name of bones.keys())
+        if (/_Clip$/i.test(name)) bones.delete(name);
+    return bones;
+  }, [driver, fixedClip]);
   const { copy } = useCopy(url, source);
   useWeaponPaint(copy, material, skin);
   useEffect(() => {
