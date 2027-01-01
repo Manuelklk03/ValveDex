@@ -406,7 +406,8 @@ for (const [name, model, slot, weapon, swing = `attackStand_${slot}`] of [
     `tf-enemy-${name}`,
     "tf",
     `bots/${model}`,
-    `stand_${slot}|run_${slot}@auto|stand_${slot}^${swing}`,
+    // Las animaciones del Demoman robot tienen la carrera «norte» al revés: la de frente es la 1
+    `stand_${slot}|run_${slot}@${name === "demoman-robot" ? 1 : "auto"}|stand_${slot}^${swing}`,
     weapon && `weapons/${weapon}`,
   ]);
 NPCS.push([

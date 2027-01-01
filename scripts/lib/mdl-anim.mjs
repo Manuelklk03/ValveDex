@@ -428,7 +428,11 @@ export function createAnimator(vpk, modelPath, folders = []) {
       const o = base + param * 20;
       const name = cstr(mdl, o + i32(mdl, o)).toLowerCase();
       // Avanzar es x al máximo, sin desvío lateral (y = 0) ni de rumbo (yaw = 0)
-      const wanted = /_x$/.test(name) ? 1 : /(_y|_yaw)$/.test(name) ? 0 : null;
+      const wanted = /_(x|scale)$/.test(name)
+        ? 1
+        : /(_y|_yaw)$/.test(name)
+          ? 0
+          : null;
       if (wanted === null) return null;
       const start = f32(mdl, ref.seq + 84 + axis * 4);
       const end = f32(mdl, ref.seq + 92 + axis * 4);
