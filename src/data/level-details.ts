@@ -36,7 +36,7 @@ for (const [
     ...(name && { name }),
     // Si destripa la historia, a la vista queda un aviso y el texto va oculto
     summary: spoiler
-      ? "Tramo de los capítulos finales: su descripción destripa la historia y está oculta."
+      ? "La descripción de este nivel destripa la historia y está oculta."
       : text,
     ...(spoiler && {
       paragraphs: [...(detail?.paragraphs ?? []), { text, spoiler: true }],
